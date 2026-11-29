@@ -1,6 +1,7 @@
 // English presentation only. The canonical article IDs and ordering live in book.mjs.
 import { collections, mergedArticles } from './book.mjs'
 export const englishTitles = {
+  "agent-critical-thinking-harness-correction": "Making Agent Errors Correctable: Critical Thinking and Harness Engineering",
   "agent-code-mode-read-only-tool-orchestration": "Understanding Code Mode: Letting an Agent Connect Tool Calls with Code",
   "financial-agent-from-talk-to-research": "How a Financial Agent Becomes a Professional Researcher: From User Goals to a Research System",
   "agent-multi-agent-value-evaluation": "Is Multi-Agent Collaboration Worth Enabling? Measuring Dispatch, Delivery and Outcomes",
@@ -139,6 +140,7 @@ export const englishTitles = {
   "agent-personal-credits-shadow-accounting": "Agent Usage: Requests, Tokens and Shadow Credits"
 }
 export const englishArticleSlugs = [
+  "agent-critical-thinking-harness-correction",
   "agent-code-mode-read-only-tool-orchestration",
   "financial-agent-from-talk-to-research",
   "agent-multi-agent-value-evaluation",

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Two correction loops with distinct responsibilities</title>
+  <desc id="desc">The upper loop operates within the current run. Tools and the runtime return facts; the model revises its judgment and acts or finalizes within the original authorization, fixed total budget and original acceptance criteria. The feedback loop continues only if needed and still allowed. Task completion or stopping exits the loop; publishing an intermediate result does not itself complete the task. The model cannot expand permissions, reset the budget or change acceptance criteria. The lower loop is engineering work outside the run. When criteria are wrong or constraints conflict, developers review the failure, fix the responsible module, verify fixed test cases and apply the change to later runs. It does not authorize a model to rewrite its boundaries during a run.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 2 1 L 8 5 L 2 9" fill="none" stroke="#397078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; fill: #19343a; }
+    .title { font-size: 30px; font-weight: 700; }
+    .heading { font-size: 26px; font-weight: 700; }
+    .label { font-size: 24px; font-weight: 600; }
+    .note { font-size: 24px; fill: #48616a; }
+    .flow { fill: none; stroke: #397078; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+  </style>
+  <rect width="640" height="640" rx="22" fill="#f6f8f7"/>
+  <text class="title" x="32" y="47">Two correction loops</text>
+  <text class="note" x="32" y="82">Revise this run. Improve future runs.</text>
+
+  <g aria-label="Model correction within the current run">
+    <rect x="24" y="106" width="592" height="236" rx="18" fill="#e8f4f2" stroke="#c9dfdc"/>
+    <text class="heading" x="44" y="144">Within a run · The model reassesses</text>
+    <text class="note" x="44" y="177">Same authority, total budget and criteria</text>
+    <rect x="44" y="196" width="176" height="70" rx="11" fill="#ffffff" stroke="#b5cfcc"/>
+    <rect x="247" y="196" width="166" height="70" rx="11" fill="#ffffff" stroke="#b5cfcc"/>
+    <rect x="440" y="196" width="156" height="70" rx="11" fill="#ffffff" stroke="#b5cfcc"/>
+    <text class="label" x="132" y="224" text-anchor="middle"><tspan x="132">Tools +</tspan><tspan x="132" dy="29">runtime facts</tspan></text>
+    <text class="label" x="330" y="224" text-anchor="middle"><tspan x="330">Model</tspan><tspan x="330" dy="29">reassesses</tspan></text>
+    <text class="label" x="518" y="224" text-anchor="middle"><tspan x="518">Act /</tspan><tspan x="518" dy="29">finalize</tspan></text>
+    <path class="flow" d="M 224 231 H 241"/>
+    <path class="flow" d="M 417 231 H 434"/>
+    <path class="flow" d="M 518 270 V 286 H 132 V 271"/>
+    <rect x="137" y="271" width="376" height="30" rx="6" fill="#e8f4f2"/>
+    <text class="note" x="325" y="294" text-anchor="middle" style="fill: #397078">Continue if needed and allowed</text>
+    <text class="note" x="44" y="328">Task complete or stopped → exit</text>
+  </g>
+
+  <g aria-label="Developer correction outside the run">
+    <rect x="24" y="362" width="592" height="254" rx="18" fill="#fff9ed" stroke="#e8dcc3"/>
+    <text class="heading" x="44" y="401">Outside the run · Developer fixes</text>
+    <text class="note" x="44" y="435">Wrong criteria or conflicting constraints</text>
+    <rect x="44" y="457" width="246" height="56" rx="11" fill="#ffffff" stroke="#dfccab"/>
+    <rect x="350" y="457" width="246" height="56" rx="11" fill="#ffffff" stroke="#dfccab"/>
+    <rect x="350" y="550" width="246" height="56" rx="11" fill="#ffffff" stroke="#dfccab"/>
+    <rect x="44" y="550" width="246" height="56" rx="11" fill="#ffffff" stroke="#dfccab"/>
+    <text class="label" x="167" y="494" text-anchor="middle">Developer review</text>
+    <text class="label" x="473" y="494" text-anchor="middle">Fix owning module</text>
+    <text class="label" x="473" y="587" text-anchor="middle">Check fixed cases</text>
+    <text class="label" x="167" y="587" text-anchor="middle">Apply to later runs</text>
+    <path class="flow" d="M 300 485 H 340"/>
+    <path class="flow" d="M 473 520 V 542"/>
+    <path class="flow" d="M 340 578 H 300"/>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="610" viewBox="0 0 640 610" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">把收尾额度留在总预算里</title>
+  <desc id="desc">两条等长预算条代表相同且固定的总预算。上条没有预留收尾部分，探索耗尽总额后，提交或修正没有可用额度。下条预先在同一总额内划出收尾部分，探索只使用其余部分，预留可用于提交、修正与结束。预留不会增加总预算，也不保证任务完成。图中比例仅作教学示意，并非推荐配比或实验数据。</desc>
+  <defs>
+    <clipPath id="reserved-bar"><rect x="44" y="365" width="552" height="56" rx="10"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; fill: #19343a; }
+    .title { font-size: 30px; font-weight: 700; }
+    .heading { font-size: 26px; font-weight: 700; }
+    .label { font-size: 24px; font-weight: 600; }
+    .note { font-size: 24px; fill: #48616a; }
+  </style>
+  <rect width="640" height="610" rx="22" fill="#f6f8f7"/>
+  <text class="title" x="32" y="47">把收尾额度留在总预算里</text>
+  <text class="note" x="32" y="82">两条等长的条，表示同一固定总额</text>
+
+  <g aria-label="不预留收尾额度">
+    <rect x="24" y="106" width="592" height="178" rx="18" fill="#ffffff" stroke="#d6e1df"/>
+    <text class="heading" x="44" y="147">不预留：探索耗尽总额</text>
+    <rect x="44" y="172" width="552" height="56" rx="10" fill="#157d83"/>
+    <text class="label" x="320" y="209" text-anchor="middle" style="fill: #ffffff">探索用尽总额</text>
+    <text class="note" x="44" y="263">提交与修正已无可用额度</text>
+  </g>
+
+  <g aria-label="从同一固定总额中预留收尾额度">
+    <rect x="24" y="304" width="592" height="208" rx="18" fill="#ffffff" stroke="#d6e1df"/>
+    <text class="heading" x="44" y="345">先预留：仍是同一总额</text>
+    <g clip-path="url(#reserved-bar)">
+      <rect x="44" y="365" width="332" height="56" fill="#157d83"/>
+      <rect x="376" y="365" width="220" height="56" fill="#f0d59e"/>
+    </g>
+    <rect x="44" y="365" width="552" height="56" rx="10" fill="none" stroke="#d0c19f"/>
+    <text class="label" x="210" y="402" text-anchor="middle" style="fill: #ffffff">探索</text>
+    <text class="label" x="486" y="402" text-anchor="middle" style="fill: #6b4c1b">收尾预留</text>
+    <path d="M 384 431 V 440 H 588 V 431 M 486 440 V 452" fill="none" stroke="#b08745" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="note" x="44" y="486">预留用于提交、修正与结束</text>
+  </g>
+
+  <text class="label" x="32" y="554">总额没有增加，也不保证完成。</text>
+  <text class="note" x="32" y="589">比例仅作示意。</text>
+</svg>

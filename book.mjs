@@ -205,6 +205,7 @@ export const collections = [
         "title": "系统边界与演进",
         "desc": "跨模块证据关系、职责边界、故障归因、可靠性与长期架构演化。",
         "items": [
+          ["agent-critical-thinking-harness-correction", "让 Agent 的错误能够被纠正：从批判性思维到 Harness Engineering"],
           ["etf-agent-vs-langgraph", "ETF Agent 与 LangGraph 深度对比：概念映射、状态恢复与研究交付"],
           ["chat-copilot-agent-runtime-evolution", "从 Chat 到 Copilot，再到 Agent：AI 系统的底层架构究竟发生了什么变化？"],
           ["agent-three-host-lifecycle-architecture", "把 Agent 拆成三个进程，究竟换来了什么？从单体 Runtime 到独立宿主"],

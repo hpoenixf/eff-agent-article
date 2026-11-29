@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">两种纠错，各有边界</title>
+  <desc id="desc">上方是本次运行内的模型纠错：工具与运行时返回事实，模型据此修正判断，在原授权、固定总预算和原验收标准内行动或收尾。仅当仍需继续且仍获准时，才沿事实反馈进入下一次判断；任务完成或停止会退出本次循环，发布阶段成果本身不意味着任务完成。模型不能扩大权限、重置预算或更改验收标准。下方是运行之外的工程纠错：发现错误判据或约束冲突后，由开发者复盘、修改责任模块，用固定样例验证，再将变更用于后续运行。下方流程不代表模型可以在本次运行中自行修改边界。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 2 1 L 8 5 L 2 9" fill="none" stroke="#397078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; fill: #19343a; }
+    .title { font-size: 30px; font-weight: 700; }
+    .heading { font-size: 26px; font-weight: 700; }
+    .label { font-size: 24px; font-weight: 600; }
+    .note { font-size: 24px; fill: #48616a; }
+    .flow { fill: none; stroke: #397078; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+  </style>
+  <rect width="640" height="640" rx="22" fill="#f6f8f7"/>
+  <text class="title" x="32" y="47">两种纠错，各有边界</text>
+  <text class="note" x="32" y="82">运行内修正判断，开发后改进机制</text>
+
+  <g aria-label="本次运行内的模型纠错">
+    <rect x="24" y="106" width="592" height="236" rx="18" fill="#e8f4f2" stroke="#c9dfdc"/>
+    <text class="heading" x="44" y="144">运行内 · 模型修正判断</text>
+    <text class="note" x="44" y="177">原授权、总预算与验收标准不变</text>
+    <rect x="44" y="196" width="176" height="70" rx="11" fill="#ffffff" stroke="#b5cfcc"/>
+    <rect x="247" y="196" width="166" height="70" rx="11" fill="#ffffff" stroke="#b5cfcc"/>
+    <rect x="440" y="196" width="156" height="70" rx="11" fill="#ffffff" stroke="#b5cfcc"/>
+    <text class="label" x="132" y="224" text-anchor="middle"><tspan x="132">工具与</tspan><tspan x="132" dy="29">运行时事实</tspan></text>
+    <text class="label" x="330" y="224" text-anchor="middle"><tspan x="330">模型</tspan><tspan x="330" dy="29">修正判断</tspan></text>
+    <text class="label" x="518" y="240" text-anchor="middle">行动 / 收尾</text>
+    <path class="flow" d="M 224 231 H 241"/>
+    <path class="flow" d="M 417 231 H 434"/>
+    <path class="flow" d="M 518 270 V 286 H 132 V 271"/>
+    <rect x="225" y="271" width="200" height="30" rx="6" fill="#e8f4f2"/>
+    <text class="note" x="325" y="294" text-anchor="middle" style="fill: #397078">需继续且仍获准</text>
+    <text class="note" x="44" y="328">任务完成或停止 → 退出循环</text>
+  </g>
+
+  <g aria-label="运行之外的开发者纠错">
+    <rect x="24" y="362" width="592" height="254" rx="18" fill="#fff9ed" stroke="#e8dcc3"/>
+    <text class="heading" x="44" y="401">运行之外 · 开发者改进机制</text>
+    <text class="note" x="44" y="435">发现错误判据，或约束相互冲突</text>
+    <rect x="44" y="457" width="246" height="56" rx="11" fill="#ffffff" stroke="#dfccab"/>
+    <rect x="350" y="457" width="246" height="56" rx="11" fill="#ffffff" stroke="#dfccab"/>
+    <rect x="350" y="550" width="246" height="56" rx="11" fill="#ffffff" stroke="#dfccab"/>
+    <rect x="44" y="550" width="246" height="56" rx="11" fill="#ffffff" stroke="#dfccab"/>
+    <text class="label" x="167" y="494" text-anchor="middle">开发者复盘</text>
+    <text class="label" x="473" y="494" text-anchor="middle">修改责任模块</text>
+    <text class="label" x="473" y="587" text-anchor="middle">固定样例验证</text>
+    <text class="label" x="167" y="587" text-anchor="middle">用于后续运行</text>
+    <path class="flow" d="M 300 485 H 340"/>
+    <path class="flow" d="M 473 520 V 542"/>
+    <path class="flow" d="M 340 578 H 300"/>
+  </g>
+</svg>

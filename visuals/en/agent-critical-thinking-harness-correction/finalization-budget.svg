@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="610" viewBox="0 0 640 610" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Reserve finalization within the total budget</title>
+  <desc id="desc">The two equal-length bars represent the same fixed total budget. The upper bar has no finalization reserve: exploration consumes the entire budget, leaving nothing for submission or repair. The lower bar reserves part of that same total in advance; exploration uses the remainder. The reserved share can fund submission, repair and closure. Reserving a share adds no budget and does not guarantee completion. The proportions are illustrative, not a recommended allocation or experimental data.</desc>
+  <defs>
+    <clipPath id="reserved-bar"><rect x="44" y="365" width="552" height="56" rx="10"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; fill: #19343a; }
+    .title { font-size: 30px; font-weight: 700; }
+    .heading { font-size: 26px; font-weight: 700; }
+    .label { font-size: 24px; font-weight: 600; }
+    .note { font-size: 24px; fill: #48616a; }
+  </style>
+  <rect width="640" height="610" rx="22" fill="#f6f8f7"/>
+  <text class="title" x="32" y="47">Reserve space for finalization</text>
+  <text class="note" x="32" y="82">Equal bars. One fixed total budget.</text>
+
+  <g aria-label="Without a finalization reserve">
+    <rect x="24" y="106" width="592" height="178" rx="18" fill="#ffffff" stroke="#d6e1df"/>
+    <text class="heading" x="44" y="147">Without a finalization reserve</text>
+    <rect x="44" y="172" width="552" height="56" rx="10" fill="#157d83"/>
+    <text class="label" x="320" y="209" text-anchor="middle" style="fill: #ffffff">Exploration consumes all</text>
+    <text class="note" x="44" y="263">No room left for submission or repair</text>
+  </g>
+
+  <g aria-label="Reserve part of the same fixed total">
+    <rect x="24" y="304" width="592" height="208" rx="18" fill="#ffffff" stroke="#d6e1df"/>
+    <text class="heading" x="44" y="345">Reserve within the same total</text>
+    <g clip-path="url(#reserved-bar)">
+      <rect x="44" y="365" width="332" height="56" fill="#157d83"/>
+      <rect x="376" y="365" width="220" height="56" fill="#f0d59e"/>
+    </g>
+    <rect x="44" y="365" width="552" height="56" rx="10" fill="none" stroke="#d0c19f"/>
+    <text class="label" x="210" y="402" text-anchor="middle" style="fill: #ffffff">Explore</text>
+    <text class="label" x="486" y="402" text-anchor="middle" style="fill: #6b4c1b">Finalization</text>
+    <path d="M 384 431 V 440 H 588 V 431 M 486 440 V 452" fill="none" stroke="#b08745" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="note" x="44" y="486">Reserved: submit, repair and finish</text>
+  </g>
+
+  <text class="label" x="32" y="554">No extra budget. No completion guarantee.</text>
+  <text class="note" x="32" y="589">Illustrative proportions.</text>
+</svg>
