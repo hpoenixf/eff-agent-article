@@ -7,6 +7,8 @@ description: "Learn agent development from document comparison to sustained rese
 <OpenEtfTopic language="en">
 <template #module-map>
 
+**Latest open-source release: [v1.0.8](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.8).** The answer still has a delivery step after the evidence budget is spent. If a filing answer lacks clickable citations, finalization can deliver verified excerpts and label the answer as partial. [What this release verified](https://github.com/hpoenixf/open-etf-agent/blob/aab694f530f30f7d88a63983ae35ac44ccf1bcf2/docs/verification/v108-release-candidate.md). The six-layer map below is a historical v0.70.0 reading guide, not a qualification checklist for this release.
+
 <!-- open-module-map:start -->
 <div class="vp-doc" style="max-width: 1440px; margin: 24px auto; padding: 0 24px;">
 

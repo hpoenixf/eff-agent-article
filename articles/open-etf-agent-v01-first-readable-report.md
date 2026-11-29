@@ -26,7 +26,7 @@ readingBrief:
 
 v0.1 已经公开了这条工程路径。默认示例使用脚本代替模型选择动作，真实执行读取、计算与保存；它让我们检查程序怎样工作，还不能据此判断真实模型会不会读懂资料。这篇先把第一条路径讲清楚，后续再回到已有的模块文章，逐步补上对应源码。
 
-截至 2026-11-25，当前稳定入口是 [v0.70.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.70.0)。先从本文的报告回读例子上手。想带走报告、复算两只基金、预检 Skill 或排查安装，可以接着读[四个离线练习](./open-etf-agent-four-offline-cli-workshops.md)。
+截至 2026-11-29，最新开源版是 [v1.0.8](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.8)。本文保留固定 v0.1 离线例子，用来理解保存和回读，不代表新版本的运行时验收。想带走报告、复算两只基金、预检 Skill 或排查安装，可以接着读[四个离线练习](./open-etf-agent-four-offline-cli-workshops.md)。
 
 ## 本轮可以复现什么
 
