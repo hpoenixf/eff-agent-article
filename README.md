@@ -43,9 +43,9 @@
 
 ## 最近更新
 
+- 2026-11-29 · 更新 · [Open ETF Agent v0.1：从第一份可回读报告开始](articles/open-etf-agent-v01-first-readable-report.md)
 - 2026-11-29 · 新增 · [让 Agent 的错误能够被纠正：从批判性思维到 Harness Engineering](articles/agent-critical-thinking-harness-correction.md)
 - 2026-11-28 · 更新 · [Code Mode 是什么：让 Agent 用代码串起工具调用](articles/agent-code-mode-read-only-tool-orchestration.md)
-- 2026-11-25 · 新增 · [不用模型密钥，先跑通 Open ETF Agent 的四个练习](articles/open-etf-agent-four-offline-cli-workshops.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 
