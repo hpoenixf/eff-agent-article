@@ -53,13 +53,14 @@
 
 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 是独立的 MIT 开源教学实现，从合成离线示例到真实报告回读，按模块逐步演进。本仓库负责文章与图解；两者不是同一套源码，也不承诺功能完全对齐。
 
-### 最近三个版本入口
+<a id="最近三个版本入口"></a>
+### 最近三个正式发布
 
-- [v0.70 · 在本机定位部署故障](https://github.com/hpoenixf/open-etf-agent/tree/7b7e3a586c8bae962359654247680a2fe3db3e54)
-- [v0.69 · 把 Skill 先在本机跑通](https://github.com/hpoenixf/open-etf-agent/tree/1e9f4d300b6dbef5df5ea2262891020acb4bb193)
-- [v0.68 · 复算 ETF 快照](https://github.com/hpoenixf/open-etf-agent/tree/0d46ab558e64328cc860319e8bc2b995ae5ea4e8)
+- [v1.0.11 · 独立访客会话（默认关闭）](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.11)
+- [v1.0.10 · 完整早晚报邮件与正文图表](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.10)
+- [v1.0.9 · 追问后接续原任务](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.9)
 
-版本来自既有代码版本谱系，链接固定源码；不是本 README 重新认证的发布或完整能力承诺。**[全部版本与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
+这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
 ### 最近三个模块阅读
 
@@ -82,7 +83,7 @@ npm run check:catalog
 npm run docs:build
 ```
 
-构建包含静态 Mermaid 图渲染，需要可用的 Chrome/Chromium；完整 Git 历史用于真实文章日期。双语 README 的编辑源是 [data/readme](https://github.com/hpoenixf/eff-agent-article/tree/main/data/readme)，分类与顺序来自 [book.mjs](book.mjs)，英文标题和译文资格来自 [book.en.mjs](book.en.mjs)，版本来自既有 Open 专题。请改源头再生成，勿手工维护第二份文章或版本清单。
+构建包含静态 Mermaid 图渲染，需要可用的 Chrome/Chromium；完整 Git 历史用于真实文章日期。双语 README 的编辑源是 [data/readme](https://github.com/hpoenixf/eff-agent-article/tree/main/data/readme)，分类与顺序来自 [book.mjs](book.mjs)，英文标题和译文资格来自 [book.en.mjs](book.en.mjs)，[Open 版本快照](data/open-etf-agent/published-releases.json)记录已核对的正式发布。请改源头再生成，勿手工维护第二份文章或版本清单。
 
 [维护与发布约定](MAINTENANCE.md) · [反馈问题](https://github.com/hpoenixf/eff-agent-article/issues)：附文章链接、具体段落及建议，不上传凭据、私人数据或原始日志。文档讨论与测试通过不等于生产就绪或投资效果；本文集不构成投资、法律建议，独立代码仓库的 MIT 许可不自动适用于本文集及引用材料。
 

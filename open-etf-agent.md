@@ -7,8 +7,6 @@ description: "从文档比较到持续研究，沿 Open ETF Agent 的固定代�
 <OpenEtfTopic language="zh">
 <template #module-map>
 
-**最新开源版：[v1.0.8](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.8)**。取证预算用完也保留最终回答的机会。财报缺少可点击引用时，终结模块可交付已核对的原文，并明确标注为部分交付。[本版验证范围](https://github.com/hpoenixf/open-etf-agent/blob/aab694f530f30f7d88a63983ae35ac44ccf1bcf2/docs/verification/v108-release-candidate.zh-CN.md)。下方六层图仍是 v0.70.0 的历史阅读导航，不是本版验收清单。
-
 <!-- open-module-map:start -->
 <div class="vp-doc" style="max-width: 1440px; margin: 24px auto; padding: 0 24px;">
 

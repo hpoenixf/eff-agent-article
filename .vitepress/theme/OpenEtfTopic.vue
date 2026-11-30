@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
-import { repo, qualification, topicGroups, topicPath, versions, catalogCount, recentVersions, recentModuleArticles } from '../../open-etf-topic.mjs'
+import { repo, qualification, topicGroups, topicPath, versions, catalogCount, recentVersions, recentPublishedReleases, recentModuleArticles } from '../../open-etf-topic.mjs'
 const props = defineProps({ language: { type: String, default: 'en' } })
 const en = computed(() => props.language === 'en')
 const groups = computed(() => topicGroups(props.language))
@@ -30,6 +30,11 @@ async function copyQuickstart() {
       <div class="oet-actions"><a class="oet-primary" href="#reading">{{ t('Read the articles ↓', '阅读文章 ↓') }}</a><a href="#quickstart">{{ t('Run it locally ↓', '立即运行 ↓') }}</a></div>
       <p class="oet-hero-note">{{ t('Open source · Synthetic examples · No model key for the default demo', '开源教学实现 · 合成示例 · 默认演示无需模型密钥') }}</p>
     </section>
+    <aside v-if="recentPublishedReleases.length" id="latest-release" class="oet-boundary" aria-labelledby="latest-release-title">
+      <strong id="latest-release-title">{{ t('Latest open-source release:', '最新开源版：') }} <a :href="recentPublishedReleases[0].href">{{ recentPublishedReleases[0].tag }}</a></strong>
+      <p>{{ en ? recentPublishedReleases[0].title : recentPublishedReleases[0].zh }}. {{ t('A source release, not a production deployment. The six-layer map below remains a historical reading guide.', '这是源码发布，不代表生产已部署。下方六层图仍是历史阅读导航。') }}</p>
+      <p><a v-for="release in recentPublishedReleases.slice(1)" :key="release.tag" :href="release.href">{{ release.tag }} · </a><a :href="repo + '/releases'">{{ t('Full release history ↗', '完整发布记录 ↗') }}</a></p>
+    </aside>
     <slot name="module-map" />
     <section id="reading" class="oet-section oet-reading" aria-labelledby="reading-title">
       <div class="oet-section-heading"><div><p class="oet-eyebrow">01 / READ → RUN → INSPECT</p><h2 id="reading-title">{{ t('Three recent modules to explore.', '从最近三个模块读起。') }}</h2></div><a :href="withBase(en ? '/en/catalog' : '/catalog')">{{ t('Full article catalog →', '全部文章目录 →') }}</a></div>
