@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, extname } from 'node:path'
 import puppeteer from 'puppeteer'
-import { articleCount, collections } from '../book.mjs'
+import { articleCount, collections, learningPathSlugs } from '../book.mjs'
 
 const root = resolve('.vitepress/dist'), output = resolve('test-output/catalog-navigation')
 mkdirSync(output, { recursive: true })
@@ -39,6 +39,24 @@ try {
       for (const button of buttons) if ((await button.evaluate(n => n.textContent.trim())) === label) { await button.click(); return }
       throw Error('Missing filter ' + label)
     }
+    await go('getting-started')
+    const intro = '.getting-started-topic .catalog-article-list'
+    const introRows = await page.$$eval(intro + ' [data-article]', rows => rows.map(row => ({
+      slug: row.dataset.article,
+      description: row.querySelector('.article-list-description')?.textContent.trim(),
+      dates: row.querySelectorAll('.catalog-dates dd').length,
+      dated: Boolean(row.querySelector('.catalog-dates time'))
+    })))
+    assert.deepEqual(introRows.map(row => row.slug), learningPathSlugs)
+    assert.ok(introRows.every(row => row.description && row.dates === 2) && introRows.some(row => row.dated))
+    assert.equal(await page.$eval(intro, n => getComputedStyle(n).gridTemplateColumns.split(' ').length), 2)
+    await page.screenshot({ path: output + '/' + language + '-getting-started-desktop.png' })
+    await page.setViewport({ width: 390, height: 844 })
+    assert.equal(await page.$eval(intro, n => getComputedStyle(n).gridTemplateColumns.split(' ').length), 1)
+    assert.ok(await page.$eval(intro, n => n.scrollWidth <= n.clientWidth + 1 && document.documentElement.scrollWidth <= 390))
+    await page.screenshot({ path: output + '/' + language + '-getting-started-mobile.png' })
+    await page.setViewport({ width: 1440, height: 1000 })
+
     await go('modules')
     assert.match(await page.$eval('.catalog-headline', n => n.textContent), /41/)
     assert.equal(await page.$$eval('.chapter-card > ol > li', nodes => nodes.length), 41)

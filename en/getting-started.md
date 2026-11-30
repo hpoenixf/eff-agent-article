@@ -1,10 +1,9 @@
 ---
 title: Getting started
 description: From the first Agent example to the six-layer panorama.
+layout: page
 ---
 
-# Getting started
-
-All introductory articles in the existing learning order. Original article URLs stay unchanged.
-
-<GettingStartedTopic />
+<GettingStartedTopic>
+  <p>Start with a runnable example, then explore tools, context, and research delivery. Read in order or jump to the question you are working on.</p>
+</GettingStartedTopic>
