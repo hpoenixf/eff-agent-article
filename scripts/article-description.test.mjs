@@ -44,7 +44,7 @@ test('shared index requires every edition once and preserves full text and local
 })
 
 test('both lists use the shared source and CSS-only two-line presentation', () => {
-  for (const component of ['RecentArticles.vue', 'ChapterCatalog.vue']) {
+  for (const component of ['RecentArticles.vue', 'CatalogArticleCards.vue']) {
     const source = readFileSync('.vitepress/theme/' + component, 'utf8')
     assert.ok(source.includes("from './article-descriptions.data'"))
     assert.ok(source.includes("from '../../article-description.mjs'"))

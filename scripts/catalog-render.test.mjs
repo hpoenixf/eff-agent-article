@@ -8,7 +8,7 @@ import { build } from 'esbuild'
 import { createSSRApp, createRenderer, nextTick, ref } from 'vue'
 import { renderToString } from '@vue/server-renderer'
 import { createMarkdownRenderer } from 'vitepress'
-import { collections } from '../book.mjs'
+import { collections, learningPathSlugs } from '../book.mjs'
 import { chronologicalCatalog } from '../.vitepress/theme/catalog-view.mjs'
 import { DEFAULT_CATALOG_SORT } from '../.vitepress/theme/catalog-location.mjs'
 import { englishArticleSlugs, englishCollections, englishArticlePath } from '../book.en.mjs'
@@ -45,15 +45,52 @@ globalThis.__catalogTags = { definitions: [{ id: 'finance', zh: '金融', en: 'F
   [b]: [{ id: 'finance' }, { id: 'open' }],
   ...(untranslated ? { [untranslated]: [{ id: 'finance' }, { id: 'fallback' }] } : {})
 } }
-const bundled = await build({ stdin: { contents: compiled, loader: 'ts', resolveDir: theme }, bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'local-catalog-test-providers', setup(builder) {
+const cardsDescriptor = parse(readFileSync(resolve(theme, 'CatalogArticleCards.vue'), 'utf8')).descriptor
+const cardsCompiled = compileScript(cardsDescriptor, { id: 'catalog-cards-test', inlineTemplate: true }).content
+const bundleCatalogue = contents => build({ stdin: { contents, loader: 'ts', resolveDir: theme }, bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'local-catalog-test-providers', setup(builder) {
+  builder.onResolve({ filter: /^\.\/CatalogArticleCards\.vue$/ }, () => ({ path: 'cards', namespace: 'catalog-cards' }))
+  builder.onLoad({ filter: /.*/, namespace: 'catalog-cards' }, () => ({ contents: cardsCompiled, loader: 'ts', resolveDir: theme }))
   builder.onResolve({ filter: /^(vitepress|\.\/article-tags\.data|\.\/article-chronology\.data|\.\/article-descriptions\.data)$/ }, args => ({ path: args.path, namespace: 'catalog-test' }))
   builder.onLoad({ filter: /.*/, namespace: 'catalog-test' }, args => ({ contents: args.path === 'vitepress'
     ? 'export const useData = () => globalThis.__catalogTestState.data; export const withBase = p => "/eff-agent-article" + p;'
     : 'export const data = globalThis.' + (args.path.includes('chronology') ? '__catalogChronology' : args.path.includes('descriptions') ? '__catalogDescriptions' : '__catalogTags') + ';' }))
 } }] })
+const bundled = await bundleCatalogue(compiled)
+const introDescriptor = parse(readFileSync(resolve(theme, 'GettingStartedTopic.vue'), 'utf8')).descriptor
+const introBundle = await bundleCatalogue(compileScript(introDescriptor, { id: 'intro-test', inlineTemplate: true }).content)
 const cache = resolve('.vitepress/cache'); mkdirSync(cache, { recursive: true })
 const modulePath = resolve(cache, 'catalog-render-fixture.mjs'); writeFileSync(modulePath, bundled.outputFiles[0].text)
 const Component = (await import(pathToFileURL(modulePath))).default
+const introModulePath = resolve(cache, 'getting-started-render-fixture.mjs')
+writeFileSync(introModulePath, introBundle.outputFiles[0].text)
+const IntroComponent = (await import(pathToFileURL(introModulePath))).default
+test('bilingual intro uses shared catalogue cards, learning order, and the linked edition metadata', async () => {
+  const slugs = [learningPathSlugs[0], learningPathSlugs.at(-1)]
+  const previousTags = globalThis.__catalogTags.articles
+  const previousChronology = globalThis.__catalogChronology.articles
+  try {
+    globalThis.__catalogTags.articles = Object.fromEntries([...slugs].reverse().map(slug => [slug, [{ id: 'intro' }]]))
+    for (const english of [false, true]) {
+      const pathFor = slug => english ? englishArticlePath(slug) : '/articles/' + slug
+      const edition = pathFor(slugs[0]).slice(1) + '.md'
+      globalThis.__catalogChronology.articles = { [edition]: { created: date('2026-01-03T00:00:00Z') } }
+      globalThis.__catalogTestState = { data: { lang: ref(english ? 'en-US' : 'zh-CN') } }
+      const html = await renderToString(createSSRApp(IntroComponent))
+      assert.deepEqual([...html.matchAll(/data-article="([^"]+)"/g)].map(match => match[1]), slugs)
+      assert.match(html, /class="catalog-article-list"/)
+      assert.match(html, /datetime="2026-01-03T00:00:00Z"/)
+      assert.match(html, english ? /Unknown/ : /未知/)
+      for (const slug of slugs) {
+        assert.ok(html.includes('href="/eff-agent-article' + pathFor(slug) + '"'))
+        assert.ok(html.includes(globalThis.__catalogDescriptions.articles[pathFor(slug).slice(1) + '.md']))
+        assert.ok(html.includes('aria-describedby="intro-description-' + slug + '"'))
+      }
+    }
+  } finally {
+    globalThis.__catalogTags.articles = previousTags
+    globalThis.__catalogChronology.articles = previousChronology
+  }
+})
 const languageDescriptor = parse(readFileSync(resolve(theme, 'LanguagePreference.vue'), 'utf8')).descriptor
 const languageBundle = await build({ stdin: { contents: compileScript(languageDescriptor, { id: 'catalog-language-test', inlineTemplate: true }).content, loader: 'ts', resolveDir: theme },
   bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'language-test-router', setup(builder) {
@@ -343,7 +380,7 @@ test('homepage tabs retain existing category and bilingual topic destinations wi
 })
 
 test('dense independent page shell preserves original anchors, responsive grid and touch/focus affordances', async () => {
-  const css = descriptor.styles[0].content
+  const css = descriptor.styles[0].content + cardsDescriptor.styles[0].content
   assert.match(css, /@media \(min-width: 960px\)[\s\S]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/)
   assert.match(css, /catalog-article-list[^}]*grid-template-columns: minmax\(0, 1fr\)/)
   assert.match(css, /@media \(pointer: coarse\), \(max-width: 640px\)/)
