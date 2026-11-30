@@ -43,11 +43,12 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 
 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) is a separate MIT-licensed teaching implementation, evolving module by module from synthetic offline examples to reports that can be read back. This repository owns the essays and diagrams. The two repositories do not share one codebase or promise full feature parity.
 
-### Three recent version entry points
+<a id="three-recent-version-entry-points"></a>
+### Three latest published releases
 
 {{VERSIONS}}
 
-These identities come from the existing code-version lineage and link to fixed source. This README does not recertify releases or full capabilities. **[All versions and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
+These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
 ### Three recent module readings
 
@@ -68,7 +69,7 @@ npm run check:catalog
 npm run docs:build
 ```
 
-The build renders Mermaid diagrams and needs a working Chrome/Chromium. Full Git history supplies reliable article dates. Edit bilingual README sources in [data/readme](https://github.com/hpoenixf/eff-agent-article/tree/main/data/readme): [book.mjs](book.mjs) owns category and article order, [book.en.mjs](book.en.mjs) owns English labels and translation availability, and the existing Open topic owns version identities. Regenerate after source edits rather than maintaining a second article or release list.
+The build renders Mermaid diagrams and needs a working Chrome/Chromium. Full Git history supplies reliable article dates. Edit bilingual README sources in [data/readme](https://github.com/hpoenixf/eff-agent-article/tree/main/data/readme): [book.mjs](book.mjs) owns category and article order, [book.en.mjs](book.en.mjs) owns English labels and translation availability, and [the Open release snapshot](data/open-etf-agent/published-releases.json) records verified public release identities. Regenerate after source edits rather than maintaining a second article or release list.
 
 [Maintenance and publication](MAINTENANCE.md) · [Report an issue](https://github.com/hpoenixf/eff-agent-article/issues): include the article URL, passage, and suggested improvement; do not upload credentials, private data, or raw logs. Articles and passing tests do not establish production readiness or investment outcomes. This collection is not investment or legal advice. The separate code repository’s MIT license does not automatically apply to these essays or referenced material.
 

@@ -49,3 +49,17 @@ test('Knowledge version navigation keeps fixed identities separate from qualific
  }
  for(const language of ['en','zh']) assert.equal(topicGroups(language).flatMap(g=>g.articles).flatMap(a=>[a,...a.additionalTargets]).some(s=>['0.31','0.32'].includes(s.since)),false)
 })
+
+test('published releases stay distinct from historical snapshots in both READMEs', async()=>{
+ const { recentPublishedReleases, recentVersions } = await import('../open-etf-topic.mjs')
+ assert.ok(recentPublishedReleases.length > 0 && recentPublishedReleases.length <= 3)
+ assert.equal(new Set(recentPublishedReleases.map(row=>row.tag)).size,recentPublishedReleases.length)
+ for(const [i,row] of recentPublishedReleases.entries()){
+  assert.match(row.tag,/^v\d+\.\d+\.\d+$/)
+  assert.match(row.commit,/^[a-f0-9]{40}$/)
+  assert.ok(Number.isFinite(Date.parse(row.publishedAt)))
+  if(i) assert.ok(recentPublishedReleases[i-1].publishedAt >= row.publishedAt)
+  assert.ok(zh.includes(row.href) && en.includes(row.href))
+ }
+ for(const row of recentVersions) assert.ok(!renderVersions('en').includes(row.href))
+})

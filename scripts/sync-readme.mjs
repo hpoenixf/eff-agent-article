@@ -5,7 +5,7 @@ import { englishCollections, englishTitles, englishArticlePath } from '../book.e
 import { tagDefinitions } from '../article-tags.mjs'
 import { articleHistory } from '../article-history.mjs'
 import { recentArticles } from '../recent-articles.mjs'
-import { recentVersions, recentModuleArticles } from '../open-etf-topic.mjs'
+import { recentPublishedReleases, recentModuleArticles } from '../open-etf-topic.mjs'
 import { renderRecentModuleLinks } from './sync-readme-modules.mjs'
 import legacyAnchors from '../data/readme/legacy-anchors.json' with { type: 'json' }
 
@@ -27,7 +27,7 @@ export function readmeRecent(history, limit = 3) {
   })
   return recentArticles(pages, { items, history, language: 'zh', limit })
 }
-export function renderVersions(language, versions = recentVersions) {
+export function renderVersions(language, versions = recentPublishedReleases) {
   return versions.slice(0, 3).map(v => `- ${markdownLink('v' + v.version + ' · ' + (language === 'zh' ? v.zh : v.title), v.href)}${v.phase ? ` · ${v.phase}` : ''}`).join('\n')
 }
 export function renderReadme(language, history) {

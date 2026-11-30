@@ -1,0 +1,23 @@
+[
+  {
+    "tag": "v1.0.11",
+    "commit": "f2a9cb1a002d003d1e5616deb42d444a0ba2c60b",
+    "publishedAt": "2026-11-30T02:41:23Z",
+    "title": "Isolated guest sessions (off by default)",
+    "zh": "独立访客会话（默认关闭）"
+  },
+  {
+    "tag": "v1.0.10",
+    "commit": "ad9ace3f70267dba2edf4ecc9d5e4d01098db869",
+    "publishedAt": "2026-11-29T23:45:48Z",
+    "title": "Complete Daily Watch email and in-answer charts",
+    "zh": "完整早晚报邮件与正文图表"
+  },
+  {
+    "tag": "v1.0.9",
+    "commit": "394e962313ef04476f267fc6fb7746eb59e2736d",
+    "publishedAt": "2026-11-29T12:41:29Z",
+    "title": "Clarify and resume the original Run",
+    "zh": "追问后接续原任务"
+  }
+]
