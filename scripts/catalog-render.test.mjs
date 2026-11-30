@@ -8,7 +8,7 @@ import { build } from 'esbuild'
 import { createSSRApp, createRenderer, nextTick, ref } from 'vue'
 import { renderToString } from '@vue/server-renderer'
 import { createMarkdownRenderer } from 'vitepress'
-import { collections, learningPathSlugs } from '../book.mjs'
+import { collections, learningPathSlugs, introWorkshopSlugs } from '../book.mjs'
 import { chronologicalCatalog } from '../.vitepress/theme/catalog-view.mjs'
 import { DEFAULT_CATALOG_SORT } from '../.vitepress/theme/catalog-location.mjs'
 import { englishArticleSlugs, englishCollections, englishArticlePath } from '../book.en.mjs'
@@ -69,15 +69,16 @@ test('bilingual intro uses shared catalogue cards, learning order, and the linke
   const previousTags = globalThis.__catalogTags.articles
   const previousChronology = globalThis.__catalogChronology.articles
   try {
-    globalThis.__catalogTags.articles = Object.fromEntries([...slugs].reverse().map(slug => [slug, [{ id: 'intro' }]]))
+    globalThis.__catalogTags.articles = Object.fromEntries([...slugs, ...introWorkshopSlugs].reverse().map(slug => [slug, [{ id: 'intro' }]]))
     for (const english of [false, true]) {
       const pathFor = slug => english ? englishArticlePath(slug) : '/articles/' + slug
       const edition = pathFor(slugs[0]).slice(1) + '.md'
       globalThis.__catalogChronology.articles = { [edition]: { created: date('2026-01-03T00:00:00Z') } }
       globalThis.__catalogTestState = { data: { lang: ref(english ? 'en-US' : 'zh-CN') } }
       const html = await renderToString(createSSRApp(IntroComponent))
-      assert.deepEqual([...html.matchAll(/data-article="([^"]+)"/g)].map(match => match[1]), slugs)
-      assert.match(html, /class="catalog-article-list"/)
+      assert.deepEqual([...html.matchAll(/data-article="([^"]+)"/g)].map(match => match[1]), [...introWorkshopSlugs, ...slugs])
+      assert.match(html, /class="catalog-article-list intro-core-list"/)
+      assert.match(html, /class="intro-workshops"/)
       assert.match(html, /datetime="2026-01-03T00:00:00Z"/)
       assert.match(html, english ? /Unknown/ : /未知/)
       for (const slug of slugs) {

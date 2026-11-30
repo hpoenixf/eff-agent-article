@@ -5,27 +5,38 @@ import CatalogArticleCards from './CatalogArticleCards.vue'
 import { data } from './article-tags.data'
 import { data as chronologyData } from './article-chronology.data'
 import { primaryCatalogEntries } from './catalog-view.mjs'
-import { learningPathSlugs, collections } from '../../book.mjs'
+import { learningPathSlugs, introWorkshopSlugs, collections } from '../../book.mjs'
 import { englishCollections, englishArticlePath } from '../../book.en.mjs'
 
 const { lang } = useData()
 const english = computed(() => lang.value.startsWith('en'))
-const entries = computed(() => {
-  const bySlug = new Map(primaryCatalogEntries(english.value ? englishCollections : collections, {
+const bySlug = computed(() => {
+  return new Map(primaryCatalogEntries(english.value ? englishCollections : collections, {
     chronology: chronologyData.articles,
     sourcePath: (slug: string) => (english.value ? englishArticlePath(slug) : '/articles/' + slug).slice(1) + '.md'
   }).map(entry => [entry.slug, entry]))
-  return learningPathSlugs.flatMap(slug => {
-    const entry = bySlug.get(slug)
-    return entry && data.articles[slug]?.some(tag => tag.id === 'intro') ? [entry] : []
-  })
 })
+const entriesFor = (slugs: string[]) => slugs.flatMap(slug => {
+  const entry = bySlug.value.get(slug)
+  return entry && data.articles[slug]?.some(tag => tag.id === 'intro') ? [entry] : []
+})
+const entries = computed(() => entriesFor(learningPathSlugs))
+const workshops = computed(() => entriesFor(introWorkshopSlugs))
 </script>
 
 <template>
   <section class="getting-started-topic" aria-labelledby="getting-started-title">
     <h1 id="getting-started-title">{{ english ? 'Getting started' : '新人入门' }}</h1>
     <div class="intro-summary"><slot /></div>
+    <section v-if="workshops.length" class="intro-workshops" aria-labelledby="intro-workshops-title">
+      <header class="intro-list-heading">
+        <div>
+          <h2 id="intro-workshops-title">{{ english ? 'Hands-on workshops' : '入门练习' }}</h2>
+          <p>{{ english ? 'Pick a question and try it with a local example.' : '挑一个手边的问题，用本地例子动手试。' }}</p>
+        </div>
+      </header>
+      <CatalogArticleCards :entries="workshops" :label="english ? 'Hands-on workshops' : '入门练习文章'" id-prefix="workshop-description-" />
+    </section>
     <header class="intro-list-heading">
       <div>
         <h2>{{ english ? 'Reading order' : '阅读顺序' }}</h2>
@@ -33,7 +44,7 @@ const entries = computed(() => {
       </div>
       <a :href="withBase(english ? '/en/catalog' : '/catalog')">{{ english ? 'All articles →' : '全部文章 →' }}</a>
     </header>
-    <CatalogArticleCards :entries="entries" :label="english ? 'Introductory articles in reading order' : '按学习顺序排列的入门文章'" id-prefix="intro-description-" />
+    <CatalogArticleCards class="intro-core-list" :entries="entries" :label="english ? 'Introductory articles in reading order' : '按学习顺序排列的入门文章'" id-prefix="intro-description-" />
   </section>
 </template>
 
