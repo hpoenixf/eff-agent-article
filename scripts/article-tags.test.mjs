@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { canonicalArticleLinks, buildArticleTags } from '../article-tags.mjs'
-import { collections, panoramaSeriesSlugs, learningPathSlugs } from '../book.mjs'
+import { collections, panoramaSeriesSlugs, learningPathSlugs, introWorkshopSlugs } from '../book.mjs'
 import { topicGroups } from '../open-etf-topic.mjs'
 import { readFileSync } from 'node:fs'
 import { financeGroupMembers, financeTopicGroups } from '../finance-topic-groups.mjs'
@@ -160,10 +160,10 @@ test('focused topics remain readable without inheriting the curated panorama tag
  }
 });
 
-test('introductory badges derive exactly from the canonical learning route in both languages', () => {
+test('introductory badges derive exactly from the learning route and its optional workshops', () => {
  const slugs=collections.flatMap(c=>c.chapters.flatMap(c=>c.items.map(([s])=>s)));
  const data=buildArticleTags({slugs,financeSlugs:[],panoramaSlugs:[],openGroups:[]});
- assert.deepEqual(slugs.filter(s=>data.articles[s].some(t=>t.id==='intro')),learningPathSlugs);
+ assert.deepEqual(slugs.filter(s=>data.articles[s].some(t=>t.id==='intro')),[...learningPathSlugs,...introWorkshopSlugs]);
  const tag=data.definitions.find(t=>t.id==='intro');assert.equal(tag.zh,'入门');assert.equal(tag.en,'Getting started');assert.equal(tag.path,'getting-started');
  assert.equal(new Set(learningPathSlugs).size,learningPathSlugs.length);
 });

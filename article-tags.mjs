@@ -1,4 +1,4 @@
-import { collections, learningPathSlugs } from './book.mjs'
+import { collections, learningPathSlugs, introWorkshopSlugs } from './book.mjs'
 
 // Categories remain book.mjs reading paths; tags are independent, derived associations.
 export const tagDefinitions = [
@@ -23,7 +23,7 @@ export function buildArticleTags({ slugs, financeSlugs, panoramaSlugs, openGroup
   const canonical = new Set(slugs)
   const articles = Object.fromEntries(slugs.map(slug => [slug, []]))
   const add = (slug, tag) => { if (canonical.has(slug) && !articles[slug].some(item => item.id === tag.id)) articles[slug].push(tag) }
-  for (const slug of learningPathSlugs) add(slug, { id: 'intro' })
+  for (const slug of [...learningPathSlugs, ...introWorkshopSlugs]) add(slug, { id: 'intro' })
   // Editorial category membership is the authority, not title keyword inference.
   for (const [category, tag] of [['thinking', 'architecture'], ['engineering', 'engineering']]) {
     for (const slug of collections.find(group => group.id === category).chapters.flatMap(chapter => chapter.items.map(([slug]) => slug))) add(slug, { id: tag })
