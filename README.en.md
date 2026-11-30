@@ -43,9 +43,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
+- 2026-11-30 · New · [Two Views of Harnesses: Engineering Software and Running Agents](en/articles/development-harness-vs-agent-harness.md)
 - 2026-11-30 · New · [The Daily Brief Is Ready. Why Not Just Send the Email Again?](en/articles/open-etf-agent-daily-mail-unknown.md)
 - 2026-11-30 · New · [One Source Won’t Open. Can the Agent Still Write the Brief?](en/articles/open-etf-agent-daily-report-missing-source.md)
-- 2026-11-29 · Updated · [Start with a Report You Can Read Back: Open ETF Agent v0.1](en/articles/open-etf-agent-v01-first-readable-report.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
