@@ -1,14 +1,16 @@
 ---
 title: "After the report: source checks, specialist work, and independent review"
-description: "Continue the first workshop by connecting selected Web sources, specialist methods, and report review. Freeze the evidence, check citations, and decide what to change without overwriting the original report."
+description: "Continue the first workshop by connecting selected Web sources, specialist methods, and report review. Freeze the evidence, check citations, and recalculate the numbers in an offline ETF comparison report."
 readingBrief:
   takeaways:
     - "Freeze original sources before research: the content at the same URL can change."
     - "A specialist profile defines a method, a child agent performs a bounded task, and the main agent synthesizes the report."
     - "Review examines one specific report revision and provides advice rather than rewriting it."
     - "Finding evidence for a claim and citing that evidence correctly are separate checks."
+    - "A file digest identifies the input version; recalculation still needs the formula, and dates must match for comparison."
   appliesTo:
     - "Developers who completed the first workshop and want a traceable review step for their reports."
+    - "Developers who receive a fund comparison report and want to verify its inputs and calculations."
   notFor:
     - "Unattended investment decisions, unrestricted Web crawling, or automatic certification of report quality."
 ---
@@ -23,7 +25,7 @@ Typing “check it more carefully” can help. But as reports grow, sources chan
 
 [The first workshop](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-research-project-workshop) brought in your own sources and retained a research project and report. This installment takes the next step: supplement the material with selected Web pages, use a specialist method for a bounded check, and independently review the saved report.
 
-The interfaces below belong to **released Open ETF Agent v0.28.0**, commit `b34750d1515982dbaaaf4c1aa4da4c380173d753`. Three modules handle source acquisition, research delegation, and review of a finished report. The service terms in this example are teaching material, not actual product prices. Real research requires your own model service and explicit authorization for data and cost. The article also includes a rehearsal path that makes no external model calls.
+The first five sections use **released Open ETF Agent v0.28.0**, commit `b34750d1515982dbaaaf4c1aa4da4c380173d753`. Three modules handle source acquisition, research delegation, and review of a finished report. The service terms in this example are teaching material, not actual product prices. Real research requires your own model service and explicit authorization for data and cost. To check the numbers directly, skip to the v1.0.13 offline recalculation exercise near the end.
 
 > Validation boundary: the default review prepare/run/read lifecycle was exercised with no external model calls; cold readback matched and the original report stayed unchanged. Provider configuration and live report-generation instructions were checked against source and interface documentation, not claimed as a fully executed live end-to-end tutorial.
 
@@ -228,6 +230,33 @@ This has a practical benefit: reviewers can be wrong too. If review directly ove
 This relates to the evaluator–optimizer pattern in Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): separate generation from feedback when criteria are sufficiently clear and feedback can improve the result. This article takes a narrower step: produce independent advice without automatically entering a repeated editing loop. It provides less automation, but avoids turning “the reviewing model says to change this” directly into permission to act.
 
 For a short question with only two sentences of source material, manual comparison may be more economical than building a workflow. Separation becomes useful when you repeatedly review the same kind of report, preserve original drafts, hand work to another person, or need to know which suggestions were adopted.
+
+## Extra exercise: recalculate the numbers behind an ETF chart
+
+You can check “12 per year” against the original terms. A chart claiming “80% holdings overlap” needs another step: which two inputs were used, how was the number calculated, and when should there be no comparison at all? This exercise uses **v1.0.13** in a separate directory. It does not upgrade the v0.28 project or require a model key. Both ETF snapshots are synthetic.
+
+```bash
+git clone --depth 1 --branch v1.0.13 https://github.com/hpoenixf/open-etf-agent.git open-etf-recalculate
+cd open-etf-recalculate
+node src/etf-compare-cli.mjs \
+  --left fixtures/etf-compare/alpha.json --right fixtures/etf-compare/beta.csv \
+  --start 2026-10-01 --end 2026-10-31 --format html > comparison.html
+```
+
+Use Node.js 26.8.1–26.x as before. This command reads local files and does not fetch quotes. Open `comparison.html`, expand **Formulas and input values**, and make three checks:
+
+1. **Match the files.** Run `shasum -a 256 fixtures/etf-compare/alpha.json fixtures/etf-compare/beta.csv` and compare the results with the report’s two **Input SHA-256** entries. A match identifies the exact files recorded in the report. It does not establish that their data is true or the arithmetic is correct.
+2. **Recalculate one metric.** Alpha's A/B weights are 60%/40%; Beta's are 40%/60%. Take the smaller weight for each holding and add them: 40% + 40% = 80%, shown as `8000 bps`. Both funds hold A and B, but that does not mean they have 100% weighted overlap.
+3. **Make the comparison invalid.** Copy Beta’s snapshot and change only its snapshot date to November 1, keeping the requested return window in October. Run the comparison again. The return row should show `Incomparable: snapshot-date-mismatch`, not zero, and the report should leave out the chart.
+
+```bash
+node -e 'const f=require("node:fs");const s=f.readFileSync("fixtures/etf-compare/beta.csv","utf8");f.writeFileSync("beta-mismatch.csv",s.replace("meta,asOf,2026-10-31","meta,asOf,2026-11-01"))'
+node src/etf-compare-cli.mjs \
+  --left fixtures/etf-compare/alpha.json --right beta-mismatch.csv \
+  --start 2026-10-01 --end 2026-10-31 --format html > comparison-mismatch.html
+```
+
+Use the same distinction on your next report: **source checks establish where a number came from; recalculation shows how it was derived; matching definitions determine whether the numbers belong in the same comparison.** When dates do not match, find same-date snapshots rather than asking a model to explain a number that cannot be calculated on those inputs. See the [offline comparison guide at the pinned commit](https://github.com/hpoenixf/open-etf-agent/blob/cc5342888054fe439984903d98bfa5b45a46d69e/docs/etf-comparison-report.md).
 
 ## What you should take away
 

@@ -43,9 +43,9 @@
 
 ## 最近更新
 
+- 2026-12-01 · 更新 · [报告写完以后：让 Agent 查证、协作，再独立复核](articles/open-etf-agent-report-review-workshop.md)
 - 2026-11-30 · 新增 · [两种 Harness：开发软件的工程环境，运行 Agent 的任务底座](articles/development-harness-vs-agent-harness.md)
 - 2026-11-30 · 新增 · [日报生成了，为什么不能直接再发一次？](articles/open-etf-agent-daily-mail-unknown.md)
-- 2026-11-30 · 新增 · [网页打不开，Agent 的日报还怎么写？](articles/open-etf-agent-daily-report-missing-source.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 

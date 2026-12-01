@@ -1,14 +1,16 @@
 ---
 title: "报告写完以后：让 Agent 查证、协作，再独立复核"
-description: "接着第一篇练手，把选定网页、专家方法和报告复核串成一条可操作的研究路径。学会冻结材料、检查引用，并在保留原报告的前提下判断是否修改。"
+description: "接着第一篇练手，把选定网页、专家方法和报告复核串成一条可操作的研究路径。学会冻结材料、检查引用，并用离线 ETF 对比练习复算报告里的数字。"
 readingBrief:
   takeaways:
     - "先固定原始资料，再研究；同一个网址下的内容也可能变化。"
     - "专家配置规定核查方法，子 Agent 执行局部任务，主 Agent 负责综合报告。"
     - "复核针对一份确定版本的报告，给建议而不直接改稿。"
     - "查到支持结论的材料，与报告引用了正确材料，是两件事。"
+    - "文件校验值能核对输入版本；复算仍要看公式，跨日期的数据不能硬比。"
   appliesTo:
     - "完成首篇练习，希望给自己的报告增加可回查复核步骤的开发者。"
+    - "收到基金对比报告、需要核对输入和复算数字的开发者。"
   notFor:
     - "无人值守投资决策、任意网页爬取或模型自动认证报告质量。"
 ---
@@ -23,7 +25,7 @@ readingBrief:
 
 [第一篇练手](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-research-project-workshop)完成了“自己的资料进来，研究项目和报告留下”。这一篇再往前走：用选定的网页补充资料，用专家方法做局部核查，最后把已保存的报告交给独立复核。
 
-以下按 Open ETF Agent **已发布的 v0.28.0** 的接口组织，对应提交 `b34750d1515982dbaaaf4c1aa4da4c380173d753`。三个模块分别承担资料采集、研究分工与成稿复核。示例中的服务条款是教学材料，不是实际产品报价。真实研究需要读者自己的模型服务与明确的数据、费用授权；本文同时提供不调用外部模型的演练路径。
+前五节按 Open ETF Agent **已发布的 v0.28.0** 的接口组织，对应提交 `b34750d1515982dbaaaf4c1aa4da4c380173d753`。三个模块分别承担资料采集、研究分工与成稿复核。示例中的服务条款是教学材料，不是实际产品报价。真实研究需要读者自己的模型服务与明确的数据、费用授权；想直接验证数字，可以跳到文末的 v1.0.13 离线复算加练。
 
 > 验证边界：本文的默认复核 prepare/run/read 已完成零外部模型演练，冷读一致且原报告不变。真实模型生成报告及 Gateway 配置步骤依据源码和接口文档核对，未宣称本文整套真实服务命令已端到端运行通过。
 
@@ -228,6 +230,33 @@ Review 对每条发现分别保留材料支持情况、实际引用对应情况�
 这与 Anthropic 在 [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) 中介绍的 evaluator–optimizer 思路有关：生成与反馈分工，适用于标准较清楚、反馈确实能改善结果的任务。本文选择了更窄的一步：先产生独立建议，不自动进入反复修改循环。它少了一些自动化，也避免把“复核模型说要改”直接变成执行权。
 
 一个短问题只有两句话资料时，人工对照往往比搭一套流程更划算。反过来，当你需要反复复核同一类报告、保留原稿、交接给别人，或者明确知道哪些意见被采用，这种分离才开始值得。
+
+## 加练：收到一张 ETF 对比图，先把数字复算一遍
+
+条款里的“每年 12”可以回原文核对；图上的“持仓重叠 80%”还得再走一步。你要知道用的是哪两份数据、怎么算，也要知道什么时候根本不该比较。这个练习用独立目录中的 **v1.0.13**，不升级前面的 v0.28 项目，也不需要模型密钥。两份 ETF 快照均为合成数据。
+
+```bash
+git clone --depth 1 --branch v1.0.13 https://github.com/hpoenixf/open-etf-agent.git open-etf-recalculate
+cd open-etf-recalculate
+node src/etf-compare-cli.mjs \
+  --left fixtures/etf-compare/alpha.json --right fixtures/etf-compare/beta.csv \
+  --start 2026-10-01 --end 2026-10-31 --format html > comparison.html
+```
+
+同样使用 Node.js 26.8.1–26.x；这条命令直接读本地文件，不抓行情。打开 `comparison.html`，展开 **Formulas and input values**，按这三步核对：
+
+1. **先对文件。** 在终端运行 `shasum -a 256 fixtures/etf-compare/alpha.json fixtures/etf-compare/beta.csv`，对照报告的两条 **Input SHA-256**。相同表示你拿到的是报告记录的那两份文件，不表示文件数据真实，也不表示报告里的算术一定正确。
+2. **挑一项手算。** 甲的 A/B 权重是 60%/40%，乙是 40%/60%。逐项取两边较小的权重再相加：40% + 40% = 80%，表里的 `8000 bps` 就是这个结果。两边都持有 A 和 B，不代表按权重算是 100% 重叠。
+3. **让比较失效一次。** 复制乙的快照，只把快照日期改到 11 月 1 日，收益区间留在原来的 10 月。重新运行后，收益项应显示 `Incomparable: snapshot-date-mismatch`，而不是给个 0 或继续画图。
+
+```bash
+node -e 'const f=require("node:fs");const s=f.readFileSync("fixtures/etf-compare/beta.csv","utf8");f.writeFileSync("beta-mismatch.csv",s.replace("meta,asOf,2026-10-31","meta,asOf,2026-11-01"))'
+node src/etf-compare-cli.mjs \
+  --left fixtures/etf-compare/alpha.json --right beta-mismatch.csv \
+  --start 2026-10-01 --end 2026-10-31 --format html > comparison-mismatch.html
+```
+
+这次练习的判断可以用在任何报告里：**能回查原文，解决的是数字从哪来；能复算，解决的是数字怎么得出；两边口径一致，才解决要不要放在一起比。** 遇到日期不一致，应该先换成同日快照，而不是请模型替缺失的数字找一个解释。参见[固定版本的离线比较说明](https://github.com/hpoenixf/open-etf-agent/blob/cc5342888054fe439984903d98bfa5b45a46d69e/docs/etf-comparison-report.md)。
 
 ## 完成这一篇以后，应该学会什么
 
