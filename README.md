@@ -43,9 +43,9 @@
 
 ## 最近更新
 
+- 2026-12-02 · 新增 · [Agent 为什么还在等：从用户交付目标到关键路径](articles/agent-delivery-critical-path.md)
 - 2026-12-01 · 更新 · [报告写完以后：让 Agent 查证、协作，再独立复核](articles/open-etf-agent-report-review-workshop.md)
 - 2026-11-30 · 新增 · [两种 Harness：开发软件的工程环境，运行 Agent 的任务底座](articles/development-harness-vs-agent-harness.md)
-- 2026-11-30 · 新增 · [日报生成了，为什么不能直接再发一次？](articles/open-etf-agent-daily-mail-unknown.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 
@@ -56,9 +56,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v1.0.15 · 统一管理定时任务](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.15)
 - [v1.0.14 · 本地持仓配置与穿透分析](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.14)
 - [v1.0.13 · 可复算 ETF 对比报告](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.13)
-- [v1.0.12 · 金融图表事件标注](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.12)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
