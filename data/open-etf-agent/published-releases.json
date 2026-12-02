@@ -1,5 +1,19 @@
 [
   {
+    "tag": "v1.0.17",
+    "commit": "e64e0a94f1b709a29832d1830fe5338956c94d75",
+    "publishedAt": "2026-12-02T20:38:34Z",
+    "title": "Rehearse pinned deployment recovery",
+    "zh": "演练固定制品部署与回滚"
+  },
+  {
+    "tag": "v1.0.16",
+    "commit": "312e140ed19e4f27676b1bf5a8b0a06c06de3591",
+    "publishedAt": "2026-12-02T18:35:43Z",
+    "title": "Explicit action confirmation and recovery",
+    "zh": "操作确认与重启恢复"
+  },
+  {
     "tag": "v1.0.15",
     "commit": "7ecf21c8c3c0d6e069cd5cf2350e14f3feeaaa57",
     "publishedAt": "2026-12-02T13:34:33Z",

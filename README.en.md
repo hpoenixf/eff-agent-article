@@ -56,9 +56,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
+- [v1.0.17 · Rehearse pinned deployment recovery](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.17)
+- [v1.0.16 · Explicit action confirmation and recovery](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.16)
 - [v1.0.15 · Owner schedule management](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.15)
-- [v1.0.14 · Local portfolio allocation and look-through](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.14)
-- [v1.0.13 · Reproducible ETF comparison reports](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.13)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
