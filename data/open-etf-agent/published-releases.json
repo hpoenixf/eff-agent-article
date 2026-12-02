@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.0.14",
+    "commit": "80b923e08a13d41b9f6f2fd6d810dbb8a3f9f9c4",
+    "publishedAt": "2026-12-01T17:45:21Z",
+    "title": "Local portfolio allocation and look-through",
+    "zh": "本地持仓配置与穿透分析"
+  },
+  {
     "tag": "v1.0.13",
     "commit": "cc5342888054fe439984903d98bfa5b45a46d69e",
     "publishedAt": "2026-12-01T01:07:23Z",
