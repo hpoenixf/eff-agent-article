@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 386" width="460" height="386" role="img" aria-labelledby="title desc">
+<title id="title">同一次研究，不同成果有不同前置条件</title><desc id="desc">共同前置是身份校验。首段用资料 A；完整对照需要 A、B 和复核。刷新后读回则需要提交版本。</desc>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z" fill="#526482"/></marker></defs>
+<rect width="460" height="386" rx="19" fill="#f2f6fb"/>
+<g fill="none" stroke="#526482" stroke-width="2" marker-end="url(#a)">
+<path d="M230 99v12H117v18"/><path d="M230 99v12h113v18"/><path d="M117 174v27"/><path d="M343 174v27"/><path d="M177 164h45v59h35"/><path d="M343 247v60"/>
+</g>
+<g stroke-width="1.5"><rect x="150" y="57" width="160" height="42" rx="10" fill="#fff" stroke="#a7b6ce"/><rect x="57" y="130" width="120" height="44" rx="9" fill="#fff" stroke="#a7b6ce"/><rect x="283" y="130" width="120" height="44" rx="9" fill="#fff" stroke="#a7b6ce"/><rect x="33" y="202" width="168" height="45" rx="10" fill="#dff6ec" stroke="#369775"/><rect x="258" y="202" width="170" height="45" rx="10" fill="#e1eafc" stroke="#698cca"/><rect x="258" y="308" width="170" height="47" rx="10" fill="#e1eafc" stroke="#698cca"/></g>
+<g font-family="system-ui,'Noto Sans CJK SC',sans-serif" text-anchor="middle" font-size="17" fill="#172b49"><text x="230" y="34" font-size="21" font-weight="700">先说清楚在等什么</text><text x="230" y="84">身份与读取权限</text><text x="117" y="158">资料 A</text><text x="343" y="158">资料 B</text><text x="117" y="231">第一段可用内容</text><text x="343" y="231">复核后完整对照</text><text x="343" y="336">保存后可读回</text><text x="294" y="281" font-size="15">提交版本</text></g>
+</svg>

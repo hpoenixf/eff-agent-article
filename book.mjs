@@ -141,7 +141,8 @@ export const collections = [
           ["agent-deep-research-resource-and-delivery", "Deep Research：从资源升级到研究交付，我们怎么实现，又测出了什么？"],
           ["adaptive-research-python-workbench", "Adaptive Research 与 Python"],
           ["agent-asynchronous-research-time-bound-delivery", "异步研究：离开页面后怎样按时交付"],
-          ["agent-progressive-answer-coherence", "渐进式回答如何保持连贯"]
+          ["agent-progressive-answer-coherence", "渐进式回答如何保持连贯"],
+          ["agent-delivery-critical-path", "Agent 为什么还在等：从用户交付目标到关键路径"]
         ]
       },
       {
