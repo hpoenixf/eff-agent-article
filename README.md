@@ -56,9 +56,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v1.0.23 · 模型调用诊断与可选回退](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.23)
 - [v1.0.22 · CLI 离线测评回放](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.22)
 - [v1.0.21 · 区分已读原文与仅有链接](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.21)
-- [v1.0.20 · 本地知识库资料版本管理](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.20)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 

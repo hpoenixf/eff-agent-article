@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.0.23",
+    "commit": "6b0df88b6b7bf3135d4e64fcc9798cf8451a9d49",
+    "publishedAt": "2026-12-03T12:51:27Z",
+    "title": "Model routing diagnostics and opt-in fallback",
+    "zh": "模型调用诊断与可选回退"
+  },
+  {
     "tag": "v1.0.22",
     "commit": "2eb651ce2f7224e31149e1960bf1a9be076858b0",
     "publishedAt": "2026-12-03T09:38:15Z",
