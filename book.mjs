@@ -199,6 +199,8 @@ export const collections = [
           ["open-etf-agent-four-offline-cli-workshops", "不用模型密钥，先跑通 Open ETF Agent 的四个练习"],
           ["open-etf-agent-daily-report-missing-source", "网页打不开，Agent 的日报还怎么写？"],
           ["open-etf-agent-daily-mail-unknown", "日报生成了，为什么不能直接再发一次？"],
+          ["open-etf-agent-recompute-financial-chart-workshop", "从两份财报到一张能复算的图"],
+          ["open-etf-agent-missing-answer-replay-workshop", "Agent 回答不见了，先别点重跑"],
           ["open-etf-agent-wind-fund-workshop", "让 Agent 查基金：为什么不能只接一个行情接口？"],
           ["agent-context-governance-principles", "Agent 上下文治理全景·原则篇：让每一步判断围绕目标展开"],
           ["agent-context-governance-actions", "Agent 上下文治理全景·行动篇：从首轮输入到长期记忆，怎样真正落地"]
@@ -330,6 +332,8 @@ export const learningPathSlugs = [
 export const introWorkshopSlugs = [
   "open-etf-agent-daily-report-missing-source",
   "open-etf-agent-daily-mail-unknown",
+  "open-etf-agent-recompute-financial-chart-workshop",
+  "open-etf-agent-missing-answer-replay-workshop",
 ];
 
 // Previously published URLs remain readable, without duplicating essays in search/navigation.
