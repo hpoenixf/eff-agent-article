@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.0.22",
+    "commit": "2eb651ce2f7224e31149e1960bf1a9be076858b0",
+    "publishedAt": "2026-12-03T09:38:15Z",
+    "title": "Offline CLI evaluation replay",
+    "zh": "CLI 离线测评回放"
+  },
+  {
     "tag": "v1.0.21",
     "commit": "b5727c8090d444673b1f8af68289c101673b0494",
     "publishedAt": "2026-12-03T07:45:45Z",
