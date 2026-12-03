@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.0.21",
+    "commit": "b5727c8090d444673b1f8af68289c101673b0494",
+    "publishedAt": "2026-12-03T07:45:45Z",
+    "title": "Web and PDF original-read evidence",
+    "zh": "区分已读原文与仅有链接"
+  },
+  {
     "tag": "v1.0.20",
     "commit": "ba83de10461d4345e92935a7299fdc494d33c880",
     "publishedAt": "2026-12-03T05:19:35Z",
