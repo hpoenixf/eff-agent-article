@@ -1,5 +1,19 @@
 [
   {
+    "tag": "v1.0.25",
+    "commit": "f0cd6412b5f91368f541b10272f5e2fe75d46244",
+    "publishedAt": "2026-12-03T18:19:17Z",
+    "title": "Reproducible financial reports",
+    "zh": "可复算财报"
+  },
+  {
+    "tag": "v1.0.24",
+    "commit": "b43b3169367007329cfcd4c377415bdf9990f2ee",
+    "publishedAt": "2026-12-03T15:48:40Z",
+    "title": "Durable ordered research delivery",
+    "zh": "长研究分段交付与恢复"
+  },
+  {
     "tag": "v1.0.23",
     "commit": "6b0df88b6b7bf3135d4e64fcc9798cf8451a9d49",
     "publishedAt": "2026-12-03T12:51:27Z",

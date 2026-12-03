@@ -56,9 +56,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
+- [v1.0.25 · Reproducible financial reports](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.25)
+- [v1.0.24 · Durable ordered research delivery](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.24)
 - [v1.0.23 · Model routing diagnostics and opt-in fallback](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.23)
-- [v1.0.22 · Offline CLI evaluation replay](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.22)
-- [v1.0.21 · Web and PDF original-read evidence](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.21)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
