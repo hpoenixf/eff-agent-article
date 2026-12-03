@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.0.18",
+    "commit": "4f4b479279faed343520117fd4adef85d4c8119d",
+    "publishedAt": "2026-12-02T21:47:42Z",
+    "title": "PostgreSQL runtime persistence",
+    "zh": "PostgreSQL 运行态存储"
+  },
+  {
     "tag": "v1.0.17",
     "commit": "e64e0a94f1b709a29832d1830fe5338956c94d75",
     "publishedAt": "2026-12-02T20:38:34Z",
