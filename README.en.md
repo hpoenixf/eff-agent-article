@@ -43,9 +43,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
+- 2026-12-04 · New · [The agent’s answer disappeared. Don’t rerun it yet.](en/articles/open-etf-agent-missing-answer-replay-workshop.md)
+- 2026-12-04 · New · [From two financial filings to a chart someone can recompute](en/articles/open-etf-agent-recompute-financial-chart-workshop.md)
 - 2026-12-02 · New · [Why Is the Agent Still Waiting? Working Backward from Delivery](en/articles/agent-delivery-critical-path.md)
-- 2026-12-01 · Updated · [After the report: source checks, specialist work, and independent review](en/articles/open-etf-agent-report-review-workshop.md)
-- 2026-11-30 · New · [Two Views of Harnesses: Engineering Software and Running Agents](en/articles/development-harness-vs-agent-harness.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
