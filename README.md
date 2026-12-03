@@ -43,9 +43,9 @@
 
 ## 最近更新
 
+- 2026-12-04 · 新增 · [Agent 回答不见了，先别点重跑](articles/open-etf-agent-missing-answer-replay-workshop.md)
+- 2026-12-04 · 新增 · [从两份财报到一张能复算的图](articles/open-etf-agent-recompute-financial-chart-workshop.md)
 - 2026-12-02 · 新增 · [Agent 为什么还在等：从用户交付目标到关键路径](articles/agent-delivery-critical-path.md)
-- 2026-12-01 · 更新 · [报告写完以后：让 Agent 查证、协作，再独立复核](articles/open-etf-agent-report-review-workshop.md)
-- 2026-11-30 · 新增 · [两种 Harness：开发软件的工程环境，运行 Agent 的任务底座](articles/development-harness-vs-agent-harness.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 
