@@ -1,5 +1,19 @@
 [
   {
+    "tag": "v1.0.20",
+    "commit": "ba83de10461d4345e92935a7299fdc494d33c880",
+    "publishedAt": "2026-12-03T05:19:35Z",
+    "title": "Versioned local knowledge",
+    "zh": "本地知识库资料版本管理"
+  },
+  {
+    "tag": "v1.0.19",
+    "commit": "90fe6648ee398a7c287800bd93b2da631982b889",
+    "publishedAt": "2026-12-03T03:49:10Z",
+    "title": "Opt-in, on-demand research tools",
+    "zh": "按需注入研究工具（可选）"
+  },
+  {
     "tag": "v1.0.18",
     "commit": "4f4b479279faed343520117fd4adef85d4c8119d",
     "publishedAt": "2026-12-02T21:47:42Z",

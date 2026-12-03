@@ -56,9 +56,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
+- [v1.0.20 · Versioned local knowledge](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.20)
+- [v1.0.19 · Opt-in, on-demand research tools](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.19)
 - [v1.0.18 · PostgreSQL runtime persistence](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.18)
-- [v1.0.17 · Rehearse pinned deployment recovery](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.17)
-- [v1.0.16 · Explicit action confirmation and recovery](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.16)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 

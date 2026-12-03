@@ -56,9 +56,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v1.0.20 · 本地知识库资料版本管理](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.20)
+- [v1.0.19 · 按需注入研究工具（可选）](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.19)
 - [v1.0.18 · PostgreSQL 运行态存储](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.18)
-- [v1.0.17 · 演练固定制品部署与回滚](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.17)
-- [v1.0.16 · 操作确认与重启恢复](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.16)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
