@@ -1,5 +1,103 @@
 [
   {
+    "tag": "v1.0.25",
+    "commit": "f0cd6412b5f91368f541b10272f5e2fe75d46244",
+    "publishedAt": "2026-12-03T18:19:17Z",
+    "title": "Reproducible financial reports",
+    "zh": "可复算财报"
+  },
+  {
+    "tag": "v1.0.24",
+    "commit": "b43b3169367007329cfcd4c377415bdf9990f2ee",
+    "publishedAt": "2026-12-03T15:48:40Z",
+    "title": "Durable ordered research delivery",
+    "zh": "长研究分段交付与恢复"
+  },
+  {
+    "tag": "v1.0.23",
+    "commit": "6b0df88b6b7bf3135d4e64fcc9798cf8451a9d49",
+    "publishedAt": "2026-12-03T12:51:27Z",
+    "title": "Model routing diagnostics and opt-in fallback",
+    "zh": "模型调用诊断与可选回退"
+  },
+  {
+    "tag": "v1.0.22",
+    "commit": "2eb651ce2f7224e31149e1960bf1a9be076858b0",
+    "publishedAt": "2026-12-03T09:38:15Z",
+    "title": "Offline CLI evaluation replay",
+    "zh": "CLI 离线测评回放"
+  },
+  {
+    "tag": "v1.0.21",
+    "commit": "b5727c8090d444673b1f8af68289c101673b0494",
+    "publishedAt": "2026-12-03T07:45:45Z",
+    "title": "Web and PDF original-read evidence",
+    "zh": "区分已读原文与仅有链接"
+  },
+  {
+    "tag": "v1.0.20",
+    "commit": "ba83de10461d4345e92935a7299fdc494d33c880",
+    "publishedAt": "2026-12-03T05:19:35Z",
+    "title": "Versioned local knowledge",
+    "zh": "本地知识库资料版本管理"
+  },
+  {
+    "tag": "v1.0.19",
+    "commit": "90fe6648ee398a7c287800bd93b2da631982b889",
+    "publishedAt": "2026-12-03T03:49:10Z",
+    "title": "Opt-in, on-demand research tools",
+    "zh": "按需注入研究工具（可选）"
+  },
+  {
+    "tag": "v1.0.18",
+    "commit": "4f4b479279faed343520117fd4adef85d4c8119d",
+    "publishedAt": "2026-12-02T21:47:42Z",
+    "title": "PostgreSQL runtime persistence",
+    "zh": "PostgreSQL 运行态存储"
+  },
+  {
+    "tag": "v1.0.17",
+    "commit": "e64e0a94f1b709a29832d1830fe5338956c94d75",
+    "publishedAt": "2026-12-02T20:38:34Z",
+    "title": "Rehearse pinned deployment recovery",
+    "zh": "演练固定制品部署与回滚"
+  },
+  {
+    "tag": "v1.0.16",
+    "commit": "312e140ed19e4f27676b1bf5a8b0a06c06de3591",
+    "publishedAt": "2026-12-02T18:35:43Z",
+    "title": "Explicit action confirmation and recovery",
+    "zh": "操作确认与重启恢复"
+  },
+  {
+    "tag": "v1.0.15",
+    "commit": "7ecf21c8c3c0d6e069cd5cf2350e14f3feeaaa57",
+    "publishedAt": "2026-12-02T13:34:33Z",
+    "title": "Owner schedule management",
+    "zh": "统一管理定时任务"
+  },
+  {
+    "tag": "v1.0.14",
+    "commit": "80b923e08a13d41b9f6f2fd6d810dbb8a3f9f9c4",
+    "publishedAt": "2026-12-01T17:45:21Z",
+    "title": "Local portfolio allocation and look-through",
+    "zh": "本地持仓配置与穿透分析"
+  },
+  {
+    "tag": "v1.0.13",
+    "commit": "cc5342888054fe439984903d98bfa5b45a46d69e",
+    "publishedAt": "2026-12-01T01:07:23Z",
+    "title": "Reproducible ETF comparison reports",
+    "zh": "可复算 ETF 对比报告"
+  },
+  {
+    "tag": "v1.0.12",
+    "commit": "1a5ce46cb748a28c3b6e5fcdf7a784a345857106",
+    "publishedAt": "2026-11-30T07:59:53Z",
+    "title": "Financial chart event annotations",
+    "zh": "金融图表事件标注"
+  },
+  {
     "tag": "v1.0.11",
     "commit": "f2a9cb1a002d003d1e5616deb42d444a0ba2c60b",
     "publishedAt": "2026-11-30T02:41:23Z",

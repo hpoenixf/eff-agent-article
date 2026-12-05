@@ -56,9 +56,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
-- [v1.0.11 · 独立访客会话（默认关闭）](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.11)
-- [v1.0.10 · 完整早晚报邮件与正文图表](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.10)
-- [v1.0.9 · 追问后接续原任务](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.9)
+- [v1.0.25 · 可复算财报](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.25)
+- [v1.0.24 · 长研究分段交付与恢复](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.24)
+- [v1.0.23 · 模型调用诊断与可选回退](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.23)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
