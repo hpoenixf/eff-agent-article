@@ -211,6 +211,7 @@ export const collections = [
         "desc": "跨模块证据关系、职责边界、故障归因、可靠性与长期架构演化。",
         "items": [
           ["agent-critical-thinking-harness-correction", "让 Agent 的错误能够被纠正：从批判性思维到 Harness Engineering"],
+          ["why-enterprises-still-need-agent-engineers", "通用 AI Agent 已经很强了，企业为什么还要招聘 Agent 工程师？"],
           ["development-harness-vs-agent-harness", "两种 Harness：开发软件的工程环境，运行 Agent 的任务底座"],
           ["etf-agent-vs-langgraph", "ETF Agent 与 LangGraph 深度对比：概念映射、状态恢复与研究交付"],
           ["chat-copilot-agent-runtime-evolution", "从 Chat 到 Copilot，再到 Agent：AI 系统的底层架构究竟发生了什么变化？"],
