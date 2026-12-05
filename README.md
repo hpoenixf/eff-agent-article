@@ -43,9 +43,9 @@
 
 ## 最近更新
 
+- 2026-12-05 · 新增 · [通用 AI Agent 已经很强了，企业为什么还要招聘 Agent 工程师？](articles/why-enterprises-still-need-agent-engineers.md)
 - 2026-12-05 · 更新 · [定时研究：会话结束后继续](articles/agent-autonomous-scheduled-research.md)
 - 2026-12-04 · 新增 · [Agent 回答不见了，先别点重跑](articles/open-etf-agent-missing-answer-replay-workshop.md)
-- 2026-12-04 · 新增 · [从两份财报到一张能复算的图](articles/open-etf-agent-recompute-financial-chart-workshop.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 

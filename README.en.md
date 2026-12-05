@@ -43,9 +43,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
+- 2026-12-05 · New · [Why Do Enterprises Still Need Agent Engineers When General-Purpose AI Agents Are So Capable?](en/articles/why-enterprises-still-need-agent-engineers.md)
 - 2026-12-05 · Updated · [Scheduled Research Beyond a Conversation](en/articles/agent-autonomous-scheduled-research.md)
 - 2026-12-04 · New · [The agent’s answer disappeared. Don’t rerun it yet.](en/articles/open-etf-agent-missing-answer-replay-workshop.md)
-- 2026-12-04 · New · [From two financial filings to a chart someone can recompute](en/articles/open-etf-agent-recompute-financial-chart-workshop.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
