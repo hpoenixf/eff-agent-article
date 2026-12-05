@@ -5,7 +5,8 @@ readingBrief:
   takeaways:
     - "Save the time, source scope and budget the user confirmed. Check permission to start when the task is due, rather than keeping a model running while it waits."
     - "Record stale or failed market-data reads as unknown, not false. Confusing the two can trigger the same research again."
-    - "After a restart, check the original task and commit records. Retry a failed notification without repeating the research."
+    - "If a source is definitively unavailable, publish only claims that the remaining evidence supports. Narrow a conclusion if its key evidence is missing."
+    - "After a restart, check the original task and commit records. Handle a confirmed notification failure without repeating the research."
   appliesTo:
     - "Adding scheduled or condition-triggered Agent tasks that handle duplicate triggers, restarts and failed notifications."
   notFor:
@@ -131,6 +132,14 @@ The six facts are:
 Each belongs to its existing owner.
 
 A Task may create a subsequent Root Run under explicit durable continuation intent, but all Roots stay within the same Task deadline and total budget. A failed Run, a casual “continue” in model text, or a disconnected SSE stream does not authorize another Root.
+
+### Should the report go out if a source cannot be read?
+
+One morning brief started on time but stopped while reading a link. The redirect did not pass the reader's URL checks. One source failed, the report body was never produced, and no email was attempted. The timer had fired and there was no lost email. The failure was in report generation: one unavailable source was treated as grounds to abandon the whole report.
+
+The better question is: **Which conclusions still hold if we remove that evidence?** If the source supplied background, publish the conclusions you have already verified. If it was the only support for the main conclusion, drop or narrow that claim rather than borrowing yesterday's explanation. Keep technical acquisition details in the run record; explain the evidence gap in the report only when it changes what the reader can conclude.
+
+[The regression test](https://github.com/hpoenixf/open-etf-agent/pull/114) covers one definite outcome. The second source was rejected before its redirect was followed. The old runtime stopped; the fix let the run publish the body and citation supported by the first, verified source. The URL checks did not change. The test did not replay the original morning run or send email. If a request went out but no receipt arrived, inspect that original request first rather than assuming it failed.
 
 Historical reports are not written back into the chat where the schedule was originally confirmed. Each occurrence has an independent Task History entry. Reading it later or starting a follow-up is a separate, authenticated access or conversation action.
 
