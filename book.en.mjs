@@ -1,6 +1,7 @@
 // English presentation only. The canonical article IDs and ordering live in book.mjs.
 import { collections, mergedArticles } from './book.mjs'
 export const englishTitles = {
+  "why-enterprises-still-need-agent-engineers": "Why Do Enterprises Still Need Agent Engineers When General-Purpose AI Agents Are So Capable?",
   "development-harness-vs-agent-harness": "Two Views of Harnesses: Engineering Software and Running Agents",
   "agent-critical-thinking-harness-correction": "Making Agent Errors Correctable: Critical Thinking and Harness Engineering",
   "agent-code-mode-read-only-tool-orchestration": "Understanding Code Mode: Letting an Agent Connect Tool Calls with Code",
@@ -146,6 +147,7 @@ export const englishTitles = {
   "agent-personal-credits-shadow-accounting": "Agent Usage: Requests, Tokens and Shadow Credits"
 }
 export const englishArticleSlugs = [
+  "why-enterprises-still-need-agent-engineers",
   "development-harness-vs-agent-harness",
   "agent-critical-thinking-harness-correction",
   "agent-code-mode-read-only-tool-orchestration",
