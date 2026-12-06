@@ -34,7 +34,7 @@ try {
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(base + (language === 'en' ? 'en/index.html' : 'index.html'), { waitUntil: 'networkidle0' })
     await page.evaluate(dark => document.documentElement.classList.toggle('dark', dark), dark)
-    await page.waitForFunction(() => [...document.querySelectorAll('.VPHome img[src*="/images/home/"]')].length === 4 && [...document.querySelectorAll('.VPHome img[src*="/images/home/"]')].every(i => i.complete && i.naturalWidth > 0))
+    await page.waitForFunction(() => [...document.querySelectorAll('.VPHome img[src*="/images/home/"]')].length === 5 && [...document.querySelectorAll('.VPHome img[src*="/images/home/"]')].every(i => i.complete && i.naturalWidth > 0))
     const layout = await page.evaluate(() => ({
       viewport: innerWidth, document: document.documentElement.scrollWidth,
       offenders: [...document.querySelectorAll('body *')].filter(node => {
@@ -47,10 +47,12 @@ try {
     }))
     assert.equal(layout.document > layout.viewport + 1, false, `${language} ${width}: overflow ${JSON.stringify(layout)}`)
     assert.deepEqual(errors, [])
+    const entry = '/eff-agent-article/' + (language === 'en' ? 'en/' : '') + 'application'
+    assert.equal(await page.$eval('.home-catalog-action__deployment', node => node.getAttribute('href')), entry)
     const id = `${language}-${width}-${dark ? 'dark' : 'light'}`
     await page.screenshot({ path: output + '/' + id + '.png', fullPage: true })
-    assert.equal(await page.$$eval('.reader-tabs [role="tab"]', nodes => nodes.length), 5)
-    for (const tab of ['catalog', 'start', 'architecture', 'finance', 'engineering']) {
+    assert.equal(await page.$$eval('.reader-tabs [role="tab"]', nodes => nodes.length), 6)
+    for (const tab of ['catalog', 'start', 'architecture', 'finance', 'engineering', 'application']) {
       await page.click('#reader-tab-' + tab)
       assert.equal(await page.$eval('#reader-tab-' + tab, node => node.getAttribute('aria-selected')), 'true')
       assert.equal(await page.$eval('#reader-panel-' + tab, node => node.hidden), false)
@@ -59,7 +61,7 @@ try {
       if (tab !== 'catalog') {
         const links = await page.$$eval('#reader-panel-' + tab + ' .reader-route a', nodes => nodes.map(node => node.getAttribute('href')))
         const prefix = '/eff-agent-article/' + (language === 'en' ? 'en/' : '')
-        const topics = { start: 'getting-started', architecture: 'thinking', finance: 'fintech', engineering: 'engineering' }
+        const topics = { start: 'getting-started', architecture: 'thinking', finance: 'fintech', engineering: 'engineering', application: 'application' }
         assert.equal(links.length, 6, id + ' ' + tab + ': five articles plus one topic card')
         assert.equal(new Set(links.slice(0, 5)).size, 5, 'Article previews must be distinct')
         for (const href of links.slice(0, 5)) {
@@ -78,7 +80,7 @@ try {
     assert.equal(await page.$eval('#reader-tab-start', node => node === document.activeElement && node.getAttribute('aria-selected') === 'true'), true)
     await page.screenshot({ path: output + '/' + id + '-route.png', fullPage: true })
     await page.keyboard.press('End')
-    assert.equal(await page.$eval('#reader-tab-engineering', node => node === document.activeElement && node.getAttribute('aria-selected') === 'true'), true)
+    assert.equal(await page.$eval('#reader-tab-application', node => node === document.activeElement && node.getAttribute('aria-selected') === 'true'), true)
     await page.keyboard.press('ArrowRight')
     assert.equal(await page.$eval('#reader-tab-catalog', node => node === document.activeElement), true)
     assert.equal(await page.$$eval('.recent-articles time', nodes => nodes.length), 7)
@@ -88,7 +90,7 @@ try {
     assert.equal(await page.$eval('.reader-tab-slider', node => getComputedStyle(node).transitionDuration), '0s')
     assert.equal(await page.$eval('#reader-panel-catalog', node => getComputedStyle(node).animationName), 'none')
     assert.deepEqual(errors, [])
-    results.push({ id, images: 4, overflow: false, tabs: 'five tabs clicked; Home/End/ArrowRight focus and selection passed' })
+    results.push({ id, images: 5, overflow: false, tabs: 'six tabs clicked; Home/End/ArrowRight focus and selection passed' })
     await page.close()
   }
   writeFileSync(output + '/results.json', JSON.stringify(results, null, 2))

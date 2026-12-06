@@ -1,7 +1,7 @@
 # Homepage topic previews
 
-The homepage has five direct tabs: categories, getting started, architecture, finance,
-and engineering. No second route/category mode switch is needed. The four topic tabs
+The homepage has six direct tabs: categories, getting started, architecture, finance,
+engineering, and deployment & operations. No second route/category mode switch is needed. The five topic tabs
 show five article cards and a sixth, lower-right “View all” card on desktop. Mobile
 preserves that DOM order in one column. All complete topic pages retain original URLs.
 

@@ -1,5 +1,19 @@
 [
   {
+    "tag": "v1.0.27",
+    "commit": "d0a0a05ebf21ade858a29c16e8904fbbcc298ff1",
+    "publishedAt": "2026-12-06T04:57:58Z",
+    "title": "Scheduled research with confirmation and recovery",
+    "zh": "可确认、可恢复的定时研究"
+  },
+  {
+    "tag": "v1.0.26",
+    "commit": "4c121e5b307fe862c52d2cfd6eadf31086352e74",
+    "publishedAt": "2026-12-04T12:19:04Z",
+    "title": "Versioned local portfolio ledger",
+    "zh": "本地持仓账本"
+  },
+  {
     "tag": "v1.0.25",
     "commit": "f0cd6412b5f91368f541b10272f5e2fe75d46244",
     "publishedAt": "2026-12-03T18:19:17Z",

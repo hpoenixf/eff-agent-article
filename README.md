@@ -22,17 +22,20 @@
 
 ## 按主题与分类阅读
 
-### 三条主线
+<a id="三条主线"></a>
+### 四条主线
 
 - **[模块维度](https://hpoenixf.com/eff-agent-article/modules)** — 沿六层请求链阅读模块的对象、接口、生命周期与边界；跨模块专题另列关联阅读。
 - **[架构设计与系统思考](https://hpoenixf.com/eff-agent-article/thinking)** — 跨模块看 Owner、边界、可靠性、演化与真实用户价值。
 - **[AI Agent 研发工程实践](https://hpoenixf.com/eff-agent-article/engineering)** — 从 Coding Agent 辅助开发到 Agent Runtime 的真实验证，围绕规范、测试、协议、故障复盘与任务收敛持续改进系统。
+- **[部署运维](https://hpoenixf.com/eff-agent-article/application)** — 从个人 Agent 到可长期运行的应用：部署、后端、持久化、外部服务与多模态交付。
 
 ### 跨分类专题
 
 - [入门](https://hpoenixf.com/eff-agent-article/catalog?tags=intro) · [专题导读](https://hpoenixf.com/eff-agent-article/getting-started)
 - [架构进阶](https://hpoenixf.com/eff-agent-article/catalog?tags=architecture) · [专题导读](https://hpoenixf.com/eff-agent-article/thinking)
 - [研发实践](https://hpoenixf.com/eff-agent-article/catalog?tags=engineering) · [专题导读](https://hpoenixf.com/eff-agent-article/engineering)
+- [部署运维](https://hpoenixf.com/eff-agent-article/catalog?tags=application) · [专题导读](https://hpoenixf.com/eff-agent-article/application)
 - [金融](https://hpoenixf.com/eff-agent-article/catalog?tags=finance) · [专题导读](https://hpoenixf.com/eff-agent-article/fintech)
 - [全景](https://hpoenixf.com/eff-agent-article/catalog?tags=panorama) · [专题导读](https://hpoenixf.com/eff-agent-article/panorama)
 - [开源](https://hpoenixf.com/eff-agent-article/catalog?tags=open-source) · [专题导读](https://hpoenixf.com/eff-agent-article/open-etf-agent)
@@ -43,9 +46,9 @@
 
 ## 最近更新
 
-- 2026-12-02 · 新增 · [Agent 为什么还在等：从用户交付目标到关键路径](articles/agent-delivery-critical-path.md)
-- 2026-12-01 · 更新 · [报告写完以后：让 Agent 查证、协作，再独立复核](articles/open-etf-agent-report-review-workshop.md)
-- 2026-11-30 · 新增 · [两种 Harness：开发软件的工程环境，运行 Agent 的任务底座](articles/development-harness-vs-agent-harness.md)
+- 2026-12-06 · 新增 · [一个人如何低成本部署自己的 AI Agent](articles/agent-app-deployment-recovery.md)
+- 2026-12-06 · 新增 · [定时任务不是队列：让 Agent 后台任务及时执行并可恢复](articles/agent-app-durable-job-queue.md)
+- 2026-12-06 · 新增 · [如何给 Agent 接入图片生成，又不让模型决定金融事实](articles/agent-app-image-generation.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 
@@ -56,9 +59,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v1.0.27 · 可确认、可恢复的定时研究](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.27)
+- [v1.0.26 · 本地持仓账本](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.26)
 - [v1.0.25 · 可复算财报](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.25)
-- [v1.0.24 · 长研究分段交付与恢复](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.24)
-- [v1.0.23 · 模型调用诊断与可选回退](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.23)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 

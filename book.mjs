@@ -1,5 +1,5 @@
 // One canonical reading tree. Historical editions remain fully readable.
-// Finance is a curated subject, not a substitute for engineering or a fourth perspective.
+// Finance is a curated subject, not a substitute for the four canonical reading perspectives.
 export const collections = [
   {
     "id": "modules",
@@ -199,6 +199,8 @@ export const collections = [
           ["open-etf-agent-four-offline-cli-workshops", "不用模型密钥，先跑通 Open ETF Agent 的四个练习"],
           ["open-etf-agent-daily-report-missing-source", "网页打不开，Agent 的日报还怎么写？"],
           ["open-etf-agent-daily-mail-unknown", "日报生成了，为什么不能直接再发一次？"],
+          ["open-etf-agent-recompute-financial-chart-workshop", "从两份财报到一张能复算的图"],
+          ["open-etf-agent-missing-answer-replay-workshop", "Agent 回答不见了，先别点重跑"],
           ["open-etf-agent-wind-fund-workshop", "让 Agent 查基金：为什么不能只接一个行情接口？"],
           ["agent-context-governance-principles", "Agent 上下文治理全景·原则篇：让每一步判断围绕目标展开"],
           ["agent-context-governance-actions", "Agent 上下文治理全景·行动篇：从首轮输入到长期记忆，怎样真正落地"]
@@ -209,6 +211,7 @@ export const collections = [
         "desc": "跨模块证据关系、职责边界、故障归因、可靠性与长期架构演化。",
         "items": [
           ["agent-critical-thinking-harness-correction", "让 Agent 的错误能够被纠正：从批判性思维到 Harness Engineering"],
+          ["why-enterprises-still-need-agent-engineers", "通用 AI Agent 已经很强了，企业为什么还要招聘 Agent 工程师？"],
           ["development-harness-vs-agent-harness", "两种 Harness：开发软件的工程环境，运行 Agent 的任务底座"],
           ["etf-agent-vs-langgraph", "ETF Agent 与 LangGraph 深度对比：概念映射、状态恢复与研究交付"],
           ["chat-copilot-agent-runtime-evolution", "从 Chat 到 Copilot，再到 Agent：AI 系统的底层架构究竟发生了什么变化？"],
@@ -278,12 +281,52 @@ export const collections = [
         ]
       }
     ]
+  },
+  {
+    "id": "application",
+    "title": "部署运维",
+    "subtitle": "从个人 Agent 到可长期运行的应用：部署、后端、持久化、外部服务与多模态交付。",
+    "label": "DEPLOYMENT & OPERATIONS",
+    "chapters": [
+      {
+        "title": "部署与持久化",
+        "desc": "从最小自托管到后台任务与可靠恢复。",
+        "items": [
+          [
+            "agent-app-deployment-recovery",
+            "一个人如何低成本部署自己的 AI Agent"
+          ],
+          [
+            "agent-app-durable-job-queue",
+            "定时任务不是队列：让 Agent 后台任务及时执行并可恢复"
+          ]
+        ]
+      },
+      {
+        "title": "外部服务与多模态交付",
+        "desc": "消息渠道、图片生成与可信研究产物。",
+        "items": [
+          [
+            "agent-app-lark-notifications",
+            "为个人 Agent 接入 Lark：从研究报告到群消息"
+          ],
+          [
+            "agent-app-wecom-notifications",
+            "为个人 Agent 接入企业微信：用群机器人交付研究提醒"
+          ],
+          [
+            "agent-app-image-generation",
+            "如何给 Agent 接入图片生成，又不让模型决定金融事实"
+          ]
+        ]
+      }
+    ]
   }
 ];
 export const chapters = collections.flatMap(collection => collection.chapters);
 export const articleCount = chapters.reduce((n, chapter) => n + chapter.items.length, 0);
 
-// #全景系列 is a cross-category tag: curated existing essays, never a fourth canonical collection.
+// #全景系列 is a cross-category tag: curated existing essays, never an additional canonical collection.
 export const panoramaSeriesSlugs = Object.freeze([
   'financial-agent-from-talk-to-research',
   'agent-spec-driven-development-panorama',
@@ -330,6 +373,8 @@ export const learningPathSlugs = [
 export const introWorkshopSlugs = [
   "open-etf-agent-daily-report-missing-source",
   "open-etf-agent-daily-mail-unknown",
+  "open-etf-agent-recompute-financial-chart-workshop",
+  "open-etf-agent-missing-answer-replay-workshop",
 ];
 
 // Previously published URLs remain readable, without duplicating essays in search/navigation.

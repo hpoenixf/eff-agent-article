@@ -22,17 +22,20 @@ The introductory series is a connected path, not a glossary: follow each article
 
 ## Browse by theme and category
 
-### Three reading tracks
+<a id="three-reading-tracks"></a>
+### Four reading tracks
 
 - **[Module Deep Dives](https://hpoenixf.com/eff-agent-article/en/modules)** — Module objects, interfaces, lifecycles and boundaries across six layers; cross-module topics remain related reading.
 - **[Architecture and Systems Thinking](https://hpoenixf.com/eff-agent-article/en/thinking)** — System boundaries, responsibility, reliability and change.
 - **[AI Agent Engineering Practice](https://hpoenixf.com/eff-agent-article/en/engineering)** — From coding-agent workflows to runtime validation, protocol compatibility, incident analysis and verifiable task outcomes.
+- **[Deployment & Operations](https://hpoenixf.com/eff-agent-article/en/application)** — From a personal Agent to a continuously usable application: deployment, backend, persistence, external services and multimodal delivery.
 
 ### Cross-cutting topics
 
 - [Getting started](https://hpoenixf.com/eff-agent-article/en/catalog?tags=intro) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/getting-started)
 - [Architecture](https://hpoenixf.com/eff-agent-article/en/catalog?tags=architecture) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/thinking)
 - [Engineering practice](https://hpoenixf.com/eff-agent-article/en/catalog?tags=engineering) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/engineering)
+- [Deployment & Operations](https://hpoenixf.com/eff-agent-article/en/catalog?tags=application) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/application)
 - [Finance](https://hpoenixf.com/eff-agent-article/en/catalog?tags=finance) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/fintech)
 - [Panorama](https://hpoenixf.com/eff-agent-article/en/catalog?tags=panorama) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/panorama)
 - [Open source](https://hpoenixf.com/eff-agent-article/en/catalog?tags=open-source) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/open-etf-agent)
@@ -43,9 +46,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-02 · New · [Why Is the Agent Still Waiting? Working Backward from Delivery](en/articles/agent-delivery-critical-path.md)
-- 2026-12-01 · Updated · [After the report: source checks, specialist work, and independent review](en/articles/open-etf-agent-report-review-workshop.md)
-- 2026-11-30 · New · [Two Views of Harnesses: Engineering Software and Running Agents](en/articles/development-harness-vs-agent-harness.md)
+- 2026-12-06 · New · [Deploying a Personal AI Agent Without Building a Platform](en/articles/agent-app-deployment-recovery.md)
+- 2026-12-06 · New · [A Timer Is Not a Queue: Timely and Recoverable Agent Jobs](en/articles/agent-app-durable-job-queue.md)
+- 2026-12-06 · New · [Adding Image Generation to an Agent Without Inventing Financial Facts](en/articles/agent-app-image-generation.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
@@ -56,9 +59,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
+- [v1.0.27 · Scheduled research with confirmation and recovery](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.27)
+- [v1.0.26 · Versioned local portfolio ledger](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.26)
 - [v1.0.25 · Reproducible financial reports](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.25)
-- [v1.0.24 · Durable ordered research delivery](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.24)
-- [v1.0.23 · Model routing diagnostics and opt-in fallback](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.23)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
