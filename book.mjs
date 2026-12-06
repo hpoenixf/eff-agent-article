@@ -1,5 +1,5 @@
 // One canonical reading tree. Historical editions remain fully readable.
-// Finance is a curated subject, not a substitute for engineering or a fourth perspective.
+// Finance is a curated subject, not a substitute for the four canonical reading perspectives.
 export const collections = [
   {
     "id": "modules",
@@ -281,12 +281,52 @@ export const collections = [
         ]
       }
     ]
+  },
+  {
+    "id": "application",
+    "title": "AI Agent 应用工程与基础设施",
+    "subtitle": "从个人 Agent 到可长期运行的应用：部署、后端、持久化、外部服务与多模态交付。",
+    "label": "APPLICATION ENGINEERING",
+    "chapters": [
+      {
+        "title": "部署与持久化",
+        "desc": "从最小自托管到后台任务与可靠恢复。",
+        "items": [
+          [
+            "agent-app-deployment-recovery",
+            "一个人如何低成本部署自己的 AI Agent"
+          ],
+          [
+            "agent-app-durable-job-queue",
+            "定时任务不是队列：让 Agent 后台任务及时执行并可恢复"
+          ]
+        ]
+      },
+      {
+        "title": "外部服务与多模态交付",
+        "desc": "消息渠道、图片生成与可信研究产物。",
+        "items": [
+          [
+            "agent-app-lark-notifications",
+            "为个人 Agent 接入 Lark：从研究报告到群消息"
+          ],
+          [
+            "agent-app-wecom-notifications",
+            "为个人 Agent 接入企业微信：用群机器人交付研究提醒"
+          ],
+          [
+            "agent-app-image-generation",
+            "如何给 Agent 接入图片生成，又不让模型决定金融事实"
+          ]
+        ]
+      }
+    ]
   }
 ];
 export const chapters = collections.flatMap(collection => collection.chapters);
 export const articleCount = chapters.reduce((n, chapter) => n + chapter.items.length, 0);
 
-// #全景系列 is a cross-category tag: curated existing essays, never a fourth canonical collection.
+// #全景系列 is a cross-category tag: curated existing essays, never an additional canonical collection.
 export const panoramaSeriesSlugs = Object.freeze([
   'financial-agent-from-talk-to-research',
   'agent-spec-driven-development-panorama',

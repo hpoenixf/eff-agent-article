@@ -22,17 +22,20 @@
 
 ## 按主题与分类阅读
 
-### 三条主线
+<a id="三条主线"></a>
+### 四条主线
 
 - **[模块维度](https://hpoenixf.com/eff-agent-article/modules)** — 沿六层请求链阅读模块的对象、接口、生命周期与边界；跨模块专题另列关联阅读。
 - **[架构设计与系统思考](https://hpoenixf.com/eff-agent-article/thinking)** — 跨模块看 Owner、边界、可靠性、演化与真实用户价值。
 - **[AI Agent 研发工程实践](https://hpoenixf.com/eff-agent-article/engineering)** — 从 Coding Agent 辅助开发到 Agent Runtime 的真实验证，围绕规范、测试、协议、故障复盘与任务收敛持续改进系统。
+- **[AI Agent 应用工程与基础设施](https://hpoenixf.com/eff-agent-article/application)** — 从个人 Agent 到可长期运行的应用：部署、后端、持久化、外部服务与多模态交付。
 
 ### 跨分类专题
 
 - [入门](https://hpoenixf.com/eff-agent-article/catalog?tags=intro) · [专题导读](https://hpoenixf.com/eff-agent-article/getting-started)
 - [架构进阶](https://hpoenixf.com/eff-agent-article/catalog?tags=architecture) · [专题导读](https://hpoenixf.com/eff-agent-article/thinking)
 - [研发实践](https://hpoenixf.com/eff-agent-article/catalog?tags=engineering) · [专题导读](https://hpoenixf.com/eff-agent-article/engineering)
+- [应用工程](https://hpoenixf.com/eff-agent-article/catalog?tags=application) · [专题导读](https://hpoenixf.com/eff-agent-article/application)
 - [金融](https://hpoenixf.com/eff-agent-article/catalog?tags=finance) · [专题导读](https://hpoenixf.com/eff-agent-article/fintech)
 - [全景](https://hpoenixf.com/eff-agent-article/catalog?tags=panorama) · [专题导读](https://hpoenixf.com/eff-agent-article/panorama)
 - [开源](https://hpoenixf.com/eff-agent-article/catalog?tags=open-source) · [专题导读](https://hpoenixf.com/eff-agent-article/open-etf-agent)
@@ -43,9 +46,9 @@
 
 ## 最近更新
 
-- 2026-12-05 · 新增 · [通用 AI Agent 已经很强了，企业为什么还要招聘 Agent 工程师？](articles/why-enterprises-still-need-agent-engineers.md)
-- 2026-12-05 · 更新 · [定时研究：会话结束后继续](articles/agent-autonomous-scheduled-research.md)
-- 2026-12-04 · 新增 · [Agent 回答不见了，先别点重跑](articles/open-etf-agent-missing-answer-replay-workshop.md)
+- 2026-12-06 · 新增 · [一个人如何低成本部署自己的 AI Agent](articles/agent-app-deployment-recovery.md)
+- 2026-12-06 · 新增 · [定时任务不是队列：让 Agent 后台任务及时执行并可恢复](articles/agent-app-durable-job-queue.md)
+- 2026-12-06 · 新增 · [如何给 Agent 接入图片生成，又不让模型决定金融事实](articles/agent-app-image-generation.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 

@@ -374,7 +374,7 @@ test('homepage tabs retain existing category and bilingual topic destinations wi
     const env = {}; md.render(source, env)
     assert.equal(env.frontmatter.features, undefined)
     assert.ok(source.includes('<HomeReaderTabs />'))
-    assert.deepEqual(categoryLinks(locale).map(item => item.href), ['modules', 'thinking', 'engineering'].map(route => '/' + prefix + route))
+    assert.deepEqual(categoryLinks(locale).map(item => item.href), ['modules', 'thinking', 'engineering', 'application'].map(route => '/' + prefix + route))
     for (const route of ['panorama', 'fintech', 'open-etf-agent']) assert.ok(topicLinks(locale).some(item => item.href === '/' + prefix + route))
     assert.match(readFileSync(prefix + 'open-etf-agent.md', 'utf8'), /<OpenEtfTopic language=/)
   }

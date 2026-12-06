@@ -1,6 +1,11 @@
 // English presentation only. The canonical article IDs and ordering live in book.mjs.
 import { collections, mergedArticles } from './book.mjs'
 export const englishTitles = {
+  "agent-app-deployment-recovery": "Deploying a Personal AI Agent Without Building a Platform",
+  "agent-app-durable-job-queue": "A Timer Is Not a Queue: Timely and Recoverable Agent Jobs",
+  "agent-app-lark-notifications": "Connecting a Personal Agent to Lark Research Notifications",
+  "agent-app-wecom-notifications": "Connecting a Personal Agent to WeCom Research Alerts",
+  "agent-app-image-generation": "Adding Image Generation to an Agent Without Inventing Financial Facts",
   "why-enterprises-still-need-agent-engineers": "Why Do Enterprises Still Need Agent Engineers When General-Purpose AI Agents Are So Capable?",
   "development-harness-vs-agent-harness": "Two Views of Harnesses: Engineering Software and Running Agents",
   "agent-critical-thinking-harness-correction": "Making Agent Errors Correctable: Critical Thinking and Harness Engineering",
@@ -147,6 +152,11 @@ export const englishTitles = {
   "agent-personal-credits-shadow-accounting": "Agent Usage: Requests, Tokens and Shadow Credits"
 }
 export const englishArticleSlugs = [
+  "agent-app-deployment-recovery",
+  "agent-app-durable-job-queue",
+  "agent-app-lark-notifications",
+  "agent-app-wecom-notifications",
+  "agent-app-image-generation",
   "why-enterprises-still-need-agent-engineers",
   "development-harness-vs-agent-harness",
   "agent-critical-thinking-harness-correction",
@@ -297,6 +307,8 @@ export const englishArticleSlugs = [
 export const historicalEnglishArticleSlugs = ['017-prompt-to-answer-six-layer-panorama', 'multi-layer-agent-collaboration-outlook']
 
 const headings = {
+  "部署与持久化": ["Deployment and Persistence","From minimal self-hosting to durable jobs and recovery."],
+  "外部服务与多模态交付": ["External Services and Multimodal Delivery","Messaging channels, image generation and trustworthy research artifacts."],
   "深度持续研究": [
     "Deep and Continuous Research",
     "Long-running background research, staged delivery, recovery and continuity of investment theses."
@@ -351,6 +363,7 @@ const headings = {
   ]
 }
 const labels = {
+  application: ["AI Agent Application Engineering & Infrastructure","From a personal Agent to a continuously usable application: deployment, backend, persistence, external services and multimodal delivery."],
   modules: ['Module Deep Dives','Module objects, interfaces, lifecycles and boundaries across six layers; cross-module topics remain related reading.'],
   thinking: ['Architecture and Systems Thinking','System boundaries, responsibility, reliability and change.'],
   engineering: ['AI Agent Engineering Practice','From coding-agent workflows to runtime validation, protocol compatibility, incident analysis and verifiable task outcomes.']

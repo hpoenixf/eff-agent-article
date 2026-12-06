@@ -21,7 +21,7 @@ export function readingRoutes(locale = 'zh', data = { articles: {} }) {
 }
 export function categoryLinks(locale = 'zh') {
   const en = locale === 'en', prefix = en ? '/en' : ''
-  const names = { modules: 'Module mechanisms', thinking: 'Architecture and decisions', engineering: 'Engineering practice' }
+  const names = { modules: 'Module mechanisms', thinking: 'Architecture and decisions', engineering: 'Engineering practice', application: 'Application engineering & infrastructure' }
   return collections.map(group => ({ id: group.id, title: en ? names[group.id] : group.title, href: `${prefix}/${group.id}`, image: `/images/home/${group.id === 'thinking' ? 'architecture' : group.id}.svg` }))
 }
 export function topicLinks(locale = 'zh') { return tagDefinitions.map(tag => ({ title: tag[locale], href: `${locale === 'en' ? '/en' : ''}/${tag.path}` })) }

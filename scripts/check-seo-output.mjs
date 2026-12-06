@@ -165,7 +165,7 @@ for (const source of landingPaths) {
   assert.equal(data[0]['@type'], home ? 'WebSite' : 'CollectionPage')
   assert.equal(data[0].url, home ? SITE_URL : canonicalUrl(source))
 }
-for (const route of ['roadmap', 'en/roadmap', 'modules', 'en/modules', 'thinking', 'en/thinking', 'engineering', 'en/engineering']) {
+for (const route of ['roadmap', 'en/roadmap', 'modules', 'en/modules', 'thinking', 'en/thinking', 'engineering', 'en/engineering', 'application', 'en/application']) {
   const html = readFileSync(resolve(output, route + '.html'), 'utf8')
   assert.equal(structuredNodes(html).length, 0, 'Landing schema must not leak to other routes: ' + route)
 }

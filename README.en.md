@@ -22,17 +22,20 @@ The introductory series is a connected path, not a glossary: follow each article
 
 ## Browse by theme and category
 
-### Three reading tracks
+<a id="three-reading-tracks"></a>
+### Four reading tracks
 
 - **[Module Deep Dives](https://hpoenixf.com/eff-agent-article/en/modules)** — Module objects, interfaces, lifecycles and boundaries across six layers; cross-module topics remain related reading.
 - **[Architecture and Systems Thinking](https://hpoenixf.com/eff-agent-article/en/thinking)** — System boundaries, responsibility, reliability and change.
 - **[AI Agent Engineering Practice](https://hpoenixf.com/eff-agent-article/en/engineering)** — From coding-agent workflows to runtime validation, protocol compatibility, incident analysis and verifiable task outcomes.
+- **[AI Agent Application Engineering & Infrastructure](https://hpoenixf.com/eff-agent-article/en/application)** — From a personal Agent to a continuously usable application: deployment, backend, persistence, external services and multimodal delivery.
 
 ### Cross-cutting topics
 
 - [Getting started](https://hpoenixf.com/eff-agent-article/en/catalog?tags=intro) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/getting-started)
 - [Architecture](https://hpoenixf.com/eff-agent-article/en/catalog?tags=architecture) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/thinking)
 - [Engineering practice](https://hpoenixf.com/eff-agent-article/en/catalog?tags=engineering) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/engineering)
+- [Application engineering](https://hpoenixf.com/eff-agent-article/en/catalog?tags=application) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/application)
 - [Finance](https://hpoenixf.com/eff-agent-article/en/catalog?tags=finance) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/fintech)
 - [Panorama](https://hpoenixf.com/eff-agent-article/en/catalog?tags=panorama) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/panorama)
 - [Open source](https://hpoenixf.com/eff-agent-article/en/catalog?tags=open-source) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/open-etf-agent)
@@ -43,9 +46,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-05 · New · [Why Do Enterprises Still Need Agent Engineers When General-Purpose AI Agents Are So Capable?](en/articles/why-enterprises-still-need-agent-engineers.md)
-- 2026-12-05 · Updated · [Scheduled Research Beyond a Conversation](en/articles/agent-autonomous-scheduled-research.md)
-- 2026-12-04 · New · [The agent’s answer disappeared. Don’t rerun it yet.](en/articles/open-etf-agent-missing-answer-replay-workshop.md)
+- 2026-12-06 · New · [Deploying a Personal AI Agent Without Building a Platform](en/articles/agent-app-deployment-recovery.md)
+- 2026-12-06 · New · [A Timer Is Not a Queue: Timely and Recoverable Agent Jobs](en/articles/agent-app-durable-job-queue.md)
+- 2026-12-06 · New · [Adding Image Generation to an Agent Without Inventing Financial Facts](en/articles/agent-app-image-generation.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
