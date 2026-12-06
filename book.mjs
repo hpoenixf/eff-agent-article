@@ -299,6 +299,10 @@ export const collections = [
           [
             "agent-app-durable-job-queue",
             "定时任务不是队列：让 Agent 后台任务及时执行并可恢复"
+          ],
+          [
+            "agent-app-database-readiness",
+            "Agent 的数据库选型：连得上，为什么还不能开始研究？"
           ]
         ]
       },
@@ -317,6 +321,28 @@ export const collections = [
           [
             "agent-app-image-generation",
             "如何给 Agent 接入图片生成，又不让模型决定金融事实"
+          ],
+          [
+            "agent-app-email-delivery",
+            "Agent 发出邮件之后：怎样证明研究提醒真的送到了？"
+          ]
+        ]
+      },
+      {
+        "title": "身份、权限与业务写入",
+        "desc": "保住既有账号、会话和业务数据，约束 AI 候选结果的采用。",
+        "items": [
+          [
+            "agent-app-identity-provider-migration",
+            "从独立登录到统一身份：怎样保住 Agent 的历史研究与权限？"
+          ],
+          [
+            "agent-app-password-recovery",
+            "个人 Agent 的账户恢复：忘记密码不只是发一封邮件"
+          ],
+          [
+            "agent-app-versioned-ai-writeback",
+            "模型回答正确，也可能不该写入：AI 应用的版本化写回"
           ]
         ]
       }

@@ -1,6 +1,11 @@
 // English presentation only. The canonical article IDs and ordering live in book.mjs.
 import { collections, mergedArticles } from './book.mjs'
 export const englishTitles = {
+  "agent-app-database-readiness": "Choosing an Agent Database: A Connection Is Not Readiness",
+  "agent-app-email-delivery": "After an Agent Sends Email: What Counts as Delivery?",
+  "agent-app-identity-provider-migration": "Migrating Agent Sign-In Without Losing Research Identity or Permissions",
+  "agent-app-password-recovery": "Account Recovery for a Personal Agent: More Than Sending a Reset Email",
+  "agent-app-versioned-ai-writeback": "Correct Model Output Can Still Be Stale: Versioned AI Writeback",
   "agent-app-deployment-recovery": "Deploying a Personal AI Agent Without Building a Platform",
   "agent-app-durable-job-queue": "A Timer Is Not a Queue: Timely and Recoverable Agent Jobs",
   "agent-app-lark-notifications": "Connecting a Personal Agent to Lark Research Notifications",
@@ -152,6 +157,11 @@ export const englishTitles = {
   "agent-personal-credits-shadow-accounting": "Agent Usage: Requests, Tokens and Shadow Credits"
 }
 export const englishArticleSlugs = [
+  "agent-app-database-readiness",
+  "agent-app-email-delivery",
+  "agent-app-identity-provider-migration",
+  "agent-app-password-recovery",
+  "agent-app-versioned-ai-writeback",
   "agent-app-deployment-recovery",
   "agent-app-durable-job-queue",
   "agent-app-lark-notifications",
@@ -307,6 +317,7 @@ export const englishArticleSlugs = [
 export const historicalEnglishArticleSlugs = ['017-prompt-to-answer-six-layer-panorama', 'multi-layer-agent-collaboration-outlook']
 
 const headings = {
+  "身份、权限与业务写入": ["Identity, Authorization and Business Writes","Preserve existing accounts, sessions and business data; constrain the adoption of AI candidates."],
   "部署与持久化": ["Deployment and Persistence","From minimal self-hosting to durable jobs and recovery."],
   "外部服务与多模态交付": ["External Services and Multimodal Delivery","Messaging channels, image generation and trustworthy research artifacts."],
   "深度持续研究": [
