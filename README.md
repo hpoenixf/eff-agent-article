@@ -28,14 +28,14 @@
 - **[模块维度](https://hpoenixf.com/eff-agent-article/modules)** — 沿六层请求链阅读模块的对象、接口、生命周期与边界；跨模块专题另列关联阅读。
 - **[架构设计与系统思考](https://hpoenixf.com/eff-agent-article/thinking)** — 跨模块看 Owner、边界、可靠性、演化与真实用户价值。
 - **[AI Agent 研发工程实践](https://hpoenixf.com/eff-agent-article/engineering)** — 从 Coding Agent 辅助开发到 Agent Runtime 的真实验证，围绕规范、测试、协议、故障复盘与任务收敛持续改进系统。
-- **[AI Agent 应用工程与基础设施](https://hpoenixf.com/eff-agent-article/application)** — 从个人 Agent 到可长期运行的应用：部署、后端、持久化、外部服务与多模态交付。
+- **[部署运维](https://hpoenixf.com/eff-agent-article/application)** — 从个人 Agent 到可长期运行的应用：部署、后端、持久化、外部服务与多模态交付。
 
 ### 跨分类专题
 
 - [入门](https://hpoenixf.com/eff-agent-article/catalog?tags=intro) · [专题导读](https://hpoenixf.com/eff-agent-article/getting-started)
 - [架构进阶](https://hpoenixf.com/eff-agent-article/catalog?tags=architecture) · [专题导读](https://hpoenixf.com/eff-agent-article/thinking)
 - [研发实践](https://hpoenixf.com/eff-agent-article/catalog?tags=engineering) · [专题导读](https://hpoenixf.com/eff-agent-article/engineering)
-- [应用工程](https://hpoenixf.com/eff-agent-article/catalog?tags=application) · [专题导读](https://hpoenixf.com/eff-agent-article/application)
+- [部署运维](https://hpoenixf.com/eff-agent-article/catalog?tags=application) · [专题导读](https://hpoenixf.com/eff-agent-article/application)
 - [金融](https://hpoenixf.com/eff-agent-article/catalog?tags=finance) · [专题导读](https://hpoenixf.com/eff-agent-article/fintech)
 - [全景](https://hpoenixf.com/eff-agent-article/catalog?tags=panorama) · [专题导读](https://hpoenixf.com/eff-agent-article/panorama)
 - [开源](https://hpoenixf.com/eff-agent-article/catalog?tags=open-source) · [专题导读](https://hpoenixf.com/eff-agent-article/open-etf-agent)

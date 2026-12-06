@@ -284,9 +284,9 @@ export const collections = [
   },
   {
     "id": "application",
-    "title": "AI Agent 应用工程与基础设施",
+    "title": "部署运维",
     "subtitle": "从个人 Agent 到可长期运行的应用：部署、后端、持久化、外部服务与多模态交付。",
-    "label": "APPLICATION ENGINEERING",
+    "label": "DEPLOYMENT & OPERATIONS",
     "chapters": [
       {
         "title": "部署与持久化",

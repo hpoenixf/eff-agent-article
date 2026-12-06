@@ -13,6 +13,9 @@ hero:
     height: 430
   secondaryActions:
     - theme: alt
+      text: 部署运维
+      link: /application
+    - theme: alt
       text: 全部文章
       link: /catalog
     - theme: alt
