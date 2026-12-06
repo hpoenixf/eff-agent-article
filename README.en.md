@@ -59,9 +59,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
-- [v1.0.11 · Isolated guest sessions (off by default)](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.11)
-- [v1.0.10 · Complete Daily Watch email and in-answer charts](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.10)
-- [v1.0.9 · Clarify and resume the original Run](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.9)
+- [v1.1.0 · Reproducible ETF comparison from two issuer-page snapshots](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.0)
+- [v1.0.27 · Scheduled research with confirmation and recovery](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.27)
+- [v1.0.26 · Versioned local portfolio ledger](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.26)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
