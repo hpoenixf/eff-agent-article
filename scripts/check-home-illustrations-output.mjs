@@ -48,7 +48,7 @@ try {
     assert.equal(layout.document > layout.viewport + 1, false, `${language} ${width}: overflow ${JSON.stringify(layout)}`)
     assert.deepEqual(errors, [])
     const entry = '/eff-agent-article/' + (language === 'en' ? 'en/' : '') + 'application'
-    assert.equal(await page.$eval('.home-reading-actions__link', node => node.getAttribute('href')), entry)
+    assert.equal(await page.$eval('.home-catalog-action__deployment', node => node.getAttribute('href')), entry)
     const id = `${language}-${width}-${dark ? 'dark' : 'light'}`
     await page.screenshot({ path: output + '/' + id + '.png', fullPage: true })
     assert.equal(await page.$$eval('.reader-tabs [role="tab"]', nodes => nodes.length), 6)

@@ -13,9 +13,6 @@ hero:
     height: 430
   secondaryActions:
     - theme: alt
-      text: Deployment & Operations
-      link: /en/application
-    - theme: alt
       text: All articles
       link: /en/catalog
     - theme: alt
