@@ -58,8 +58,8 @@ export function checkCatalogOrderHtml(html, { language, kind, chronology = {} })
     const links = fragment => [...fragment.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1])
     assert.deepEqual(links(category), categoryLinks(language).map(item => '/eff-agent-article' + item.href))
     const prefix = '/eff-agent-article/' + (english ? 'en/' : '')
-    assert.equal((html.match(/role="tab"/g) || []).length, 5)
-    assert.equal((html.match(/role="tabpanel"/g) || []).length, 5)
+    assert.equal((html.match(/role="tab"/g) || []).length, 6)
+    assert.equal((html.match(/role="tabpanel"/g) || []).length, 6)
     assert.match(html, /id="reader-tab-catalog"[^>]*aria-selected="true"/)
     assert.ok(!html.includes('class="VPFeature'), 'No duplicate legacy homepage cards')
   }
@@ -75,5 +75,5 @@ if (import.meta.url === pathToFileURL(resolve(process.argv[1] || '')).href) {
       checkCatalogOrderHtml(readFileSync(resolve('.vitepress/dist', prefix + page + '.html'), 'utf8'), { language, kind, chronology })
     }
   }
-  console.log('Bilingual catalogue toolbar, first page and complete crawlable link index verified; homepage category/topic destinations, five direct tabs and category defaults preserved.')
+  console.log('Bilingual catalogue toolbar, first page and complete crawlable link index verified; homepage category/topic destinations, six direct tabs and category defaults preserved.')
 }

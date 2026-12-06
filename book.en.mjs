@@ -363,7 +363,7 @@ const headings = {
   ]
 }
 const labels = {
-  application: ["AI Agent Application Engineering & Infrastructure","From a personal Agent to a continuously usable application: deployment, backend, persistence, external services and multimodal delivery."],
+  application: ["Deployment & Operations","From a personal Agent to a continuously usable application: deployment, backend, persistence, external services and multimodal delivery."],
   modules: ['Module Deep Dives','Module objects, interfaces, lifecycles and boundaries across six layers; cross-module topics remain related reading.'],
   thinking: ['Architecture and Systems Thinking','System boundaries, responsibility, reliability and change.'],
   engineering: ['AI Agent Engineering Practice','From coding-agent workflows to runtime validation, protocol compatibility, incident analysis and verifiable task outcomes.']

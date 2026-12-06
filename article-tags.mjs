@@ -5,7 +5,7 @@ export const tagDefinitions = [
   { id: 'intro', zh: '入门', en: 'Getting started', path: 'getting-started' },
   { id: 'architecture', zh: '架构进阶', en: 'Architecture', path: 'thinking' },
   { id: 'engineering', zh: '研发实践', en: 'Engineering practice', path: 'engineering' },
-  { id: 'application', zh: '应用工程', en: 'Application engineering', path: 'application' },
+  { id: 'application', zh: '部署运维', en: 'Deployment & Operations', path: 'application' },
   { id: 'finance', zh: '金融', en: 'Finance', path: 'fintech' },
   { id: 'panorama', zh: '全景', en: 'Panorama', path: 'panorama' },
   { id: 'open-source', zh: '开源', en: 'Open source', path: 'open-etf-agent' }

@@ -28,14 +28,14 @@ The introductory series is a connected path, not a glossary: follow each article
 - **[Module Deep Dives](https://hpoenixf.com/eff-agent-article/en/modules)** — Module objects, interfaces, lifecycles and boundaries across six layers; cross-module topics remain related reading.
 - **[Architecture and Systems Thinking](https://hpoenixf.com/eff-agent-article/en/thinking)** — System boundaries, responsibility, reliability and change.
 - **[AI Agent Engineering Practice](https://hpoenixf.com/eff-agent-article/en/engineering)** — From coding-agent workflows to runtime validation, protocol compatibility, incident analysis and verifiable task outcomes.
-- **[AI Agent Application Engineering & Infrastructure](https://hpoenixf.com/eff-agent-article/en/application)** — From a personal Agent to a continuously usable application: deployment, backend, persistence, external services and multimodal delivery.
+- **[Deployment & Operations](https://hpoenixf.com/eff-agent-article/en/application)** — From a personal Agent to a continuously usable application: deployment, backend, persistence, external services and multimodal delivery.
 
 ### Cross-cutting topics
 
 - [Getting started](https://hpoenixf.com/eff-agent-article/en/catalog?tags=intro) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/getting-started)
 - [Architecture](https://hpoenixf.com/eff-agent-article/en/catalog?tags=architecture) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/thinking)
 - [Engineering practice](https://hpoenixf.com/eff-agent-article/en/catalog?tags=engineering) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/engineering)
-- [Application engineering](https://hpoenixf.com/eff-agent-article/en/catalog?tags=application) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/application)
+- [Deployment & Operations](https://hpoenixf.com/eff-agent-article/en/catalog?tags=application) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/application)
 - [Finance](https://hpoenixf.com/eff-agent-article/en/catalog?tags=finance) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/fintech)
 - [Panorama](https://hpoenixf.com/eff-agent-article/en/catalog?tags=panorama) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/panorama)
 - [Open source](https://hpoenixf.com/eff-agent-article/en/catalog?tags=open-source) · [Reading guide](https://hpoenixf.com/eff-agent-article/en/open-etf-agent)

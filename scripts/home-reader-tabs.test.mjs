@@ -10,10 +10,10 @@ import { buildArticleTags } from '../article-tags.mjs'
 import { existingFinanceArticleSlugs } from '../finance-membership.mjs'
 const tagData=buildArticleTags({slugs:collections.flatMap(g=>g.chapters.flatMap(c=>c.items.map(([s])=>s))),financeSlugs:existingFinanceArticleSlugs,panoramaSlugs:panoramaSeriesSlugs,openGroups:[]})
 globalThis.__homeTagData=tagData
-test('four bilingual routes keep canonical article identities and all introductory steps', () => {
+test('five bilingual routes keep canonical article identities and all introductory steps', () => {
   for (const locale of ['zh','en']) {
     const routes = readingRoutes(locale,tagData)
-    assert.equal(routes.length,4)
+    assert.equal(routes.length,5)
     assert.deepEqual(routes[0].articles.map(a=>a.slug), learningPathSlugs.slice(0,5))
     for (const route of routes) {
       assert.ok(route.label && route.goal)
@@ -28,10 +28,14 @@ test('four bilingual routes keep canonical article identities and all introducto
       }
     }
     for (const link of [...categoryLinks(locale),...topicLinks(locale)]) assert.ok(existsSync('.'+link.href+'.md'),link.href)
-    assert.ok(readFileSync(locale==='en'?'en/index.md':'index.md','utf8').includes('<HomeReaderTabs />'))
+    const home = readFileSync(locale==='en'?'en/index.md':'index.md','utf8')
+    assert.ok(home.includes('<HomeReaderTabs />'))
+    const deployment = routes.find(route => route.id === 'application')
+    assert.equal(deployment.href, locale === 'en' ? '/en/application' : '/application')
+    assert.equal(deployment.articles[0].slug, 'agent-app-deployment-recovery')
   }
 })
-test('tabs render five accessible controls, ordered links, locale base paths and responsive styles', async () => {
+test('tabs render six accessible controls, ordered links, locale base paths and responsive styles', async () => {
   const { parse, compileScript, compileStyle } = await import('@vue/compiler-sfc')
   const { build } = await import('esbuild')
   const { createSSRApp } = await import('vue')
@@ -46,9 +50,9 @@ test('tabs render five accessible controls, ordered links, locale base paths and
     globalThis.__tabLang=locale
     const html=await renderToString(createSSRApp(Component))
     checkCatalogOrderHtml(html, { language: locale, kind: 'home' })
-    assert.equal((html.match(/class="reader-view-all"/g)||[]).length,4)
-    assert.equal((html.match(/role="tab"/g)||[]).length,5)
-    assert.equal((html.match(/role="tabpanel"/g)||[]).length,5)
+    assert.equal((html.match(/class="reader-view-all"/g)||[]).length,5)
+    assert.equal((html.match(/role="tab"/g)||[]).length,6)
+    assert.equal((html.match(/role="tabpanel"/g)||[]).length,6)
     assert.equal((html.match(/aria-selected="true"/g)||[]).length,1)
     assert.ok(html.includes('id="reader-tab-catalog"'))
     for(const route of readingRoutes(locale,tagData)) for(const article of route.articles) assert.ok(html.includes('href="/eff-agent-article'+article.href+'"'))
@@ -74,7 +78,7 @@ test('standalone topic map links keep a single site base in both languages', asy
 
 test('topic previews derive only from tag members and keep complete topic destinations', () => {
  const routes=readingRoutes('zh',tagData);
- for(const [i,tag] of ['intro','architecture','finance','engineering'].entries()) {
+ for(const [i,tag] of ['intro','architecture','finance','engineering','application'].entries()) {
   const order=tag==='intro'?learningPathSlugs:Object.keys(tagData.articles);
   const members=order.filter(s=>tagData.articles[s].some(t=>t.id===tag));
   assert.deepEqual(routes[i].articles.map(a=>a.slug),members.slice(0,5));
@@ -95,5 +99,5 @@ test('capsule tabs retain accessible labels, decorative icons and reduced-motion
   assert.match(source, /aria-hidden="true"/)
   assert.match(source, /prefers-reduced-motion:reduce/)
   assert.match(source, /animation:none!important/)
-  assert.match(source, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/)
+  assert.match(source, /grid-template-columns:repeat\(var\(--tab-count\),minmax\(0,1fr\)\)/)
 })
