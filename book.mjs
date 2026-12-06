@@ -303,6 +303,22 @@ export const collections = [
           [
             "agent-app-database-readiness",
             "Agent 的数据库选型：连得上，为什么还不能开始研究？"
+          ],
+          [
+            "agent-app-compose-first-deployment",
+            "从零部署个人 Agent：用 Docker Compose、PostgreSQL 和 HTTPS 跑通第一条链路"
+          ],
+          [
+            "agent-app-connection-diagnostics",
+            "Agent 服务器连不上：怎样区分云控制台、SSH、Git 和应用故障"
+          ],
+          [
+            "agent-app-fixed-preview-release",
+            "固定预发与正式发版：怎样证明正在运行的是刚刚验证过的版本"
+          ],
+          [
+            "agent-app-postgres-cold-restore",
+            "个人 Agent 的冷恢复演练：从 PostgreSQL 备份找回原来的报告"
           ]
         ]
       },

@@ -1,6 +1,10 @@
 // English presentation only. The canonical article IDs and ordering live in book.mjs.
 import { collections, mergedArticles } from './book.mjs'
 export const englishTitles = {
+  "agent-app-compose-first-deployment": "First Personal Agent Deployment with Docker Compose, PostgreSQL and HTTPS",
+  "agent-app-connection-diagnostics": "When an Agent Server Is Unreachable: Separate Console, SSH, Git and Application Failures",
+  "agent-app-fixed-preview-release": "Fixed Preview and Production Releases: Prove Which Version Is Actually Running",
+  "agent-app-postgres-cold-restore": "Cold Recovery for a Personal Agent: Restore Original Reports from PostgreSQL Backup",
   "agent-app-database-readiness": "Choosing an Agent Database: A Connection Is Not Readiness",
   "agent-app-email-delivery": "After an Agent Sends Email: What Counts as Delivery?",
   "agent-app-identity-provider-migration": "Migrating Agent Sign-In Without Losing Research Identity or Permissions",
@@ -157,6 +161,10 @@ export const englishTitles = {
   "agent-personal-credits-shadow-accounting": "Agent Usage: Requests, Tokens and Shadow Credits"
 }
 export const englishArticleSlugs = [
+  "agent-app-compose-first-deployment",
+  "agent-app-connection-diagnostics",
+  "agent-app-fixed-preview-release",
+  "agent-app-postgres-cold-restore",
   "agent-app-database-readiness",
   "agent-app-email-delivery",
   "agent-app-identity-provider-migration",
