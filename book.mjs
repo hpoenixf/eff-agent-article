@@ -341,6 +341,18 @@ export const collections = [
           [
             "agent-app-email-delivery",
             "Agent 发出邮件之后：怎样证明研究提醒真的送到了？"
+          ],
+          [
+            "agent-app-lark-identity-subscriptions",
+            "Lark 机器人进阶：个人身份绑定与群订阅怎样可靠生效"
+          ],
+          [
+            "agent-app-transactional-notification-outbox",
+            "Agent 报告保存后，如何立即通知又不丢消息：事务 Outbox"
+          ],
+          [
+            "agent-app-image-partial-recovery",
+            "AI 图片任务失败后，如何只补缺失的图：从视觉简报到多画幅交付"
           ]
         ]
       },
