@@ -46,9 +46,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-06 · New · [Choosing an Agent Database: A Connection Is Not Readiness](en/articles/agent-app-database-readiness.md)
-- 2026-12-06 · New · [After an Agent Sends Email: What Counts as Delivery?](en/articles/agent-app-email-delivery.md)
-- 2026-12-06 · New · [Migrating Agent Sign-In Without Losing Research Identity or Permissions](en/articles/agent-app-identity-provider-migration.md)
+- 2026-12-06 · New · [First Personal Agent Deployment with Docker Compose, PostgreSQL and HTTPS](en/articles/agent-app-compose-first-deployment.md)
+- 2026-12-06 · New · [When an Agent Server Is Unreachable: Separate Console, SSH, Git and Application Failures](en/articles/agent-app-connection-diagnostics.md)
+- 2026-12-06 · New · [Fixed Preview and Production Releases: Prove Which Version Is Actually Running](en/articles/agent-app-fixed-preview-release.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
