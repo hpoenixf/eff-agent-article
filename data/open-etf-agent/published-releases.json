@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.1.0",
+    "commit": "421dba7d4114e6021071b6fb930532e1edfdd6c0",
+    "publishedAt": "2026-12-06T10:33:03Z",
+    "title": "Reproducible ETF comparison from two issuer-page snapshots",
+    "zh": "用两份发行人网页快照复算 ETF 对比"
+  },
+  {
     "tag": "v1.0.27",
     "commit": "d0a0a05ebf21ade858a29c16e8904fbbcc298ff1",
     "publishedAt": "2026-12-06T04:57:58Z",
