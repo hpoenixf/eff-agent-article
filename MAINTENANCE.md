@@ -223,3 +223,7 @@ fragment destinations; keep it when reorganizing navigation.
 修改目录、主题、版本来源或文章正文后运行 `npm run readme:sync`，并提交生成的双语
 README。`npm run check:catalog` 包含生成一致性与导航检查。必须保留完整 Git 历史；
 不能以当前时间或文件 mtime 替代文章更新证据。README 导航变更不代表站点已发布。
+
+## Application engineering and infrastructure
+
+The fourth canonical collection is `application`. It covers personal Agent deployment, persistence, background jobs, identity, messaging and multimodal delivery. It is not a seventh runtime layer. Keep one article identity and a complete bilingual pair. Use synthetic examples and publicly checkable sources. Do not publish private identities, project details, source, logs, screenshots, deployment configuration or proprietary implementation; never recast private incidents as verified personal-project events. Distinguish a design, an independently exercised example, a public implementation and a verified deployment. Future integrations remain Planned in the [Open ETF Agent application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md); essays do not qualify implementation. The personal blog retains its own curated architecture scope.

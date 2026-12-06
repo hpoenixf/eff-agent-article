@@ -78,7 +78,7 @@ test('panorama tag curates full-scope essays without a fourth primary class', ()
   ]
   assert.deepEqual([...panoramaSeriesSlugs], selected)
   const all = collections.flatMap(slugs)
-  assert.equal(collections.length, 3)
+  assert.equal(collections.length, 4)
   assert.equal(new Set(all).size, all.length)
   assert.equal(new Set(panoramaSeriesSlugs).size, panoramaSeriesSlugs.length)
   for (const slug of selected) {
@@ -155,7 +155,7 @@ test('one bilingual directory shares canonical order, collapsed groups and retir
     const categories = locale ? englishCollections : collections
     const label = locale ? 'Article categories' : '文章分类'
     const top = groupTopCategories(sidebar, categories.map(c => c.title), label)
-    assert.equal(JSON.stringify(sidebar), beforeProjection, 'Sidebar projection must not mutate the three independent categories')
+    assert.equal(JSON.stringify(sidebar), beforeProjection, 'Sidebar projection must not mutate the independent categories')
     assert.equal(top[0].link, '/' + locale + 'catalog')
     assert.equal(top[1].text, label)
     assert.deepEqual(Array.from(top[1].items, item => item.text), categories.map(c => c.title))
@@ -163,8 +163,8 @@ test('one bilingual directory shares canonical order, collapsed groups and retir
     assert.equal(top.length, sidebar.length - categories.length + 1)
     assert.equal(top.at(-1).link, sidebar.at(-1).link)
     assert.deepEqual(flatten(top), flatten(sidebar), 'All links and their order remain canonical')
-    assert.equal(top[2], sidebar[4], 'Tag topics remain a separate top-level group')
-    assert.equal(top[3], sidebar[5], 'Independent pages remain a separate top-level group')
+    assert.equal(top[2], sidebar[1 + categories.length], 'Tag topics remain a separate top-level group')
+    assert.equal(top[3], sidebar[2 + categories.length], 'Independent pages remain a separate top-level group')
     const groups = sidebar.filter(item => item.items)
     const checkCollapsed = items => items.forEach(item => { if (item.items) { assert.equal(item.collapsed, true); checkCollapsed(item.items) } })
     checkCollapsed(groups)
@@ -308,7 +308,7 @@ test('every panorama card server-renders with authored bilingual copy and canoni
 
 test('only module essays occupy layers; cross-module topics retain curated associations', () => {
   // Taxonomy identities are stable; article totals grow when new essays are added.
-  assert.deepEqual(collections.map(c => c.id), ['modules', 'thinking', 'engineering'])
+  assert.deepEqual(collections.map(c => c.id), ['modules', 'thinking', 'engineering', 'application'])
   assert.deepEqual(collection('modules').chapters.map(ch => ch.id), ['l1', 'l2', 'l3', 'l4', 'l5', 'l6'])
   for (const c of collections) for (const ch of c.chapters) {
     const ids = [...ch.items, ...(ch.related || [])].map(([slug]) => slug)
@@ -417,6 +417,20 @@ test('execution identity panorama keeps its learning route, localized figures an
     for (const id of legacy[lang]) assert.ok(ids.includes(id), 'Missing old heading: ' + id)
     for (const old of ['01-chat-and-runs.svg', '02-one-run-human-reply.svg', '03-worker-and-schedule.svg']) {
       assert.match(text('visuals/' + (lang ? 'en/' : '') + 'continuity-scenes/' + old), /<svg\b/)
+    }
+  }
+})
+
+test('application engineering has one canonical identity and complete bilingual essays', () => {
+  const app = collection('application')
+  const expected = ['agent-app-deployment-recovery', 'agent-app-durable-job-queue', 'agent-app-lark-notifications', 'agent-app-wecom-notifications', 'agent-app-image-generation']
+  assert.deepEqual(slugs(app), expected)
+  for (const slug of expected) {
+    assert.ok(englishArticleSlugs.includes(slug))
+    for (const prefix of ['', 'en/']) {
+      const source = text(prefix + 'articles/' + slug + '.md')
+      assert.ok(source.length > 1000 && source.includes('readingBrief:'))
+      assert.ok(source.includes('application-integration-roadmap'))
     }
   }
 })

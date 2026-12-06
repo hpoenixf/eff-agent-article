@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { collections, chapters, articleCount, mergedArticles, historicalEditions } from '../book.mjs'
 
-if (collections.length !== 3 || collections.map(entry => entry.id).join(',') !== 'modules,thinking,engineering') {
-  console.error('The site must expose three canonical reading perspectives.')
+if (collections.length !== 4 || collections.map(entry => entry.id).join(',') !== 'modules,thinking,engineering,application') {
+  console.error('The site must expose four canonical reading perspectives.')
   process.exit(1)
 }
 const slugs = chapters.flatMap(chapter => chapter.items.map(([slug]) => slug))
@@ -109,7 +109,7 @@ const finance = readFileSync('fintech.md', 'utf8')
 const catalogue = readFileSync('catalog.md', 'utf8')
 const readme = readFileSync('README.md', 'utf8')
 if (!engineering.includes('<ChapterCatalog category="engineering" />')) throw Error('Engineering landing page missing')
-if (!/<ChapterCatalog(?:\s[^>]*)?>/.test(catalogue) || !readme.includes('AI Agent 研发工程实践')) throw Error('Three-way catalogue entry missing')
+if (!/<ChapterCatalog(?:\s[^>]*)?>/.test(catalogue) || !readme.includes('AI Agent 研发工程实践')) throw Error('Catalogue entry missing')
 const { financeTopicGroups } = await import('../finance-topic-groups.mjs')
 const financeSlugs = Object.values(financeTopicGroups).flat()
 if (financeSlugs.length < 2 || new Set(financeSlugs).size !== financeSlugs.length || financeSlugs.some(slug => !knownArticles.has(slug))) {
@@ -120,7 +120,7 @@ for (const page of [finance, readFileSync('en/fintech.md', 'utf8')]) {
  if (new Set(categories).size !== categories.length || categories.length !== Object.keys(financeTopicGroups).length + 1 || !categories.includes('pending') || Object.keys(financeTopicGroups).some(group=>!categories.includes(group))) throw Error('Finance topic must render each group and its unclassified fallback exactly once')
  if ((page.match(/<FinanceTopic summary \/>/g)||[]).length !== 1 || /\]\(\/(?:en\/)?articles\//.test(page)) throw Error('Finance topic must have one total and no duplicate static article list')
 }
-console.log('Three-perspective catalogue, single grouped finance topic and local article links validated.')
+console.log('Four-perspective catalogue, single grouped finance topic and local article links validated.')
 
 // English presentation derives slugs from book.mjs, never maintains a second article tree.
 const { englishTitles, englishArticleSlugs, historicalEnglishArticleSlugs } = await import('../book.en.mjs')
@@ -131,7 +131,7 @@ if (new Set(englishArticleSlugs).size !== englishArticleSlugs.length) throw Erro
 for (const slug of englishArticleSlugs) {
   if (!slugs.includes(slug) || !existsSync('en/articles/' + slug + '.md')) throw Error('Missing English translation: ' + slug)
 }
-for (const path of ['index','catalog','modules','thinking','engineering','fintech','panorama','gallery','architecture','principles','roadmap']) {
+for (const path of ['index','catalog','modules','thinking','engineering','application','fintech','panorama','gallery','architecture','principles','roadmap']) {
   if (!existsSync('en/' + path + '.md')) throw Error('Missing English landing page: ' + path)
 }
 const existingTranslations = (await import('node:fs')).readdirSync('en/articles').filter(path => path.endsWith('.md')).map(path => path.slice(0, -3))
@@ -182,3 +182,7 @@ for (const [slug, anchors] of principleLinks) {
   }
 }
 console.log('Curated principle/method cross-links validated:', principleLinks.size, 'distinct essays.')
+
+for (const path of ['application.md', 'en/application.md']) {
+  if (!readFileSync(path, 'utf8').includes('<ChapterCatalog category="application" />')) throw Error('Application landing page missing: ' + path)
+}

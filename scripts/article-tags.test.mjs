@@ -176,7 +176,7 @@ test('selecting the introductory filter starts in the canonical reading order', 
 test('engineering and architecture tags use reviewed category membership, not title guesses', () => {
  const slugs=collections.flatMap(c=>c.chapters.flatMap(ch=>ch.items.map(([s])=>s)));
  const data=buildArticleTags({slugs,financeSlugs:[],panoramaSlugs:[],openGroups:[]});
- for(const [category,tag] of [['engineering','engineering'],['thinking','architecture']]) {
+ for(const [category,tag] of [['engineering','engineering'],['thinking','architecture'],['application','application']]) {
   const expected=collections.find(c=>c.id===category).chapters.flatMap(ch=>ch.items.map(([s])=>s));
   assert.deepEqual(taggedArticleSlugs(data,tag,slugs),expected);
  }
