@@ -46,9 +46,9 @@
 
 ## 最近更新
 
-- 2026-12-06 · 新增 · [一个人如何低成本部署自己的 AI Agent](articles/agent-app-deployment-recovery.md)
-- 2026-12-06 · 新增 · [定时任务不是队列：让 Agent 后台任务及时执行并可恢复](articles/agent-app-durable-job-queue.md)
-- 2026-12-06 · 新增 · [如何给 Agent 接入图片生成，又不让模型决定金融事实](articles/agent-app-image-generation.md)
+- 2026-12-06 · 新增 · [Agent 的数据库选型：连得上，为什么还不能开始研究？](articles/agent-app-database-readiness.md)
+- 2026-12-06 · 新增 · [Agent 发出邮件之后：怎样证明研究提醒真的送到了？](articles/agent-app-email-delivery.md)
+- 2026-12-06 · 新增 · [从独立登录到统一身份：怎样保住 Agent 的历史研究与权限？](articles/agent-app-identity-provider-migration.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 

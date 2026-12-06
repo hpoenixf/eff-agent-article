@@ -46,9 +46,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-06 · New · [Deploying a Personal AI Agent Without Building a Platform](en/articles/agent-app-deployment-recovery.md)
-- 2026-12-06 · New · [A Timer Is Not a Queue: Timely and Recoverable Agent Jobs](en/articles/agent-app-durable-job-queue.md)
-- 2026-12-06 · New · [Adding Image Generation to an Agent Without Inventing Financial Facts](en/articles/agent-app-image-generation.md)
+- 2026-12-06 · New · [Choosing an Agent Database: A Connection Is Not Readiness](en/articles/agent-app-database-readiness.md)
+- 2026-12-06 · New · [After an Agent Sends Email: What Counts as Delivery?](en/articles/agent-app-email-delivery.md)
+- 2026-12-06 · New · [Migrating Agent Sign-In Without Losing Research Identity or Permissions](en/articles/agent-app-identity-provider-migration.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
