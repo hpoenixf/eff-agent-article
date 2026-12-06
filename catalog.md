@@ -1,12 +1,12 @@
 ---
-title: 全部文章 · 三条阅读主线
-description: Agent 工程文章按模块机制、架构与系统思考、AI Agent 研发工程实践三条主线编排。
+title: 全部文章 · 四条阅读主线
+description: Agent 工程文章按模块机制、架构与系统思考、AI Agent 研发工程实践、应用工程与基础设施四条主线编排。
 layout: page
 ---
 
 <ChapterCatalog>
   <template #intro>
-<p>按模块机制、架构思考与研发工程三条主线，找到当前要解决的问题。</p>
+<p>按模块机制、架构思考、研发工程与应用工程四条主线，找到当前要解决的问题。</p>
 <ContinueReading />
   </template>
   <template #footer>

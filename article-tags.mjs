@@ -5,6 +5,7 @@ export const tagDefinitions = [
   { id: 'intro', zh: '入门', en: 'Getting started', path: 'getting-started' },
   { id: 'architecture', zh: '架构进阶', en: 'Architecture', path: 'thinking' },
   { id: 'engineering', zh: '研发实践', en: 'Engineering practice', path: 'engineering' },
+  { id: 'application', zh: '应用工程', en: 'Application engineering', path: 'application' },
   { id: 'finance', zh: '金融', en: 'Finance', path: 'fintech' },
   { id: 'panorama', zh: '全景', en: 'Panorama', path: 'panorama' },
   { id: 'open-source', zh: '开源', en: 'Open source', path: 'open-etf-agent' }
@@ -25,7 +26,7 @@ export function buildArticleTags({ slugs, financeSlugs, panoramaSlugs, openGroup
   const add = (slug, tag) => { if (canonical.has(slug) && !articles[slug].some(item => item.id === tag.id)) articles[slug].push(tag) }
   for (const slug of [...learningPathSlugs, ...introWorkshopSlugs]) add(slug, { id: 'intro' })
   // Editorial category membership is the authority, not title keyword inference.
-  for (const [category, tag] of [['thinking', 'architecture'], ['engineering', 'engineering']]) {
+  for (const [category, tag] of [['thinking', 'architecture'], ['engineering', 'engineering'], ['application', 'application']]) {
     for (const slug of collections.find(group => group.id === category).chapters.flatMap(chapter => chapter.items.map(([slug]) => slug))) add(slug, { id: tag })
   }
   for (const slug of financeSlugs) add(slug, { id: 'finance' })
