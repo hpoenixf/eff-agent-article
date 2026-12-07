@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.1.1",
+    "commit": "f22de0f7e439dff670e38438bbc5034df69f9dd1",
+    "publishedAt": "2026-12-07T11:10:12Z",
+    "title": "Independent Daily Watch and Digest worker",
+    "zh": "每日追踪与摘要独立进程"
+  },
+  {
     "tag": "v1.1.0",
     "commit": "421dba7d4114e6021071b6fb930532e1edfdd6c0",
     "publishedAt": "2026-12-06T10:33:03Z",
