@@ -59,9 +59,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v1.1.1 · 每日追踪与摘要独立进程](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.1)
 - [v1.1.0 · 用两份发行人网页快照复算 ETF 对比](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.0)
 - [v1.0.27 · 可确认、可恢复的定时研究](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.27)
-- [v1.0.26 · 本地持仓账本](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.26)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
