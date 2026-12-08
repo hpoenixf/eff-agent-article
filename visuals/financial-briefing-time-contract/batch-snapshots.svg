@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" viewBox="0 0 700 538" role="img" aria-labelledby="title desc">
+<title id="title">编辑任务后的两个批次</title><desc id="desc">旧批次重试沿用第一版。后续入队批次使用第二版。运行时各自核对行情与授权。</desc>
+<g font-family="system-ui, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="700" height="538" rx="20" fill="#f5fafd" stroke="none"/>
+<text x="45" y="73" font-size="42" fill="#132839" text-anchor="start" font-weight="780">编辑任务后的两个批次</text>
+<rect x="45" y="109" width="610" height="76" rx="20" fill="#fff" stroke="#b7cfd7"/>
+<text x="350" y="157" font-size="34" fill="#132839" text-anchor="middle" font-weight="750">任务模板从 v1 改到 v2</text>
+<path d="M350 185 V208 H192 V237 M350 208 H508 V237" fill="none" stroke="#006d87" stroke-width="5"/>
+<path d="M184 229 L192 237 L200 229" fill="none" stroke="#006d87" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 229 L508 237 L516 229" fill="none" stroke="#006d87" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="245" width="294" height="107" rx="20" fill="#dff4f6" stroke="none"/>
+<rect x="361" y="245" width="294" height="107" rx="20" fill="#fff" stroke="#b7cfd7"/>
+<text x="192" y="284" font-size="31" fill="#375667" text-anchor="middle" font-weight="650">已入队批次</text>
+<text x="192" y="328" font-size="37" fill="#123a52" text-anchor="middle" font-weight="760">重试沿用 v1</text>
+<text x="508" y="284" font-size="31" fill="#375667" text-anchor="middle" font-weight="650">新入队批次</text>
+<text x="508" y="328" font-size="37" fill="#123a52" text-anchor="middle" font-weight="760">使用新版 v2</text>
+<path d="M192 352 V376 H508 V352 M350 376 V403" fill="none" stroke="#006d87" stroke-width="5"/>
+<path d="M342 395 L350 403 L358 395" fill="none" stroke="#006d87" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="411" width="610" height="94" rx="20" fill="#123a52" stroke="none"/>
+<text x="350" y="450" font-size="34" fill="#fff" text-anchor="middle" font-weight="750">运行时重新核对</text>
+<text x="350" y="486" font-size="31" fill="#d8f1f5" text-anchor="middle" font-weight="620">行情时点 · 账户授权</text>
+</g></svg>
