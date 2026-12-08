@@ -5,6 +5,7 @@ export const financeTopicGroups = {
   ],
   "b1": [
     "031-fintech-data-time-and-reproducible-numbers",
+    "financial-briefing-time-contract",
     "agent-numeric-kernel-exact-units-rounding",
     "portfolio-mcp-readonly-investment-data",
     "agent-deterministic-fund-allocation",

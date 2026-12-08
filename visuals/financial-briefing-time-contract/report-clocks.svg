@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" viewBox="0 0 700 655" role="img" aria-labelledby="title desc">
+<title id="title">日报里的三个时间</title><desc id="desc">周一创建批次，周二开始执行。系统查验行情观测时点，目标仍为周一交易日。</desc>
+<g font-family="system-ui, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="700" height="655" rx="20" fill="#f5fafd" stroke="none"/>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  #play:target .mark1 { animation: mark 2s ease 0s 1; }
+  #play:target .mark2 { animation: mark 2s ease 2s 1; }
+  #play:target .mark3 { animation: mark 2s ease 4s 1; }
+  #play:target .result { animation: mark 2.6s ease 6s 1; }
+}
+@keyframes mark { 0%, 100% { opacity: 0; } 16%, 86% { opacity: 1; } }
+</style>
+<g id="play">
+<text x="45" y="69" font-size="42" fill="#132839" text-anchor="start" font-weight="780">日报里的三个时间</text>
+<text x="46" y="110" font-size="25" fill="#375667" text-anchor="start" font-weight="650">香港时间 · 教学示意</text>
+<path d="M88 196 V444" fill="none" stroke="#91b5c2" stroke-width="5"/>
+<g><circle cx="88" cy="196" r="23" fill="#123a52"/>
+<text x="88" y="205" font-size="27" fill="#fff" text-anchor="middle" font-weight="750">1</text>
+<rect x="139" y="147" width="510" height="100" rx="20" fill="#fff" stroke="#b7cfd7"/>
+<text x="164" y="181" font-size="30" fill="#375667" text-anchor="start" font-weight="650">原计划时刻</text>
+<text x="164" y="223" font-size="40" fill="#132839" text-anchor="start" font-weight="760">周一 16:30</text>
+<rect class="mark1" x="139" y="147" width="510" height="100" rx="20" fill="none" stroke="#006d87" stroke-width="6" opacity="0"/></g>
+<g><circle cx="88" cy="320" r="23" fill="#793b22"/>
+<text x="88" y="329" font-size="27" fill="#fff" text-anchor="middle" font-weight="750">2</text>
+<rect x="139" y="271" width="510" height="100" rx="20" fill="#fff0e1" stroke="#d6a78a"/>
+<text x="164" y="305" font-size="30" fill="#375667" text-anchor="start" font-weight="650">实际启动</text>
+<text x="164" y="347" font-size="40" fill="#793b22" text-anchor="start" font-weight="760">周二 10:00</text>
+<rect class="mark2" x="139" y="271" width="510" height="100" rx="20" fill="none" stroke="#006d87" stroke-width="6" opacity="0"/></g>
+<g><circle cx="88" cy="444" r="23" fill="#123a52"/>
+<text x="88" y="453" font-size="27" fill="#fff" text-anchor="middle" font-weight="750">3</text>
+<rect x="139" y="395" width="510" height="100" rx="20" fill="#fff" stroke="#b7cfd7"/>
+<text x="164" y="429" font-size="30" fill="#375667" text-anchor="start" font-weight="650">行情观测时点</text>
+<text x="164" y="471" font-size="40" fill="#132839" text-anchor="start" font-weight="760">周一 16:10</text>
+<rect class="mark3" x="139" y="395" width="510" height="100" rx="20" fill="none" stroke="#006d87" stroke-width="6" opacity="0"/></g>
+<rect x="45" y="535" width="604" height="77" rx="20" fill="#dff4f6" stroke="none"/>
+<text x="347" y="584" font-size="38" fill="#123a52" text-anchor="middle" font-weight="750">复盘对象仍是周一交易日</text>
+<rect class="result" x="45" y="535" width="604" height="77" rx="20" fill="none" stroke="#006d87" stroke-width="6" opacity="0"/>
+</g>
+</g></svg>
