@@ -1,6 +1,6 @@
 ---
 title: "First Personal Agent Deployment with Docker Compose, PostgreSQL and HTTPS"
-description: "Build a synthetic research service on one Linux host, verifying least-privilege database access, loopback requests, HTTPS and restart readback in order."
+description: "Start on a blank Linux host, make a synthetic report survive restart, and distinguish liveness, readiness, and delivery with failure exercises."
 readingBrief:
   takeaways:
     - "Verify local database readback before exposing controlled HTTPS."
@@ -17,6 +17,12 @@ readingBrief:
 Before deploying a persistent personal research Agent, I would deploy a tiny service that does not call a model: a report endpoint returning a synthetic record actually stored in a database. This isolates host, network, database, application and HTTPS failures before model keys or tool permissions enter the picture.
 
 This standalone teaching project has not been run on a cloud host in this task. Use a new empty directory and an authorized test host. Tencent Cloud or another Linux VM is suitable; size it for actual memory, disk, concurrency and recovery requirements rather than treating example settings as capacity evidence.
+
+## Why deploy only one static research record on day one?
+
+Fix the sample ID to `sample-001`. There is no model, mail provider, or external data source in the exercise: a bad response narrows the investigation to the network, runtime configuration, database, or permissions. Add the actual research service only after this works and keep the same readback rule. A paragraph in the UI could just be an old cached result.
+
+The route is **host Caddy → loopback-bound app → PostgreSQL on the Compose network**. If you containerize Caddy in that network, proxy to the app's service name instead; a container's own `127.0.0.1` does not reach another container. Both are valid designs. Keeping the proxy on the host here gives you a direct local request to compare with external HTTPS, not a claim that a host process is faster or more secure.
 
 ## Prepare the smallest application
 
@@ -122,6 +128,12 @@ http.createServer(async (req, res) => {
 
 Node HTTP and a PostgreSQL driver ensure the endpoint really queries the database. There is no application login: never expose private reports through it. This teaching example pins major dependencies but is not a fully reproducible artifact; production builds should commit a lockfile, pin image digests and use controlled builds.
 
+### Startup ordering, first initialization, and ordinary migrations solve different problems
+
+[Compose startup ordering](https://docs.docker.com/compose/how-tos/startup-order/) describes how `service_healthy` waits for the configured health check. Here, `pg_isready` indicates that the server accepts connections, not that the application role, required table, or sample is correct. The app uses its own credentials for the query. Startup ordering also does not recover lost dependencies after startup; the app needs readiness and reconnection behavior of its own.
+
+The database image's initialization directory is for a new data directory. The exercise bundles role creation, table creation, and seeding because the dataset is disposable. In a real deployment, separate migration authority from runtime authority and run deliberate migrations. Editing the init script does not update an already initialized volume. A login role, database name, and environment identity are separate checks: two databases can have the same name. See [database readiness](/en/articles/agent-app-database-readiness).
+
 ## Verify locally before exposing HTTPS
 
 Generate two distinct demo passwords. Add .env to both .gitignore and .dockerignore before building; do not print real values. An existing database volume does not rerun initialization scripts, and changing environment variables does not rotate existing role passwords.
@@ -150,5 +162,13 @@ research.example.com {
 Replace research.example.com with an authorized test domain. Start the proxy following the [Caddy HTTPS guide](https://caddyserver.com/docs/quick-starts/https), and persist certificate data. The public exercise contains synthetic records only; add application authentication and download authorization before using real reports.
 
 From an external client, check the certificate, /health, /ready and /report separately. If health passes but readiness fails, inspect database and permissions. If loopback works but public requests return 502, inspect the proxy and listener rather than resetting the database.
+
+## Three counterexamples beat one successful deployment
+
+1. **Restart the app only.** Wait for `/ready`, then check the same ID and payload at `/report`. Loading the UI again is not the test.
+2. **Briefly stop PostgreSQL in the disposable stack.** `/health` should still respond, while `/ready` and `/report` should fail. Check the report again after the database accepts connections. This example bounds connection acquisition, not the duration of every query; separately limit queries and upstream requests in a real app.
+3. **Try the external and local paths.** A local report that works alongside an external 502 sends you to DNS, certificates, or proxy-to-upstream routing. A broken local report sends you to the app and database first. Never copy real data into the unauthenticated sample service, even once it has a domain.
+
+These are exercises for a test host, not a new claim of cloud execution. The single host also puts the web app, database and proxy in one failure domain. Use the [series introduction](/en/articles/agent-app-deployment-recovery) to decide when to split it, then take the same report into [cold recovery](/en/articles/agent-app-postgres-cold-restore).
 
 For supported Open ETF Agent installation, see its [deployment recovery documentation](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md); this Node 22 example is not its Runtime. Further self-hosting work is in the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md).

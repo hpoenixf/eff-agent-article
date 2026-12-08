@@ -46,9 +46,9 @@
 
 ## 最近更新
 
-- 2026-12-06 · 新增 · [从零部署个人 Agent：用 Docker Compose、PostgreSQL 和 HTTPS 跑通第一条链路](articles/agent-app-compose-first-deployment.md)
-- 2026-12-06 · 新增 · [Agent 服务器连不上：怎样区分云控制台、SSH、Git 和应用故障](articles/agent-app-connection-diagnostics.md)
-- 2026-12-06 · 新增 · [固定预发与正式发版：怎样证明正在运行的是刚刚验证过的版本](articles/agent-app-fixed-preview-release.md)
+- 2026-12-08 · 更新 · [从零部署个人 Agent：用 Docker Compose、PostgreSQL 和 HTTPS 跑通第一条链路](articles/agent-app-compose-first-deployment.md)
+- 2026-12-08 · 更新 · [Agent 服务器连不上：怎样区分云控制台、SSH、Git 和应用故障](articles/agent-app-connection-diagnostics.md)
+- 2026-12-08 · 更新 · [Agent 的数据库选型：连得上，为什么还不能开始研究？](articles/agent-app-database-readiness.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 

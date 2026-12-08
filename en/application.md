@@ -5,7 +5,18 @@ description: Deployment, backend, durable jobs, external services and multimodal
 
 # Deployment & Operations
 
-Start with a useful personal research workflow and learn to deploy, operate, persist its results and connect external services. General designs, synthetic exercises, public implementations and real integration qualification remain distinct.
+If you are setting up a personal agent from scratch, take the hands-on path below. Database selection, background execution, release and recovery follow the same synthetic research brief: write it once, reopen it after an upgrade, and identify that original report on another machine. Read the other integrations as needed.
+
+## Self-host a personal agent: from choosing a host to replacing one
+
+| The problem you are solving | Where to start |
+| --- | --- |
+| Which first host is enough, and when should I add components? | [Choose the host and operating model](/en/articles/agent-app-deployment-recovery) → [Deploy with Compose, PostgreSQL and HTTPS](/en/articles/agent-app-compose-first-deployment) |
+| The page works. What does it take to run background work safely? | [Detect the wrong database and missing migrations](/en/articles/agent-app-database-readiness) → [Schedule, claim and retry jobs](/en/articles/agent-app-durable-job-queue) |
+| How do I know the release is the one I tested? | [Check staging, artifacts and production bindings](/en/articles/agent-app-fixed-preview-release) |
+| What broke, and how can I recover the original report? | [Diagnose the failing connection](/en/articles/agent-app-connection-diagnostics) → [Recover the sample in isolation](/en/articles/agent-app-postgres-cold-restore) |
+
+The exercises use synthetic data. They are not evidence that every step ran in a cloud environment or that Open ETF Agent ships every external integration discussed below.
 
 <ChapterCatalog category="application" />
 
