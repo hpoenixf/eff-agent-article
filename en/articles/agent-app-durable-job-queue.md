@@ -16,6 +16,8 @@ readingBrief:
 
 Suppose a report takes two minutes to generate while a scheduler scans a jobs table every five minutes. Normal queue waiting can approach five minutes; longer model timeouts cannot fix it. These numbers are teaching assumptions. Frequent scans can also increase idle database activity.
 
+Use a daily synthetic research brief as the running example. An ad-hoc web request and the scheduled morning occurrence should go through the same submission boundary. The timer answers “which job is due when?” The durable record answers “does the work exist?” The worker answers “who is running it?” If the web process also owns the timer, a release can cross the trigger time. Recovery then needs a schedule ledger that can discover a missed occurrence. Separate processes can help on a single host without adding a broker; they do not turn a shared host and database into high availability.
+
 ## Two trigger paths, one durable task
 
 Commit task ID, authorized input revision and state in one transaction. Send a short wakeup after commit. If that fails, a scheduled scan discovers the same task rather than creating another. HTTP 202 only acknowledges a trigger.
@@ -48,6 +50,12 @@ RETURNING j.*;
 Commit before calling the model. Completion must check task ID, execution identity, state and unexpired lease. Renew long-running leases; late executions cannot commit. [PostgreSQL SELECT](https://www.postgresql.org/docs/current/sql-select.html) explains that SKIP LOCKED suits queue-like contention rather than general consistent reads.
 
 Leases cannot cancel an external request. Connection loss after dispatch may hide a charge or a delivered notification. Preserve unknown and attempt identity; reconcile before retrying, and expose an explicit recovery choice when reconciliation is impossible.
+
+### A lease is not a retry policy
+
+A real implementation must decide which jobs can be claimed again. The sample SQL claims only pending work. A timed-out running job needs an explicit transition back to eligibility after reconciliation, or a fresh run token with the old attempt preserved. Work that has not reached a billable phase may be safe to retry; the scanner must not silently turn an unknown external outcome back into pending.
+
+Suppose A is stuck on a model call, B takes over after expiry, and then A returns before B. A write keyed only by job ID could install the stale result as today's report. Check the current execution token and unexpired lease in the conditional update and commit publication in the same transaction. If A updates no row, it cannot publish. This fences local writes, not network requests that have already left the host. For delivery, a [transactional outbox](/en/articles/agent-app-transactional-notification-outbox) separates report commit from the external send so the research job does not have to pretend it knows what is in the inbox.
 
 ## Acceptance
 

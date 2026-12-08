@@ -1,6 +1,6 @@
 ---
 title: "Fixed Preview and Production Releases: Prove Which Version Is Actually Running"
-description: "Compare fixed Vercel previews and Linux artifact promotion, separating source commit, deployment identity, environment binding, rollback and user-path verification."
+description: "Build a release receipt for stable staging: verify artifact, environment, and user outcome separately, and distinguish rebuilds, promotion, rollback, and migrations."
 readingBrief:
   takeaways:
     - "A stable hostname is an entry point, not proof of a particular commit."
@@ -25,6 +25,19 @@ Suppose my research site has a stable preview hostname. I push two changes, open
 | Runtime environment | Actual database, identity issuer, background switches and hostname binding |
 
 On a Linux host, staging and production can use one immutable artifact with separate environment bindings. Unpack candidates into new directories rather than overwriting the active path. Obtain digests from controlled CI, not merely a text file downloaded beside the archive.
+
+### The same artifact can run in the wrong environment
+
+Suppose synthetic candidate A passed in staging. Candidate B built successfully too, but applies a new migration. The staging URL has just moved to B, and its report still opens. “Staging passed” is not enough to tell a release operator whether A or B was tested, let alone whether A can run against B's schema. Create the receipt during the check, not after cutover from a rough memory of commit order.
+
+A minimal receipt draws evidence from different observers. Do not count a configuration echo as independent verification:
+
+- **Build:** the digest obtainable from the controlled artifact store and the source revision used when building.
+- **Binding:** the actual deployment identity read from the gateway or platform, plus the expected database fingerprint checked with the application's limited role.
+- **User outcome:** a known synthetic report ID and expected content for each environment. Note explicitly when no real external inbox was tested.
+- **Change:** whether the migration supports both binaries and whether web and workers can be cut over separately.
+
+On Linux, keep versioned directories and check the artifact digest. Bring up and check the new process before moving traffic; swapping a symlink does not change an already running process. After the switch, check the process's artifact and read the report at the real entry point. A floating image tag cannot stand in for the digest either. A small installation does not need a platform to answer what it actually tested.
 
 ## A stable Vercel hostname is not a pinned commit
 
@@ -53,5 +66,9 @@ Do not describe Preview testing as necessarily promoting identical bytes. [Verce
 | External messages | Controlled test destinations and channel receipts |
 
 Keep the last healthy deployment's compatibility conditions. Code rollback does not undo database migrations, external messages or model calls. Incompatible schema changes require a compatible migration, roll-forward or separate data recovery strategy.
+
+### When rollback is not one button
+
+An additive nullable column that old code ignores and new code can use with old rows may allow you to expand the schema first, deploy the new artifact, and retain application rollback. Deleting a column, rewriting data irreversibly, or handing a new job format to an old worker can make a rolled-back process look healthy while its user paths fail. Check compatibility before choosing binary rollback, a fix forward, or an isolated [data restore](/en/articles/agent-app-postgres-cold-restore). Changing the entry point will not unsend a notification.
 
 This is a release design, not a claim of actual Vercel configuration changes or cloud deployment. See [minimal deployment and recovery](/en/articles/agent-app-deployment-recovery), [database readiness](/en/articles/agent-app-database-readiness), and the [Open ETF Agent application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md).
