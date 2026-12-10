@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 305" role="img" aria-labelledby="title">
+<title id="title">锁还在，另一条请求能先走吗？</title>
+<rect width="640" height="305" rx="22" fill="#f2f6fc"/>
+<style>text{font-family:system-ui,"Noto Sans CJK SC",sans-serif;fill:#1e2c43}.heading{font-size:30px;font-weight:750}.label{font-size:25px;font-weight:730}.line{font-size:23px;font-weight:520}</style>
+<text x="27" y="45" class="heading">锁还在，另一条请求能先走吗？</text>
+<rect x="24" y="64" width="592" height="104" rx="12" fill="#ffebdf"/><rect x="24" y="77" width="5" height="78" rx="2.5" fill="#b94b20"/><text x="44" y="95" class="label">旧路径：主线程一起等</text><text x="44" y="126" class="line">取消请求 → 等数据库锁</text><text x="44" y="154" class="line">读取旧对话 → 转圈 → 解锁后返回</text>
+<rect x="24" y="178" width="592" height="104" rx="12" fill="#dcf2ec"/><rect x="24" y="191" width="5" height="78" rx="2.5" fill="#26816d"/><text x="44" y="209" class="label">新路径：只有取消请求等锁</text><text x="44" y="240" class="line">取消请求 → 等数据库锁</text><text x="44" y="268" class="line">读取旧对话 → 先返回 → 随后解锁</text>
+</svg>
