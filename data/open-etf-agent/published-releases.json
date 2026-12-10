@@ -1,5 +1,33 @@
 [
   {
+    "tag": "v1.1.5",
+    "commit": "76fa08ac2c3ac91d05f8888d3cd3de8374f99850",
+    "publishedAt": "2026-12-10T08:53:17Z",
+    "title": "Local research templates, saved results, and offline portfolio scenarios",
+    "zh": "本地研究模板、结果工作台与离线持仓情景"
+  },
+  {
+    "tag": "v1.1.4",
+    "commit": "0cdd2b8f01382da4ce4a0aeb99e6c8334fe2ce71",
+    "publishedAt": "2026-12-10T08:32:07Z",
+    "title": "Runtime admission and Session checkpoint validation",
+    "zh": "运行时准入与会话检查点治理"
+  },
+  {
+    "tag": "v1.1.3",
+    "commit": "ee562f9fe1b999844ba2cde0a5560a1ee2678426",
+    "publishedAt": "2026-12-10T08:19:07Z",
+    "title": "Typed core boundaries and a faster Quickstart",
+    "zh": "部分核心模块 TypeScript 化与更快上手"
+  },
+  {
+    "tag": "v1.1.2",
+    "commit": "52f3f6e53f03f5807443c92a0fbc9ccde9567f42",
+    "publishedAt": "2026-12-09T05:27:36Z",
+    "title": "PostgreSQL concurrency and recovery",
+    "zh": "PostgreSQL 并发与恢复"
+  },
+  {
     "tag": "v1.1.1",
     "commit": "f22de0f7e439dff670e38438bbc5034df69f9dd1",
     "publishedAt": "2026-12-07T11:10:12Z",
