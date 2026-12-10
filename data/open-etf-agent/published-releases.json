@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.1.6",
+    "commit": "04f3cb85cd0ec10a60d984ae97daa6ae8f85697a",
+    "publishedAt": "2026-12-10T22:45:24Z",
+    "title": "Owner memory and scheduled-task management",
+    "zh": "记忆与定时任务管理"
+  },
+  {
     "tag": "v1.1.5",
     "commit": "76fa08ac2c3ac91d05f8888d3cd3de8374f99850",
     "publishedAt": "2026-12-10T08:53:17Z",

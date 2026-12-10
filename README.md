@@ -59,9 +59,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v1.1.6 · 记忆与定时任务管理](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.6)
 - [v1.1.5 · 本地研究模板、结果工作台与离线持仓情景](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.5)
 - [v1.1.4 · 运行时准入与会话检查点治理](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.4)
-- [v1.1.3 · 部分核心模块 TypeScript 化与更快上手](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.3)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
