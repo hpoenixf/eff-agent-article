@@ -317,6 +317,7 @@ export const collections = [
             "agent-app-fixed-preview-release",
             "固定预发与正式发版：怎样证明正在运行的是刚刚验证过的版本"
           ],
+          ["agent-postgres-locks-and-async-boundaries", "一个数据库锁，为什么能卡住整个 Agent？"],
           [
             "agent-app-postgres-cold-restore",
             "个人 Agent 的冷恢复演练：从 PostgreSQL 备份找回原来的报告"
