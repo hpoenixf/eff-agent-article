@@ -46,7 +46,7 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-10 · Updated · [How Can One Database Lock Stall an Entire Agent?](en/articles/agent-postgres-locks-and-async-boundaries.md)
+- 2026-12-10 · New · [How Can One Database Lock Stall an Entire Agent?](en/articles/agent-postgres-locks-and-async-boundaries.md)
 - 2026-12-08 · New · [Which Trading Day Should Monday’s Market Brief Cover If It Runs on Tuesday?](en/articles/financial-briefing-time-contract.md)
 - 2026-12-06 · New · [First Personal Agent Deployment with Docker Compose, PostgreSQL and HTTPS](en/articles/agent-app-compose-first-deployment.md)
 

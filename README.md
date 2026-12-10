@@ -46,7 +46,7 @@
 
 ## 最近更新
 
-- 2026-12-10 · 更新 · [一个数据库锁，为什么能卡住整个 Agent？](articles/agent-postgres-locks-and-async-boundaries.md)
+- 2026-12-10 · 新增 · [一个数据库锁，为什么能卡住整个 Agent？](articles/agent-postgres-locks-and-async-boundaries.md)
 - 2026-12-08 · 新增 · [周一的投研日报，周二补跑时该查哪一天？](articles/financial-briefing-time-contract.md)
 - 2026-12-06 · 新增 · [从零部署个人 Agent：用 Docker Compose、PostgreSQL 和 HTTPS 跑通第一条链路](articles/agent-app-compose-first-deployment.md)
 
