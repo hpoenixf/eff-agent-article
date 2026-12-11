@@ -59,9 +59,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
+- [v1.1.8 · PostgreSQL readback and TypeScript core boundaries](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.8)
 - [v1.1.7 · Independent Agent CLI](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.7)
 - [v1.1.6 · Owner memory and scheduled-task management](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.6)
-- [v1.1.5 · Local research templates, saved results, and offline portfolio scenarios](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.5)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
