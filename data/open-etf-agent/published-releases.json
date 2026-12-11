@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.1.7",
+    "commit": "2e83626b60b5bf2121a512500e4e4ce188c7a30d",
+    "publishedAt": "2026-12-11T09:08:38Z",
+    "title": "Independent Agent CLI",
+    "zh": "独立 Agent CLI"
+  },
+  {
     "tag": "v1.1.6",
     "commit": "04f3cb85cd0ec10a60d984ae97daa6ae8f85697a",
     "publishedAt": "2026-12-10T22:45:24Z",
