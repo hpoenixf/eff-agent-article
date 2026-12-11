@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.1.9",
+    "commit": "9230057ff56ecc0420558883abb2355d61385aca",
+    "publishedAt": "2026-12-11T17:43:42Z",
+    "title": "Durable run finalization and typed run control",
+    "zh": "运行终态回执与运行控制类型化"
+  },
+  {
     "tag": "v1.1.8",
     "commit": "fd855f9d26db70163730918fc47f6cbba897e776",
     "publishedAt": "2026-12-11T15:14:24Z",
