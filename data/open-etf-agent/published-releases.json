@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.1.8",
+    "commit": "fd855f9d26db70163730918fc47f6cbba897e776",
+    "publishedAt": "2026-12-11T15:14:24Z",
+    "title": "PostgreSQL readback and TypeScript core boundaries",
+    "zh": "PostgreSQL 回读与核心契约 TypeScript 化"
+  },
+  {
     "tag": "v1.1.7",
     "commit": "2e83626b60b5bf2121a512500e4e4ce188c7a30d",
     "publishedAt": "2026-12-11T09:08:38Z",
