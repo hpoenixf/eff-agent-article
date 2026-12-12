@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.1.13",
+    "commit": "ab01e72b2a017c2b34ac195c39d55ed7bcc700a4",
+    "publishedAt": "2026-12-12T09:22:24Z",
+    "title": "Native PostgreSQL for the default Owner run",
+    "zh": "默认 Owner 会话使用原生异步 PostgreSQL"
+  },
+  {
     "tag": "v1.1.12",
     "commit": "c5d517fef31f9c08e17f8c990ccbda60b5cbb2ce",
     "publishedAt": "2026-12-12T09:03:41Z",

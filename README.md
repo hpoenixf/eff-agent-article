@@ -59,9 +59,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v1.1.13 · 默认 Owner 会话使用原生异步 PostgreSQL](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.13)
 - [v1.1.12 · 运行时上下文与恢复 TypeScript 化](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.12)
 - [v1.1.11 · 运行恢复契约 TypeScript 化](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.11)
-- [v1.1.10 · 长对话分页](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.10)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 

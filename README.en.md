@@ -59,9 +59,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
+- [v1.1.13 · Native PostgreSQL for the default Owner run](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.13)
 - [v1.1.12 · Typed runtime context and recovery](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.12)
 - [v1.1.11 · Typed runtime recovery contracts](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.11)
-- [v1.1.10 · Long conversation history](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.10)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
