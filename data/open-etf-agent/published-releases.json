@@ -1,5 +1,40 @@
 [
   {
+    "tag": "v1.1.13",
+    "commit": "ab01e72b2a017c2b34ac195c39d55ed7bcc700a4",
+    "publishedAt": "2026-12-12T09:22:24Z",
+    "title": "Native PostgreSQL for the default Owner run",
+    "zh": "默认 Owner 会话使用原生异步 PostgreSQL"
+  },
+  {
+    "tag": "v1.1.12",
+    "commit": "c5d517fef31f9c08e17f8c990ccbda60b5cbb2ce",
+    "publishedAt": "2026-12-12T09:03:41Z",
+    "title": "Typed runtime context and recovery",
+    "zh": "运行时上下文与恢复 TypeScript 化"
+  },
+  {
+    "tag": "v1.1.11",
+    "commit": "940429d6f12548077e7f25ae7c329169e5ac9588",
+    "publishedAt": "2026-12-12T08:44:04Z",
+    "title": "Typed runtime recovery contracts",
+    "zh": "运行恢复契约 TypeScript 化"
+  },
+  {
+    "tag": "v1.1.10",
+    "commit": "cde810741771e15c2f029bed486e04af331f8e4b",
+    "publishedAt": "2026-12-12T07:28:47Z",
+    "title": "Long conversation history",
+    "zh": "长对话分页"
+  },
+  {
+    "tag": "v1.1.9",
+    "commit": "9230057ff56ecc0420558883abb2355d61385aca",
+    "publishedAt": "2026-12-11T17:43:42Z",
+    "title": "Durable run finalization and typed run control",
+    "zh": "运行终态回执与运行控制类型化"
+  },
+  {
     "tag": "v1.1.8",
     "commit": "fd855f9d26db70163730918fc47f6cbba897e776",
     "publishedAt": "2026-12-11T15:14:24Z",
