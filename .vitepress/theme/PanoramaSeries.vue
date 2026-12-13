@@ -84,6 +84,10 @@ const descriptions: Record<string, { zh: [string, string]; en: [string, string] 
     zh: ['架构演进全景', '沿基金研究任务，从业务契约、依赖方向、状态归属与服务编排出发，设计可独立迭代的模型与 Harness，并用独立 Eval 保障业务。'],
     en: ['INDEPENDENT EVOLUTION', 'Design independent evolution around business contracts, dependency direction, state ownership, service orchestration and independent Eval.']
   },
+  'agent-from-four-to-six-layers': {
+    zh: ['应用六层全景', '沿一份基金日报看客户端、模型与 Harness、检索和外部服务、持久化及部署怎样独立演进，并用观测与测评决定能否切换。'],
+    en: ['SIX-LAYER APPLICATION', 'Follow one fund brief through client, model and harness, retrieval and integrations, then storage and deployment. Use observability and evaluation to decide when a change is ready.']
+  },
   'agent-client-interaction-panorama': {
     zh: ['客户端交互全景', '沿提出需求、阶段阅读、补充与停止、来源核查和离页重开，组织一段可理解、可干预、可续接的研究体验。'],
     en: ['CLIENT INTERACTION', 'Follow requests, early reading, amendments, stopping, evidence inspection and reopening to design understandable, controllable research.']
