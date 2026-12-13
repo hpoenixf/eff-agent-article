@@ -46,9 +46,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
+- 2026-12-13 · Updated · [Six Layers Behind One Daily Brief: How an Agent Product Evolves Independently](en/articles/agent-from-four-to-six-layers.md)
 - 2026-12-13 · New · [From Private Research to Open Source: What We Learned by Rebuilding an Agent Product](en/articles/private-to-open-agent-rebuild-retrospective.md)
 - 2026-12-13 · Updated · [How to Replace an Agent’s Foundations Without Changing the Model](en/articles/agent-dependency-evolution.md)
-- 2026-12-13 · Updated · [Six Layers Behind One Daily Brief: How an Agent Product Evolves Independently](en/articles/agent-from-four-to-six-layers.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
