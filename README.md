@@ -47,8 +47,8 @@
 ## 最近更新
 
 - 2026-12-13 · 更新 · [当模型、Agent 框架和服务都在变化，业务如何持续演进？](articles/agent-independent-evolution-panorama.md)
+- 2026-12-13 · 更新 · [一份报告背后的九个架构判断](articles/one-report-nine-architecture-judgments.md)
 - 2026-12-10 · 新增 · [一个数据库锁，为什么能卡住整个 Agent？](articles/agent-postgres-locks-and-async-boundaries.md)
-- 2026-12-08 · 新增 · [周一的投研日报，周二补跑时该查哪一天？](articles/financial-briefing-time-contract.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 
