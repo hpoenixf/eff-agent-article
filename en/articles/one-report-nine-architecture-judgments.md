@@ -5,8 +5,8 @@ readingBrief:
     - "Start with a small report users can open and check against its sources; add modules when a real need arises."
     - "Proposing, authorizing, dispatching and confirming a save are separate steps. Check unknown outcomes before repeating an operation."
     - "A missing page limits claims that need it, not independent lawful results. Summaries must retain conditions such as which plan a feature applies to."
-    - "Locate the error before adding another reviewer. When replacing a reader, preserve access to old reports and their sources."
-    - "Clickable citations and saved files do not prove a report correct. Assess local improvements through the complete user task."
+    - "Separate the reasons to change. When replacing a reader or model, preserve access to old reports and their sources."
+    - "Use controlled comparisons to isolate changes. Judge their value against the complete user task, not a passing local check."
   appliesTo:
     - "Engineering teams reviewing module responsibilities, failure handling, recovery and trade-offs through one reporting task."
   notFor:
@@ -264,6 +264,8 @@ The thing to remove is an unnecessary mechanism and its dependencies, not the us
 
 When the old reader retires, inspect its call wiring and current specs, prompts, skills, and tests. Do they still require the old path? If the code has switched but a still-used instruction demands the former behavior, a later change may connect it again. Update the current owner of the contract and preserve readers needed by old results. Historical records retain what was true at their original time; do not rewrite them to suggest the new design always existed. Our discussion of [engineering context and knowledge retirement](https://hpoenixf.com/eff-agent-article/en/articles/027-agent-context-document-history) explains why assumptions outside code also need to exit. Martin Fowler's [Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html) likewise discusses gradual replacement of an old system. It is a nearby migration approach, not a claim that this report reader already implements the pattern.
 
+The same judgment applies to replacing a model, an execution engine, or a delivery channel. A new delivery channel should consume the same report. A new model should not change who owns historical reports or decide when a brief is due. [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](/en/articles/agent-independent-evolution-panorama) maps these changes to their own responsibilities.
+
 ## 10. A clickable citation does not prove a claim
 
 The report is saved. Each citation opens and the page shows the source version. Is the comparison reliable? Not yet.
@@ -308,6 +310,8 @@ Separate three levels. First, search behavior changed: for some inputs it return
 
 Comparisons need understandable conditions. If documents, questions, models, and tool scopes all change, the answer difference is hard to attribute to search. Start with representative tasks: export formats, free-plan offline conditions, export limits, and saving and reopening. Record actual model inputs, tool behavior, report, and file result; then inspect what changed. Real models vary. A small sample can reveal concrete problems, but cannot establish a general success-rate change.
 
+If the model and Harness both change, compare the baseline, each change alone, and the combination. Keep the evidence and permissions fixed and score the complete deliverable, not merely the presence of a returned answer. That gives a way to attribute the change and to see whether the two changes interact. See the comparison design in [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](/en/articles/agent-independent-evolution-panorama).
+
 This does not require an expensive model comparison for every line of code. A page-number serialization or filename-encoding fix can start with a focused engineering check. A claim that a new research method improves answer quality needs real task observations proportionate to that claim. Without a comparable baseline, report what the current sample showed rather than inventing an improvement percentage.
 
 This is also the distinction in [Tests and Evaluations: What Does Green Prove?](https://hpoenixf.com/eff-agent-article/en/articles/honest-agent-evaluation): a fixed substitute can check a declared execution path; whether a model understands a condition and whether the full task succeeds require appropriate actual inputs, outputs, and review. First locate whether material was not obtained, incorrectly projected, or misunderstood, then choose the verification. These forms of evidence answer different questions; not every change needs a paid A/B comparison.
@@ -328,9 +332,9 @@ Along that path, the nine judgments come together:
 4. **Keep local failure local.** One missing page or attachment should not automatically erase independent lawful results; real authorization and identity protections remain.
 5. **Context is a working view.** Summaries and search candidates support continued research; they cannot rewrite original material, user restrictions, or receipts.
 6. **Use a minimal sufficient mechanism.** Locate the gap before choosing local repair, reuse, or a new mechanism; do not simplify away necessary protection.
-7. **Make capabilities introducible, replaceable, and retireable.** New readers use necessary contracts; old tasks and reports retain a path; private details do not spread.
+7. **Draw boundaries around different reasons to change.** Introduce or replace implementations behind stable contracts; retire the obsolete path without stranding active work or old results.
 8. **Internal success must match the user task.** Model completion, file saving, user download, and correct conclusions require their own evidence.
-9. **Test local improvement against the whole.** Better search, logging, or review first proves only its local change; continue observing the complete task.
+9. **Use controlled comparisons to attribute changes and real tasks to judge the net benefit.** A local improvement needs its own evidence; it does not prove that the whole report became better.
 
 These are different perspectives for design and diagnosis, not nine runtime gates. Choose those relevant to the problem. A simple report can use a simple structure. A task spanning permissions, durable effects, recovery, and multiple consumers needs enough machinery for that real complexity.
 
@@ -354,9 +358,9 @@ These links follow the two-layer structure of the principles page. This article 
 | 4. Local failures must not gain a global veto | [Run Termination and Local Vetoes](https://hpoenixf.com/eff-agent-article/en/articles/agent-veto-authority-and-run-termination) |
 | 5. Context is a working view, not a database of facts | [Externalized Results and Input Completeness](https://hpoenixf.com/eff-agent-article/en/articles/tool-results-outside-model-context) |
 | 6. Use the minimal sufficient mechanism | [Entry: Why the Entry Point Became Simpler](https://hpoenixf.com/eff-agent-article/en/articles/022-agent-entry-from-intent-to-direct-research) |
-| 7. Make capabilities introducible, replaceable, and retireable | [Code Is Cheaper; Why Are Systems Harder to Evolve?](https://hpoenixf.com/eff-agent-article/en/articles/code-cheaper-systems-harder-to-evolve) |
+| 7. Draw boundaries around different reasons to change. | [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](/en/articles/agent-independent-evolution-panorama) · [Architecture evolution](/en/articles/code-cheaper-systems-harder-to-evolve) |
 | 8. Internal success is not the same as user-task success | [From Bug-Fix Loops to Task Convergence](https://hpoenixf.com/eff-agent-article/en/articles/032-ai-development-from-bug-loop-to-task-convergence) |
-| 9. Local improvement is not system progress | [Local Improvements Are Not System Progress](https://hpoenixf.com/eff-agent-article/en/articles/local-improvement-is-not-system-progress) |
+| 9. Use controlled comparisons to attribute changes and real tasks to judge the net benefit. | [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](/en/articles/agent-independent-evolution-panorama) · [Local improvement is not system progress](/en/articles/local-improvement-is-not-system-progress) |
 
 ### Seven on-demand methods
 
