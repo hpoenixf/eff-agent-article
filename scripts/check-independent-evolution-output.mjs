@@ -3,6 +3,7 @@ import { createServer } from 'node:http'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, extname } from 'node:path'
 import puppeteer from 'puppeteer'
+import { assertRenderedSvg } from './rendered-svg-identity.mjs'
 
 const root = resolve('.vitepress/dist')
 const output = resolve('test-output/independent-evolution')
@@ -60,7 +61,8 @@ try {
         await page.waitForFunction(node => node.complete && node.naturalWidth > 0, {}, img)
         const d = await img.evaluate(node => { const b = node.getBoundingClientRect(); return { src:node.currentSrc, alt:node.alt, width:b.width, left:b.left, right:b.right } })
         assert.ok(d.alt && d.width > 0 && d.left >= -1 && d.right <= width + 1, JSON.stringify(d))
-        assert.ok(d.src.includes(names[i]), d.src)
+        const sourcePath = 'visuals/' + (lang === 'en' ? 'en/' : '') + slug + '/' + names[i] + '.svg'
+        await assertRenderedSvg(d.src, readFileSync(sourcePath), base, lang + '/' + width + '/' + names[i])
         if (width === 390 || (width === 1440 && i === 2)) await img.screenshot({path:output + '/' + lang + '-' + width + '-' + names[i] + '.png'})
         observations.push({lang, width, figure:names[i], renderedWidth:d.width, alt:d.alt})
       }
