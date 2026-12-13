@@ -20,7 +20,7 @@ readingBrief:
 
 A command-line Agent that answers a question is easy to explain with four layers. Add a web app, a scheduled brief and historical reports, and the questions change. Can you replace the web framework without losing work in flight? Does today's number mean the same thing with a different market feed? Why could a second replica send two copies of the same brief?
 
-I now draw the boundary by asking **who has a reason to change, and who should not be forced to change with them**. The [original four-layer article](/en/articles/agent-independent-evolution-panorama) established the core responsibilities. Business defines the objective and acceptance rules. Orchestration decides when to start work and how to deliver it. The Harness advances the task. The model interprets and reasons. Rather than repeat those mechanics, let's look at the two responsibilities a real product can change independently.
+I now draw the boundary by asking **who has a reason to change, and who should not be forced to change with them**. The [original four-layer article](/en/articles/agent-independent-evolution-panorama) established the core responsibilities. Business defines the objective and acceptance rules. Orchestration decides when to start work and how to deliver it. The Harness advances the task. The model interprets and reasons. Those four form the foundation for running and delivering work. The broader product map gives two more responsibilities room to evolve independently.
 
 ## Why add just two responsibilities?
 
@@ -70,6 +70,19 @@ A product name cannot tell us which boundary it serves. One PostgreSQL database 
 
 **Instrumentation, observability and evaluation span these boundaries.** Use the same brief identity to correlate the task claim, evidence actually read, report commit and delivery outcome. Instrumentation answers what happened, observability identifies where progress stalled, and evaluation shows whether the change made the user outcome worse. None replaces authoritative state or adds another product responsibility.
 
+
+## How this differs from our six-layer request lifecycle
+
+The [six-layer request lifecycle](/en/articles/017-prompt-to-answer-six-layer-panorama-v3) follows one request: trigger → identity, session and context → decision and execution → tools and domain capabilities → publication and delivery → user interface. This article classifies who owns a responsibility when part of the product changes. These are two views of the same system, not two competing stacks.
+
+| Change-oriented responsibility | Where it shows up along a request |
+| --- | --- |
+| User interaction | Usually visible at L6, but the command it issues also starts or controls work at L1 |
+| Orchestration | Starts scheduled work at L1 and delivers committed work at L5 |
+| Data and evidence | Defines what can be exposed around L2, supplies authorized tools at L4, and preserves versions used for L5 receipts and readback |
+| Model and Harness | Both participate in L3. The model proposes; the Harness enforces authority and observes the actual effects at L4 |
+
+Use the lifecycle to find where this brief stopped or changed. Use the responsibility map to decide which contracts to preserve when the client, retriever, or another dependency changes. The two maps should agree about authority and facts, but there is no one-to-one mapping between rows.
 
 ## Use one counterexample to check the boundaries
 
