@@ -405,7 +405,8 @@ export const panoramaSeriesSlugs = Object.freeze([
   'etf-agent-framework-comparison-panorama',
   'agent-knowledge-retrieval-end-to-end',
   'agent-client-interaction-panorama',
-  'agent-independent-evolution-panorama'
+  'agent-independent-evolution-panorama',
+  'agent-from-four-to-six-layers'
 ]);
 
 // A curated subset of the canonical catalogue, not a second classification tree.
