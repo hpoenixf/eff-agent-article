@@ -147,6 +147,8 @@ Traditional business and infrastructure layers already have similar roles. Agent
 
 Decoupling therefore seeks **a controlled change radius**, not zero interaction. Interfaces permit replacement; experiments identify impact; releases limit exposure. All three matter.
 
+The four-way map puts [Principle 7: draw boundaries around different reasons to change](/en/principles#principle-7) into practice. The test is whether changing one layer leaves the other layers' commitments intact.
+
 ## 4. Design the execution layer so the loop is a replaceable implementation
 
 First determine what is being replaced. Pi is not merely a model API. Its Agent Core includes the tool loop, events and context processing, and exposes `prepareRequest`, `beforeToolCall`, `finishTurn` and a custom model stream. See the [pinned Pi Agent Core documentation](https://github.com/earendil-works/pi/blob/552ada1ad5e1571f438580a820c6fdee56ee5bf3/packages/agent/README.md). AI SDK's `ToolLoopAgent` provides multi-step tool execution, `prepareStep` to adjust a step, `stopWhen` to control continuation and tool definitions connecting real execution functions. See the [AI SDK documentation](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent).
@@ -360,6 +362,8 @@ For illustration, suppose qualified-task rates on a fixed dataset are A 80%, B 8
 | Service orchestration | Controlled clock, concurrent duplicate triggers, fake transport and real authorization tests | Timely generation and delivery, misses, duplication, correct recipients |
 
 Do not rerun every combination for every change. A mail-template change can use a frozen qualified report to verify rendering, links and recipient access, then sample the full chain. A model change needs research tasks and actual tool requests, not repeated unrelated UI color checks. Changes affecting delivery ultimately need representative end-to-end tasks, because individually passing components can fail in combination.
+
+This is the comparison behind [Principle 9: attribute changes and judge the whole task](/en/principles#principle-9). A better score for one layer is not evidence that the user's whole task improved.
 
 ## 10. How do we know the financial business improved?
 
