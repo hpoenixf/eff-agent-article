@@ -88,6 +88,10 @@ const descriptions: Record<string, { zh: [string, string]; en: [string, string] 
     zh: ['应用六层全景', '沿一份基金日报看客户端、模型与 Harness、检索和外部服务、持久化及部署怎样独立演进，并用观测与测评决定能否切换。'],
     en: ['SIX-LAYER APPLICATION', 'Follow one fund brief through client, model and harness, retrieval and integrations, then storage and deployment. Use observability and evaluation to decide when a change is ready.']
   },
+  'private-to-open-agent-rebuild-retrospective': {
+    zh: ['迁移复盘全景', '回看怎样从私有工作中辨认真问题，在公开实现中保留交付契约、验证失败，再把反例和测评带进下一次建设。'],
+    en: ['REBUILD RETROSPECTIVE', 'Trace how private research exposed real failure modes, how an open rebuild tested delivery contracts, and what counterexamples and evaluation carry forward.']
+  },
   'agent-client-interaction-panorama': {
     zh: ['客户端交互全景', '沿提出需求、阶段阅读、补充与停止、来源核查和离页重开，组织一段可理解、可干预、可续接的研究体验。'],
     en: ['CLIENT INTERACTION', 'Follow requests, early reading, amendments, stopping, evidence inspection and reopening to design understandable, controllable research.']
