@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1020" role="img" aria-labelledby="title desc">
+<title id="title">六个责任，一份日报</title><desc id="desc">实线：主调用　虚线：业务直接回查证据. 用户交互; 服务编排; 业务; 执行引擎（Harness）; 模型; 数据与证据.</desc>
+<rect width="760" height="1020" rx="24" fill="#eef5f2"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#375e53"/></marker></defs>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="36" y="61" font-size="42" font-weight="700" fill="#163f33">六个责任，一份日报</text>
+<text x="38" y="103" font-size="24" fill="#3b564f">实线：主调用　虚线：业务直接回查证据</text>
+<rect x="140" y="135" width="480" height="112" rx="15" fill="white" stroke="#bed8ce" stroke-width="2"/>
+<text x="160" y="178" fill="#153e32" font-size="33" font-weight="700">用户交互</text>
+<text x="160" y="217" fill="#3d5b52" font-size="26">发指令、看进度与报告</text>
+<rect x="140" y="283" width="480" height="112" rx="15" fill="white" stroke="#bed8ce" stroke-width="2"/>
+<text x="160" y="326" fill="#153e32" font-size="33" font-weight="700">服务编排</text>
+<text x="160" y="365" fill="#3d5b52" font-size="26">一次任务，一条投递链</text>
+<rect x="140" y="431" width="480" height="112" rx="15" fill="white" stroke="#bed8ce" stroke-width="2"/>
+<text x="160" y="474" fill="#153e32" font-size="33" font-weight="700">业务</text>
+<text x="160" y="513" fill="#3d5b52" font-size="26">研究范围、时点与验收</text>
+<rect x="140" y="579" width="480" height="112" rx="15" fill="white" stroke="#bed8ce" stroke-width="2"/>
+<text x="160" y="622" fill="#153e32" font-size="33" font-weight="700">执行引擎（Harness）</text>
+<text x="160" y="661" fill="#3d5b52" font-size="26">推进研究、受控调用工具</text>
+<rect x="36" y="766" width="333" height="112" rx="15" fill="white" stroke="#bed8ce" stroke-width="2"/>
+<text x="56" y="809" fill="#153e32" font-size="33" font-weight="700">模型</text>
+<text x="56" y="848" fill="#3d5b52" font-size="26">推理与拟执行动作</text>
+<rect x="391" y="766" width="333" height="112" rx="15" fill="white" stroke="#bed8ce" stroke-width="2"/>
+<text x="411" y="809" fill="#153e32" font-size="33" font-weight="700">数据与证据</text>
+<text x="411" y="848" fill="#3d5b52" font-size="26">原文、行情与检索</text>
+<path d="M380 249 v30" stroke="#375e53" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M380 397 v30" stroke="#375e53" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M380 545 v30" stroke="#375e53" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M380 691 V724 H203 V763" fill="none" stroke="#375e53" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M380 724 H557 V763" fill="none" stroke="#375e53" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M621 486 H708 V761" fill="none" stroke="#375e53" stroke-width="3" stroke-dasharray="9 8" marker-end="url(#arrow)"/>
+<rect x="36" y="909" width="688" height="84" rx="16" fill="#d5e8df"/>
+<text x="54" y="945" fill="#1e4b3c" font-size="25" font-weight="600">横贯各层：持久化、依赖接入、部署拓扑、</text>
+<text x="54" y="977" fill="#1e4b3c" font-size="25" font-weight="600">埋点、观测与测评</text>
+</g></svg>

@@ -103,6 +103,8 @@ This does not require duplicating every rule in a central governance module. The
 
 *Figure 3 · Logical responsibility boundaries, with governance and independent evaluation spanning all layers.*
 
+[From Four to Six Layers](/en/articles/agent-from-four-to-six-layers) explains how user interaction and data and evidence evolve independently, then maps the runtime dependencies along the same daily brief.
+
 ### 3.1 Control dependency direction, not just directory names
 
 The layer map describes responsibilities and runtime calls. Source dependencies are a different matter. Business services need the engine to conduct research, and the engine calls business tools back. Direct imports of each other's internal types create circular dependencies; changing one SDK then forces another layer to understand its new messages and state.
