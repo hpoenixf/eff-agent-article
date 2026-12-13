@@ -47,8 +47,8 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 ## Recent updates
 
 - 2026-12-13 · Updated · [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](en/articles/agent-independent-evolution-panorama.md)
+- 2026-12-13 · Updated · [How to Replace an Agent’s Foundations Without Changing the Model](en/articles/agent-dependency-evolution.md)
 - 2026-12-13 · Updated · [Nine Architecture Judgments Behind One Report](en/articles/one-report-nine-architecture-judgments.md)
-- 2026-12-10 · New · [How Can One Database Lock Stall an Entire Agent?](en/articles/agent-postgres-locks-and-async-boundaries.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
