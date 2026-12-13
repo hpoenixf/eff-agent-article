@@ -1,6 +1,6 @@
 ---
 title: "How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?"
-description: "Starting with a proposed switch from Pi to Vercel AI SDK and Claude to GPT-6.2 Sol, follow a scheduled financial report across business, execution, model and service boundaries, and use independent evaluation to decide when to upgrade, roll out or roll back."
+description: "Work backward from a proposed Pi-to-AI SDK and Claude-to-GPT Sol switch to the architecture an agent product should establish: business contracts, dependency inversion, state ownership, service orchestration and independent evaluation make four-layer evolution possible within verifiable boundaries."
 date: 2026-12-13
 tags:
   - Panorama
@@ -9,11 +9,12 @@ tags:
   - Engineering practice
 readingBrief:
   takeaways:
-    - "Define existing customer commitments before separating business, Harness, model and service orchestration; independence does not mean that changes have no cross-layer effects."
-    - "Keep task identity, authorization, business data and committed results with the application. A different model or loop must not redefine the business."
-    - "When model and Harness both change, prefer controlled single-variable comparisons and then verify the final combination; black-box comparisons only establish overall differences."
-    - "Account for scheduled generation and channel delivery separately. Changing the channel need not rerun research, but changing time may alter the data window and service promise."
-    - "Release decisions combine deterministic gates, financial quality, timeliness and cost per qualified delivery. An average score cannot compensate for a critical error."
+    - "Define business services, domain facts and delivery commitments before separating business, Harness, model and orchestration by their reasons to change. Equal signatures do not establish equal semantics."
+    - "Depend on application-owned task, tool and artifact contracts, with implementations injected at a composition root; business logic must not depend on a particular SDK's messages, callbacks or sessions."
+    - "Persist customer facts, execution state and delivery state under their respective owners. Private model or Harness checkpoints must not be the sole business record."
+    - "Enforce capability requirements, versioned tasks, budget and authorization at real execution boundaries; schedules and channels consume business services instead of manipulating an agent loop."
+    - "Design independent Eval from the first release: contract tests, paired comparisons and end-to-end acceptance constrain the effects of change, rather than being added only when migration starts."
+
   appliesTo:
     - "Teams building tool-using, research or domain-specific agents that need to change models, Harnesses, business methods or delivery channels."
     - "Technical leads designing paired evaluation, regression acceptance and controlled rollout."
@@ -37,7 +38,9 @@ Four different things are changing: execution framework, model, product service 
 
 The opposite extreme is equally problematic. Being able to switch SDKs, call an interface and pass automated tests does not establish that the business is unaffected. A new model may omit the risk customers care about most; a new loop may exhaust the budget before publication; a new channel may return API success without delivering a report the customer can open.
 
-**The goal is to let technology change and business evolve according to its own needs, while identifying, verifying and controlling how each change affects customers and operating results.**
+**The problem should not begin on the day management requests a migration.** If a year earlier we placed financial calculations inside Pi extensions, used Claude's message representation as business context, sent email as the loop's final tool call and exposed only one completed flag, these upgrades would naturally pull each other along.
+
+Conversely, with clear contracts and state ownership for business services, execution, inference, scheduling and delivery, concrete technology selection can be deferred to the composition root and evaluation criteria can predate implementations. The proposed changes are architectural stress tests, not the organizing steps of a migration tutorial. The object of design is an agent product that keeps delivering business value while its technical components evolve independently.
 
 This teaching scenario draws on existing Open ETF Agent research, tool, budget and scheduled-delivery practices and the Invest Agent Eval workbench under development. The initial Pi + Claude combination, management request and proposed migration are illustrative, not a description of the project's current production configuration or a completed migration.
 
@@ -45,7 +48,7 @@ This teaching scenario draws on existing Open ETF Agent research, tool, budget a
 
 *Figure 1 · Four changes at different layers are judged against one customer commitment.*
 
-## 2. First define what the customer is buying
+## 2. Start by defining the business service, not the agent
 
 Assume the briefing already promises to analyze an authorized portfolio, identify material risk exposures and deliver an evidenced report by an agreed time. That promise is neither an API called `runAgent()` nor a carefully written system prompt.
 
@@ -71,7 +74,11 @@ Authorization covers research, not trading. An agent suggesting a portfolio adju
 
 Freeze these **business invariants** before migration: facts, constraints and service commitments technology must not silently change, together with research quality, customer experience and operating measures that should improve over time.
 
-"Unaffected" does not mean identical wording or identical performance. We want improvements, but one better metric must not conceal a regression in a business floor.
+Architecturally, the example contains three kinds of commitments with different stability. Financial facts and authorization are hard constraints. Report content, personalization and research methods are evolving business policies. Search order, tool batching, summarization and wording are execution choices. Neither freeze the last two as immutable rules nor reduce the first to suggestions in a prompt.
+
+Start with a business entry point expressing a purpose: generate a reopenable research report for an authorized portfolio, at a given evidence cutoff, under stated risk requirements. Do not expose only an SDK method taking arbitrary messages. Define input, required capabilities, acceptable results and failure boundaries first. Implementation can be fixed computation, one model call or a multi-step agent loop. The caller should not need to know which Harness is running.
+
+"Unaffected" is not verbatim reproduction or frozen performance. Business commitments are the floor; research methods and experience may improve. That distinction also anchors independent Eval.
 
 ## 3. Four layers organized by reasons to change
 
@@ -96,19 +103,57 @@ This does not require duplicating every rule in a central governance module. The
 
 *Figure 3 · Logical responsibility boundaries, with governance and independent evaluation spanning all layers.*
 
+### 3.1 Control dependency direction, not just directory names
+
+The layer map describes responsibilities and runtime calls. Source dependencies are a different matter. Business services need the engine to conduct research, and the engine calls business tools back. Direct imports of each other's internal types create circular dependencies; changing one SDK then forces another layer to understand its new messages and state.
+
+Define narrow application-owned contracts and make implementations conform to them: dependency inversion. The business defines required research inputs, tools and outcomes, not how Pi or AI SDK implements its loop. Harness adapters depend on these interfaces and their own SDKs. Model adapters depend on provider protocols. Service orchestration calls the business entry point, not the SDK agent class. Choose implementations at a composition root instead of scattering vendor selection through prompts, pages, schedules and data-access code.
+
+A possible TypeScript responsibility layout follows. It is a target design, not a requirement to create these literal directories or processes:
+
+```text
+application/
+  research/       Business tasks, input/output contracts, acceptance
+  portfolio/      Financial facts, look-through calculation, tools
+  services/       Subscriptions, occurrences, artifact delivery
+execution/
+  ports/          Execution, tool and control contracts
+  pi/             Pi loop adapter
+  ai-sdk/         AI SDK loop adapter
+models/
+  ports/          Capability, request, usage and error contracts
+  anthropic/      Claude protocol integration
+  openai/         GPT protocol integration
+infrastructure/
+  scheduler/      Timers, queues, event sources
+  channels/       SMTP, email APIs, Lark and others
+bootstrap/        Selection, capability checks, dependency injection
+eval/             Independent datasets, runners, judges, baselines
+```
+
+`application/research` knows task and outcome contracts, not Pi's SessionManager. Financial calculations in `application/portfolio` need not know whether an agent exists. Service orchestration submits business tasks, receives stable artifacts and arranges delivery. Adapters may use all suitable native features; there is no need to flatten SDKs into a single generic `chat()`.
+
+Enforce source dependencies with module exports, dependency checks and isolated tests. Portfolio calculations and report validation should test without the Pi SDK installed. A service test should inject a research port returning a fixed artifact and exercise scheduling and delivery. Model adapters can test protocols and accounting against controlled responses. Failure of these conditions reveals coupling even when directories are separate. Such tests establish architectural seams, not live research quality.
+
+### 3.2 State and versions must have independent ownership
+
+Interfaces alone are insufficient. If replacing the Harness requires migrating every customer memory, report and subscription, coupling has moved into the database. Business records use business identity, data cutoff and artifact revision; execution records link tasks to actual engines; service records link occurrences to delivery attempts. One database can serve all of them, but each fact needs a write authority rather than multiple frameworks maintaining competing current states.
+
+Independent versions do not mean zero coordination. A new business method that changes data semantics or requires a capability must version the relevant task, tool or result contract and declare supported execution combinations. Old reports retain their original interpretation. A model implementation change alone need not revise the business contract. The composition root retains approved combinations, and task admission binds effective configuration so a deployment cannot silently change semantics mid-run.
+
 ### Why evolve the four layers independently?
 
 Traditional business and infrastructure layers already have similar roles. Agents introduce two additional sources of change: probabilistic model behavior and a Harness responsible for multi-turn decisions and tool execution. A different model may use identical APIs differently. With the same model, a different Harness may alter context, tool visibility, stopping and retries. All can affect financial research.
 
 Decoupling therefore seeks **a controlled change radius**, not zero interaction. Interfaces permit replacement; experiments identify impact; releases limit exposure. All three matter.
 
-## 4. First change: from Pi to Vercel AI SDK
+## 4. Design the execution layer so the loop is a replaceable implementation
 
 First determine what is being replaced. Pi is not merely a model API. Its Agent Core includes the tool loop, events and context processing, and exposes `prepareRequest`, `beforeToolCall`, `finishTurn` and a custom model stream. See the [pinned Pi Agent Core documentation](https://github.com/earendil-works/pi/blob/552ada1ad5e1571f438580a820c6fdee56ee5bf3/packages/agent/README.md). AI SDK's `ToolLoopAgent` provides multi-step tool execution, `prepareStep` to adjust a step, `stopWhen` to control continuation and tool definitions connecting real execution functions. See the [AI SDK documentation](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent).
 
 Both support multi-turn research, but their messages, tool batching, terminal states and session persistence need not match. Let the new Harness own the loop instead of wrapping a single AI SDK model call inside the old Pi loop. The latter would only demonstrate replacement of the model client.
 
-### 4.1 Give fund research its own entry points
+### 4.1 The application owns the contract; the Harness owns the loop
 
 If financial data, account permissions and report saving live directly in Pi extensions, migration becomes a business rewrite. Instead, maintain tools with business meanings: read an authorized portfolio, retrieve fund holdings, calculate exposure and submit a report. Pi custom tools and AI SDK `tool` then handle registration and protocol translation.
 
@@ -136,7 +181,7 @@ Authorization must be enforced at real data access, not just declared in tools. 
 
 *Figure 4 · Separate execution loops share application tools, authorization and budget entry points.*
 
-### 4.2 Approval, budget and stopping are more than SDK options
+### 4.2 Governance must be independent of execution mechanisms
 
 AI SDK's `needsApproval` mechanism supports human approval of tool execution. Its [tool-calling documentation](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) describes returning a pending request, collecting the decision and making a subsequent call. The application must retain the actor, parameters and decision so they can be recovered.
 
@@ -148,19 +193,23 @@ A customer may purchase a fixed research allowance, and individual tasks may hav
 
 Open ETF Agent's [research budget policy](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/src/research-budget-policy.mts) distinguishes evidence collection, ordinary tools, local calculation and delivery. It suggests convergence at different stages of evidence-budget consumption. Research cannot spend its entire allowance searching and then have nothing left for calculation, correction and publication.
 
-### 4.3 Native session files are not customer business state
+### 4.3 Separate execution state from business state
 
-Pi's SessionManager, context and compaction differ from AI SDK messages, streaming and application persistence. Direct conversion of all internal messages and native checkpoints is rarely the safest first step.
+Pi's SessionManager, context and compaction differ from AI SDK messages, streaming and application persistence. Distinguish authoritative customer-task state, portable execution facts and SDK-private state by design. Native sessions and private reasoning representations may be retained for native recovery, but must not be the only source of reports, budget accounting or customer memory.
+
+When research has acquired a fund weight, the application can retain the source reference, version and verified calculation inputs. A new engine may construct context differently. It need not reproduce every old internal message, but must honor the evidence's access and time boundaries. Do not pretend that private tool batches or unfinished model calls can be migrated across SDKs. Leaving such state with its original executor reduces abstraction complexity.
 
 Preserve task identity, confirmed input, authorized scope, acquired evidence, incurred consumption, unresolved actions and committed results. New tasks can use the new engine; in-flight tasks should preferably finish on the original engine. Continue across engines only at an explicit business checkpoint with reconcilable state and side effects. Do not repeat unsettled external calls merely because an engine changes.
 
 Instead of stopping everything over a weekend and converting every session, switch new tasks gradually while existing research and reports remain readable. Long-running tasks with strict recovery requirements need specific proof of recovery semantics. Abort or streaming support alone is not durable recovery.
 
-## 5. Second change: Claude to GPT-6.2 Sol
+## 5. Design the model layer around capabilities rather than vendors
 
-Treat model and Harness as separate experimental variables. Keep Pi while changing the model, or let AI SDK continue using the original Claude model first. Where compatibility permits, obtain paired results for four combinations, so that the source of any change remains interpretable.
+Model and Harness are distinct sources of change. The former understands and reasons; the latter decides how to repeatedly invoke inference, tools and context. Some Harnesses permit an injected model function, while others bind provider protocols internally. Do not assume every engine can freely connect every model. Separate the responsibilities first, then place model routing at the seams actually available.
 
-Standardize the application's inference capabilities and outcome semantics—text, images, tools, structured output, context limits, cancellation, usage and errors—not every provider-specific parameter into a lowest common denominator.
+For example, a business task requires tool calling, read-only research, a structured candidate result and bounded expenditure, not "Claude must be used." Admission checks these requirements against the actual Harness, model and provider endpoint. If a combination lacks a required capability, reject it for that task or use a separately qualified route. An open loop with an injectable gateway can share pre-request quota checks and usage accounting. An engine whose internal calls cannot be controlled may offer only estimated or post-hoc usage, or a more restricted service; it must not be described as providing the same strict budget control.
+
+Standardize the application's inference capabilities and outcome semantics—text, images, tools, structured output, context limits, cancellation, usage and errors—not every provider-specific parameter into a lowest common denominator. Separate stable capability descriptions, provider protocol translation and controlled provider-specific options. Business tasks request capabilities; selection and settings belong in composition configuration. Adapters emit normalized execution facts while preserving raw receipts and explicit unknowns, rather than fabricating usage to satisfy a uniform type.
 
 The candidate GPT Sol in this scenario is GPT-6.2 Sol. Before integrating it, check OpenAI's [API documentation](https://developers.openai.com/api/docs/) and the actual authorized endpoint for model identifiers, tool-call protocol and supported reasoning settings. Product display names need not equal API identifiers. For an application already using Claude-native tools, messages and reasoning settings, swapping a `model` string is not verification. Check the actual AI SDK provider, endpoint, schema, stream termination, cache, usage, and whether provider data use and retention satisfy business authorization.
 
@@ -170,13 +219,17 @@ Most important are business differences. A new model may find indirect exposure 
 
 Not all research needs one model. Simple verification and complex portfolio research may use different routes, provided routing is evaluable, actual models and fallbacks are recorded, and spending remains attached to the original task. Otherwise multi-model routing adds another untraceable variable.
 
-## 6. Third change: email to Lark, 09:00 to 08:30
+## 6. Design service orchestration by separating triggers, research and delivery
 
-Even after decoupling research and financial methods, how does the result actually reach the customer?
+Even after decoupling research and financial methods, product services must evolve independently. Schedules, event listeners, email, Lark and Web/API are triggers or delivery surfaces for business services, not special execution modes embedded in one agent framework.
 
 After subscription confirmation, an agent process should not wait until tomorrow. The durable object is the confirmed task definition. At the agreed time a trusted scheduler creates an occurrence and invokes the ordinary research entry point.
 
 Distinguish subscription definition (what the user permits), occurrence (which scheduled opportunity is due), Run (actual execution), Artifact (committed research result) and Delivery Attempt (an attempt to reach a recipient through a channel). Retrying does not create a new subscription, and resending need not regenerate research.
+
+These identities yield three seams: the scheduler creates durable opportunities; the research entry point consumes an opportunity and produces a stable artifact; delivery consumes the artifact and confirmed recipient scope. Switching cron to a queue, event stream or workflow engine does not require the business entry to understand the new queue protocol. Switching SMTP to Lark does not require the research engine to know the message card format. A database transaction can associate an occurrence with its Run; artifact commitment and a pending delivery can be registered reliably within the same transaction where applicable, then consumed by a worker. Across stores, use a reconcilable handoff rather than pretending there is one universal transaction.
+
+This avoids suspending a model loop for long periods and separates unknown generation from unknown delivery. Service modules retain long-lived consent and recipient binding, and check legality again before actual dispatch. A channel receipt is not a research result; a message card is not the business artifact contract.
 
 | Situation | What should change | What should remain |
 | --- | --- | --- |
@@ -187,7 +240,7 @@ Distinguish subscription definition (what the user permits), occurrence (which s
 
 These are not all prompt updates. The business determines research content; the scheduler determines start time; the executor performs bounded research; the channel delivers a qualified result.
 
-### 6.1 A delivery failure must not regenerate the report
+### 6.1 Channel contracts consume artifacts, not agents
 
 Suppose today's briefing has been generated, saved and accepted, but email reports a known pre-dispatch failure. Retry delivery, not Pi or AI SDK. Regenerating wastes resources and may use new market information, yielding a different report than the original.
 
@@ -201,7 +254,7 @@ If the external system received a request but a network interruption lost the re
 
 Open ETF Agent has begun this separation. Its recoverable scheduled-delivery capability, committed on December 4, 2026, stores definitions, generation records and email records independently, reusing the original Research Project and Worker and injecting mail through a host transport adapter. The [schedule and delivery documentation](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/docs/schedule-delivery.md) covers PostgreSQL state, concurrency, restart and known or unknown receipts. Tests use fake mail transport; a different Harness generator and real Lark delivery need independent validation. The existing `tick` is a bounded scan, not a self-installed background timer.
 
-### 6.2 Changing a schedule is not just editing cron
+### 6.2 Scheduling contracts must express business time explicitly
 
 If a 09:00 briefing uses information available by 08:45, an 08:30 deadline cannot retain the same data cutoff. A service-layer change may alter the information promised to customers.
 
@@ -215,13 +268,17 @@ Handle the effective date. Preserve completed reports under the old definition. 
 
 **Identifying the commitments that actually need coordinated changes is itself a benefit of decoupling.**
 
-## 7. Fourth change: product wants more financial research
+## 7. Design business capabilities as independent units of evolution
 
-Before technology migration finishes, product asks for portfolio exposure and limit alerts. Business development should not have to wait for every technology upgrade.
+Now consider business itself. When product requests portfolio exposure and limit alerts in the briefing, business developers should not first learn Pi's event machinery or wait for an AI SDK migration. Long-lived capabilities are portfolio snapshots, fund holdings, look-through methods, customer constraints and report facts and interpretation. Their contracts should be independent of the execution framework lifecycle.
 
 Independent financial calculation, data tools and acceptance rules mean that the main changes belong in the business Skill, deterministic calculation, data acquisition and report rules, rather than maintaining separate risk algorithms for Pi and AI SDK. New tools need registration in the supported Harnesses; report fields may need channel rendering. Financial facts must not diverge by foundation.
 
 The business prompt is not the entire framework system prompt. Domain research, preferences and risk rules belong to business. Tool protocol instructions, execution constraints and context construction may belong to the Harness. Provider parameters belong to the model layer. Prompts express behavior but are not the home of all business logic. Reproducible exposure, fees and dates should be checked against code and reliable data.
+
+Organize a business Skill as a versioned capability manifest: applicable tasks, required data, domain tools, calculation methods, mandatory answers, outcome contract and acceptance criteria. Natural-language research instructions allow exploration; deterministic rules remain independent functions or services; authorization and publication remain trusted host decisions. A new capability can reuse financial tools and evidence interfaces without duplicating its financial logic for each Harness. Only an actual contract change requires coordinating consumers and compatibility.
+
+A simple exposure question can directly use domain calculation without a full loop. Open-ended research with missing data can let the Harness discover what to read next and pass evidence to the same domain capability. Both paths return results with the same business semantics, not the same execution steps. A business layer is not a mandate to turn every operation into an agent; it enables selection among appropriate implementations.
 
 Do not implement adapters for every possible future framework whenever a research method changes. Build the feature on one qualified route first; if a shared contract changes, regress other intended execution routes. A simple single-turn data question may need no full Harness at all, only business calculation and a model summary. Additional execution machinery should have observable business value.
 
@@ -245,9 +302,13 @@ Start gradually with a representative financial task. Try an external Harness wi
 
 Earlier offline work imported the public budget categories, product contract constants and delivery argument validation unchanged. Two scripted drivers reused a shared teaching host to check refusal, accounting, cancellation and result constraints. That establishes reuse of some rules outside the original loop, not actual Pi/AI SDK execution or financial research quality. The next section addresses the evaluation required for a real migration decision.
 
-## 9. Independent Eval: do not let the new framework prove itself better
+## 9. Design Eval as independent infrastructure for verifiable change
 
-Replacement is possible because of architecture, but whether replacement is worthwhile is an evaluation question. If each candidate selects its own questions, reports and scores, model capability, execution, materials and grading are impossible to separate.
+The preceding design separates code, rules and state but cannot remove interactions between probabilistic models and execution strategies. Stable interfaces prove continued callability, not qualified customer research. Independent Eval therefore belongs in the architecture from the first release, not as a few questions assembled when management requests a migration.
+
+It must not rely solely on one Harness's internal session or treat the tested calculation's own output as the oracle. Eval maintains independent business datasets, evidence snapshots, authorization conditions and expected behaviors. Runners exercise real entry points or controlled execution seams across combinations and record effective configuration, raw outcomes and execution evidence. Deterministic checks use independent acceptance evidence; semantic reviewers consume frozen rules and original answers. The ability of different Harnesses to enter the same task, artifact and evidence contracts indicates the evaluator itself is not tied to one engine.
+
+Eval need not be a fifth runtime layer or participate in every online model call. Production retains necessary deterministic checks; independent evaluation judges business quality during development, release and authorized production observation. Common inputs, criteria and versioned baselines enable choices among implementations.
 
 The Invest Agent Eval workbench under development can take this role. It centers on independent datasets, execution results, scoring criteria, evidence and human decisions. The current workbench supports maintaining datasets and rubrics, importing upstream answers, item-level judgments, evidence inspection and human overrides. Default acceptance uses controllable offline judges. A new financial agent comparison plan proposes paired execution, frozen conditions, human and LLM blind review, a reference answer library, prompt candidates and independent holdouts. This is a design under implementation, not an established model leaderboard.
 
@@ -268,7 +329,7 @@ Record a tested candidate as a four-layer version combination, not just a dropdo
 
 This manifest is illustrative. Preserve instructions, profile state, actual material fingerprints, network mode, authorization, budgets, inference settings, dependencies, judge revision, intended and actual model, outcomes and retries. Configuration states the plan; execution evidence states what actually ran. Automatic fallback, hidden instructions or unverified tool permissions may invalidate a single-variable conclusion.
 
-### 9.1 What comparison is required when management changes two variables?
+### 9.1 Evaluation combinations correspond to independently versioned components
 
 Assuming both Harnesses can use aligned Claude and GPT-6.2 Sol integrations, freeze business and service conditions and design a paired 2×2 comparison. All combinations use the same questions, available evidence, business tools, profile, authorization and spending targets. Record required native instructions and protocol differences.
 
@@ -289,7 +350,7 @@ For illustration, suppose qualified-task rates on a fixed dataset are A 80%, B 8
 
 *Figure 7 · Hypothetical pass rates illustrate a model–Harness interaction, not measured performance.*
 
-### 9.2 Four kinds of change require different validation
+### 9.2 Design independent acceptance seams for each layer
 
 | Change | Focused tests | Ultimate business results to inspect |
 | --- | --- | --- |
@@ -333,20 +394,19 @@ Assume the old route handles 100 tasks, produces 90 qualified results, and incur
 
 For scheduled service, count the originally eligible scheduled opportunities in the denominator, not just successful generations. Missed opportunities, unrun work, failed generation, failed delivery and unknown outcomes must be traceable. Exclude customer-cancelled opportunities only under previously defined applicability rules and report them separately. Missing costs are not zero; retain actual retry costs and separate judge expenses from online business expenses.
 
-## 11. How can evaluation decide a release?
+## 11. Composition and version governance make independent evolution deliverable
 
 If the platform only supplies scores after product development, it cannot guide continuous improvement. Use the same tasks and acceptance rules across requirements, implementation, release and feedback.
 
 The initial Invest Agent Eval plan calls for 20 stock and fund questions, two candidates and two network modes: 80 planned answers, with one assigned profile state per question. A comparable baseline allows 40 planned prompt-candidate retests. These are planned, not measured sample sizes. The value is to close a loop between paired comparison, diagnosing excellent answers and independent acceptance. Phase one need not integrate every agent CLI, model and channel.
 
-I would implement management's request in this order:
+Design the entry point that retains and selects effective component combinations before migration, rather than a checklist for one particular upgrade. Business revision, executor, model configuration and service revision are separate release identities, bound to the admitted task. The same fund research entry point may route to a qualified Pi + Claude combination or a qualified AI SDK + GPT Sol combination. Its business input, confirmed authorization and artifact semantics remain stable. Model names and SDK versions must not become scattered branches in business code.
 
-1. **Freeze the baseline:** record current business revision, Harness, actual model, materials and service promise. Verify one question's original answer, tool behavior, real usage and review evidence before expanding. Record existing baseline defects instead of assuming the old system is right.
-2. **Accept the seams first:** in an isolated environment without real customer data, verify tool permission, budget, cancellation, artifact readback and failure states. Prefer deterministic checks for deterministic rules rather than asking a real model to trigger each counterexample.
-3. **Replace independently and run for real:** test feasible A/B/C/D combinations. Separate black-box comparisons where offline status, actual model or native instructions cannot be verified. Report live search and frozen-material experiments separately. Controlled proxies and CLI/SDK adapters connect and record behavior; they do not automatically establish equal model, network and usage conditions.
-4. **Diagnose and iterate:** collect strong reference answers and diagnose whether improvement comes from evidence, tools, model, Harness or business instruction. Move prompt-development questions and same-solution variants into development or regression sets; use independent holdouts to assess generalization.
-5. **Verify service and roll out:** save shadow results in isolation; prohibit real trades, email and external writes in shadow jobs. Real customer data require appropriate authorization. Test channel changes with fake transport and permitted test recipients before sending a limited number of new tasks down the candidate route. Preserve legitimate state of existing tasks.
-6. **Adopt, extend testing or roll back:** agree on critical-error floors, allowed quality non-inferiority range, latency and spending targets before running. Unresolved severe errors, important regressions or insufficient comparable samples mean retaining the baseline or testing more. A responsible owner confirms adoption only when targets hold. Rollback changes future eligible routes; it does not resend delivered reports, reset allowance or overwrite history.
+Combination configuration connects requirements with acceptance evidence. Deterministic contract tests establish tool authorization, budget reservation, cancellation and artifact persistence; real model tasks establish research quality; service tests use fixed artifacts to check scheduling and delivery. Unknown actual models, network constraints or native instructions support only overall product comparisons, not single-factor attribution. Record baseline defects rather than assuming the old version is right. After a business-method update, old evaluations and results remain readable under their original semantics.
+
+Candidate and stable combinations must be able to coexist without introducing a distributed system for every upgrade. Explicit dependency injection and version routing in a single process can be enough. Shadow execution produces isolated research artifacts and no real trades, mail or external writes. Use customer data only with appropriate authorization. New configuration applies to eligible new tasks; running work preferably retains its original version. Rollback selects a route for future work; it does not roll back subscriptions, historical reports, incurred costs or unknown external effects.
+
+The release unit can thus be a qualified combination, not a requirement for all four modules to change simultaneously. Independent evolution means development and validation can progress separately; changes to shared contracts, capabilities or commitments still require joint acceptance. A business upgrade need not wait for a model migration, but affected report and service regressions remain necessary.
 
 [![Baseline, single-factor tests, final combinations, blind review and service regression determine release.](../../visuals/en/agent-independent-evolution-panorama/10-release.svg)](../../visuals/en/agent-independent-evolution-panorama/10-release.svg)
 
@@ -358,7 +418,7 @@ Service orchestration deserves its own small experiment: use a controlled clock 
 
 For the existing Eval workbench, this is an extension rather than a new platform. Reuse datasets, rules, review, baseline and version retesting; add Harness execution evidence and service delivery evidence to extend "answer quality" to "complete product service." That extension and the real paired Pi → AI SDK and Claude → GPT-6.2 Sol experiments remain proposed research, not completed work.
 
-## 12. When is four-layer abstraction not worth it?
+## 12. Prepare from the first release without overdesign
 
 For a prototype with simple queries and no foreseeable model or framework migration, registering a few business tools directly in an SDK may be more appropriate than maintaining elaborate adapters. Keep meaningful business tools, independent authorization and result contracts; do not preemptively implement cross-framework session conversion, exhaustive capability matrices and unified event systems.
 
@@ -366,7 +426,9 @@ Subscriptions, customer assets, persistent tasks, real notifications and multi-p
 
 Reuse reliable Harness mechanisms instead of rebuilding everything for control's sake. If a hard business constraint cannot be enforced, retain the old route or limit the candidate to tasks that do not require it. Migration may be postponed or confined to selected scenarios. Architectural control is the ability to make evidenced choices, including not switching.
 
-Returning to the initial request, the technical lead should offer more than "we can integrate it": explain which customer services remain stable, which research capabilities demonstrably improve, which tasks cannot move yet, how cost and timing change, and how the existing business continues when something goes wrong.
+The first release therefore need not build two complete Harnesses, four model providers, a universal scheduler and every delivery channel. Prepare a few indispensable seams: business entry independent of SDK-private types; independent calculations, authorization and artifacts; controllable and observable real model and tool execution; independent durable subscription and delivery state; traceable tasks, acceptance rules and effective versions. Deliver the whole business with one implementation first. Let the second real implementation and emerging needs test the interfaces rather than guessing every future framework capability.
+
+When management asks to switch Pi to AI SDK and Claude to GPT Sol, a prepared system already has business entry points, capability contracts, recoverable facts and independent baselines. The technical lead can concentrate on which tasks support the new combination, what commitments might be affected and what evidence adoption requires. This becomes bounded technology selection and acceptance instead of rediscovering business requirements and rebuilding the product.
 
 When operations changes mail or scheduling and product adds portfolio research, nobody needs to reopen the entire agent-engine decision.
 
