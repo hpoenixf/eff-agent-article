@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 826" role="img" aria-label="断线重连，不重开任务">
+<title>断线重连，不重开任务</title><desc>客户端可以变，命令和结果的身份不能变。</desc>
+<rect width="760" height="826" rx="28" fill="#eaf4f0"/>
+<defs><marker id="tip-05-client-protocol" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#267064"/></marker></defs>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="60" font-size="39" font-weight="700" fill="#173a35">断线重连，不重开任务</text>
+<text x="35" y="104" font-size="25" font-weight="400" fill="#173a35">客户端可以变，命令和结果的身份不能变。</text>
+<rect x="35" y="137" width="306" height="104" rx="16" fill="#cfe6de"/>
+<rect x="419" y="137" width="305" height="104" rx="16" fill="#cfe6de"/>
+<text x="52" y="196" font-size="27" font-weight="700" fill="#173a35">工作台</text>
+<text x="435" y="196" font-size="25" font-weight="700" fill="#173a35">服务端</text>
+<rect x="35" y="263" width="306" height="104" rx="16" fill="white"/>
+<rect x="419" y="263" width="305" height="104" rx="16" fill="white"/>
+<text x="52" y="322" font-size="27" font-weight="500" fill="#173a35">提交命令 C</text>
+<text x="435" y="322" font-size="25" font-weight="500" fill="#173a35">仅一次接纳 → 任务 R</text>
+<path d="M349 311 L409 311" fill="none" stroke="#267064" stroke-width="4" marker-end="url(#tip-05-client-protocol)"/>
+<rect x="35" y="389" width="306" height="104" rx="16" fill="white"/>
+<rect x="419" y="389" width="305" height="104" rx="16" fill="white"/>
+<text x="52" y="448" font-size="27" font-weight="500" fill="#173a35">收到事件 17</text>
+<text x="435" y="448" font-size="25" font-weight="500" fill="#173a35">状态已记到事件 17</text>
+<path d="M411 437 L349 437" fill="none" stroke="#267064" stroke-width="4" marker-end="url(#tip-05-client-protocol)"/>
+<rect x="35" y="515" width="306" height="104" rx="16" fill="white"/>
+<rect x="419" y="515" width="305" height="104" rx="16" fill="white"/>
+<text x="52" y="574" font-size="27" font-weight="500" fill="#173a35">断线 → 重新打开</text>
+<text x="435" y="574" font-size="25" font-weight="500" fill="#173a35">报告已提交，事件 24</text>
+<rect x="35" y="641" width="306" height="104" rx="16" fill="white"/>
+<rect x="419" y="641" width="305" height="104" rx="16" fill="white"/>
+<text x="52" y="700" font-size="27" font-weight="500" fill="#173a35">请求快照再补事件</text>
+<text x="435" y="700" font-size="25" font-weight="500" fill="#173a35">读回原任务 R 和原报告</text>
+<path d="M349 689 L409 689" fill="none" stroke="#267064" stroke-width="4" marker-end="url(#tip-05-client-protocol)"/>
+<rect x="33" y="752" width="694" height="56" rx="16" fill="#cfe6de"/>
+<text x="51" y="788" font-size="24" font-weight="650" fill="#173a35">只读恢复不是重新发送命令，也不是重新生成报告。</text>
+</g></svg>

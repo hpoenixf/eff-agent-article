@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 740" role="img" aria-label="报警告诉你去哪里找">
+<title>报警告诉你去哪里找</title><desc>同一期任务串起链路，测评才决定能否切换。</desc>
+<rect width="760" height="740" rx="28" fill="#edf4fa"/>
+<defs><marker id="tip-09-observe-and-evaluate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2e6382"/></marker></defs>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="60" font-size="39" font-weight="700" fill="#182f43">报警告诉你去哪里找</text>
+<text x="35" y="104" font-size="25" font-weight="400" fill="#182f43">同一期任务串起链路，测评才决定能否切换。</text>
+<rect x="35" y="138" width="690" height="132" rx="16" fill="white"/>
+<text x="55" y="186" font-size="32" font-weight="700" fill="#182f43">埋点 · 记录发生</text>
+<text x="55" y="236" font-size="27" font-weight="400" fill="#182f43">领到任务？实际用了哪版材料？</text>
+<rect x="35" y="301" width="690" height="132" rx="16" fill="white"/>
+<text x="55" y="349" font-size="32" font-weight="700" fill="#182f43">观测 · 定位缺口</text>
+<text x="55" y="399" font-size="27" font-weight="400" fill="#182f43">报告已提交？邮件回执是否未知？</text>
+<rect x="35" y="464" width="690" height="132" rx="16" fill="white"/>
+<text x="55" y="512" font-size="32" font-weight="700" fill="#182f43">测评 · 比较承诺</text>
+<text x="55" y="562" font-size="27" font-weight="400" fill="#182f43">换完后有据、可读、不重复吗？</text>
+<rect x="33" y="632" width="694" height="56" rx="16" fill="#d5e7f3"/>
+<text x="51" y="668" font-size="24" font-weight="650" fill="#182f43">低延迟不等于证据充分；有回执不等于用户已读。</text>
+</g></svg>

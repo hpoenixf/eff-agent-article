@@ -95,7 +95,7 @@ export const englishTitles = {
   "agent-differentiated-evolution-contracts": "What Should Stay Stable—and What Should Change—in an Agent Architecture?",
   "agent-independent-evolution-panorama": "How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?",
   "agent-dependency-evolution": "How to Replace an Agent’s Foundations Without Changing the Model",
-  "agent-from-four-to-six-layers": "From Four to Six Layers: What Changes Independently in an Agent Product?",
+  "agent-from-four-to-six-layers": "Six Layers Behind One Daily Brief: How an Agent Product Evolves Independently",
   "agent-background-research-collaborative-experience": "Keep Chatting: Adding Async Background Research to an Agent in a Day",
   "022-agent-entry-from-intent-to-direct-research": "Entry: Why the Entry Point Became Simpler",
   "021-agent-web-research-from-search-to-deep-reading": "Web Research: From Search to Deep Reading",

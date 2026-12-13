@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 740" role="img" aria-label="What happened, and can we ship?">
+<title>What happened, and can we ship?</title><desc>Tie the evidence to one occurrence and evaluate cutover.; Instrumentation · record events; Claimed? Which source version was read?; Observability · locate the gap; Report saved? Receipt still unknown?; Evaluation · compare promises; Supported, readable, no duplicates?; Fast is not evidence; a receipt is not a read confirmation.</desc>
+<rect width="760" height="740" rx="28" fill="#edf4fa"/>
+<defs><marker id="tip-09-observe-and-evaluate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2e6382"/></marker></defs>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="60" font-size="39" font-weight="700" fill="#182f43">What happened, and can we ship?</text>
+<text x="35" y="104" font-size="25" font-weight="400" fill="#182f43">Tie the evidence to one occurrence and evaluate cutover.</text>
+<rect x="35" y="138" width="690" height="132" rx="16" fill="white"/>
+<text x="55" y="186" font-size="32" font-weight="700" fill="#182f43">Instrumentation · record events</text>
+<text x="55" y="236" font-size="27" font-weight="400" fill="#182f43">Claimed? Which source version was read?</text>
+<rect x="35" y="301" width="690" height="132" rx="16" fill="white"/>
+<text x="55" y="349" font-size="32" font-weight="700" fill="#182f43">Observability · locate the gap</text>
+<text x="55" y="399" font-size="27" font-weight="400" fill="#182f43">Report saved? Receipt still unknown?</text>
+<rect x="35" y="464" width="690" height="132" rx="16" fill="white"/>
+<text x="55" y="512" font-size="32" font-weight="700" fill="#182f43">Evaluation · compare promises</text>
+<text x="55" y="562" font-size="27" font-weight="400" fill="#182f43">Supported, readable, no duplicates?</text>
+<rect x="33" y="632" width="694" height="56" rx="16" fill="#d5e7f3"/>
+<text x="51" y="668" font-size="24" font-weight="650" fill="#182f43">Fast is not evidence; a receipt is not a read confirmation.</text>
+</g></svg>

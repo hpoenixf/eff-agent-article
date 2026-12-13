@@ -46,8 +46,8 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-13 · New · [How to Replace an Agent’s Foundations Without Changing the Model](en/articles/agent-dependency-evolution.md)
-- 2026-12-13 · New · [From Four to Six Layers: What Changes Independently in an Agent Product?](en/articles/agent-from-four-to-six-layers.md)
+- 2026-12-13 · Updated · [How to Replace an Agent’s Foundations Without Changing the Model](en/articles/agent-dependency-evolution.md)
+- 2026-12-13 · Updated · [Six Layers Behind One Daily Brief: How an Agent Product Evolves Independently](en/articles/agent-from-four-to-six-layers.md)
 - 2026-12-13 · Updated · [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](en/articles/agent-independent-evolution-panorama.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**

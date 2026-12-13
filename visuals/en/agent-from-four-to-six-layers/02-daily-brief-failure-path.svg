@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 820" role="img" aria-labelledby="title desc">
+<title id="title">Four places to misread a brief</title><desc id="desc">Check the original task; do not rerun the flow; 01; Evidence is insufficient; Name the gap; fall back only on equal terms; 02; Draft is not committed; Visible draft text is not a published report; 03; Report is committed; Read the original ID; do not regenerate; 04; Delivery outcome is unknown; Keep it unknown; check the original channel; Report availability and delivery need separate proof.</desc>
+<rect width="760" height="820" rx="26" fill="#e9f3f1"/>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="64" font-size="40" font-weight="700" fill="#193638">Four places to misread a brief</text>
+<text x="35" y="108" font-size="26" font-weight="400" fill="#193638">Check the original task; do not rerun the flow</text>
+<rect x="32" y="134" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="154" width="54" height="42" rx="8" fill="#276c68"/>
+<text x="61" y="184" font-size="24" font-weight="700" fill="#fff">01</text>
+<text x="122" y="183" font-size="31" font-weight="700" fill="#193638">Evidence is insufficient</text>
+<text x="53" y="228" font-size="26" font-weight="400" fill="#193638">Name the gap; fall back only on equal terms</text>
+<path d="M380 260 v19 m-7 -7 7 7 7 -7" fill="none" stroke="#276c68" stroke-width="3"/>
+<rect x="32" y="285" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="305" width="54" height="42" rx="8" fill="#276c68"/>
+<text x="61" y="335" font-size="24" font-weight="700" fill="#fff">02</text>
+<text x="122" y="334" font-size="31" font-weight="700" fill="#193638">Draft is not committed</text>
+<text x="53" y="379" font-size="26" font-weight="400" fill="#193638">Visible draft text is not a published report</text>
+<path d="M380 411 v19 m-7 -7 7 7 7 -7" fill="none" stroke="#276c68" stroke-width="3"/>
+<rect x="32" y="436" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="456" width="54" height="42" rx="8" fill="#276c68"/>
+<text x="61" y="486" font-size="24" font-weight="700" fill="#fff">03</text>
+<text x="122" y="485" font-size="31" font-weight="700" fill="#193638">Report is committed</text>
+<text x="53" y="530" font-size="26" font-weight="400" fill="#193638">Read the original ID; do not regenerate</text>
+<path d="M380 562 v19 m-7 -7 7 7 7 -7" fill="none" stroke="#276c68" stroke-width="3"/>
+<rect x="32" y="587" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="607" width="54" height="42" rx="8" fill="#276c68"/>
+<text x="61" y="637" font-size="24" font-weight="700" fill="#fff">04</text>
+<text x="122" y="636" font-size="31" font-weight="700" fill="#193638">Delivery outcome is unknown</text>
+<text x="53" y="681" font-size="26" font-weight="400" fill="#193638">Keep it unknown; check the original channel</text>
+<text x="35" y="792" font-size="24" font-weight="700" fill="#193638">Report availability and delivery need separate proof.</text>
+</g></svg>

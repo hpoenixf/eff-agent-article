@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 820" role="img" aria-label="上线可以双跑，写入只能有一个">
+<title>上线可以双跑，写入只能有一个</title><desc>让新方案有机会证明自己，不让它提前改事实。</desc>
+<rect width="760" height="820" rx="28" fill="#eaf4f0"/>
+<defs><marker id="tip-08-cutover-single-writer" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#267064"/></marker></defs>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="60" font-size="39" font-weight="700" fill="#173a35">上线可以双跑，写入只能有一个</text>
+<text x="35" y="104" font-size="25" font-weight="400" fill="#173a35">让新方案有机会证明自己，不让它提前改事实。</text>
+<rect x="35" y="138" width="690" height="120" rx="16" fill="white"/>
+<text x="51" y="176" font-size="27" font-weight="700" fill="#173a35">基线</text>
+<text x="53" y="223" font-size="25" font-weight="400" fill="#173a35">旧：读 + 写</text>
+<text x="343" y="223" font-size="25" font-weight="400" fill="#173a35">新：未接入</text>
+<path d="M380 260 L380 281" fill="none" stroke="#267064" stroke-width="4" marker-end="url(#tip-08-cutover-single-writer)"/>
+<rect x="35" y="286" width="690" height="120" rx="16" fill="white"/>
+<text x="51" y="324" font-size="27" font-weight="700" fill="#173a35">影子</text>
+<text x="53" y="371" font-size="25" font-weight="400" fill="#173a35">旧：唯一写者</text>
+<text x="343" y="371" font-size="25" font-weight="400" fill="#173a35">新：只读对照、不发送</text>
+<path d="M380 408 L380 429" fill="none" stroke="#267064" stroke-width="4" marker-end="url(#tip-08-cutover-single-writer)"/>
+<rect x="35" y="434" width="690" height="120" rx="16" fill="white"/>
+<text x="51" y="472" font-size="27" font-weight="700" fill="#173a35">交接</text>
+<text x="53" y="519" font-size="25" font-weight="400" fill="#173a35">旧：停领新任务</text>
+<text x="343" y="519" font-size="25" font-weight="400" fill="#173a35">新：核对状态，再接写入</text>
+<path d="M380 556 L380 577" fill="none" stroke="#267064" stroke-width="4" marker-end="url(#tip-08-cutover-single-writer)"/>
+<rect x="35" y="582" width="690" height="120" rx="16" fill="white"/>
+<text x="51" y="620" font-size="27" font-weight="700" fill="#173a35">退役</text>
+<text x="53" y="667" font-size="25" font-weight="400" fill="#173a35">旧：只供历史核对</text>
+<text x="343" y="667" font-size="25" font-weight="400" fill="#173a35">新：唯一写者</text>
+<rect x="33" y="739" width="694" height="56" rx="16" fill="#cfe6de"/>
+<text x="51" y="775" font-size="24" font-weight="650" fill="#173a35">切换后若产生新状态，不能只改连接串回旧库。</text>
+</g></svg>

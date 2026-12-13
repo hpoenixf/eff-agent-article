@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 748" role="img" aria-label="写入仍在等，历史先返回">
+<title>写入仍在等，历史先返回</title><desc>隔离 PostgreSQL 验收的关键是观察先后，而非空载平均延迟。</desc>
+<rect width="760" height="748" rx="28" fill="#f8f0e8"/>
+<defs><marker id="tip-07-pg-lock-parallel-read" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9a5429"/></marker></defs>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="60" font-size="39" font-weight="700" fill="#442d22">写入仍在等，历史先返回</text>
+<text x="35" y="104" font-size="25" font-weight="400" fill="#442d22">隔离 PostgreSQL 验收的关键是观察先后，而非空载平均延迟。</text>
+<text x="50" y="164" font-size="28" font-weight="700" fill="#442d22">工作 A · 终态写入</text>
+<text x="409" y="164" font-size="27" font-weight="700" fill="#442d22">工作 B · 独立历史读取</text>
+<rect x="34" y="187" width="325" height="94" rx="16" fill="white"/>
+<rect x="395" y="187" width="331" height="94" rx="16" fill="white"/>
+<text x="48" y="244" font-size="23" font-weight="500" fill="#442d22">数据库持有写入所需的锁</text>
+<text x="410" y="244" font-size="23" font-weight="500" fill="#442d22">已有历史未被改动</text>
+<path d="M196 283 L196 301" fill="none" stroke="#9a5429" stroke-width="4" marker-end="url(#tip-07-pg-lock-parallel-read)"/>
+<path d="M559 283 L559 301" fill="none" stroke="#9a5429" stroke-width="4" marker-end="url(#tip-07-pg-lock-parallel-read)"/>
+<rect x="34" y="306" width="325" height="94" rx="16" fill="white"/>
+<rect x="395" y="306" width="331" height="94" rx="16" fill="white"/>
+<text x="48" y="363" font-size="23" font-weight="500" fill="#442d22">原请求继续异步等待</text>
+<text x="410" y="363" font-size="23" font-weight="500" fill="#442d22">新请求进入同一 Web 进程</text>
+<path d="M196 402 L196 420" fill="none" stroke="#9a5429" stroke-width="4" marker-end="url(#tip-07-pg-lock-parallel-read)"/>
+<path d="M559 402 L559 420" fill="none" stroke="#9a5429" stroke-width="4" marker-end="url(#tip-07-pg-lock-parallel-read)"/>
+<rect x="34" y="425" width="325" height="94" rx="16" fill="#eedccd"/>
+<rect x="395" y="425" width="331" height="94" rx="16" fill="#eedccd"/>
+<text x="48" y="482" font-size="23" font-weight="700" fill="#442d22">锁仍然持有</text>
+<text x="410" y="482" font-size="23" font-weight="700" fill="#442d22">原历史已返回</text>
+<path d="M196 521 L196 539" fill="none" stroke="#9a5429" stroke-width="4" marker-end="url(#tip-07-pg-lock-parallel-read)"/>
+<rect x="34" y="544" width="325" height="94" rx="16" fill="white"/>
+<rect x="395" y="544" width="331" height="94" rx="16" fill="white"/>
+<text x="48" y="601" font-size="23" font-weight="500" fill="#442d22">随后释放锁</text>
+<text x="410" y="601" font-size="23" font-weight="500" fill="#442d22">不因这次读触发新执行</text>
+<rect x="33" y="664" width="694" height="56" rx="16" fill="#eedccd"/>
+<text x="51" y="700" font-size="24" font-weight="650" fill="#442d22">锁机制不变；变化是另一个请求不被主线程一起拖住。</text>
+</g></svg>
