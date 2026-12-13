@@ -29,15 +29,7 @@ The [four-layer architecture article](/en/articles/agent-independent-evolution-p
 
 The example tracks a fictional index fund. Before 9 a.m., it uses figures or notices available by the previous trading day, states the evidence cutoff, and sends the brief to existing subscribers. If only an older NAV is available, the report calls it the last available observation, never today's movement.
 
-Follow one daily brief from start to finish. Orchestration claims the scheduled occurrence. Business defines the question and evidence cutoff. The data and evidence layer provides citable market observations and source documents. The Harness brings that evidence into the model and advances the research. Business validates and saves the report; orchestration then delivers it to the subscribed audience. **Data and evidence deserve their own boundary**: the corpus version, market-data definition or retrieval method can change even when none of the other four responsibilities changes. That change deserves its own test of whether claims remain supported. Retrieval-augmented generation (RAG) is one way of locating evidence at that boundary, not the source of truth.
-
-| Design boundary | What changes | Daily-brief example |
-| --- | --- | --- |
-| Data and evidence layer | Source, observation cutoff, permitted use or retrieval method | Replace a retriever or corpus and still identify the right version of an authorized notice |
-| Persistence boundary | Storage technology changes, but established facts cannot be rewritten | Read the original report by ID, retain recoverable checkpoints, and never treat an old receipt as pending delivery |
-| Integration boundary | Provider, protocol, connection or acknowledgement semantics change | Switch market and delivery adapters. Replacing official NAV with an intraday estimate also changes the data contract |
-
-A product name cannot tell us which boundary it serves. One PostgreSQL database can contain a rebuildable vector index, a published report that must remain unchanged, and a delivery receipt that must not be invented. Preserving evidence eligibility, write ownership and external outcomes makes each dependency **replaceable, upgradeable and retireable**. A replacement must honor the same contract. A contract change calls for an explicit upgrade and a way to interpret old records. Before retiring the old dependency, keep history readable and settle in-flight work or preserve its unknown outcome.
+[The six-layer map](/en/articles/agent-from-four-to-six-layers) explains who owns each handoff. Here the scope is narrower: keep the model and Harness fixed, then change retrieval, durable state, or an integration without losing the original business promises.
 
 Now change one variable at a time. For the same brief, check whether today's claims still lead back to their sources, whether yesterday's report still reads back unchanged, and whether the current occurrence or its notice can be repeated accidentally.
 
