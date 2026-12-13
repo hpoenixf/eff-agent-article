@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 748" role="img" aria-label="History returns while a write waits">
+<title>History returns while a write waits</title><desc>Isolated PostgreSQL test: ordering, not idle latency.; A · Final write; B · Independent read; DB holds the required lock; Existing history is unchanged; Write awaits the lock; New read: same server; Lock is still held; Original history returns; Lock is released later; The read starts no new run; Same locks. The wait does not stop both requests.</desc>
+<rect width="760" height="748" rx="28" fill="#f8f0e8"/>
+<defs><marker id="tip-07-pg-lock-parallel-read" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9a5429"/></marker></defs>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="60" font-size="39" font-weight="700" fill="#442d22">History returns while a write waits</text>
+<text x="35" y="104" font-size="25" font-weight="400" fill="#442d22">Isolated PostgreSQL test: ordering, not idle latency.</text>
+<text x="50" y="164" font-size="28" font-weight="700" fill="#442d22">A · Final write</text>
+<text x="409" y="164" font-size="27" font-weight="700" fill="#442d22">B · Independent read</text>
+<rect x="34" y="187" width="325" height="94" rx="16" fill="white"/>
+<rect x="395" y="187" width="331" height="94" rx="16" fill="white"/>
+<text x="48" y="244" font-size="23" font-weight="500" fill="#442d22">DB holds the required lock</text>
+<text x="410" y="244" font-size="23" font-weight="500" fill="#442d22">Existing history is unchanged</text>
+<path d="M196 283 L196 301" fill="none" stroke="#9a5429" stroke-width="4" marker-end="url(#tip-07-pg-lock-parallel-read)"/>
+<path d="M559 283 L559 301" fill="none" stroke="#9a5429" stroke-width="4" marker-end="url(#tip-07-pg-lock-parallel-read)"/>
+<rect x="34" y="306" width="325" height="94" rx="16" fill="white"/>
+<rect x="395" y="306" width="331" height="94" rx="16" fill="white"/>
+<text x="48" y="363" font-size="23" font-weight="500" fill="#442d22">Write awaits the lock</text>
+<text x="410" y="363" font-size="23" font-weight="500" fill="#442d22">New read: same server</text>
+<path d="M196 402 L196 420" fill="none" stroke="#9a5429" stroke-width="4" marker-end="url(#tip-07-pg-lock-parallel-read)"/>
+<path d="M559 402 L559 420" fill="none" stroke="#9a5429" stroke-width="4" marker-end="url(#tip-07-pg-lock-parallel-read)"/>
+<rect x="34" y="425" width="325" height="94" rx="16" fill="#eedccd"/>
+<rect x="395" y="425" width="331" height="94" rx="16" fill="#eedccd"/>
+<text x="48" y="482" font-size="23" font-weight="700" fill="#442d22">Lock is still held</text>
+<text x="410" y="482" font-size="23" font-weight="700" fill="#442d22">Original history returns</text>
+<path d="M196 521 L196 539" fill="none" stroke="#9a5429" stroke-width="4" marker-end="url(#tip-07-pg-lock-parallel-read)"/>
+<rect x="34" y="544" width="325" height="94" rx="16" fill="white"/>
+<rect x="395" y="544" width="331" height="94" rx="16" fill="white"/>
+<text x="48" y="601" font-size="23" font-weight="500" fill="#442d22">Lock is released later</text>
+<text x="410" y="601" font-size="23" font-weight="500" fill="#442d22">The read starts no new run</text>
+<rect x="33" y="664" width="694" height="56" rx="16" fill="#eedccd"/>
+<text x="51" y="700" font-size="24" font-weight="650" fill="#442d22">Same locks. The wait does not stop both requests.</text>
+</g></svg>

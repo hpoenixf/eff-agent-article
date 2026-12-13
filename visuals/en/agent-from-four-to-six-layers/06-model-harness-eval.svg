@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" role="img" aria-label="Model or harness?">
+<title>Model or harness?</title><desc>All four runs share the same brief, evidence and access.; Old harness; New harness; Old model; A · Baseline; Old model × old harness; C · Harness only; Old model / new loop; New model; B · Model only; New model / old loop; D · Change both; New model / new loop; Compare B to A for model; C to A for harness.; D can reveal a difference caused by their interaction.</desc>
+<rect width="760" height="660" rx="28" fill="#edf4fa"/>
+<defs><marker id="tip-06-model-harness-eval" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2e6382"/></marker></defs>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="60" font-size="39" font-weight="700" fill="#182f43">Model or harness?</text>
+<text x="35" y="104" font-size="25" font-weight="400" fill="#182f43">All four runs share the same brief, evidence and access.</text>
+<text x="180" y="162" font-size="28" font-weight="700" fill="#182f43">Old harness</text>
+<text x="477" y="162" font-size="28" font-weight="700" fill="#182f43">New harness</text>
+<text x="30" y="252" font-size="25" font-weight="700" fill="#182f43">Old model</text>
+<rect x="127" y="192" width="276" height="136" rx="16" fill="#d5e7f3"/>
+<text x="140" y="243" font-size="25" font-weight="700" fill="#182f43">A · Baseline</text>
+<text x="140" y="293" font-size="22" font-weight="400" fill="#182f43">Old model × old harness</text>
+<rect x="425" y="192" width="276" height="136" rx="16" fill="white"/>
+<text x="438" y="243" font-size="25" font-weight="700" fill="#182f43">C · Harness only</text>
+<text x="438" y="293" font-size="22" font-weight="400" fill="#182f43">Old model / new loop</text>
+<text x="30" y="415" font-size="25" font-weight="700" fill="#182f43">New model</text>
+<rect x="127" y="355" width="276" height="136" rx="16" fill="white"/>
+<text x="140" y="406" font-size="25" font-weight="700" fill="#182f43">B · Model only</text>
+<text x="140" y="456" font-size="22" font-weight="400" fill="#182f43">New model / old loop</text>
+<rect x="425" y="355" width="276" height="136" rx="16" fill="white"/>
+<text x="438" y="406" font-size="25" font-weight="700" fill="#182f43">D · Change both</text>
+<text x="438" y="456" font-size="22" font-weight="400" fill="#182f43">New model / new loop</text>
+<rect x="33" y="536" width="694" height="86" rx="16" fill="#d5e7f3"/>
+<text x="51" y="572" font-size="24" font-weight="650" fill="#182f43">Compare B to A for model; C to A for harness.</text>
+<text x="51" y="604" font-size="24" font-weight="650" fill="#182f43">D can reveal a difference caused by their interaction.</text>
+</g></svg>

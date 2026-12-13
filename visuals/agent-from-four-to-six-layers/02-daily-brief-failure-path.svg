@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 820" role="img" aria-labelledby="title desc">
+<title id="title">同一期日报，四处容易误判</title><desc id="desc">沿任务身份核对，不要整条链重跑；取证不足：标明缺什么，只用同口径的降级；候选未提交：已看到部分文字，不等于报告已发布；报告已保存：重连按原 ID 读回，不重新生成；投递结果未知：保留未知，先和原渠道核对回执</desc>
+<rect width="760" height="820" rx="26" fill="#e9f3f1"/>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="64" font-size="40" font-weight="700" fill="#193638">同一期日报，四处容易误判</text>
+<text x="35" y="108" font-size="26" font-weight="400" fill="#193638">沿任务身份核对，不要整条链重跑</text>
+<rect x="32" y="134" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="154" width="54" height="42" rx="8" fill="#276c68"/>
+<text x="61" y="184" font-size="24" font-weight="700" fill="#fff">01</text>
+<text x="122" y="183" font-size="31" font-weight="700" fill="#193638">取证不足</text>
+<text x="53" y="228" font-size="26" font-weight="400" fill="#193638">标明缺什么，只用同口径的降级</text>
+<path d="M380 260 v19 m-7 -7 7 7 7 -7" fill="none" stroke="#276c68" stroke-width="3"/>
+<rect x="32" y="285" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="305" width="54" height="42" rx="8" fill="#276c68"/>
+<text x="61" y="335" font-size="24" font-weight="700" fill="#fff">02</text>
+<text x="122" y="334" font-size="31" font-weight="700" fill="#193638">候选未提交</text>
+<text x="53" y="379" font-size="26" font-weight="400" fill="#193638">已看到部分文字，不等于报告已发布</text>
+<path d="M380 411 v19 m-7 -7 7 7 7 -7" fill="none" stroke="#276c68" stroke-width="3"/>
+<rect x="32" y="436" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="456" width="54" height="42" rx="8" fill="#276c68"/>
+<text x="61" y="486" font-size="24" font-weight="700" fill="#fff">03</text>
+<text x="122" y="485" font-size="31" font-weight="700" fill="#193638">报告已保存</text>
+<text x="53" y="530" font-size="26" font-weight="400" fill="#193638">重连按原 ID 读回，不重新生成</text>
+<path d="M380 562 v19 m-7 -7 7 7 7 -7" fill="none" stroke="#276c68" stroke-width="3"/>
+<rect x="32" y="587" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="607" width="54" height="42" rx="8" fill="#276c68"/>
+<text x="61" y="637" font-size="24" font-weight="700" fill="#fff">04</text>
+<text x="122" y="636" font-size="31" font-weight="700" fill="#193638">投递结果未知</text>
+<text x="53" y="681" font-size="26" font-weight="400" fill="#193638">保留未知，先和原渠道核对回执</text>
+<text x="35" y="792" font-size="24" font-weight="700" fill="#193638">报告可读和邮件送达，分别给出证据。</text>
+</g></svg>
