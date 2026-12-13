@@ -46,7 +46,7 @@
 
 ## 最近更新
 
-- 2026-12-13 · 新增 · [当模型、Agent 框架和服务都在变化，业务如何持续演进？](articles/agent-independent-evolution-panorama.md)
+- 2026-12-13 · 更新 · [当模型、Agent 框架和服务都在变化，业务如何持续演进？](articles/agent-independent-evolution-panorama.md)
 - 2026-12-10 · 新增 · [一个数据库锁，为什么能卡住整个 Agent？](articles/agent-postgres-locks-and-async-boundaries.md)
 - 2026-12-08 · 新增 · [周一的投研日报，周二补跑时该查哪一天？](articles/financial-briefing-time-contract.md)
 

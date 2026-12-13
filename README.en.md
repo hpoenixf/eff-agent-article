@@ -46,7 +46,7 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-13 · New · [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](en/articles/agent-independent-evolution-panorama.md)
+- 2026-12-13 · Updated · [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](en/articles/agent-independent-evolution-panorama.md)
 - 2026-12-10 · New · [How Can One Database Lock Stall an Entire Agent?](en/articles/agent-postgres-locks-and-async-boundaries.md)
 - 2026-12-08 · New · [Which Trading Day Should Monday’s Market Brief Cover If It Runs on Tuesday?](en/articles/financial-briefing-time-contract.md)
 
