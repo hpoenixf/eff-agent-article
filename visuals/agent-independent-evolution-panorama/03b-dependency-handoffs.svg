@@ -4,7 +4,7 @@
 <rect width="720" height="1048" rx="24" fill="#eaf3ef"/>
 <g font-family="Noto Sans CJK SC,system-ui,sans-serif">
 <text x="32" y="61" fill="#123b2e" font-size="42" font-weight="700">同一份日报，三次交接</text>
-<text x="33" y="105" fill="#314d43" font-size="28">服务编排认领本期，业务确定资料截止时点</text>
+<text x="33" y="105" fill="#314d43" font-size="28">用户或日程触发 → 服务编排认领 → 业务定时点</text>
 <rect x="32" y="145" width="656" height="196" rx="18" fill="white" stroke="#bad7cb"/>
 <text x="56" y="193" fill="#216859" font-size="28" font-weight="700">01  数据与证据层</text>
 <text x="56" y="252" fill="#123b2e" font-size="36" font-weight="700">原始资料 → 获准引用的证据</text>
@@ -16,7 +16,7 @@
 <rect x="32" y="641" width="656" height="196" rx="18" fill="white" stroke="#bad7cb"/>
 <text x="56" y="689" fill="#216859" font-size="28" font-weight="700">03  外部接入边界</text>
 <text x="56" y="748" fill="#123b2e" font-size="36" font-weight="700">已提交的报告 → 投递结果</text>
-<text x="56" y="796" fill="#314d43" font-size="26">回执统一记录，遇未知结果先核对</text>
+<text x="56" y="796" fill="#314d43" font-size="26">客户端读原报告，投递未知先核对</text>
 <text x="34" y="914" fill="#123b2e" font-size="27" font-weight="700">同契约才替换，变契约就升级</text>
 <text x="34" y="950" fill="#123b2e" font-size="27" font-weight="700">旧历史能回读，在途工作有去向，才退出</text>
 <text x="34" y="1017" fill="#123b2e" font-size="22" font-weight="600">观测与测评贯穿：本期任务 → 证据 → 报告 → 回执</text>
