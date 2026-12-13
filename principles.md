@@ -34,13 +34,23 @@ description: 用比较资料、保存报告的简单例子，理解 Agent 为什
 | <span id="principle-4"></span> **4. 局部失败不能取得全局否决权** | **失败影响到哪里？** | 附图失败不应连带删除已经合格的正文；但缺少必需授权的内容不能绕过检查继续交付。 | [否决权与 Run 终结权](/articles/agent-veto-authority-and-run-termination) |
 | <span id="principle-5"></span> **5. Context 是工作台，不是事实数据库** | **事实如何在长任务中保留？** | 模型忘记了第 3 页，不等于原文消失了；需要核对时应重新读取保存的原始资料。 | [工具结果外置](/articles/tool-results-outside-model-context) · [Main 压缩](/articles/agent-main-run-context-compaction) |
 | <span id="principle-6"></span> **6. 坚持最小充分机制** | **需要多少机制才够？** | 比较两份短文档先完成读取、核对和保存，不必先搭一套通用规划与审批系统。 | [Entry 做减法](/articles/022-agent-entry-from-intent-to-direct-research) · [五不原则](/articles/code-cheaper-systems-harder-to-evolve) |
-| <span id="principle-7"></span> **7. 能力应当容易引入、撤退和替换** | **怎样持续升级而不堆积旧结构？** | 换文档读取器时，确认旧读取路径已无人依赖，再清理旧规则与测试；别让两套方式永久并存。 | [代码与架构演化](/articles/code-cheaper-systems-harder-to-evolve) · [Extension Host](/articles/020-agent-extension-host-smartphone) |
+| <span id="principle-7"></span> **7. 按变化原因划分边界，让能力独立演进、安全退出** | **换一部分，哪些不该跟着改？** | 模型、Harness、服务编排和业务规则分别演进；能力可以引入、替换和退役，历史成果仍要可读。 | [《当模型、Agent 框架和服务都在变化，业务如何持续演进？》](/articles/agent-independent-evolution-panorama) · [代码与架构演化](/articles/code-cheaper-systems-harder-to-evolve) · [Extension Host](/articles/020-agent-extension-host-smartphone) |
 | <span id="principle-8"></span> **8. 系统内部成功不等于用户任务成功** | **用户任务是否真正完成？** | 不仅要生成报告，还要确认用户能打开它、看懂比较结论并核对出处。 | [真实任务收敛](/articles/032-ai-development-from-bug-loop-to-task-convergence) · [HTML 交付](/articles/agent-html-evolution-challenges) · [全景中的结果与恢复](/articles/017-prompt-to-answer-six-layer-panorama-v3) |
-| <span id="principle-9"></span> **9. 局部改善不等于整体进步** | **怎样证明整体变好了？** | 搜索变快了，不代表报告更准确；比较相同任务的交付质量、耗时和成本，才知道改动值不值得。 | [局部改善与整体进步](/articles/local-improvement-is-not-system-progress) |
+| <span id="principle-9"></span> **9. 用对照测评归因，用真实任务验收整体收益** | **哪项改动有效，整体真的变好了吗？** | 用相同任务和口径对照。搜索变快或单层测试通过，不等于报告更准确、交付更可靠；还要看端到端的质量、时延、成本与风险。 | [《当模型、Agent 框架和服务都在变化，业务如何持续演进？》](/articles/agent-independent-evolution-panorama) · [局部改善与整体进步](/articles/local-improvement-is-not-system-progress) |
 
 **为什么保留第八和第九条？** 第八条界定成功是否真正到达用户任务；第九条进一步核对一次改动是否产生可比较的端到端净收益，明确质量、成本、延迟与风险的取舍。不要把局部绿灯当作整体进步。
 
 **不轻易加第十条：** 只有新认知真正改变一类问题的判断、可以跨多个模块使用、而且无法自然归入已有原则时，才考虑晋升。Budget 收尾、Memory 世代锁、特定 Schema parity 等属于值得查阅的实现经验，不必占据核心层。
+
+### 第七、第九条怎样一起用
+
+![模型、Harness、服务编排和业务的变化原因各不相同；治理与测评贯穿四层。](./visuals/agent-independent-evolution-panorama/03-layer-map.svg)
+
+**先分清为什么改。** 模型负责理解与生成；Harness（执行引擎）负责推进和恢复运行；服务编排决定何时触发、怎样送达；业务定义研究口径、数据截止点和什么算合格。邮件换成 Lark，不需要重跑报告；早报提前，如果关键数据尚未发布，服务就必须把新的可用数据时间边界交给业务判断，而不是让一个定时器暗中改了研究口径。四层是变化边界，不要求部署四套服务。
+
+**测评从设计时就准备。** 同时换模型和 Harness 时，比较「都不换、只换模型、只换 Harness、一起换」四组。能做受控对照时，固定题目、资料、工具权限和评分口径；最后看用户能否按时拿到准确、可核对的报告，以及花了多少时间和钱。组合不支持必要能力时，就如实标不兼容，不靠暗中换模型填满对照表。
+
+[《当模型、Agent 框架和服务都在变化，业务如何持续演进？》](/articles/agent-independent-evolution-panorama)用同一个投研实例展开这两个判断。四层图用来判断改动归属，[六层调用全景](/articles/017-prompt-to-answer-six-layer-panorama-v3)用来追踪一次请求如何流转。
 
 ## 第二层 · 七组外围系统方法
 
