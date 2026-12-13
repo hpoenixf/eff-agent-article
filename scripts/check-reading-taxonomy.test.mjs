@@ -74,7 +74,10 @@ test('panorama tag curates full-scope essays without a fourth primary class', ()
     'vertical-financial-agent-principles-panorama',
     'etf-agent-framework-comparison-panorama',
     'agent-knowledge-retrieval-end-to-end',
-    'agent-client-interaction-panorama'
+    'agent-client-interaction-panorama',
+    'agent-independent-evolution-panorama',
+    'agent-from-four-to-six-layers',
+    'private-to-open-agent-rebuild-retrospective'
   ]
   assert.deepEqual([...panoramaSeriesSlugs], selected)
   const all = collections.flatMap(slugs)

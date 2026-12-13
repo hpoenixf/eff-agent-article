@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 669" role="img" aria-labelledby="title desc">
+<title id="title">Replace, upgrade, retire</title><desc id="desc">Three kinds of evidence from one fixed task; 01; Replace · same contract; Run the same task; keep its original promises; 02; Upgrade · changed contract; Define its scope; preserve old report definitions; 03; Retire · old dependency removed; Readable history, reconciled work, one writer; If a check fails, keep the known-good baseline.</desc>
+<rect width="760" height="669" rx="26" fill="#eaf1f8"/>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="64" font-size="40" font-weight="700" fill="#253449">Replace, upgrade, retire</text>
+<text x="35" y="108" font-size="26" font-weight="400" fill="#253449">Three kinds of evidence from one fixed task</text>
+<rect x="32" y="134" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="154" width="54" height="42" rx="8" fill="#315c79"/>
+<text x="61" y="184" font-size="24" font-weight="700" fill="#fff">01</text>
+<text x="122" y="183" font-size="31" font-weight="700" fill="#253449">Replace · same contract</text>
+<text x="53" y="228" font-size="26" font-weight="400" fill="#253449">Run the same task; keep its original promises</text>
+<rect x="32" y="285" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="305" width="54" height="42" rx="8" fill="#315c79"/>
+<text x="61" y="335" font-size="24" font-weight="700" fill="#fff">02</text>
+<text x="122" y="334" font-size="31" font-weight="700" fill="#253449">Upgrade · changed contract</text>
+<text x="53" y="379" font-size="26" font-weight="400" fill="#253449">Define its scope; preserve old report definitions</text>
+<rect x="32" y="436" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="456" width="54" height="42" rx="8" fill="#315c79"/>
+<text x="61" y="486" font-size="24" font-weight="700" fill="#fff">03</text>
+<text x="122" y="485" font-size="31" font-weight="700" fill="#253449">Retire · old dependency removed</text>
+<text x="53" y="530" font-size="26" font-weight="400" fill="#253449">Readable history, reconciled work, one writer</text>
+<text x="35" y="641" font-size="24" font-weight="700" fill="#253449">If a check fails, keep the known-good baseline.</text>
+</g></svg>

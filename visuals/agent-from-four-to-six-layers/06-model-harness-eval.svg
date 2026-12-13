@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" role="img" aria-label="换模型还是换 Harness？">
+<title>换模型还是换 Harness？</title><desc>四组共用同一期任务、证据、授权和验收条件。</desc>
+<rect width="760" height="660" rx="28" fill="#edf4fa"/>
+<defs><marker id="tip-06-model-harness-eval" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2e6382"/></marker></defs>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="60" font-size="39" font-weight="700" fill="#182f43">换模型还是换 Harness？</text>
+<text x="35" y="104" font-size="25" font-weight="400" fill="#182f43">四组共用同一期任务、证据、授权和验收条件。</text>
+<text x="180" y="162" font-size="28" font-weight="700" fill="#182f43">旧 Harness</text>
+<text x="477" y="162" font-size="28" font-weight="700" fill="#182f43">新 Harness</text>
+<text x="30" y="252" font-size="25" font-weight="700" fill="#182f43">旧模型</text>
+<rect x="127" y="192" width="276" height="136" rx="16" fill="#d5e7f3"/>
+<text x="140" y="243" font-size="25" font-weight="700" fill="#182f43">A · 基线</text>
+<text x="140" y="293" font-size="22" font-weight="400" fill="#182f43">旧模型 × 旧 Harness</text>
+<rect x="425" y="192" width="276" height="136" rx="16" fill="white"/>
+<text x="438" y="243" font-size="25" font-weight="700" fill="#182f43">C · 只换执行引擎</text>
+<text x="438" y="293" font-size="22" font-weight="400" fill="#182f43">旧模型 × 新 Harness</text>
+<text x="30" y="415" font-size="25" font-weight="700" fill="#182f43">新模型</text>
+<rect x="127" y="355" width="276" height="136" rx="16" fill="white"/>
+<text x="140" y="406" font-size="25" font-weight="700" fill="#182f43">B · 只换模型</text>
+<text x="140" y="456" font-size="22" font-weight="400" fill="#182f43">新模型 × 旧 Harness</text>
+<rect x="425" y="355" width="276" height="136" rx="16" fill="white"/>
+<text x="438" y="406" font-size="25" font-weight="700" fill="#182f43">D · 同时换</text>
+<text x="438" y="456" font-size="22" font-weight="400" fill="#182f43">新模型 × 新 Harness</text>
+<rect x="33" y="536" width="694" height="86" rx="16" fill="#d5e7f3"/>
+<text x="51" y="572" font-size="24" font-weight="650" fill="#182f43">B 对 A 看模型，C 对 A 看执行引擎。</text>
+<text x="51" y="604" font-size="24" font-weight="650" fill="#182f43">D 还会混入两者组合后才出现的差异。</text>
+</g></svg>

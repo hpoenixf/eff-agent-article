@@ -46,9 +46,9 @@
 
 ## 最近更新
 
-- 2026-12-10 · 新增 · [一个数据库锁，为什么能卡住整个 Agent？](articles/agent-postgres-locks-and-async-boundaries.md)
-- 2026-12-08 · 新增 · [周一的投研日报，周二补跑时该查哪一天？](articles/financial-briefing-time-contract.md)
-- 2026-12-06 · 新增 · [从零部署个人 Agent：用 Docker Compose、PostgreSQL 和 HTTPS 跑通第一条链路](articles/agent-app-compose-first-deployment.md)
+- 2026-12-13 · 更新 · [一份日报背后的六层：Agent 产品怎样独立演进？](articles/agent-from-four-to-six-layers.md)
+- 2026-12-13 · 新增 · [从私有投研到开源：当我们把 Agent 产品重做一遍](articles/private-to-open-agent-rebuild-retrospective.md)
+- 2026-12-13 · 更新 · [不换模型，怎么给 Agent 换底座？](articles/agent-dependency-evolution.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 
@@ -59,9 +59,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
-- [v1.1.13 · 默认 Owner 会话使用原生异步 PostgreSQL](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.13)
-- [v1.1.12 · 运行时上下文与恢复 TypeScript 化](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.12)
-- [v1.1.11 · 运行恢复契约 TypeScript 化](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.11)
+- [v1.1.17 · 严格 TypeScript 与原生异步 PostgreSQL](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.17)
+- [v1.1.16 · 研究工具与结果引用类型化](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.16)
+- [v1.1.15 · 工作台渲染与图片导出类型化](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.15)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 

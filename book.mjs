@@ -229,6 +229,10 @@ export const collections = [
           ["ai-citations-do-not-prove-reliability", "Agent 引用系统设计：从来源签发、版本绑定到独立复核"],
           ["code-cheaper-systems-harder-to-evolve", "代码越来越便宜，为什么系统却越来越难升级？"],
           ["agent-differentiated-evolution-contracts", "Agent 架构如何做到该稳定的稳定，该变化的变化？"],
+          ["agent-independent-evolution-panorama", "当模型、Agent 框架和服务都在变化，业务如何持续演进？"],
+          ["agent-dependency-evolution", "不换模型，怎么给 Agent 换底座？"],
+          ["agent-from-four-to-six-layers", "一份日报背后的六层：Agent 产品怎样独立演进？"],
+          ["private-to-open-agent-rebuild-retrospective","从私有投研到开源：当我们把 Agent 产品重做一遍"],
           ["agent-failure-is-a-boundary-problem", "别把每个失败都算给模型"],
           ["local-improvement-is-not-system-progress", "局部改善不等于整体进步：怎样判断 Agent 真的变好了？"],
           ["025-agent-langfuse-from-trace-to-trustworthy-observability", "Agent 可观测全景：从一次模型请求到可回查的研究事实"],
@@ -401,7 +405,10 @@ export const panoramaSeriesSlugs = Object.freeze([
   'vertical-financial-agent-principles-panorama',
   'etf-agent-framework-comparison-panorama',
   'agent-knowledge-retrieval-end-to-end',
-  'agent-client-interaction-panorama'
+  'agent-client-interaction-panorama',
+  'agent-independent-evolution-panorama',
+  'agent-from-four-to-six-layers',
+  'private-to-open-agent-rebuild-retrospective'
 ]);
 
 // A curated subset of the canonical catalogue, not a second classification tree.

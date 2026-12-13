@@ -5,8 +5,8 @@ readingBrief:
     - "先做一份能打开、能核对来源的小报告，再按真实需要增加模块。"
     - "模型提出保存，系统批准、派发、取得回执，是不同步骤；结果未知时先核对，别直接重做。"
     - "一页缺失只限制依赖它的结论，独立合法的成果仍可保留；摘要不能丢掉免费版等关键条件。"
-    - "新增审核前先找清错误发生在哪；替换读取器时，也要安排旧报告和来源的回读。"
-    - "引用能点开、文件已保存，都不能单独证明报告正确；局部改进要回到完整任务检验。"
+    - "按变化原因拆边界；换读取器或模型时，也要安排旧报告和来源的回读。"
+    - "用对照测评判断是哪一项改动起作用，再用完整任务检验读者是否真拿到了更好的报告。"
   appliesTo:
     - "借一份报告评审模块分工、失败处理、恢复和架构取舍的工程团队。"
   notFor:
@@ -264,6 +264,8 @@ readingBrief:
 
 旧读取器退出时，还要查看它的调用接线、现行 Spec、Prompt、Skill 和测试：它们是否仍要求先走旧路径？如果代码已经切换，而一份仍被使用的说明继续要求旧行为，下一次修改可能又把它接回来。应更新拥有当前约定的地方，保留仍需读取的旧结果；历史记录则保留当时的事实，不改写成新方案一直存在。[工程 Context 与 History 的知识退役讨论](https://hpoenixf.com/eff-agent-article/articles/027-agent-context-document-history)解释了为什么代码之外的前提也需要退出。类似地，Martin Fowler 的 [Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html)讨论渐进替换旧系统；它是迁移策略的近邻，不代表报告读取器已经采用了该模式。
 
+这个判断同样适用于换模型、执行引擎或投递渠道。新渠道应交付同一份报告；新模型不该重新决定历史归谁、日报几点触发。[《当模型、Agent 框架和服务都在变化，业务如何持续演进？》](/articles/agent-independent-evolution-panorama)进一步解释了这几类变化该归到哪里。
+
 ## 十、引用可以点开，不等于结论正确
 
 报告终于保存成功。每条引用都能点开，页面也显示来源版本。接下来能不能说这份比较可靠？还不能。
@@ -308,6 +310,8 @@ const multiple = newLimit / oldLimit; // 5 倍
 
 比较也要保持条件可理解。若两次使用了不同文档、不同问题、不同模型和不同工具范围，很难把答案变化归因于检索。可先固定几项代表性任务：导出格式、免费版离线条件、导出上限和保存后重开；记录实际模型输入、工具行为、报告和文件结果，再观察修改前后发生了什么。真实模型具有随机性，少量结果可以帮助发现具体问题，却不足以证明普遍成功率变化。
 
+如果模型和 Harness 同时换，可以对照原组合、只换模型、只换 Harness、两者都换四组。固定资料和工具权限，看完整的交付结果，而不是只数哪一组返回了正文；否则既难说清是谁带来的收益，也容易漏掉两个改动组合后的退步。具体对照见[《当模型、Agent 框架和服务都在变化，业务如何持续演进？》](/articles/agent-independent-evolution-panorama)。
+
 这不意味着每次改一行代码都要运行昂贵的模型对照。修正页码序列化或文件名编码，可以先用针对性的工程检查；如果声称新的研究方法提升了答案质量，则需要与主张相称的真实任务观察。没有可比基线，就说“当前样本发现了什么”，不要给一个漂亮但无依据的提升百分比。
 
 这也是[测试与评测：绿灯究竟证明什么](https://hpoenixf.com/eff-agent-article/articles/honest-agent-evaluation)的核心区分：固定替身适合检查约定的执行路径；模型是否理解条件、完整任务是否真的完成，需要相应的实际输入、输出和评审。先定位未取得材料、错误投影还是理解失误，再选择验证方式；这些证据回答不同问题，不必把所有变更都升级成付费 A/B。
@@ -328,9 +332,9 @@ const multiple = newLimit / oldLimit; // 5 倍
 4. **局部失败限制局部效果。** 一页或一个附件失败，不应自动抹掉独立合法的成果；真实权限和身份保护仍然有效。
 5. **上下文是工作视图。** 摘要和检索候选帮助继续研究，不能改写原文、用户限制或执行回执。
 6. **机制保持最小充分。** 先定位缺口，再决定局部修复、复用原有能力或增加新机制；必要的保护不因简化而省略。
-7. **能力应能引入、替换和撤退。** 新读取器通过必要契约接入，旧任务与历史报告有去处，私有实现细节不扩散。
+7. **按变化原因划分边界，让能力独立演进、安全退出。** 通过稳定契约引入和替换实现；旧路径退出时，正在执行的任务和历史报告仍有去处。
 8. **内部成功要对得上用户任务。** 模型结束、文件保存、用户可下载和结论正确，需要各自的证据。
-9. **局部改善要回到整体检验。** 检索、日志或评审变好，只能先证明对应局部变化；整份报告是否改善，需要继续观察完整路径。
+9. **用对照测评归因，用真实任务验收整体收益。** 检索、日志或评审变好只能证明局部改善，整份报告仍要独立验收。
 
 这些原则不要求系统每次运行时按顺序过九道门。它们是设计和排查时的不同视角：看当前问题涉及什么，再选相应判断。一个简单的报告可以使用简单的结构；当任务跨越权限、持久效果、恢复和多种消费者时，系统也需要足够的机制承接真实复杂度。
 
@@ -354,9 +358,9 @@ const multiple = newLimit / oldLimit; // 5 倍
 | 4. 局部失败不能取得全局否决权 | [Agent 的否决权与 Run 终结权](https://hpoenixf.com/eff-agent-article/articles/agent-veto-authority-and-run-termination) |
 | 5. Context 是工作台，不是事实数据库 | [工具结果外置：模型到底读到了多少](https://hpoenixf.com/eff-agent-article/articles/tool-results-outside-model-context) |
 | 6. 坚持最小充分机制 | [Entry：为什么入口越来越简单](https://hpoenixf.com/eff-agent-article/articles/022-agent-entry-from-intent-to-direct-research) |
-| 7. 能力容易引入、撤退和替换 | [代码越来越便宜，为什么系统却越来越难升级](https://hpoenixf.com/eff-agent-article/articles/code-cheaper-systems-harder-to-evolve) |
+| 7. 按变化原因划分边界，让能力独立演进、安全退出 | [《当模型、Agent 框架和服务都在变化，业务如何持续演进？》](/articles/agent-independent-evolution-panorama) · [代码与架构演化](/articles/code-cheaper-systems-harder-to-evolve) |
 | 8. 系统内部成功不等于用户任务成功 | [修了很多 Bug，为什么真实研究还是没完成](https://hpoenixf.com/eff-agent-article/articles/032-ai-development-from-bug-loop-to-task-convergence) |
-| 9. 局部改善不等于整体进步 | [怎样判断 Agent 真的变好了](https://hpoenixf.com/eff-agent-article/articles/local-improvement-is-not-system-progress) |
+| 9. 用对照测评归因，用真实任务验收整体收益 | [《当模型、Agent 框架和服务都在变化，业务如何持续演进？》](/articles/agent-independent-evolution-panorama) · [局部改善与整体进步](/articles/local-improvement-is-not-system-progress) |
 
 ### 七组外围系统方法
 

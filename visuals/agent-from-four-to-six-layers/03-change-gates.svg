@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 669" role="img" aria-labelledby="title desc">
+<title id="title">替换、升级、退出</title><desc id="desc">从同一个固定任务拿到三种不同的证据；替换 · 合同不变：用同一任务对照，原承诺全部成立；升级 · 合同改变：明确生效范围，旧报告仍按旧口径解释；退出 · 不再依赖旧件：历史可查、在途可核对、写入权唯一</desc>
+<rect width="760" height="669" rx="26" fill="#eaf1f8"/>
+<g font-family="Noto Sans CJK SC,system-ui,sans-serif">
+<text x="34" y="64" font-size="40" font-weight="700" fill="#253449">替换、升级、退出</text>
+<text x="35" y="108" font-size="26" font-weight="400" fill="#253449">从同一个固定任务拿到三种不同的证据</text>
+<rect x="32" y="134" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="154" width="54" height="42" rx="8" fill="#315c79"/>
+<text x="61" y="184" font-size="24" font-weight="700" fill="#fff">01</text>
+<text x="122" y="183" font-size="31" font-weight="700" fill="#253449">替换 · 合同不变</text>
+<text x="53" y="228" font-size="26" font-weight="400" fill="#253449">用同一任务对照，原承诺全部成立</text>
+<rect x="32" y="285" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="305" width="54" height="42" rx="8" fill="#315c79"/>
+<text x="61" y="335" font-size="24" font-weight="700" fill="#fff">02</text>
+<text x="122" y="334" font-size="31" font-weight="700" fill="#253449">升级 · 合同改变</text>
+<text x="53" y="379" font-size="26" font-weight="400" fill="#253449">明确生效范围，旧报告仍按旧口径解释</text>
+<rect x="32" y="436" width="696" height="121" rx="16" fill="#fff"/>
+<rect x="50" y="456" width="54" height="42" rx="8" fill="#315c79"/>
+<text x="61" y="486" font-size="24" font-weight="700" fill="#fff">03</text>
+<text x="122" y="485" font-size="31" font-weight="700" fill="#253449">退出 · 不再依赖旧件</text>
+<text x="53" y="530" font-size="26" font-weight="400" fill="#253449">历史可查、在途可核对、写入权唯一</text>
+<text x="35" y="641" font-size="24" font-weight="700" fill="#253449">任何一项不成立，保留当前可用基线。</text>
+</g></svg>

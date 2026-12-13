@@ -114,6 +114,7 @@ jobs:
             test-output/catalog-navigation/
             test-output/deep-research/
             test-output/cleanup-owner/
+            test-output/independent-evolution/
             test-output/home-illustrations/
           retention-days: 7
           if-no-files-found: ignore
