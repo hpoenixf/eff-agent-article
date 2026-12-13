@@ -103,12 +103,25 @@ This does not require duplicating every rule in a central governance module. The
 
 *Figure 3 · Logical responsibility boundaries, with governance and independent evaluation spanning all layers.*
 
+### The user experience layer and the client–service protocol
+
+Calling the GUI an entry point overlooks how people see, understand and control work in progress. Web, mobile and CLI can present progress, citations and reports differently, and evolve independently. Orchestration admits and delivers work; it should not expose internal events or a model SDK's streaming fields as the public client contract. For a long-running Agent, user interaction deserves its own responsibility above orchestration.
+
+| Client–service contract | What it promises | Check it with the same daily brief |
+| --- | --- | --- |
+| Commands | Submit, cancel and retry have stable identities; accepted is not completed | Reconnecting or refreshing does not resubmit the task, and cancellation shows whether it took effect |
+| State and events | Read authoritative state; deduplicate and resume the event feed, falling back to a snapshot when there is a gap | A report committed during a disconnect is visible on the original task when the client returns |
+| Results and access | Reports, charts, citations and permissions use stable identifiers, not a UI cache | Web and CLI read the same version; after a permission change, apply the current access rules |
+
+HTTP commands, a state endpoint and SSE can implement these contracts. Polling can also work; SSE is a transport, not a source of truth. After replacing a UI or its event transport, verify one logical admission, catch-up and the same report rather than requiring identical screens. When clients and services release on different schedules, version the event contract; do not make an SDK object the permanent protocol.
+
 ### Trace evidence, state and integrations through the same delivery
 
 Follow one daily brief from start to finish. Orchestration claims the scheduled occurrence. Business defines the question and evidence cutoff. The data and evidence layer provides citable market observations and source documents. The Harness brings that evidence into the model and advances the research. Business validates and saves the report; orchestration then delivers it to the subscribed audience. **Data and evidence deserve their own boundary**: the corpus version, market-data definition or retrieval method can change even when none of the other four responsibilities changes. That change deserves its own test of whether claims remain supported. Retrieval-augmented generation (RAG) is one way of locating evidence at that boundary, not the source of truth.
 
 | Responsibility | Depends on | Hands off to |
 | --- | --- | --- |
+| User interaction | Command, state, event and result protocols | Sends intent to Orchestration and presents accepted tasks and committed results |
 | Orchestration | Schedule, subscription, task and delivery state; channel adapter | A task with a stable occurrence ID to Business; a committed report to the delivery adapter |
 | Business | Evidence rules, domain data and computation, report store | A scoped research request to the Harness; a validated, committed report to Orchestration |
 | Data and evidence | Authorized sources, their versions and metadata; retrieval and market-data adapters | Dated observations and locatable evidence to Business and the Harness |
