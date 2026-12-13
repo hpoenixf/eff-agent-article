@@ -80,6 +80,10 @@ const descriptions: Record<string, { zh: [string, string]; en: [string, string] 
     zh: ['RAG 全链路全景', '用一份公告走完解析切块、混合检索、上下文与引用回答，对照主流框架和项目实现。'],
     en: ['END-TO-END RAG', 'Follow a notice through parsing, chunking, retrieval, context and cited answers, with framework and implementation comparisons.']
   },
+  'agent-independent-evolution-panorama': {
+    zh: ['架构演进全景', '从模型与 Harness 替换，到金融业务、定时交付和独立 Eval，理解如何控制变化对客户服务的影响。'],
+    en: ['INDEPENDENT EVOLUTION', 'Follow model and Harness replacement, financial research, scheduled delivery and independent Eval to control the impact of change on customer service.']
+  },
   'agent-client-interaction-panorama': {
     zh: ['客户端交互全景', '沿提出需求、阶段阅读、补充与停止、来源核查和离页重开，组织一段可理解、可干预、可续接的研究体验。'],
     en: ['CLIENT INTERACTION', 'Follow requests, early reading, amendments, stopping, evidence inspection and reopening to design understandable, controllable research.']
