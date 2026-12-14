@@ -1,5 +1,19 @@
 [
   {
+    "tag": "v1.2.5",
+    "commit": "fafcffa18351044fd587098340dc321b5c69fa27",
+    "publishedAt": "2026-12-14T16:13:14Z",
+    "title": "Runtime boundaries and Workspace build output",
+    "zh": "运行时契约与工作台构建产物"
+  },
+  {
+    "tag": "v1.2.4",
+    "commit": "5d504d8bdc595c9b056529ef606a8aee544f772b",
+    "publishedAt": "2026-12-14T06:44:50Z",
+    "title": "PostgreSQL-only Workspace and schedules",
+    "zh": "工作台与调度统一走 PostgreSQL"
+  },
+  {
     "tag": "v1.2.3",
     "commit": "d511d6a40819399131b8f9b3cf5d7ab302bf94d1",
     "publishedAt": "2026-12-14T04:18:28Z",

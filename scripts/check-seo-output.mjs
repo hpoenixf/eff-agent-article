@@ -21,7 +21,7 @@ const isType = (data, type) => [data['@type']].flat().includes(type)
 const pageSchemas = html => structuredNodes(html).filter(data =>
   ['Article', 'NewsArticle', 'BlogPosting', 'WebPage', 'WebSite', 'CollectionPage'].some(type => isType(data, type)))
 
-for (const route of ['README', 'MAINTENANCE', 'en/README', 'en/MAINTENANCE']) {
+for (const route of ['README', 'MAINTENANCE', 'en/README', 'en/MAINTENANCE', 'HOME-READING-ROUTES', 'OPEN-MODULE-MAP-MAINTENANCE']) {
   if (!existsSync(route + '.md')) continue
   assert.ok(!listed.has(SITE_URL + route) && !listed.has(SITE_URL + route + '.html'),
     'Contributor documentation must not enter reader sitemap: ' + route)
