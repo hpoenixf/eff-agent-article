@@ -257,6 +257,7 @@ export const collections = [
           ["docs-code-tests-evolve-together", "测试比实现还多之后：怎样让文档、代码和测试一起向前"],
           ["agent-article-code-evidence-contract", "文章说能运行，代码真的支持吗？——技术文章与开源实现的证据契约"],
           ["agent-spec-driven-development-panorama", "Spec 驱动的 Agent 研发全景：从需求澄清到可信交付"],
+          ["agent-refactor-with-stable-contracts", "不改外部契约，怎么给一个在线 Agent 拆层？"],
           ["026-agent-spec-evidence-workflow", "Agent 研发中的证据链与可信验收"],
           ["agent-weekly-review-staged-delivery", "周报做了整晚，为何首份交付还没完成？"],
           ["027-agent-context-document-history", "工程知识：按需加载、长期记忆与退役"]
