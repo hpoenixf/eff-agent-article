@@ -68,6 +68,18 @@ The scheduler tests did not repeat the browser timing experiment. They forced th
 
 There is also a separate deployment boundary: **restarting Web should not restart the independent daily-report process**. That is what the [v1.1.1 process split](https://github.com/hpoenixf/open-etf-agent/pull/124) addressed. It is not the same as proving that requests elsewhere in the same process can proceed. Follow-up maintenance kept the PostgreSQL checks for cancellation, history readback, and new requests running beyond the original migration branch. [CI gate changes](https://github.com/hpoenixf/open-etf-agent/pull/132)
 
+### The write landed, but its acknowledgement did not. Should we retry?
+
+Imagine the final report write commits, but the connection drops before PostgreSQL can return its acknowledgement. The worker sees an error; the browser has not yet shown “completed.” **The error tells the worker what it did not hear, not what the database failed to do.** Treat them as the same thing and you might rerun the research or call the model twice for one job.
+
+| What happened | Do this first | Do not do this |
+| --- | --- | --- |
+| The terminal write was acknowledged | Finish with the original result | Send a second release operation |
+| The write acknowledgement was lost | Use a fresh read-only transaction to check the original terminal checkpoint and published answer | Submit the write again |
+| The outcome is still unconfirmed | Keep it unknown and do not clear the original lease early | Mark it successful or rerun the job automatically |
+
+This is the [terminal readback introduced in v1.1.9](https://github.com/hpoenixf/open-etf-agent/blob/v1.1.9/docs/handoffs/v1.1.9-run-finalization.md). It first covered runners with asynchronous checkpoints enabled. [v1.1.13](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.13) brought publication, clarification, cancellation, and readback for the default Owner run onto native async PostgreSQL, but the old bridge remained. [v1.1.17](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.17) removed the blocking bridge from core persistence. **Routing the main path around old code is not the same as proving the old code can be deleted.** Before removing it, check both that a held lock does not stall another session and that a fresh process can read the original answer, receipt, and usage ledger without calling the model to rebuild history. This describes the public source release, not a hosted cutover at the time.
+
 ## What to check the next time both tabs spin
 
 First create a **delay you can control**, such as a held lock on a write in an isolated test database. Send an unrelated request while the write is still waiting. If it too returns only after unlock, check whether the two paths share a blocked process. If the main thread remains responsive but a route still errors, check whether it can obtain a connection and whether it is acquiring one unnecessarily. Finally, pick a task that can be canceled or survive a restart. Force completion to race with cancellation and inspect what the database actually records.
