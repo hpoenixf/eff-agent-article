@@ -31,7 +31,7 @@ export function isLegacyArticleRoute(value) {
 
 // Public contributor documentation remains accessible, but is not reader content.
 export function isNonReaderRoute(value) {
-  return /^(?:en\/)?(?:README|MAINTENANCE)$/.test(routePath(value))
+  return /^(?:en\/)?(?:README|MAINTENANCE|HOME-READING-ROUTES|OPEN-MODULE-MAP-MAINTENANCE)$/.test(routePath(value))
 }
 
 export function canonicalUrl(relativePath) {

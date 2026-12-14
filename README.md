@@ -46,7 +46,7 @@
 
 ## 最近更新
 
-- 2026-12-14 · 新增 · [前端程序员与后端开发转型做agent的区别在哪里？](articles/agent-role-transition-across-six-layers.md)
+- 2026-12-14 · 更新 · [前端程序员与后端开发转型做agent的区别在哪里？](articles/agent-role-transition-across-six-layers.md)
 - 2026-12-14 · 新增 · [不改外部契约，怎么给一个在线 Agent 拆层？](articles/agent-refactor-with-stable-contracts.md)
 - 2026-12-14 · 更新 · [客户端：从进度到可信研究交互](articles/agent-client-interaction-and-reading.md)
 

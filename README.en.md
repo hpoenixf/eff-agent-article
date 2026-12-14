@@ -46,7 +46,7 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-14 · New · [How Do Frontend and Backend Developers Move into Building Agents?](en/articles/agent-role-transition-across-six-layers.md)
+- 2026-12-14 · Updated · [How Do Frontend and Backend Developers Move into Building Agents?](en/articles/agent-role-transition-across-six-layers.md)
 - 2026-12-14 · New · [How to Refactor a Live Agent Without Breaking Its Contracts](en/articles/agent-refactor-with-stable-contracts.md)
 - 2026-12-14 · Updated · [An Agent Client Is More Than an SSE Renderer: Presenting Research Progress Truthfully](en/articles/agent-client-interaction-and-reading.md)
 
