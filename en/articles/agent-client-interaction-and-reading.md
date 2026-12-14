@@ -142,6 +142,12 @@ Stop, park, human-interaction wait, cancellation, termination or the end of the 
 
 <div id="_4-from-model-proposal-to-visible-row-four-facts-and-two-orders" aria-hidden="true"></div>
 
+### History Can Arrive Gradually; Current Actions Cannot Wait
+
+Opening a long conversation involves **three different reads: old messages, model context, and current run state**. Loading an older page gives the person more to read; it does not tell the model to ingest another page. Stop is a command for the active run and should not wait for the entire transcript to load. [v1.1.10](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.10) verified paging against 1,059 history entries in PostgreSQL and separated history loading from progress, Stop, explicit Retry, and PDF upload.
+
+After a network interruption, the client should not resubmit the original question to rebuild progress. The public implementation in [v1.2.2](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.2) reads milestones for the original run and falls back to its current snapshot when the old cursor can no longer be replayed. A useful acceptance test combines both delays: stall history and drop the progress connection. On reconnect, keep the same run and report identities without a second submission. Show a disconnected connection and a cancelled run as two different facts.
+
 ## 5. From Model Proposal to Visible Row: Four Facts and Two Orders
 
 In ETF Agent, a model-authored update follows the existing execution and delivery path through four stages:
