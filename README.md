@@ -46,7 +46,7 @@
 
 ## 最近更新
 
-- 2026-12-14 · 更新 · [Agent 客户端不只是展示 SSE：如何呈现可信的研究过程](articles/agent-client-interaction-and-reading.md)
+- 2026-12-14 · 更新 · [客户端：从进度到可信研究交互](articles/agent-client-interaction-and-reading.md)
 - 2026-12-14 · 更新 · [一个数据库锁，为什么能卡住整个 Agent？](articles/agent-postgres-locks-and-async-boundaries.md)
 - 2026-12-13 · 更新 · [一份日报背后的六层：Agent 产品怎样独立演进？](articles/agent-from-four-to-six-layers.md)
 
