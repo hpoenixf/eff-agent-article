@@ -232,6 +232,7 @@ export const collections = [
           ["agent-independent-evolution-panorama", "当模型、Agent 框架和服务都在变化，业务如何持续演进？"],
           ["agent-dependency-evolution", "不换模型，怎么给 Agent 换底座？"],
           ["agent-from-four-to-six-layers", "一份日报背后的六层：Agent 产品怎样独立演进？"],
+          ["agent-role-transition-across-six-layers", "前端程序员与后端开发转型做agent的区别在哪里？"],
           ["private-to-open-agent-rebuild-retrospective","从私有投研到开源：当我们把 Agent 产品重做一遍"],
           ["agent-failure-is-a-boundary-problem", "别把每个失败都算给模型"],
           ["local-improvement-is-not-system-progress", "局部改善不等于整体进步：怎样判断 Agent 真的变好了？"],

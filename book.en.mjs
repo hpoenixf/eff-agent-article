@@ -1,6 +1,7 @@
 // English presentation only. The canonical article IDs and ordering live in book.mjs.
 import { collections, mergedArticles } from './book.mjs'
 export const englishTitles = {
+  "agent-role-transition-across-six-layers": "How Do Frontend and Backend Developers Move into Building Agents?",
   "agent-refactor-with-stable-contracts": "How to Refactor a Live Agent Without Breaking Its Contracts",
   "agent-app-lark-identity-subscriptions": "Lark Bots Beyond Webhooks: Identity Binding and Group Subscription Lifecycles",
   "agent-app-transactional-notification-outbox": "Transactional Outbox for Agent Reports: Prompt Notifications Without Losing Work",
@@ -171,6 +172,7 @@ export const englishTitles = {
   "agent-personal-credits-shadow-accounting": "Agent Usage: Requests, Tokens and Shadow Credits"
 }
 export const englishArticleSlugs = [
+  "agent-role-transition-across-six-layers",
   "agent-refactor-with-stable-contracts",
   "agent-app-lark-identity-subscriptions",
   "agent-app-transactional-notification-outbox",
