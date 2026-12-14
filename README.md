@@ -46,9 +46,9 @@
 
 ## 最近更新
 
+- 2026-12-14 · 更新 · [Agent 客户端不只是展示 SSE：如何呈现可信的研究过程](articles/agent-client-interaction-and-reading.md)
+- 2026-12-14 · 更新 · [一个数据库锁，为什么能卡住整个 Agent？](articles/agent-postgres-locks-and-async-boundaries.md)
 - 2026-12-13 · 更新 · [一份日报背后的六层：Agent 产品怎样独立演进？](articles/agent-from-four-to-six-layers.md)
-- 2026-12-13 · 新增 · [从私有投研到开源：当我们把 Agent 产品重做一遍](articles/private-to-open-agent-rebuild-retrospective.md)
-- 2026-12-13 · 更新 · [不换模型，怎么给 Agent 换底座？](articles/agent-dependency-evolution.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 
