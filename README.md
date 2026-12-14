@@ -46,9 +46,9 @@
 
 ## 最近更新
 
+- 2026-12-14 · 新增 · [不改外部契约，怎么给一个在线 Agent 拆层？](articles/agent-refactor-with-stable-contracts.md)
 - 2026-12-14 · 更新 · [客户端：从进度到可信研究交互](articles/agent-client-interaction-and-reading.md)
 - 2026-12-14 · 更新 · [一个数据库锁，为什么能卡住整个 Agent？](articles/agent-postgres-locks-and-async-boundaries.md)
-- 2026-12-13 · 更新 · [一份日报背后的六层：Agent 产品怎样独立演进？](articles/agent-from-four-to-six-layers.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 
