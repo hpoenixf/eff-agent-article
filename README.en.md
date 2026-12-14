@@ -46,9 +46,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
+- 2026-12-14 · Updated · [An Agent Client Is More Than an SSE Renderer: Presenting Research Progress Truthfully](en/articles/agent-client-interaction-and-reading.md)
+- 2026-12-14 · Updated · [How Can One Database Lock Stall an Entire Agent?](en/articles/agent-postgres-locks-and-async-boundaries.md)
 - 2026-12-13 · Updated · [Six Layers Behind One Daily Brief: How an Agent Product Evolves Independently](en/articles/agent-from-four-to-six-layers.md)
-- 2026-12-13 · New · [From Private Research to Open Source: What We Learned by Rebuilding an Agent Product](en/articles/private-to-open-agent-rebuild-retrospective.md)
-- 2026-12-13 · Updated · [How to Replace an Agent’s Foundations Without Changing the Model](en/articles/agent-dependency-evolution.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
@@ -59,9 +59,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
-- [v1.1.17 · Strict TypeScript and native async PostgreSQL](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.17)
-- [v1.1.16 · Typed research tools and result references](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.16)
-- [v1.1.15 · Typed workspace rendering and image export](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.15)
+- [v1.2.3 · Daily Watch ownership and TypeScript layout](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.3)
+- [v1.2.2 · Run progress and MCP recovery](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.2)
+- [v1.2.1 · Strict TypeScript checks and dependency maintenance](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.1)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
