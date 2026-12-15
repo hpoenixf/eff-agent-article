@@ -51,6 +51,7 @@ export const englishTitles = {
 
   "agent-cleanup-result-ownership": "The Failure Is Already Known. Why Hasn't the Call Returned? Cleanup and Result Ownership",
   "agent-evaluation-set-for-iteration": "Building Agent Evaluation Sets Across Development and Acceptance",
+  "agent-comparison-eligible-pairs": "Two Agents Got the Answer Right. Why Can't We Say Which Is Better?",
   "etf-agent-vs-langgraph": "ETF Agent vs LangGraph: Concept Mapping, Recovery, and Research Delivery",
   "ai-coding-quality-panorama": "AI Coding Quality Panorama: Taking Responsibility for the Whole Project When AI Writes Most of the Code",
   "chat-copilot-agent-runtime-evolution": "From Chat to Copilot to Agent: What Actually Changes in the Architecture?",
@@ -224,6 +225,7 @@ export const englishArticleSlugs = [
 
   "agent-cleanup-result-ownership",
   "agent-evaluation-set-for-iteration",
+  "agent-comparison-eligible-pairs",
   "etf-agent-vs-langgraph",
   "ai-coding-quality-panorama",
   "chat-copilot-agent-runtime-evolution",
