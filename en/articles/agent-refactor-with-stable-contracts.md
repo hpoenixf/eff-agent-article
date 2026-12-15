@@ -51,6 +51,12 @@ In the briefing scenario, mark uncertain delivery as pending reconciliation. Use
 
 Hold inputs, authorization, and source material constant when comparing paths; independently generated prose need not match word for word. When reopening the same committed report, however, verify that its original body and citations have not been replaced. These are different checks: one asks whether the new implementation follows the rules; the other asks whether old facts have been rewritten. Test counts, compilation, and request latency do not answer either question.
 
+### A public implementation: who checks, and who commits?
+
+[Open ETF Agent v1.3.0](https://github.com/hpoenixf/open-etf-agent/blob/v1.3.0/docs/handoffs/v1.3.0-core-owner-boundaries.md) preserves three distinct boundaries. **Session retains the final write:** it uses the original transaction and rejects a write if the worker no longer holds the claim. **Runtime determines whether a recovered final result can be returned:** after restart, it validates the original history through the original Tool Host. **Tool Host verifies tool evidence:** for example, it checks a refusal with the child or specialist that owns the decision, without dispatching a tool or spending budget.
+
+If the client never saw success, the first move can be to check the original result and its evidence rather than rerun the work. The missing acknowledgment is a test condition from the teaching scenario above. The public release documents the ownership and readback boundaries; it is not a report of a production incident.
+
 ## Put a small migration table in the Spec
 
 Use it when the executor, write path, evidence semantics, or client state protocol changes. Routine feature work and directory moves with no semantic change do not need it.
