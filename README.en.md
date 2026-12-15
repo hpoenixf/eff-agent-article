@@ -59,9 +59,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
-- [v1.2.5 · Runtime boundaries and Workspace build output](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.5)
-- [v1.2.4 · PostgreSQL-only Workspace and schedules](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.4)
-- [v1.2.3 · Daily Watch ownership and TypeScript layout](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.3)
+- [v1.2.8 · Daily Brief worker rollback and memory recall resilience](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.8)
+- [v1.2.7 · Authorized Workspace memory recall](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.7)
+- [v1.2.6 · Daily Harness and Runtime claim boundaries](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.6)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 

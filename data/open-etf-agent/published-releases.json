@@ -1,5 +1,26 @@
 [
   {
+    "tag": "v1.2.8",
+    "commit": "6f6e90a36e4a4d4ce17fc0a2ee93d8f4484c4f52",
+    "publishedAt": "2026-12-15T05:32:51Z",
+    "title": "Daily Brief worker rollback and memory recall resilience",
+    "zh": "日报 Worker 回退与记忆召回容错"
+  },
+  {
+    "tag": "v1.2.7",
+    "commit": "5772870487ab7a6b6850e2c90c2452ac9ce3363b",
+    "publishedAt": "2026-12-14T23:21:05Z",
+    "title": "Authorized Workspace memory recall",
+    "zh": "经授权的工作台记忆召回"
+  },
+  {
+    "tag": "v1.2.6",
+    "commit": "b112ce8de187253aff0e7570d141acb93a8f5fa8",
+    "publishedAt": "2026-12-14T23:01:53Z",
+    "title": "Daily Harness and Runtime claim boundaries",
+    "zh": "日报执行替换与 Runtime 认领边界"
+  },
+  {
     "tag": "v1.2.5",
     "commit": "fafcffa18351044fd587098340dc321b5c69fa27",
     "publishedAt": "2026-12-14T16:13:14Z",

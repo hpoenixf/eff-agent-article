@@ -59,9 +59,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
-- [v1.2.5 · 运行时契约与工作台构建产物](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.5)
-- [v1.2.4 · 工作台与调度统一走 PostgreSQL](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.4)
-- [v1.2.3 · 日报任务归属与 TypeScript 目录治理](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.3)
+- [v1.2.8 · 日报 Worker 回退与记忆召回容错](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.8)
+- [v1.2.7 · 经授权的工作台记忆召回](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.7)
+- [v1.2.6 · 日报执行替换与 Runtime 认领边界](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.6)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
