@@ -6,6 +6,7 @@ readingBrief:
     - "A task records the selected source manifest fingerprint, not a filename."
     - "Replacing material updates the current revision without rebinding a submitted task."
     - "A stale write is rejected; read the current revision rather than overwriting it."
+    - "In the local workspace, freeze the exact source versions before separately confirming a run."
   appliesTo:
     - "Developers who want to verify changes to research sources and preserve the evidence for earlier tasks."
   notFor:
@@ -131,6 +132,12 @@ research material remove --project "$PROJECT" --id fee-sheet --revision 1
 ```
 
 The expected result is `MATERIAL_CONFLICT`, not the removal of someone else's newer edit. Use `material read` to confirm the current revision is still 2. Repeating the removal with the correct revision would actually disable the entry; it is not a preview.
+
+## In the workspace, choosing sources is not starting research
+
+[Open ETF Agent v1.3.4's local workspace](https://github.com/hpoenixf/open-etf-agent/blob/v1.3.4/docs/handoffs/v1.3.4-workspace-material-preflight.md) puts those choices on screen. In an explicitly enabled local Owner Workspace with source binding, select up to one registered, retained PDF and one UTF-8 text or CSV file. Preview which items are usable, removed, or unresolved. Then freeze the exact versions you selected. **Freezing does not start research.** Submission still needs separate confirmation, and the original provider consent and project scope checks still apply. CSV is inspected as text; the PDF retains its original bytes and physical page identity.
+
+Suppose someone disables the fee sheet after you preview it but before you submit. A frozen manifest is not permission to use a removed source: the new run is refused. If a run was already accepted, retirement does not rewrite its binding. With the appropriate access, review the original material and receipt instead of running the task again. That is why preview, freeze, and confirm are separate actions. This feature is not available in the default, guest, or hosted workspace and does not cover optional Web sources. The earlier no-inference CLI exercise is independent of it.
 
 ## Take this habit with you: updating does not rewrite history
 

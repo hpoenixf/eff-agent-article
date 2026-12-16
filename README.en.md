@@ -46,9 +46,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-14 · Updated · [How Do Frontend and Backend Developers Move into Building Agents?](en/articles/agent-role-transition-across-six-layers.md)
-- 2026-12-14 · New · [How to Refactor a Live Agent Without Breaking Its Contracts](en/articles/agent-refactor-with-stable-contracts.md)
-- 2026-12-14 · Updated · [An Agent Client Is More Than an SSE Renderer: Presenting Research Progress Truthfully](en/articles/agent-client-interaction-and-reading.md)
+- 2026-12-16 · Updated · [Why Agents Need a Workspace: From One-Off Conversations to Long-Term Research](en/articles/agent-research-workspace-goal-continuity.md)
+- 2026-12-16 · Updated · [How Do Frontend and Backend Developers Move into Building Agents?](en/articles/agent-role-transition-across-six-layers.md)
+- 2026-12-16 · Updated · [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](en/articles/agent-independent-evolution-panorama.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
@@ -59,9 +59,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
-- [v1.2.8 · Daily Brief worker rollback and memory recall resilience](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.8)
-- [v1.2.7 · Authorized Workspace memory recall](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.7)
-- [v1.2.6 · Daily Harness and Runtime claim boundaries](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.6)
+- [v1.3.11 · Read-only Owner conversation timeline](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.11)
+- [v1.3.10 · Report lifecycle inside Tool Host](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.10)
+- [v1.3.9 · Saved Research storage failures are retryable](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.9)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 

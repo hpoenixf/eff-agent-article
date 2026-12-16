@@ -306,6 +306,18 @@ Start gradually with a representative financial task. Try an external Harness wi
 
 Earlier offline work imported the public budget categories, product contract constants and delivery argument validation unchanged. Two scripted drivers reused a shared teaching host to check refusal, accounting, cancellation and result constraints. That establishes reuse of some rules outside the original loop, not actual Pi/AI SDK execution or financial research quality. The next section addresses the evaluation required for a real migration decision.
 
+### Experiment: switch the Daily Worker loop, then switch back
+
+[PR #228](https://github.com/hpoenixf/open-etf-agent/pull/228) wired a scheduled brief to an independent loop, B; call the original loop A. The profile, synthetic evidence and budget were fixed, and work and receipts were stored in real PostgreSQL. **A → B → A changed the route for new work; it did not move running inference to another engine.**
+
+1. **Show that B actually runs.** Admit a new scheduled occurrence on B. With two local processes sharing the database, a contender cannot take the same occurrence while the first process still owns it.
+2. **Switch back to A and check old work.** After interrupted delivery, cold-read the original report, citations, usage and delivery record under the original Run ID. Rescanning the same date must not call the model, read evidence again or resend when the delivery outcome is unknown.
+3. **Check new work separately.** The next date has its own Run on A. Switching back changes admission routing, not saved reports or external actions already taken.
+
+The [169/169 PostgreSQL CI run for PR #233](https://github.com/hpoenixf/open-etf-agent/actions/runs/49462890694/job/152264079935) included the switch-back case. [PR #239](https://github.com/hpoenixf/open-etf-agent/pull/239) documents the two-local-process handoff and reports 225/225 for a separate claim-boundary suite; the counts should not be added. The implementation shipped in the [v1.3.0 GitHub release](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.0). Model and SMTP behavior were synthetic. This did not test real research quality, cross-host failover, active-active operation or a swap for ordinary chat.
+
+**Separate interfaces are a prerequisite. Acceptance should identify which job used B, whether old work returned intact without extra side effects, and whether the next job returned to A.** Business quality needs a separate paired evaluation.
+
 ## 9. Design Eval as independent infrastructure for verifiable change
 
 The preceding design separates code, rules and state but cannot remove interactions between probabilistic models and execution strategies. Stable interfaces prove continued callability, not qualified customer research. Independent Eval therefore belongs in the architecture from the first release, not as a few questions assembled when management requests a migration.

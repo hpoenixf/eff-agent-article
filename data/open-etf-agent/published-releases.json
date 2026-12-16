@@ -1,5 +1,103 @@
 [
   {
+    "tag": "v1.3.11",
+    "commit": "768fc0462da8e1843952531caa28cbe5836d5c1b",
+    "publishedAt": "2026-12-16T09:41:54Z",
+    "title": "Read-only Owner conversation timeline",
+    "zh": "Owner 对话时间线（只读）"
+  },
+  {
+    "tag": "v1.3.10",
+    "commit": "e22e9ec20cc174f31717accbe8f2d8a243b0392c",
+    "publishedAt": "2026-12-16T03:49:07Z",
+    "title": "Report lifecycle inside Tool Host",
+    "zh": "报告工具职责收拢"
+  },
+  {
+    "tag": "v1.3.9",
+    "commit": "6c20474038746ecd736eef3a8f151dcbf77ef4c3",
+    "publishedAt": "2026-12-16T03:17:12Z",
+    "title": "Saved Research storage failures are retryable",
+    "zh": "已保存研究：区分读取故障和原件缺失"
+  },
+  {
+    "tag": "v1.3.8",
+    "commit": "239e685b6f1fede723c78344cc488985783b5cb7",
+    "publishedAt": "2026-12-16T02:12:47Z",
+    "title": "Independent Daily Brief copy",
+    "zh": "早晚报副本独立投递"
+  },
+  {
+    "tag": "v1.3.7",
+    "commit": "10a8a352039852226dc560880ffb828604e606ad",
+    "publishedAt": "2026-12-16T01:48:00Z",
+    "title": "Research evidence and follow-ups",
+    "zh": "原始证据核对与研究跟进"
+  },
+  {
+    "tag": "v1.3.6",
+    "commit": "3342bc14e6715128b2eda7229c605d2f72b05844",
+    "publishedAt": "2026-12-16T00:42:47Z",
+    "title": "Exact read-only report recovery",
+    "zh": "原报告离线核验与恢复"
+  },
+  {
+    "tag": "v1.3.5",
+    "commit": "3c58b3bcdf5961fedd477b416dbb7729f1f77400",
+    "publishedAt": "2026-12-15T23:58:16Z",
+    "title": "Read-only saved research",
+    "zh": "研究成果只读回看"
+  },
+  {
+    "tag": "v1.3.4",
+    "commit": "1ec3efe8fff5619cbd37e702a06b305b12e2e955",
+    "publishedAt": "2026-12-15T18:50:48Z",
+    "title": "Workspace material preflight",
+    "zh": "投研资料预览与冻结"
+  },
+  {
+    "tag": "v1.3.3",
+    "commit": "a2fb175ef99850bb638021aeaecd3e1f0a1222c7",
+    "publishedAt": "2026-12-15T18:16:58Z",
+    "title": "Sanitized acceptance diagnostics",
+    "zh": "验收诊断脱敏"
+  },
+  {
+    "tag": "v1.3.2",
+    "commit": "927f359935e95b046286e802a6f7eff594f77573",
+    "publishedAt": "2026-12-15T17:34:44Z",
+    "title": "Explicit first hop for Owner chat",
+    "zh": "普通对话可显式选首跳"
+  },
+  {
+    "tag": "v1.3.1",
+    "commit": "ab59884485864e1ca922baeba99a4fc28a91c3c1",
+    "publishedAt": "2026-12-15T17:01:05Z",
+    "title": "Independent Daily Briefs",
+    "zh": "早晚报独立取证"
+  },
+  {
+    "tag": "v1.3.0",
+    "commit": "9cfe6c1ae1829eb4c3fd14ea7129e60cb5224c43",
+    "publishedAt": "2026-12-15T15:15:00Z",
+    "title": "Core proof boundaries",
+    "zh": "三个核心职责收口"
+  },
+  {
+    "tag": "v1.2.10",
+    "commit": "6242a2b3f3a747f4cd2b9eb205efc1e2ee6005bb",
+    "publishedAt": "2026-12-15T11:51:49Z",
+    "title": "Report ownership and fenced readback",
+    "zh": "报告归属与受保护回读"
+  },
+  {
+    "tag": "v1.2.9",
+    "commit": "3666885694b431fa2abe62feece11f8f8c0cab81",
+    "publishedAt": "2026-12-15T06:34:13Z",
+    "title": "Runtime and Session publication ownership",
+    "zh": "Runtime 与 Session 的发布边界"
+  },
+  {
     "tag": "v1.2.8",
     "commit": "6f6e90a36e4a4d4ce17fc0a2ee93d8f4484c4f52",
     "publishedAt": "2026-12-15T05:32:51Z",
