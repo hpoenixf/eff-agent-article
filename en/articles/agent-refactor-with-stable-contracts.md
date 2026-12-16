@@ -57,6 +57,12 @@ Hold inputs, authorization, and source material constant when comparing paths; i
 
 If the client never saw success, the first move can be to check the original result and its evidence rather than rerun the work. The missing acknowledgment is a test condition from the teaching scenario above. The public release documents the ownership and readback boundaries; it is not a report of a production incident.
 
+### After switching back, check yesterday and tomorrow separately
+
+The [Daily Worker switch-back experiment](https://github.com/hpoenixf/open-etf-agent/pull/233) offers a reusable test. Checking only that the page opens can miss a failure: yesterday’s report remains visible, but the worker sends it again. Yesterday must return the same report and receipt without replaying uncertain delivery. Tomorrow must start fresh on the original executor. Add a counterexample: a [second local process must not take over while the original executor still holds a valid claim](https://github.com/hpoenixf/open-etf-agent/pull/239).
+
+Refusing to resend prevents duplication; it does not prove receipt. If the product must confirm delivery automatically, it also needs a queryable receipt or an idempotency protocol. The [architecture panorama](./agent-independent-evolution-panorama.md) records the experiment and its limits.
+
 ## Put a small migration table in the Spec
 
 Use it when the executor, write path, evidence semantics, or client state protocol changes. Routine feature work and directory moves with no semantic change do not need it.
