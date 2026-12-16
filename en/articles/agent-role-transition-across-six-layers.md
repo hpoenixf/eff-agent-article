@@ -92,7 +92,7 @@ A strong project is a **recoverable reporting task**: duplicate intake does not 
 
 [![Ambiguous intent, insufficient evidence, and unknown effects](../../visuals/en/agent-role-transition-across-six-layers/04-three-unknowns.svg)](../../visuals/en/agent-role-transition-across-six-layers/04-three-unknowns.svg)
 
-This is a division of **who can decide, who can stop an action, and who can produce evidence.** The model proposes source material; the harness decides whether an available tool may be invoked; domain rules can reject an invalid comparison; the service records publication; the user retains confirmation or withdrawal where applicable. Read-only drafts can allow more exploration than irreversible writes or external delivery. Do not give them the same confirmation rules.
+This is a division of **who can decide, who can stop an action, and who can produce evidence.** The model proposes source material; the harness decides whether an available tool may be invoked; domain rules can reject an invalid comparison; the service records publication; the user can confirm or withdraw an unexecuted action where allowed. Read-only drafts can allow more exploration than irreversible writes or external delivery. Do not give them the same confirmation rules.
 
 A team that assigns only buttons and endpoints can miss the important question: who has the authority to say this report is ready? Assigning every risk to the agent specialist does not work either. Model evaluation cannot define fee comparability or prove an external action occurred.
 
@@ -100,7 +100,7 @@ A team that assigns only buttons and endpoints can miss the important question: 
 
 For an agent engineering role, a useful additional skill is **connecting model behavior to task execution and checking it with evaluations**. Application work may emphasize domain and experience; runtime work may emphasize tools, state, and recovery. You need not write every layer. You should be able to take a clear task-quality promise and explain what changes if the model lacks evidence, cannot reason correctly, or should never have been allowed to act.
 
-Changing both model and harness and then comparing reports can tell you something about the complete configurations, but not what caused the difference. To attribute a change, hold the task, sources, permissions, and harness constant and replace only the model. To evaluate what a user gets, compare each product in its native configuration. Both are useful, but answer different questions.
+If you change the model and the harness at once, a better report shows how the new combination did on that test, not which change helped. To compare models, hold the questions, materials, tools, permissions, and harness constant. To choose between complete products, let them run the same set of questions in their own configurations.
 
 [![Attributing a change versus evaluating complete products](../../visuals/en/agent-role-transition-across-six-layers/05-eval.svg)](../../visuals/en/agent-role-transition-across-six-layers/05-eval.svg)
 
@@ -108,7 +108,7 @@ There is a reverse blind spot too. A good demo does not prove that the product c
 
 ## 7. Domain and operations do not have to change jobs to build agents
 
-**Domain specialists define what “correct” looks like.** Share class, period, currency, and cost basis cannot be made comparable by switching to a larger model. A specialist knows which differences can be explained and which require withholding a comparison. They can provide valid cases, counterexamples, and manual handoff rules, turning expert intuition into a standard others can apply.
+**Product and domain colleagues can start by defining what this report must answer.** Product can ask what decision the reader expects to make and whether the first version needs anything beyond fees and sector exposure. A fund specialist can then check share class, period, currency, and fee basis. If a fee belongs to only one share class, give the team one pair of sources it can compare and one it must reject, with the expected result for each.
 
 The gap is that knowing an answer on sight does not mean the rule is sufficiently explicit or the system will follow it. Start with safe representative examples. Record what evidence supports a claim, what counts as missing, and when automation must stop. Work with engineering to keep deterministic calculations in code and reserve semantic judgment for the model and reviewers. Owning a good spec and acceptance set is building the agent; it does not require becoming a backend developer first.
 
@@ -118,19 +118,19 @@ The gap is not mistaking correlated metrics for causes, or boosting completion b
 
 [![Turn observed failures into testable counterexamples](../../visuals/en/agent-role-transition-across-six-layers/06-business-ops.svg)](../../visuals/en/agent-role-transition-across-six-layers/06-business-ops.svg)
 
-If operators see many reports opened and immediately closed, that is a hypothesis, not a quality verdict. Sample representative cases. Were citations inaccessible, definitions unclear, or the task misinterpreted? Domain experts judge correctness, engineering locates the failing boundary, and the team turns a counterexample into a fixed evaluation case. **Usage, correctness, and dependability are different outcomes.**
+If operators see many people open a report and close it immediately, look at a few cases. Was the citation inaccessible, was the fee basis unclear, or did the first screen already answer the question? Operations finds the circumstances, domain checks the comparison, and QA and engineering keep a case that can be reproduced. The close rate alone does not tell you what to fix.
 
-A small team can combine these roles; a larger one can divide them. Do not leave a promise in a state where everyone contributes but nobody verifies the final result.
+**QA can start by changing one thing in an example that used to work.** Take a comparable pair of documents and change the share class in one, or revoke access to a source that was readable. Write down which conclusion the system should withhold, then see what the reader actually gets. Changing one condition makes it easier to find the step that let the claim through.
 
 ## 8. What shows that you have taken on broader ownership?
 
 | Starting point | Useful next responsibility | Evidence that you own it |
 | --- | --- | --- |
-| Frontend | Own task state and source presentation, then complete a tool loop | Reconnect to the same Run, open original evidence, and show missing material honestly |
-| Backend | Own recoverable execution, then evaluate tool decisions and quality | Duplication does not rerun work, recovery preserves results, invalid definitions cannot pass |
-| Domain | Turn domain judgment into examples, counterexamples, and handoff rules | Others can review the same cases and know when to refuse |
+| Frontend | Trace a screen state to the server record, then handle one tool's errors | Reconnect to the original task, open the original source, and identify which evidence is missing |
+| Backend | Own recoverable execution, then test what happens when a tool gets the wrong material | Redelivery of the same submission does not start over; recovery returns the original; mismatched terms do not yield a comparison |
+| Domain | Define acceptance using one comparable pair of sources and one that fails | Another person can use the examples to identify a comparison they should reject |
 | Operations | Own trial use, failure classification, and iteration for a real workflow | Identify the step where people get stuck and compare before and after on the same examples |
-| Agent engineering | Own a promise that still matters after launch | Explain recovery, failure attribution, and retirement, not just the demo |
+| Agent engineering | Own an outcome that still matters after launch | Locate the failing step, demonstrate how someone takes over, and show how users recover saved work after the feature is stopped |
 
 [![Start from one layer and demonstrate the next](../../visuals/en/agent-role-transition-across-six-layers/07-migration.svg)](../../visuals/en/agent-role-transition-across-six-layers/07-migration.svg)
 
