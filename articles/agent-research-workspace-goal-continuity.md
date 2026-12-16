@@ -10,7 +10,7 @@ readingBrief:
     - "围绕同一目标研究数周或数月，需要重看旧报告、追踪未决问题并管理研究成果。"
   notFor:
     - "只需在同一对话中追问，普通会话管理通常已足够。"
-    - "需要现成公开产品：该模块虽已通过无真实模型的工程验收，仍默认关闭，尚未开源。"
+    - "安装文中的完整长期研究模块：开源版有只读时间线，但不提供本文所述的整套流程。"
 ---
 # 为什么 Agent 需要 Workspace？从一次性对话到长期研究
 
@@ -249,9 +249,7 @@ Workspace P0 已经合入 ETF Agent 的主干代码。
 
 2026 年 11 月 1 日合入时，完整应用类型检查仍有超时缺口，正式工程验收尚未完成；到 11 月 3 日，P0 已完成不调用真实模型的正式工程验收并归档。功能仍默认关闭，这次验收不代表已在生产启用，也不证明真实用户的长期金融研究质量。
 
-公开的 `open-etf-agent` 仓库目前也还没有提供这套 Workspace 模块的独立可运行版本，因此本文是一篇基于已实现工程机制的架构实践文章，而不是公开安装教程。
-
-对于长期研究产品来说，这样的分阶段交付是可以接受的，但不能把工程路径走通直接等同于产品效果已经得到证明。
+如果眼下只需要帮用户找回旧回答，可以先做只读时间线。[Open ETF Agent v1.3.11](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.11) 走的就是这一步：登录后，可以跨会话浏览普通对话并打开原回答，不会因此发起新的模型请求。比如，用户能翻回第一周对基金流动性的判断；但第四周发起新研究时，打开过这条回答，不代表模型会引用它。显式引用仍是[后续工作](https://github.com/hpoenixf/open-etf-agent/issues/263)，也不同于本文讨论的长期目标、历史材料消费和研究进展。
 
 ## 七、什么时候值得引入 Workspace？
 
@@ -287,4 +285,4 @@ Workspace P0 已经合入 ETF Agent 的主干代码。
 
 ---
 
-延伸阅读：[跨 Run 历史压缩](agent-conversation-history-compaction-source-boundaries.md) · [从投研聊天到持续研究](deepseek-superagent-continuous-research.md)。[Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 是独立的开源教学实现，尚未提供本文的 Workspace 模块；如果这些可运行示例对你有帮助，欢迎为仓库点个 Star。
+延伸阅读：[跨 Run 历史压缩](agent-conversation-history-compaction-source-boundaries.md) · [从投研聊天到持续研究](deepseek-superagent-continuous-research.md)。另可查看[开源工作台的只读时间线说明](https://github.com/hpoenixf/open-etf-agent/blob/v1.3.11/docs/handoffs/v1.3.11-owner-timeline.md)。

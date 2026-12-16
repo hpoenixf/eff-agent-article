@@ -10,7 +10,7 @@ readingBrief:
     - "Researching one goal over weeks or months, revisiting old reports, tracking open questions and managing research results."
   notFor:
     - "Simple follow-ups in one conversation, where ordinary session management usually suffices."
-    - "Installing a ready-made public product. The module passed engineering qualification without live models, but remains disabled by default and is not open source."
+    - "Installing the full long-term research module. The open-source edition has a read-only timeline, not the full workflow described here."
 ---
 # Why Agents Need a Workspace: From One-Off Conversations to Long-Term Research
 
@@ -249,9 +249,7 @@ These observations support specific engineering mechanisms—not just a type def
 
 At integration on November 1, 2026, the full application type-check path still had a timeout gap and formal engineering qualification was incomplete. By November 3, P0 had completed formal engineering qualification without live model calls and was archived. The feature remains disabled by default; this qualification neither establishes production enablement nor demonstrates the quality of real users’ long-term financial research.
 
-The public `open-etf-agent` repository also does not yet provide this Workspace module as a runnable capability. This article describes implemented engineering mechanisms; it is not an installation tutorial for the public project.
-
-Phased delivery can be reasonable for a long-term research product, but a working engineering path does not, by itself, prove product value.
+If all users need today is a way to find earlier answers, start with a read-only timeline. [Open ETF Agent v1.3.11](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.11) takes that step: after signing in, an owner can browse ordinary turns across conversations and reopen an original answer without another model request. The fund researcher can look up the week-one liquidity judgment, for example. Opening that answer does not make the model cite it in week four. Explicit reuse is still [follow-up work](https://github.com/hpoenixf/open-etf-agent/issues/263), distinct from the persistent goals, historical material consumption, and research progress discussed here.
 
 ## 7. When Is a Workspace Worth Adding?
 
@@ -287,4 +285,4 @@ For a personal research agent evolving beyond chat, this is an engineering probl
 
 ---
 
-Further reading: [Cross-Run Conversation Compaction](agent-conversation-history-compaction-source-boundaries.md) · [From Investment-Research Chat to Ongoing Research](deepseek-superagent-continuous-research.md). [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) is a separate runnable teaching project and does not yet include the Workspace module discussed here. If its examples are helpful, consider giving the repository a Star.
+Further reading: [Cross-Run Conversation Compaction](agent-conversation-history-compaction-source-boundaries.md) · [From Investment-Research Chat to Ongoing Research](deepseek-superagent-continuous-research.md). See also the [read-only timeline in the open-source workbench](https://github.com/hpoenixf/open-etf-agent/blob/v1.3.11/docs/handoffs/v1.3.11-owner-timeline.md).
