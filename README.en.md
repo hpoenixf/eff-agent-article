@@ -46,9 +46,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-16 · New · [Two Agents Got the Answer Right. Why Can't We Say Which Is Better?](en/articles/agent-comparison-eligible-pairs.md)
+- 2026-12-16 · Updated · [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](en/articles/agent-independent-evolution-panorama.md)
 - 2026-12-16 · Updated · [How to Refactor a Live Agent Without Breaking Its Contracts](en/articles/agent-refactor-with-stable-contracts.md)
-- 2026-12-16 · Updated · [After the source changes: let the agent use the new version without losing the evidence behind old reports](en/articles/open-etf-agent-material-version-workshop.md)
+- 2026-12-16 · New · [Two Agents Got the Answer Right. Why Can't We Say Which Is Better?](en/articles/agent-comparison-eligible-pairs.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
