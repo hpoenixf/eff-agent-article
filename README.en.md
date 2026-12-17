@@ -59,9 +59,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
+- [v1.3.13 · Workspace recovery, tool controls, and request usage](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.13)
 - [v1.3.12 · Runtime and Daily Brief diagnostics](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.12)
 - [v1.3.11 · Read-only Owner conversation timeline](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.11)
-- [v1.3.10 · Report lifecycle inside Tool Host](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.10)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 

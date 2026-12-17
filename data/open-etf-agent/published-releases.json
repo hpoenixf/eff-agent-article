@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.3.13",
+    "commit": "298deb9489f4449a0d551f7e0f32aa0b0713ff3a",
+    "publishedAt": "2026-12-17T03:40:49Z",
+    "title": "Workspace recovery, tool controls, and request usage",
+    "zh": "工作台恢复、工具权限与请求用量"
+  },
+  {
     "tag": "v1.3.12",
     "commit": "d7ddc2a5f296481ccdc99042a1f2d9fbbf088a3e",
     "publishedAt": "2026-12-16T23:47:30Z",
