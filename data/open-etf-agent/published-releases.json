@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v1.3.12",
+    "commit": "d7ddc2a5f296481ccdc99042a1f2d9fbbf088a3e",
+    "publishedAt": "2026-12-16T23:47:30Z",
+    "title": "Runtime and Daily Brief diagnostics",
+    "zh": "Runtime 与早晚报诊断"
+  },
+  {
     "tag": "v1.3.11",
     "commit": "768fc0462da8e1843952531caa28cbe5836d5c1b",
     "publishedAt": "2026-12-16T09:41:54Z",

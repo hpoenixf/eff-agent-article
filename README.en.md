@@ -46,9 +46,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-16 · Updated · [Why Agents Need a Workspace: From One-Off Conversations to Long-Term Research](en/articles/agent-research-workspace-goal-continuity.md)
-- 2026-12-16 · Updated · [How Do Frontend and Backend Developers Move into Building Agents?](en/articles/agent-role-transition-across-six-layers.md)
+- 2026-12-16 · New · [Two Agents Got the Answer Right. Why Can't We Say Which Is Better?](en/articles/agent-comparison-eligible-pairs.md)
 - 2026-12-16 · Updated · [How Can the Business Keep Evolving as Agent Frameworks, Models, and Services Change?](en/articles/agent-independent-evolution-panorama.md)
+- 2026-12-16 · Updated · [How to Refactor a Live Agent Without Breaking Its Contracts](en/articles/agent-refactor-with-stable-contracts.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 
@@ -59,9 +59,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
+- [v1.3.12 · Runtime and Daily Brief diagnostics](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.12)
 - [v1.3.11 · Read-only Owner conversation timeline](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.11)
 - [v1.3.10 · Report lifecycle inside Tool Host](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.10)
-- [v1.3.9 · Saved Research storage failures are retryable](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.9)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 

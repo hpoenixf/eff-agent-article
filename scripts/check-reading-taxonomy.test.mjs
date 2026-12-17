@@ -130,11 +130,12 @@ test('one bilingual directory shares canonical order, collapsed groups and retir
   const { runInNewContext } = await import('node:vm')
   const { englishArticlePath } = await import('../book.en.mjs')
   const { openEtfSidebar } = await import('../open-etf-sidebar.mjs')
+  const { projectRepo } = await import('../open-etf-topic.mjs')
   const { canonicalUrl, filterSitemapItems, READER_LANGUAGES } = await import('../seo-routes.mjs')
   const source = text('.vitepress/config.mts').replace(/^import .*$/gm, '')
     .replace('export default defineConfig(', 'globalThis.config = defineConfig(')
     .replaceAll('import.meta.url', JSON.stringify(import.meta.url))
-  const context = { buildReadingSidebar, collections, englishCollections, englishArticlePath, openEtfSidebar, defineConfig: value => value,
+  const context = { buildReadingSidebar, collections, englishCollections, englishArticlePath, openEtfSidebar, projectRepo, defineConfig: value => value,
     SITE_URL: '', READER_LANGUAGES, filterSitemapItems, socialHead: () => [] }
   runInNewContext(source, context)
   const flatten = items => items.flatMap(item => item.items ? flatten(item.items) : [item.link])
@@ -153,7 +154,7 @@ test('one bilingual directory shares canonical order, collapsed groups and retir
     assert.equal(theme.nav[1].text, 'About')
     assert.equal(theme.nav[1].link, '/about')
     assert.equal(sidebar[0].link, '/' + locale + 'catalog')
-    assert.equal(sidebar.at(-1).link, 'https://github.com/hpoenixf/open-etf-agent')
+    assert.equal(sidebar.at(-1).link, projectRepo)
     const beforeProjection = JSON.stringify(sidebar)
     const categories = locale ? englishCollections : collections
     const label = locale ? 'Article categories' : '文章分类'

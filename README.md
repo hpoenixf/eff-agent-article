@@ -46,9 +46,9 @@
 
 ## 最近更新
 
-- 2026-12-16 · 更新 · [Workspace：从一次性对话到长期研究](articles/agent-research-workspace-goal-continuity.md)
-- 2026-12-16 · 更新 · [前端程序员与后端开发转型做agent的区别在哪里？](articles/agent-role-transition-across-six-layers.md)
+- 2026-12-16 · 新增 · [两个 Agent 都答对了，为什么还不能说谁更强？](articles/agent-comparison-eligible-pairs.md)
 - 2026-12-16 · 更新 · [当模型、Agent 框架和服务都在变化，业务如何持续演进？](articles/agent-independent-evolution-panorama.md)
+- 2026-12-16 · 更新 · [不改外部契约，怎么给一个在线 Agent 拆层？](articles/agent-refactor-with-stable-contracts.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 
@@ -59,9 +59,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v1.3.12 · Runtime 与早晚报诊断](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.12)
 - [v1.3.11 · Owner 对话时间线（只读）](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.11)
 - [v1.3.10 · 报告工具职责收拢](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.10)
-- [v1.3.9 · 已保存研究：区分读取故障和原件缺失](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.9)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 
