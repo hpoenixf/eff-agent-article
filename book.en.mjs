@@ -48,6 +48,7 @@ export const englishTitles = {
   "prompt-context-rag-memory": "Prompt, Context, RAG and Memory — Where Does the Model Input Come From?",
   "tools-function-calling-mcp-skill": "Tools, Function Calling, MCP and Skills — How Does an Action Happen?",
   "conversation-context-memory-checkpoints": "History, Context, Memory and Checkpoints — How Does an Agent Continue?",
+  "switch-ai-assistants-memory-handoff": "Switching AI assistants? You shouldn't have to introduce yourself all over again",
 
   "agent-cleanup-result-ownership": "The Failure Is Already Known. Why Hasn't the Call Returned? Cleanup and Result Ownership",
   "agent-evaluation-set-for-iteration": "Building Agent Evaluation Sets Across Development and Acceptance",
@@ -222,6 +223,7 @@ export const englishArticleSlugs = [
   "prompt-context-rag-memory",
   "tools-function-calling-mcp-skill",
   "conversation-context-memory-checkpoints",
+  "switch-ai-assistants-memory-handoff",
 
   "agent-cleanup-result-ownership",
   "agent-evaluation-set-for-iteration",
