@@ -10,7 +10,7 @@
 
 ## 内容许可
 
-本仓库中权利归本仓库权利人所有或已获授权按此许可发布的原创文章及配图，采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](LICENSE)。分享或改编时，请署原文所列作者，链接原文及[许可协议](https://creativecommons.org/licenses/by/4.0/)，并注明是否有改动。
+本仓库中权利归本仓库权利人所有或已获授权按此许可发布的原创文章及配图，采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/legalcode.txt)。分享或改编时，请署原文所列作者，链接原文及[许可协议](https://creativecommons.org/licenses/by/4.0/)，并注明是否有改动。
 
 本许可不覆盖第三方媒体、引文、外部复制的代码、权利未经确认的贡献、外链上游文件、商标或吉祥物标识、非公开材料及另行标注许可的材料。文件明示条款依然有效；独立的 [Fundlix 代码仓库](https://github.com/hpoenixf/fundlix)的 MIT 许可不变。
 
