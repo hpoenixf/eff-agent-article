@@ -24,11 +24,21 @@ async function copyQuickstart() {
   <div class="oet-topic">
     <header class="oet-topline"><a :href="withBase(en ? '/en/' : '/')">ETF AGENT / NOTES</a><nav aria-label="Language"><a :href="withBase(topicPath('en'))" lang="en" :aria-current="en ? 'page' : undefined">English</a><span aria-hidden="true">/</span><a :href="withBase(topicPath('zh')) + '?lang=zh'" lang="zh-CN" :aria-current="!en ? 'page' : undefined">简体中文</a></nav></header>
     <section class="oet-hero" aria-labelledby="oet-title">
-      <p class="oet-eyebrow">{{ t("OPEN-SOURCE RESEARCH WORKSPACE", "开源研究工作台") }}</p>
-      <h1 id="oet-title">Fundlix</h1>
-      <p class="oet-deck">{{ t('Fundlix, formerly Open ETF Agent, is an open-source workspace for wealth management and investing research. Start with the existing ETF comparison, financial statement verification, or holdings examples. Open the report and trace its conclusions back to the original materials.', 'Fundlix（原 Open ETF Agent）是面向财富管理与投资研究的开源工作台。可以先跑 ETF 对比、财报复核或持仓整理的已有示例，再打开报告，沿着结论查回原始资料。') }}</p>
-      <div class="oet-actions"><a class="oet-primary" href="#reading">{{ t('Read the articles ↓', '阅读文章 ↓') }}</a><a href="#quickstart">{{ t('Run it locally ↓', '立即运行 ↓') }}</a><a :href="projectRepo">{{ t('Fundlix on GitHub ↗', 'GitHub 源码 ↗') }}</a></div>
-      <p class="oet-hero-note">{{ t('The first local exercise uses synthetic data and needs no model key.', '首个本地练习使用合成材料，无需模型密钥。') }}</p>
+      <div class="oet-hero-intro">
+        <p class="oet-eyebrow">{{ t("OPEN-SOURCE RESEARCH WORKSPACE", "开源研究工作台") }}</p>
+        <h1 id="oet-title" class="oet-wordmark">
+          <span class="oet-visually-hidden">Fundlix</span>
+          <img class="oet-logo-light" :src="withBase('/fundlix-brand/fundlix-logo.svg')" width="405" height="120" alt="" />
+          <img class="oet-logo-dark" :src="withBase('/fundlix-brand/fundlix-logo-dark.svg')" width="405" height="120" alt="" />
+        </h1>
+        <p class="oet-deck">{{ t('Fundlix, formerly Open ETF Agent, is an open-source workspace for wealth management and investing research. Start with the existing ETF comparison, financial statement verification, or holdings examples. Open the report and trace its conclusions back to the original materials.', 'Fundlix（原 Open ETF Agent）是面向财富管理与投资研究的开源工作台。可以先跑 ETF 对比、财报复核或持仓整理的已有示例，再打开报告，沿着结论查回原始资料。') }}</p>
+        <div class="oet-actions"><a class="oet-primary" href="#reading">{{ t('Read the articles ↓', '阅读文章 ↓') }}</a><a href="#quickstart">{{ t('Run it locally ↓', '立即运行 ↓') }}</a><a :href="projectRepo">{{ t('Fundlix on GitHub ↗', 'GitHub 源码 ↗') }}</a></div>
+        <p class="oet-hero-note">{{ t('The first local exercise uses synthetic data and needs no model key.', '首个本地练习使用合成材料，无需模型密钥。') }}</p>
+      </div>
+      <figure class="oet-mascot">
+        <img :src="withBase('/fundlix-brand/xiaoling.webp')" width="640" height="640" decoding="async" alt="" />
+        <figcaption>{{ t('Xiaoling · the Fundlix phoenix', '小翎 · Fundlix 的凤凰吉祥物') }}</figcaption>
+      </figure>
     </section>
     <aside v-if="recentPublishedReleases.length" id="latest-release" class="oet-boundary" aria-labelledby="latest-release-title">
       <strong id="latest-release-title">{{ t('Latest open-source release:', '最新开源版：') }} <a :href="recentPublishedReleases[0].href">{{ recentPublishedReleases[0].tag }}</a></strong>
@@ -86,5 +96,24 @@ async function copyQuickstart() {
   .oet-section h2, .oet-footer h2 { font-size: 24px; }
   .oet-section { padding-top: 32px; }
   .oet-reading { padding-top: 20px; }
+}
+
+/* Fundlix is a project identity; the reading site's global chrome stays unchanged. */
+.oet-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 24%); gap: clamp(20px, 4vw, 52px); align-items: center; }
+.oet-hero-intro { min-width: 0; }
+.oet-hero .oet-wordmark { margin-left: -8px; }
+.oet-wordmark img { width: min(100%, 335px); height: auto; }
+.oet-wordmark .oet-logo-dark, .dark .oet-wordmark .oet-logo-light { display: none; }
+.dark .oet-wordmark .oet-logo-dark { display: block; }
+.oet-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.oet-mascot { margin: 0; text-align: center; }
+.oet-mascot img { width: min(100%, 210px); height: auto; margin: 0 auto; }
+.oet-mascot figcaption { font-size: 12px; line-height: 1.5; color: var(--vp-c-text-2); }
+@media (max-width: 700px) {
+  .oet-hero { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .oet-hero .oet-wordmark { margin-left: -6px; }
+  .oet-wordmark img { width: min(100%, 245px); }
+  .oet-mascot { display: flex; align-items: center; gap: 10px; text-align: left; }
+  .oet-mascot img { width: 56px; margin: 0; }
 }
 </style>
