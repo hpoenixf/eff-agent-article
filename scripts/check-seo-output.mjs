@@ -114,6 +114,14 @@ for (const home of ['index.html', 'en/index.html']) {
   const html = readFileSync(resolve(output, home), 'utf8')
   assert.ok(html.includes('github.com/hpoenixf/open-etf-agent'),
     'Runnable source entry must be visible in SSR homepage: ' + home)
+  const productUrl = 'https://hpoenixf.com/fundlix/' + (home.startsWith('en/') ? '' : 'zh-CN/')
+  const productLinks = [...html.matchAll(/<a\b([^>]+)>([\s\S]*?)<\/a>/g)]
+    .filter(([, attributes, label]) =>
+      /VPNav(?:Bar|Screen)MenuLink/.test(attributes) && label.replace(/<[^>]*>/g, '').trim() === 'Fundlix')
+  assert.ok(productLinks.length > 0, 'Fundlix product link missing from navigation: ' + home)
+  for (const [, attributes] of productLinks) {
+    assert.ok(attributes.includes('href="' + productUrl + '"'), 'Wrong Fundlix product locale: ' + home)
+  }
 }
 for (const page of [
   'index.html', 'en/index.html',

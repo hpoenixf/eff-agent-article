@@ -156,10 +156,10 @@ test('the installed VitePress capture router leaves enhanced stage links to the 
 })
 
 
-test('the top navigation links straight to each language catalogue before About', () => {
+test('the top navigation links straight to each language catalogue before About and Fundlix', () => {
   const config = read('.vitepress/config.mts')
-  assert.ok(config.includes("nav: [{ text: 'All articles', link: '/en/catalog' }, { text: 'About', link: '/about' }]"))
-  assert.ok(config.includes("nav: [{ text: '全部文章', link: '/catalog' }, { text: 'About', link: '/about' }]"))
+  assert.ok(config.includes("nav: [{ text: 'All articles', link: '/en/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: 'https://hpoenixf.com/fundlix/' }]"))
+  assert.ok(config.includes("nav: [{ text: '全部文章', link: '/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: 'https://hpoenixf.com/fundlix/zh-CN/' }]"))
   for (const prefix of ['', 'en/']) assert.match(read(prefix + 'catalog.md'), /<ChapterCatalog/)
   const css = read('.vitepress/theme/navigation-layout.css')
   assert.match(css, /max-width: 959px/)

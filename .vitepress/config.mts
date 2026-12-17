@@ -27,7 +27,7 @@ export default defineConfig({
       title: 'ETF Agent · Engineering Notes',
       description: 'Engineering notes on AI agent mechanisms, architecture and development.',
       themeConfig: {
-        nav: [{ text: 'All articles', link: '/en/catalog' }, { text: 'About', link: '/about' }],
+        nav: [{ text: 'All articles', link: '/en/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: 'https://hpoenixf.com/fundlix/' }],
         sidebar: {
           '/en/open-etf-agent': openEtfSidebar('en'),
           '/en/': [
@@ -182,7 +182,7 @@ export default defineConfig({
   themeConfig: {
     logo: '/brand.svg',
     siteTitle: 'ETF Agent / Notes',
-    nav: [{ text: '全部文章', link: '/catalog' }, { text: 'About', link: '/about' }],
+    nav: [{ text: '全部文章', link: '/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: 'https://hpoenixf.com/fundlix/zh-CN/' }],
     sidebar: {
       '/open-etf-agent': openEtfSidebar('zh'),
       '/': [
