@@ -276,7 +276,7 @@ The key property of the pipeline is that every stage can stop at the level it ac
 
 ## 14. Three Sources of False Improvement: Denominator, Configuration, and Grader
 
-**Changing the denominator** can manufacture a headline. If 100 cases were planned and 60 completed, with 54 passes among those completed cases, it is legitimate to describe the assessed-completion rate as 90%. It is not legitimate to describe the entire planned experiment as a 90% success without disclosing the 40 other cases. Never-dispatched items, interruptions, and missing reviews belong in the original population with their actual status.
+**Changing the denominator** can manufacture a headline. Suppose 100 runs were planned, 60 completed, and 54 passed. Only if all 60 completed runs were assessed is the pass rate among assessed runs 54/60, or 90%; otherwise, divide by the number actually assessed. The execution completion rate is 60/100. Keep never-dispatched runs, incomplete runs, and completed but unassessed runs in the original population of 100, with their distinct statuses.
 
 **Changing conditions** can do the same. The same prompt may be executed with different model versions, tool surfaces, token limits, source snapshots, budgets, or cache state. A multi-agent design that reads more reports and spends three times the budget may produce a richer answer, but that does not isolate the causal value of expert collaboration. If the experiment did not control or record those differences, the correct conclusion is a limited observation.
 
