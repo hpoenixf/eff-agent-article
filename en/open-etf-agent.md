@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "Open ETF Agent: A Runnable Open-Source Agent Learning Project"
-description: "Learn agent development from document comparison to sustained research through pinned code and module guides, distinguishing verified capabilities, teaching slices and unfinished work."
+title: "Fundlix: Verifiable Research for Wealth Management and Investing"
+description: "Fundlix, formerly Open ETF Agent, is an open-source research workspace for wealth management and investing. Use existing examples in ETF comparison, financial statement verification, and holdings records to trace a report back to its sources."
 ---
 
 <OpenEtfTopic language="en">

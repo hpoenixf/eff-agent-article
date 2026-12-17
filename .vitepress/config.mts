@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { openEtfSidebar } from '../open-etf-sidebar.mjs'
+import { projectRepo } from '../open-etf-topic.mjs'
 import { articleReadingBriefPlugin } from '../article-reading-brief.mjs'
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -34,7 +35,7 @@ export default defineConfig({
           ...englishSidebar,
           { text: 'Tag topics', collapsed: true, items: [
             { text: 'Finance', link: '/en/fintech' },
-            { text: 'Open source · Open ETF Agent', link: '/en/open-etf-agent' },
+            { text: 'Open source · Fundlix', link: '/en/open-etf-agent' },
             { text: 'Panorama', link: '/en/panorama' }
           ] },
           { text: 'More pages', collapsed: true, items: [
@@ -42,7 +43,7 @@ export default defineConfig({
             { text: 'Financial Research Backlog', link: '/en/financial-research-backlog' },
             { text: 'Blog', link: 'https://hpoenixf.com/' }
           ] },
-          { text: 'Runnable code', link: 'https://github.com/hpoenixf/open-etf-agent' }
+          { text: 'Runnable code', link: projectRepo }
           ]
         },
         outline: { level: [2, 3], label: 'On This Page' },
@@ -184,7 +185,7 @@ export default defineConfig({
       ...readingSidebar,
       { text: '标签专题', collapsed: true, items: [
         { text: '金融', link: '/fintech' },
-        { text: '开源 · Open ETF Agent', link: '/open-etf-agent' },
+        { text: '开源 · Fundlix', link: '/open-etf-agent' },
         { text: '全景', link: '/panorama' }
       ] },
       { text: '独立页面', collapsed: true, items: [
@@ -192,7 +193,7 @@ export default defineConfig({
         { text: '金融研究清单', link: '/financial-research-backlog' },
         { text: '博客', link: 'https://hpoenixf.com/' }
       ] },
-      { text: '可运行源码', link: 'https://github.com/hpoenixf/open-etf-agent' }
+      { text: '可运行源码', link: projectRepo }
       ]
     },
     outline: { level: [2, 3], label: '本页目录' },
