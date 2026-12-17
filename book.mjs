@@ -185,6 +185,7 @@ export const collections = [
           ["agent-ten-modules", "Agent 进阶：读懂 Open ETF Agent 的十个核心模块"],
           ["tools-function-calling-mcp-skill", "Tool、Function Calling、MCP、Skill，一次行动怎样发生？"],
           ["conversation-context-memory-checkpoints", "聊天记录、上下文、记忆、检查点，Agent 怎样接上过去？"],
+          ["switch-ai-assistants-memory-handoff", "换个 AI，难道又要从头介绍自己？"],
           ["agent-task-session-run-worker-schedule", "Agent 运行身份全景：从一次聊天到 Model Turn，系统到底在继续什么？"],
           ["open-etf-agent-v010-system-design", "Agent 深入：从一份报告到持续执行与专家协作"],
           ["open-etf-agent-research-project-workshop", "把自己的资料交给 Agent：从第一份报告到可恢复的研究项目"],

@@ -46,9 +46,9 @@
 
 ## 最近更新
 
+- 2026-12-17 · 新增 · [换个 AI，难道又要从头介绍自己？](articles/switch-ai-assistants-memory-handoff.md)
 - 2026-12-17 · 更新 · [Agent 测评全景：从测试绿灯到真实任务价值](articles/honest-agent-evaluation.md)
 - 2026-12-16 · 更新 · [Workspace：从一次性对话到长期研究](articles/agent-research-workspace-goal-continuity.md)
-- 2026-12-16 · 更新 · [前端程序员与后端开发转型做agent的区别在哪里？](articles/agent-role-transition-across-six-layers.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 
