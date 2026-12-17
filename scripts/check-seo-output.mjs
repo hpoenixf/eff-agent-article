@@ -298,3 +298,14 @@ for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   else unpairedPages++
 }
 console.log('All-page language consistency verified:', bilingualPages, 'paired pages;', unpairedPages, 'genuinely unpaired pages without invented translations')
+
+for (const prefix of ['', 'en/']) {
+  const route = prefix + 'getting-started'
+  const html = readFileSync(resolve(output, route + '.html'), 'utf8')
+  const slugs = [...html.matchAll(/data-exercise="([^"]+)"/g)].map(match => match[1])
+  assert.deepEqual(slugs, ['agent-in-15-minutes', 'prompt-context-rag-memory', 'agent-ten-modules'], 'First exercise order: ' + route)
+  for (const slug of slugs) assert.ok(html.includes('href="/eff-agent-article/' + prefix + 'articles/' + slug + '"'), 'Missing localized lesson: ' + slug)
+  const other = prefix ? 'getting-started' : 'en/getting-started'
+  assert.ok(html.includes('href="/eff-agent-article/' + other + '"'), 'Missing language switch: ' + route)
+  for (const cmd of ['--case T1', '--case retrieve-reread', '--case skill-mcp']) assert.ok(html.includes(cmd), 'Missing runnable command: ' + route)
+}
