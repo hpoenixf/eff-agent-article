@@ -115,6 +115,17 @@ for (const home of ['index.html', 'en/index.html']) {
   assert.ok(html.includes('github.com/hpoenixf/open-etf-agent'),
     'Runnable source entry must be visible in SSR homepage: ' + home)
 }
+for (const page of [
+  'index.html', 'en/index.html',
+  'articles/honest-agent-evaluation.html', 'en/articles/honest-agent-evaluation.html'
+]) {
+  const html = readFileSync(resolve(output, page), 'utf8')
+  const links = (html.match(/<link\b[^>]*>/g) ?? []).filter(link =>
+    link.includes('rel="alternate"') && link.includes('type="application/rss+xml"'))
+  assert.equal(links.length, 1, 'Expected one RSS autodiscovery link: ' + page)
+  assert.ok(links[0].includes('href="' + SITE_URL + (page.startsWith('en/') ? 'en/feed.xml' : 'feed.xml') + '"'),
+    'Wrong RSS autodiscovery locale: ' + page)
+}
 console.log('Social / discovery build verified:', descriptions.size, 'unique descriptions, RSS and source links')
 
 const mermaidManifest = JSON.parse(readFileSync(resolve(output, 'generated/mermaid/manifest.json'), 'utf8'))

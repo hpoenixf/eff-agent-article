@@ -89,7 +89,8 @@ export default defineConfig({
     // Normalize pre-existing per-page SEO heads so the build has one owner.
     for (let index = heads.length - 1; index >= 0; index--) {
       const [tag, attrs] = heads[index]
-      if ((tag === 'link' && attrs?.rel === 'canonical') ||
+      if ((tag === 'link' && (attrs?.rel === 'canonical' ||
+          (attrs?.rel === 'alternate' && attrs?.type === 'application/rss+xml'))) ||
           (noindex && tag === 'meta' && attrs?.name === 'robots') ||
           (tag === 'meta' && (String(attrs?.property || '').startsWith('og:') ||
             String(attrs?.name || '').startsWith('twitter:')))) {
@@ -102,6 +103,11 @@ export default defineConfig({
     setLandingStructuredData(heads, noindex ? null : landingStructuredData({
       relativePath, title: pageData.title, description, canonical
     }))
+    heads.push(['link', {
+      rel: 'alternate', type: 'application/rss+xml',
+      title: english ? 'ETF Agent Engineering Notes' : 'ETF Agent 工程手记',
+      href: SITE_URL + (english ? 'en/feed.xml' : 'feed.xml')
+    }])
     if (noindex) {
       heads.push(['meta', { name: 'robots', content: 'noindex,follow' }])
       return
@@ -130,8 +136,7 @@ export default defineConfig({
   head: [
     ['meta', { name: 'theme-color', content: '#f8f8f4' }],
     ['meta', { name: 'referrer', content: 'strict-origin-when-cross-origin' }],
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/eff-agent-article/brand.svg' }],
-    ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'ETF Agent 工程手记', href: SITE_URL + 'feed.xml' }]
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/eff-agent-article/brand.svg' }]
   ],
   markdown: {
     lineNumbers: true,
