@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "Open ETF Agent：可运行的开源 Agent 教学项目"
-description: "从文档比较到持续研究，沿 Open ETF Agent 的固定代码与模块文章学习 Agent 开发，区分已验证能力、教学切片与待完成工作。"
+title: "Fundlix：让财富管理与投资研究更可复核"
+description: "Fundlix（原 Open ETF Agent）是面向财富管理与投资研究的开源工作台。用 ETF 对比、财报复核和持仓整理的已有示例，学习怎样查回一份报告的来源。"
 ---
 
 <OpenEtfTopic language="zh">

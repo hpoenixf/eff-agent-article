@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { topicGroups, recentModuleArticles, versions, recentVersions, qualification } from '../open-etf-topic.mjs'
+import { topicGroups, recentModuleArticles, versions, recentVersions, qualification, projectRepo, repo } from '../open-etf-topic.mjs'
 const coverage = JSON.parse(readFileSync(new URL('../data/open-etf-agent/article-coverage.json', import.meta.url),'utf8'))
 const receipts = JSON.parse(readFileSync(new URL('../data/open-etf-agent/article-coverage-receipts.json', import.meta.url),'utf8'))
 const lineage = JSON.parse(readFileSync(new URL('../data/open-etf-agent/versions.json', import.meta.url),'utf8'))
@@ -41,7 +41,7 @@ test('three recent versions use numeric descending order without losing history'
 test('importance order and primary actions precede full historical evidence', () => {
   const positions = ['oet-hero', 'id="reading"', 'id="quickstart"', 'id="versions"', 'id="mechanisms-title"', 'id="coverage-reading"', 'oet-footer'].map(s => component.indexOf(s))
   assert.ok(positions.every((p,i) => p >= 0 && (i === 0 || p > positions[i-1])))
-  for(const fragment of ['href="#reading"','href="#quickstart"',"'/en/catalog' : '/catalog'", "repo + '/releases'",'v-for="version in versions"','v-for="article in group.articles"','v-for="article in recentArticles"']) assert.ok(component.includes(fragment), fragment)
+  for(const fragment of ['href="#reading"','href="#quickstart"',"'/en/catalog' : '/catalog'", "projectRepo + '/releases'",'v-for="version in versions"','v-for="article in group.articles"','v-for="article in recentArticles"']) assert.ok(component.includes(fragment), fragment)
   assert.equal((component.match(/<details\b/g)||[]).length,2)
   assert.equal((component.match(/<summary>/g)||[]).length,2)
   assert.doesNotMatch(component, /<details[^>]*\bopen(?:\s|=|>)/)
@@ -80,3 +80,14 @@ test('one Memory card retains its old slice and displays its independently quali
  assert.ok(component.includes('v-for="slice in article.additionalTargets"'))
 })
 
+
+test('Fundlix is the live GitHub destination without rewriting the fixed evidence', () => {
+  assert.equal(projectRepo, 'https://github.com/hpoenixf/fundlix')
+  assert.equal(repo, 'https://github.com/hpoenixf/open-etf-agent')
+  assert.match(component, /:href="projectRepo"[^>]*>{{ t\('Fundlix on GitHub/)
+  for (const page of ['open-etf-agent.md', 'en/open-etf-agent.md']) {
+    const markdown = readFileSync(new URL('../' + page, import.meta.url), 'utf8')
+    assert.match(markdown, /^title: "Fundlix[:：]/m)
+    assert.match(markdown, /<!-- open-module-map:start -->/)
+  }
+})
