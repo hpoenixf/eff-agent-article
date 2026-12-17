@@ -8,6 +8,12 @@
 
 This repository contains bilingual engineering essays, diagrams, and the ETF Agent reading site. It is for developers getting started with Agents, architects working through system boundaries, and engineers building with AI. Real user scenarios connect the mechanisms, their design rationale, and the limits of what has actually been implemented and verified.
 
+## Content license
+
+Original articles and illustrations in this repository are available under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) only when the owner holds the rights or is authorized to license them on these terms. When sharing or adapting the material, credit the author named on the original, link to the original and the [license](https://creativecommons.org/licenses/by/4.0/), and indicate whether you made changes.
+
+This license does not cover third-party media or quotations, code copied from other sources, contributions with unconfirmed rights, linked upstream files, trademarks or mascot marks, private materials, or material identified as separately licensed. Explicit file-level terms still apply. The separate [Fundlix code repository](https://github.com/hpoenixf/fundlix) retains its MIT license.
+
 ## Start with your question
 
 | What you want to understand | Suggested route |
