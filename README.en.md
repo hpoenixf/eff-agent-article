@@ -21,7 +21,7 @@ This license does not cover third-party media or quotations, code copied from ot
 | --- | --- |
 | Build an initial mental model | [Agent in fifteen minutes](en/articles/agent-in-15-minutes.md) → [Where model input comes from](en/articles/prompt-context-rag-memory.md) → [How actions happen](en/articles/tools-function-calling-mcp-skill.md) |
 | Distinguish follow-up chat, task continuation, and recovery | [History, memory, and checkpoints](en/articles/conversation-context-memory-checkpoints.md) → [Execution identity panorama](en/articles/agent-task-session-run-worker-schedule.md) |
-| Build a report you can read back and inspect | [Research project workshop](en/articles/open-etf-agent-research-project-workshop.md) → [Report review workshop](en/articles/open-etf-agent-report-review-workshop.md) → [Runnable teaching project](https://github.com/hpoenixf/open-etf-agent#quickstart) |
+| Build a report you can read back and inspect | [Research project workshop](en/articles/open-etf-agent-research-project-workshop.md) → [Report review workshop](en/articles/open-etf-agent-report-review-workshop.md) → [Runnable teaching project](https://github.com/hpoenixf/fundlix#quickstart) |
 | Understand a system and its long-term evolution | [Six-layer panorama V3](en/articles/017-prompt-to-answer-six-layer-panorama-v3.md) → [Architecture principles](en/principles.md) → [Spec-driven development panorama](en/articles/agent-spec-driven-development-panorama.md) |
 
 The introductory series is a connected path, not a glossary: follow each article’s series navigation through concepts, deeper explanations, workshops, and panoramas. Use the categories below when you need a specific mechanism.
@@ -60,7 +60,7 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 
 ## Read it, then run an implementation
 
-[Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) is a separate MIT-licensed teaching implementation, evolving module by module from synthetic offline examples to reports that can be read back. This repository owns the essays and diagrams. The two repositories do not share one codebase or promise full feature parity.
+[Fundlix](https://github.com/hpoenixf/fundlix), formerly Open ETF Agent, is a separate MIT-licensed teaching implementation, evolving module by module from synthetic offline examples to reports that can be read back. This repository owns the essays and diagrams. The two repositories do not share one codebase or promise full feature parity.
 
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
@@ -69,7 +69,7 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 - [v1.3.12 · Runtime and Daily Brief diagnostics](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.12)
 - [v1.3.11 · Read-only Owner conversation timeline](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.11)
 
-These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/open-etf-agent/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
+These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/fundlix/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
 ### Three recent module readings
 

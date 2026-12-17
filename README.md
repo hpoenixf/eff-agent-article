@@ -21,7 +21,7 @@
 | --- | --- |
 | 第一次接触 Agent，先建立直觉 | [十五分钟入门](articles/agent-in-15-minutes.md) → [输入从哪里来](articles/prompt-context-rag-memory.md) → [工具如何执行](articles/tools-function-calling-mcp-skill.md) |
 | 多轮聊天、继续任务、恢复运行有什么不同 | [历史、记忆与检查点](articles/conversation-context-memory-checkpoints.md) → [运行身份全景](articles/agent-task-session-run-worker-schedule.md) |
-| 想边读边做出一份可回读的报告 | [研究项目练手篇](articles/open-etf-agent-research-project-workshop.md) → [报告复核练手篇](articles/open-etf-agent-report-review-workshop.md) → [可运行教学项目](https://github.com/hpoenixf/open-etf-agent#quickstart) |
+| 想边读边做出一份可回读的报告 | [研究项目练手篇](articles/open-etf-agent-research-project-workshop.md) → [报告复核练手篇](articles/open-etf-agent-report-review-workshop.md) → [可运行教学项目](https://github.com/hpoenixf/fundlix#quickstart) |
 | 已有系统，想看整体设计与长期演进 | [六层调用全景 V3](articles/017-prompt-to-answer-six-layer-panorama-v3.md) → [架构原则](principles.md) → [Spec 研发全景](articles/agent-spec-driven-development-panorama.md) |
 
 入门系列并非互不相关的名词表：沿每篇的系列导航，从概念、深入和练手走向全景。需要查具体机制时，再进入下面的分类。
@@ -60,7 +60,7 @@
 
 ## 读完之后，运行一个实现
 
-[Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 是独立的 MIT 开源教学实现，从合成离线示例到真实报告回读，按模块逐步演进。本仓库负责文章与图解；两者不是同一套源码，也不承诺功能完全对齐。
+[Fundlix](https://github.com/hpoenixf/fundlix)（原 Open ETF Agent） 是独立的 MIT 开源教学实现，从合成离线示例到真实报告回读，按模块逐步演进。本仓库负责文章与图解；两者不是同一套源码，也不承诺功能完全对齐。
 
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
@@ -69,7 +69,7 @@
 - [v1.3.12 · Runtime 与早晚报诊断](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.12)
 - [v1.3.11 · Owner 对话时间线（只读）](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.11)
 
-这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
+这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
 ### 最近三个模块阅读
 
