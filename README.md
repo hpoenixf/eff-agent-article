@@ -59,9 +59,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
-- [v1.1.8 · PostgreSQL 回读与核心契约 TypeScript 化](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.8)
-- [v1.1.7 · 独立 Agent CLI](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.7)
-- [v1.1.6 · 记忆与定时任务管理](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.6)
+- [v1.3.13 · 工作台恢复、工具权限与请求用量](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.13)
+- [v1.3.12 · Runtime 与早晚报诊断](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.12)
+- [v1.3.11 · Owner 对话时间线（只读）](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.11)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/open-etf-agent/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/open-etf-agent#quickstart)**
 

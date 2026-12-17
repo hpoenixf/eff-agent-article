@@ -1,5 +1,243 @@
 [
   {
+    "tag": "v1.3.13",
+    "commit": "298deb9489f4449a0d551f7e0f32aa0b0713ff3a",
+    "publishedAt": "2026-12-17T03:40:49Z",
+    "title": "Workspace recovery, tool controls, and request usage",
+    "zh": "工作台恢复、工具权限与请求用量"
+  },
+  {
+    "tag": "v1.3.12",
+    "commit": "d7ddc2a5f296481ccdc99042a1f2d9fbbf088a3e",
+    "publishedAt": "2026-12-16T23:47:30Z",
+    "title": "Runtime and Daily Brief diagnostics",
+    "zh": "Runtime 与早晚报诊断"
+  },
+  {
+    "tag": "v1.3.11",
+    "commit": "768fc0462da8e1843952531caa28cbe5836d5c1b",
+    "publishedAt": "2026-12-16T09:41:54Z",
+    "title": "Read-only Owner conversation timeline",
+    "zh": "Owner 对话时间线（只读）"
+  },
+  {
+    "tag": "v1.3.10",
+    "commit": "e22e9ec20cc174f31717accbe8f2d8a243b0392c",
+    "publishedAt": "2026-12-16T03:49:07Z",
+    "title": "Report lifecycle inside Tool Host",
+    "zh": "报告工具职责收拢"
+  },
+  {
+    "tag": "v1.3.9",
+    "commit": "6c20474038746ecd736eef3a8f151dcbf77ef4c3",
+    "publishedAt": "2026-12-16T03:17:12Z",
+    "title": "Saved Research storage failures are retryable",
+    "zh": "已保存研究：区分读取故障和原件缺失"
+  },
+  {
+    "tag": "v1.3.8",
+    "commit": "239e685b6f1fede723c78344cc488985783b5cb7",
+    "publishedAt": "2026-12-16T02:12:47Z",
+    "title": "Independent Daily Brief copy",
+    "zh": "早晚报副本独立投递"
+  },
+  {
+    "tag": "v1.3.7",
+    "commit": "10a8a352039852226dc560880ffb828604e606ad",
+    "publishedAt": "2026-12-16T01:48:00Z",
+    "title": "Research evidence and follow-ups",
+    "zh": "原始证据核对与研究跟进"
+  },
+  {
+    "tag": "v1.3.6",
+    "commit": "3342bc14e6715128b2eda7229c605d2f72b05844",
+    "publishedAt": "2026-12-16T00:42:47Z",
+    "title": "Exact read-only report recovery",
+    "zh": "原报告离线核验与恢复"
+  },
+  {
+    "tag": "v1.3.5",
+    "commit": "3c58b3bcdf5961fedd477b416dbb7729f1f77400",
+    "publishedAt": "2026-12-15T23:58:16Z",
+    "title": "Read-only saved research",
+    "zh": "研究成果只读回看"
+  },
+  {
+    "tag": "v1.3.4",
+    "commit": "1ec3efe8fff5619cbd37e702a06b305b12e2e955",
+    "publishedAt": "2026-12-15T18:50:48Z",
+    "title": "Workspace material preflight",
+    "zh": "投研资料预览与冻结"
+  },
+  {
+    "tag": "v1.3.3",
+    "commit": "a2fb175ef99850bb638021aeaecd3e1f0a1222c7",
+    "publishedAt": "2026-12-15T18:16:58Z",
+    "title": "Sanitized acceptance diagnostics",
+    "zh": "验收诊断脱敏"
+  },
+  {
+    "tag": "v1.3.2",
+    "commit": "927f359935e95b046286e802a6f7eff594f77573",
+    "publishedAt": "2026-12-15T17:34:44Z",
+    "title": "Explicit first hop for Owner chat",
+    "zh": "普通对话可显式选首跳"
+  },
+  {
+    "tag": "v1.3.1",
+    "commit": "ab59884485864e1ca922baeba99a4fc28a91c3c1",
+    "publishedAt": "2026-12-15T17:01:05Z",
+    "title": "Independent Daily Briefs",
+    "zh": "早晚报独立取证"
+  },
+  {
+    "tag": "v1.3.0",
+    "commit": "9cfe6c1ae1829eb4c3fd14ea7129e60cb5224c43",
+    "publishedAt": "2026-12-15T15:15:00Z",
+    "title": "Core proof boundaries",
+    "zh": "三个核心职责收口"
+  },
+  {
+    "tag": "v1.2.10",
+    "commit": "6242a2b3f3a747f4cd2b9eb205efc1e2ee6005bb",
+    "publishedAt": "2026-12-15T11:51:49Z",
+    "title": "Report ownership and fenced readback",
+    "zh": "报告归属与受保护回读"
+  },
+  {
+    "tag": "v1.2.9",
+    "commit": "3666885694b431fa2abe62feece11f8f8c0cab81",
+    "publishedAt": "2026-12-15T06:34:13Z",
+    "title": "Runtime and Session publication ownership",
+    "zh": "Runtime 与 Session 的发布边界"
+  },
+  {
+    "tag": "v1.2.8",
+    "commit": "6f6e90a36e4a4d4ce17fc0a2ee93d8f4484c4f52",
+    "publishedAt": "2026-12-15T05:32:51Z",
+    "title": "Daily Brief worker rollback and memory recall resilience",
+    "zh": "日报 Worker 回退与记忆召回容错"
+  },
+  {
+    "tag": "v1.2.7",
+    "commit": "5772870487ab7a6b6850e2c90c2452ac9ce3363b",
+    "publishedAt": "2026-12-14T23:21:05Z",
+    "title": "Authorized Workspace memory recall",
+    "zh": "经授权的工作台记忆召回"
+  },
+  {
+    "tag": "v1.2.6",
+    "commit": "b112ce8de187253aff0e7570d141acb93a8f5fa8",
+    "publishedAt": "2026-12-14T23:01:53Z",
+    "title": "Daily Harness and Runtime claim boundaries",
+    "zh": "日报执行替换与 Runtime 认领边界"
+  },
+  {
+    "tag": "v1.2.5",
+    "commit": "fafcffa18351044fd587098340dc321b5c69fa27",
+    "publishedAt": "2026-12-14T16:13:14Z",
+    "title": "Runtime boundaries and Workspace build output",
+    "zh": "运行时契约与工作台构建产物"
+  },
+  {
+    "tag": "v1.2.4",
+    "commit": "5d504d8bdc595c9b056529ef606a8aee544f772b",
+    "publishedAt": "2026-12-14T06:44:50Z",
+    "title": "PostgreSQL-only Workspace and schedules",
+    "zh": "工作台与调度统一走 PostgreSQL"
+  },
+  {
+    "tag": "v1.2.3",
+    "commit": "d511d6a40819399131b8f9b3cf5d7ab302bf94d1",
+    "publishedAt": "2026-12-14T04:18:28Z",
+    "title": "Daily Watch ownership and TypeScript layout",
+    "zh": "日报任务归属与 TypeScript 目录治理"
+  },
+  {
+    "tag": "v1.2.2",
+    "commit": "1ecea4a5c2ee4025b723c70c5a7be3e2187c02d7",
+    "publishedAt": "2026-12-14T02:54:09Z",
+    "title": "Run progress and MCP recovery",
+    "zh": "运行进度恢复与 MCP 重连"
+  },
+  {
+    "tag": "v1.2.1",
+    "commit": "e0e64799a5fc570750a5caf64a731a975531dbc7",
+    "publishedAt": "2026-12-14T02:24:47Z",
+    "title": "Strict TypeScript checks and dependency maintenance",
+    "zh": "补强 TypeScript 检查与依赖维护"
+  },
+  {
+    "tag": "v1.2.0",
+    "commit": "b1324b4d9df728f3c3401148e54975e8c5dd8b01",
+    "publishedAt": "2026-12-14T01:29:29Z",
+    "title": "Workspace evidence and recovery",
+    "zh": "工作台取证与恢复"
+  },
+  {
+    "tag": "v1.1.17",
+    "commit": "01ddb97e4322d0f1acc0303958ab316201c7faa5",
+    "publishedAt": "2026-12-13T02:00:04Z",
+    "title": "Strict TypeScript and native async PostgreSQL",
+    "zh": "严格 TypeScript 与原生异步 PostgreSQL"
+  },
+  {
+    "tag": "v1.1.16",
+    "commit": "1b2d41195e2bd93eea52b8631c1cda854b2bd74d",
+    "publishedAt": "2026-12-12T10:40:02Z",
+    "title": "Typed research tools and result references",
+    "zh": "研究工具与结果引用类型化"
+  },
+  {
+    "tag": "v1.1.15",
+    "commit": "7869f2d1bcd4a365c0b401bdaba8af380809d94f",
+    "publishedAt": "2026-12-12T10:25:14Z",
+    "title": "Typed workspace rendering and image export",
+    "zh": "工作台渲染与图片导出类型化"
+  },
+  {
+    "tag": "v1.1.14",
+    "commit": "877d95cb9cca9eb09ff5882085b1034cf0db95e5",
+    "publishedAt": "2026-12-12T10:00:29Z",
+    "title": "Installed Agent and Workspace commands",
+    "zh": "恢复安装包内 Agent 与工作台命令"
+  },
+  {
+    "tag": "v1.1.13",
+    "commit": "ab01e72b2a017c2b34ac195c39d55ed7bcc700a4",
+    "publishedAt": "2026-12-12T09:22:24Z",
+    "title": "Native PostgreSQL for the default Owner run",
+    "zh": "默认 Owner 会话使用原生异步 PostgreSQL"
+  },
+  {
+    "tag": "v1.1.12",
+    "commit": "c5d517fef31f9c08e17f8c990ccbda60b5cbb2ce",
+    "publishedAt": "2026-12-12T09:03:41Z",
+    "title": "Typed runtime context and recovery",
+    "zh": "运行时上下文与恢复 TypeScript 化"
+  },
+  {
+    "tag": "v1.1.11",
+    "commit": "940429d6f12548077e7f25ae7c329169e5ac9588",
+    "publishedAt": "2026-12-12T08:44:04Z",
+    "title": "Typed runtime recovery contracts",
+    "zh": "运行恢复契约 TypeScript 化"
+  },
+  {
+    "tag": "v1.1.10",
+    "commit": "cde810741771e15c2f029bed486e04af331f8e4b",
+    "publishedAt": "2026-12-12T07:28:47Z",
+    "title": "Long conversation history",
+    "zh": "长对话分页"
+  },
+  {
+    "tag": "v1.1.9",
+    "commit": "9230057ff56ecc0420558883abb2355d61385aca",
+    "publishedAt": "2026-12-11T17:43:42Z",
+    "title": "Durable run finalization and typed run control",
+    "zh": "运行终态回执与运行控制类型化"
+  },
+  {
     "tag": "v1.1.8",
     "commit": "fd855f9d26db70163730918fc47f6cbba897e776",
     "publishedAt": "2026-12-11T15:14:24Z",
