@@ -17,7 +17,7 @@ description: "认识 hpoenixf，证券投研 Agent 架构师与技术负责人�
 
 **hpoenixf | Securities Research Agent Architect & Technical Lead**
 
-With 10 years in software development, including 5 years building financial business systems, he focuses on designing, building, and validating agents for securities research.
+He has 10 years of software development experience, including 5 years building financial business systems. His work focuses on designing, building, and validating agents for securities research.
 
 [Author and personal blog (Chinese)](https://hpoenixf.com/about)
 
