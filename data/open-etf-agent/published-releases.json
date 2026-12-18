@@ -1,5 +1,19 @@
 [
   {
+    "tag": "v1.4.0",
+    "commit": "10b7293ac2714044fbef819659282f2e347dd620",
+    "publishedAt": "2026-12-18T12:18:52Z",
+    "title": "Research CLI diagnostics and offline Eval",
+    "zh": "研究 CLI 用量诊断与离线评测"
+  },
+  {
+    "tag": "v1.3.14",
+    "commit": "12a305565fb6f313aa48b58909c83f6009a97008",
+    "publishedAt": "2026-12-18T10:38:40Z",
+    "title": "Optional official sources and offline verification",
+    "zh": "可选官方来源与离线核验"
+  },
+  {
     "tag": "v1.3.13",
     "commit": "298deb9489f4449a0d551f7e0f32aa0b0713ff3a",
     "publishedAt": "2026-12-17T03:40:49Z",
