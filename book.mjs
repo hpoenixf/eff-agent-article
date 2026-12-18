@@ -225,6 +225,7 @@ export const collections = [
           ["agent-cleanup-result-ownership", "失败已经确定，为什么还返回不了？清理与结果结算的责任边界"],
           ["runtime-model-protocol-boundary-agent-article-v2", "别让模型当状态机"],
           ["agent-model-runtime-mcp-skill-boundaries", "Model / Runtime / MCP / Skill 的分工"],
+          ["agent-before-reasoning", "Agent 开始思考之前，我们应该先做什么？"],
           ["financial-agent-trustworthy-evidence-chain", "金融 Agent 的可信证据链"],
           ["agent-thinking-fast-slow-research-needs", "为什么 AI Agent 也需要《思考，快与慢》？"],
           ["ai-citations-do-not-prove-reliability", "Agent 引用系统设计：从来源签发、版本绑定到独立复核"],
