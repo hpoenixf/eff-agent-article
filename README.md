@@ -65,9 +65,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v1.4.0 · 研究 CLI 用量诊断与离线评测](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.4.0)
+- [v1.3.14 · 可选官方来源与离线核验](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.14)
 - [v1.3.13 · 工作台恢复、工具权限与请求用量](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.13)
-- [v1.3.12 · Runtime 与早晚报诊断](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.12)
-- [v1.3.11 · Owner 对话时间线（只读）](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.11)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
