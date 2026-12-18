@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
+- 2026-12-19 · New · [A Stranger Opens a Pull Request. Is Your Project Really Open Yet?](en/articles/open-source-contribution-loop.md)
 - 2026-12-18 · New · [What Should We Do Before an Agent Starts Reasoning?](en/articles/agent-before-reasoning.md)
 - 2026-12-17 · New · [Switching AI assistants? You shouldn't have to introduce yourself all over again](en/articles/switch-ai-assistants-memory-handoff.md)
-- 2026-12-17 · Updated · [Agent Evaluation Panorama: From Green Tests to Real Task Value](en/articles/honest-agent-evaluation.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 

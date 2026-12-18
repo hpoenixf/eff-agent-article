@@ -1,6 +1,7 @@
 // English presentation only. The canonical article IDs and ordering live in book.mjs.
 import { collections, mergedArticles } from './book.mjs'
 export const englishTitles = {
+  "open-source-contribution-loop": "A Stranger Opens a Pull Request. Is Your Project Really Open Yet?",
   "agent-role-transition-across-six-layers": "How Do Frontend and Backend Developers Move into Building Agents?",
   "agent-refactor-with-stable-contracts": "How to Refactor a Live Agent Without Breaking Its Contracts",
   "agent-app-lark-identity-subscriptions": "Lark Bots Beyond Webhooks: Identity Binding and Group Subscription Lifecycles",
@@ -260,6 +261,7 @@ export const englishArticleSlugs = [
   "agent-ten-modules",
   "agent-in-15-minutes",
   "docs-code-tests-evolve-together",
+  "open-source-contribution-loop",
   "agent-article-code-evidence-contract",
   "agent-engineering-suite",
   "one-report-nine-architecture-judgments",

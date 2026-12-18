@@ -258,6 +258,7 @@ export const collections = [
           ["ai-coding-quality-panorama", "AI Coding 质量全景：当代码大多由 AI 编写，怎样对整个项目负责？"],
           ["agent-engineering-suite", "Agent Engineering Suite：让 Agent 从需求一路接到发布"],
           ["docs-code-tests-evolve-together", "测试比实现还多之后：怎样让文档、代码和测试一起向前"],
+          ["open-source-contribution-loop", "陌生人来提 PR 以后，开源项目才算真的开门了吗？"],
           ["agent-article-code-evidence-contract", "文章说能运行，代码真的支持吗？——技术文章与开源实现的证据契约"],
           ["agent-spec-driven-development-panorama", "Spec 驱动的 Agent 研发全景：从需求澄清到可信交付"],
           ["agent-refactor-with-stable-contracts", "不改外部契约，怎么给一个在线 Agent 拆层？"],
