@@ -259,6 +259,20 @@ At this stage, the useful information is the next counterexample to construct, n
 
 The public maturity module provides only generic assessment criteria, deterministic calculators and synthetic examples. It contains no private project paths, responsibility mappings or current baseline. Users supply their own assessments and evidence. Public scales have independent identities and are not directly comparable with private historical scales. Correct arithmetic does not establish a correct assessment. The Roadmap currently provides an independent working method and item templates, not a project-specific state validator or automatic closure process.
 
+### Two agents claimed different issues. Why did their edits collide?
+
+Return to the background report. One developer must stop a late worker from saving a result after cancellation. Another must resume jobs after a restart. They have separate issues and branches. Listing the intended files reveals that both plan to edit the state transition in `src/store.mts`.
+
+| Question at handoff | Decision in this example |
+| --- | --- |
+| Who edits the shared code first? | The cancellation owner changes the write condition. The other developer can prepare the restart scenario independently. |
+| When can the second writer resume? | Once the first shares a commit, the second checks what cancellation means at that revision before updating their branch. |
+| Does the earlier pass still count? | Keep the record. It covered recovery alone. Check the late write after cancellation on the new revision. |
+
+For someone picking this up tomorrow, I would leave one question. **If the worker finishes after cancellation, can the user still download that report?** The reviewer can check exactly what the user sees. A note saying “retry passed” would hide the risk between the two branches.
+
+This is a manual exercise. The [Suite roadmap](https://github.com/hpoenixf/agent-engineering-suite/issues/3) tracks overlapping edits and reviewed retries separately. Try the [local evidence check](https://hpoenixf.com/fundlix/suite/) to see which facts the tool can establish.
+
 ## 6. One Repository, Two Forms
 
 [![One core source produces four delivery forms: individual and full-suite Skills and plugins](/diagrams/agent-engineering-suite/06-source-packaging-en.svg)](/diagrams/agent-engineering-suite/06-source-packaging-en.svg)
