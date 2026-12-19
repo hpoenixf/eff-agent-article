@@ -273,6 +273,7 @@ export const collections = [
         "items": [
           ["open-etf-agent-v01-first-readable-report", "Open ETF Agent v0.1：从第一份可回读报告开始"],
           ["honest-agent-evaluation", "Agent 测评全景：从测试绿灯到真实任务价值"],
+          ["fundlix-eval-score-is-not-verdict", "这道题拿了满分，为什么还没通过？"],
           ["agent-evaluation-effective-identity-reuse", "Agent 测评的身份难题：一次任务换了模型，历史成绩还能算数吗？"],
           ["agent-evaluation-set-for-iteration", "怎样建立贯穿研发与验收的 Agent 评测集"],
           ["agent-comparison-eligible-pairs", "两个 Agent 都答对了，为什么还不能说谁更强？"],
