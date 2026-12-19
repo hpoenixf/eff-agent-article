@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2026-12-19 · 新增 · [这道题拿了满分，为什么还没通过？](articles/fundlix-eval-score-is-not-verdict.md)
-- 2026-12-19 · 新增 · [陌生人来提 PR 以后，开源项目才算真的开门了吗？](articles/open-source-contribution-loop.md)
-- 2026-12-18 · 新增 · [Agent 开始思考之前，我们应该先做什么？](articles/agent-before-reasoning.md)
+- 2026-12-19 · 新增 · [把模型 Key 收到一个入口，不是让所有环境共用一把 Key](articles/fundlix-credential-lifecycle-panorama.md)
+- 2026-12-19 · 新增 · [4.31% 的来路：Fundlix Data 从数据源到研究报告](articles/fundlix-data-source-to-report-panorama.md)
+- 2026-12-19 · 新增 · [从十道真题到一次发版：Fundlix Eval 的证据链](articles/fundlix-eval-release-evidence-panorama.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 

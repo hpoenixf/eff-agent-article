@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 480" role="img" aria-labelledby="title desc">
+<title id="title">How a SOFR observation reaches the report</title><desc id="desc">The New York Fed is queried after opt-in. January 3 has a 4.31% reading. January 4 is missing. HTML and JSON preserve the evidence.</desc>
+<rect width="380" height="480" rx="14" fill="#f8fafc"/>
+<g fill="#12233c" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+<text x="20" y="35" font-size="20" font-weight="700">From New York Fed to Fundlix</text>
+<g fill="#fff" stroke="#b8c8d9"><rect x="20" y="56" width="340" height="66" rx="10"/><rect x="20" y="146" width="340" height="66" rx="10"/><rect x="20" y="406" width="340" height="57" rx="10"/></g>
+<g fill="none" stroke="#53728c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M190 122v16m-4-4 4 4 4-4M190 212v25m-4-4 4 4 4-4M190 370v26m-4-4 4 4 4-4"/></g>
+<text x="33" y="82" font-size="17" font-weight="700">Install ≠ permission to go online</text><text x="33" y="105" font-size="14">Data installs; SOFR is off by default</text>
+<text x="33" y="172" font-size="17" font-weight="700">Opt in to public SOFR</text><text x="33" y="195" font-size="14">Ask the New York Fed for exact dates</text>
+<rect x="20" y="246" width="340" height="124" rx="10" fill="#e9f4f3" stroke="#9bbeb9"/>
+<text x="33" y="271" font-size="17" font-weight="700">Two dates, different outcomes</text>
+<text x="33" y="303" font-size="15" font-weight="650">Jan 3 · Observed</text><text x="346" y="303" font-size="14" text-anchor="end">4.31% · Effective day</text>
+<path d="M33 317h313" stroke="#9bbeb9"/>
+<text x="33" y="344" font-size="15" font-weight="650">Jan 4 · Missing</text><text x="346" y="344" font-size="14" text-anchor="end">null · No chart point</text>
+<text x="33" y="429" font-size="17" font-weight="700">HTML report and JSON evidence</text><text x="33" y="450" font-size="13.5">Keep date, unit and source; preserve missing</text>
+</g></svg>

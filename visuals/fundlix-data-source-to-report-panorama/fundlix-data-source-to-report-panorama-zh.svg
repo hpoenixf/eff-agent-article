@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 480" role="img" aria-labelledby="title desc">
+<title id="title">一条 SOFR 观测如何进入报告</title><desc id="desc">明确许可后读取纽约联储。1 月 3 日为 4.31%，1 月 4 日无观测。报告和 JSON 保留证据。</desc>
+<rect width="380" height="480" rx="14" fill="#f8fafc"/>
+<g fill="#12233c" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+<text x="20" y="35" font-size="20" font-weight="700">从纽约联储到 Fundlix 报告</text>
+<g fill="#fff" stroke="#b8c8d9"><rect x="20" y="56" width="340" height="66" rx="10"/><rect x="20" y="146" width="340" height="66" rx="10"/><rect x="20" y="406" width="340" height="57" rx="10"/></g>
+<g fill="none" stroke="#53728c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M190 122v16m-4-4 4 4 4-4M190 212v25m-4-4 4 4 4-4M190 370v26m-4-4 4 4 4-4"/></g>
+<text x="33" y="82" font-size="17" font-weight="700">安装与联网分开</text><text x="33" y="105" font-size="14">Data 默认安装，SOFR 默认关闭</text>
+<text x="33" y="172" font-size="17" font-weight="700">明确开启公开 SOFR</text><text x="33" y="195" font-size="14">向纽约联储按有效日取数</text>
+<rect x="20" y="246" width="340" height="124" rx="10" fill="#e9f4f3" stroke="#9bbeb9"/>
+<text x="33" y="271" font-size="17" font-weight="700">不同日期，不同结果</text>
+<text x="33" y="303" font-size="15" font-weight="650">1 月 3 日 · 有观测</text><text x="346" y="303" font-size="14" text-anchor="end">4.31% · 有效日利率</text>
+<path d="M33 317h313" stroke="#9bbeb9"/>
+<text x="33" y="344" font-size="15" font-weight="650">1 月 4 日 · 无观测</text><text x="346" y="344" font-size="14" text-anchor="end">null · 不画点，不补值</text>
+<text x="33" y="429" font-size="17" font-weight="700">HTML 报告及 JSON 证据</text><text x="33" y="450" font-size="13.5">有值保留日期、单位和出处；缺值保留状态</text>
+</g></svg>

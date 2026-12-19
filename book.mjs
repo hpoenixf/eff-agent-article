@@ -169,6 +169,7 @@ export const collections = [
           ["financial-agent-system-panorama", "金融 Agent 全景：连接研究、业务与责任的系统架构"],
           ["financial-business-agent-trusted-handoff", "金融多业务 Agent 的可信交接：为什么不只是一个 Router？"],
           ["mcp-market-responsibility-retrospective", "金融数据 MCP 为什么变成决策系统"],
+          ["fundlix-data-source-to-report-panorama", "4.31% 的来路：Fundlix Data 从数据源到研究报告"],
           ["030-fintech-from-research-to-investment-advice", "从投资研究到投顾与交易的边界"],
           ["031-fintech-data-time-and-reproducible-numbers", "金融数字的时点、口径与复算"],
           ["financial-briefing-time-contract", "周一的投研日报，周二补跑时该查哪一天？"],
@@ -274,6 +275,7 @@ export const collections = [
           ["open-etf-agent-v01-first-readable-report", "Fundlix v0.1：从第一份可回读报告开始"],
           ["honest-agent-evaluation", "Agent 测评全景：从测试绿灯到真实任务价值"],
           ["fundlix-eval-score-is-not-verdict", "这道题拿了满分，为什么还没通过？"],
+          ["fundlix-eval-release-evidence-panorama", "从十道真题到一次发版：Fundlix Eval 的证据链"],
           ["agent-evaluation-effective-identity-reuse", "Agent 测评的身份难题：一次任务换了模型，历史成绩还能算数吗？"],
           ["agent-evaluation-set-for-iteration", "怎样建立贯穿研发与验收的 Agent 评测集"],
           ["agent-comparison-eligible-pairs", "两个 Agent 都答对了，为什么还不能说谁更强？"],
@@ -378,6 +380,10 @@ export const collections = [
             "从独立登录到统一身份：怎样保住 Agent 的历史研究与权限？"
           ],
           [
+            "fundlix-credential-lifecycle-panorama",
+            "把模型 Key 收到一个入口，不是让所有环境共用一把 Key"
+          ],
+          [
             "agent-app-password-recovery",
             "个人 Agent 的账户恢复：忘记密码不只是发一封邮件"
           ],
@@ -407,6 +413,9 @@ export const panoramaSeriesSlugs = Object.freeze([
   'agent-context-governance-actions',
   '025-agent-langfuse-from-trace-to-trustworthy-observability',
   'honest-agent-evaluation',
+  'fundlix-credential-lifecycle-panorama',
+  'fundlix-data-source-to-report-panorama',
+  'fundlix-eval-release-evidence-panorama',
   'agent-subagent-context-specialization',
   'agent-long-horizon-research-panorama',
   'vertical-financial-agent-principles-panorama',
