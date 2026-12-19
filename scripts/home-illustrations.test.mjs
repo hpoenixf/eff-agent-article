@@ -21,3 +21,10 @@ test('home illustrations stay bilingual, local, decorative and lightweight', () 
   }
   assert.ok(bytes < 20000)
 })
+
+test('both home hero eyebrows use the current Fundlix brand', () => {
+  for (const path of ['index.md', 'en/index.md']) {
+    const home = readFileSync(path, 'utf8')
+    assert.match(home, /^hero:\n\s+name: Fundlix · Notes$/m)
+  }
+})

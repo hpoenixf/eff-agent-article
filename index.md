@@ -3,7 +3,7 @@ layout: home
 title: "不依赖 Agent 框架，从零构建金融研究 Agent"
 description: "不依赖 Agent 框架，从零构建金融研究 Agent。 以基金研究为场景，掌握长任务、多 Agent 协作与可核验的研究交付。原理讲透，源码可运行。"
 hero:
-  name: ETF Agent · Notes
+  name: Fundlix · Notes
   text: 不依赖 Agent 框架，从零构建金融研究 Agent。
   tagline: 以基金研究为场景，掌握长任务、多 Agent 协作与可核验的研究交付。原理讲透，源码可运行。
   image:

@@ -3,7 +3,7 @@ layout: home
 title: "Build Financial Research Agents Without an Agent Framework"
 description: "Build financial research agents from scratch. No Agent framework required. Learn long-running tasks, multi-agent collaboration and verifiable research delivery through fund research. Clear principles. Runnable source code."
 hero:
-  name: ETF Agent · Notes
+  name: Fundlix · Notes
   text: Build financial research agents from scratch. No Agent framework required.
   tagline: Learn long-running tasks, multi-agent collaboration and verifiable research delivery through fund research. Clear principles. Runnable source code.
   image:
