@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 
 // A deliberately narrow comparison, not an AI claim of semantic equivalence.
 // Ignore only known derived/layout metadata and ordinary prose whitespace; retain fenced code verbatim
-// (except CRLF), because whitespace can change executable examples and diagrams.
+// (except CRLF and one fixed service display label), because executable examples and diagrams matter.
 // A label-only rebrand should not publish 190 articles as freshly edited.
 function unchangedBranding(text) {
   return text
@@ -31,7 +31,8 @@ export function comparableArticle(source) {
     const marker = /^\s{0,3}(`{3,}|~{3,})/.exec(line)?.[1]
     if (!fence && marker) { flush(); fence = marker; code = [line] }
     else if (fence) {
-      code.push(line)
+      // This exact systemd display label is not an executable service-setting change.
+      code.push(line === 'Description=Open ETF Agent research workbench' ? 'Description=Fundlix research workbench' : line)
       if (/^\s{0,3}(`{3,}|~{3,})[ \t]*$/.test(line) && marker && marker[0] === fence[0] && marker.length >= fence.length) { parts.push(code.join('\n')); code = []; fence = null }
     } else if (line.includes('`')) { flush(); parts.push(line.trim().split(/(`+[^`]*`+)/).map((text, index) => index % 2 ? text : unchangedBranding(text)).join('')) }
     else prose.push(line)

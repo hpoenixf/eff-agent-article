@@ -61,3 +61,11 @@ test('real Git history ignores formatting and uncommitted edits; records merged 
  h=articleHistory(root,['articles/a0.md']);assert.equal(h.get('articles/a0.md').date,'2026-10-17')
  // Fixture is intentionally retained locally for reproducible evidence, never published.
 })
+
+test('a fixed systemd display label rebrand does not promote the article chronology', () => {
+  const original = '\x60\x60\x60ini\n[Unit]\nDescription=Open ETF Agent research workbench\nExecStart=/usr/bin/node app.mjs\n\x60\x60\x60';
+  const renamed = original.replace('Open ETF Agent', 'Fundlix');
+  assert.equal(comparableArticle(original), comparableArticle(renamed));
+  assert.notEqual(comparableArticle(original), comparableArticle(renamed.replace('app.mjs','other.mjs')));
+  assert.notEqual(comparableArticle(original), comparableArticle(renamed.replace('research workbench','daemon')));
+});
