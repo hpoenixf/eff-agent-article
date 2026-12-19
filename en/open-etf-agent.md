@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Fundlix: Verifiable Research for Wealth Management and Investing"
-description: "Fundlix, formerly Open ETF Agent, is an open-source research workspace for wealth management and investing. Use existing examples in ETF comparison, financial statement verification, and holdings records to trace a report back to its sources."
+description: "Fundlix is an open-source research workspace for wealth management and investing. Use existing examples in ETF comparison, financial statement verification, and holdings records to trace a report back to its sources."
 ---
 
 <OpenEtfTopic language="en">
@@ -17,15 +17,15 @@ Select a card to open its corresponding article. Expand, zoom and scroll the map
 
 Current scope: **v0.70.0** · [Fixed navigation source](https://github.com/hpoenixf/open-etf-agent/tree/f69926638ec6a6b95285fc82105520529bd517bd) · [Code and verification limits](https://github.com/hpoenixf/open-etf-agent/blob/f69926638ec6a6b95285fc82105520529bd517bd/docs/module-status.md)
 
-<PanoramaViewer src="/eff-agent-article/visuals/open-etf-agent/module-map.svg" label="Open ETF Agent six-layer map: select a module to read its article" :canvas-width="2240" :canvas-height="2474">
+<PanoramaViewer src="/eff-agent-article/visuals/open-etf-agent/module-map.fundlix.svg" label="Fundlix six-layer map: select a module to read its article" :canvas-width="2240" :canvas-height="2474">
 <div style="overflow: auto; max-width: 100%;">
-<object type="image/svg+xml" data="/eff-agent-article/visuals/open-etf-agent/module-map.svg" style="display:block;width:1320px;max-width:none;height:1458px;" aria-label="Open ETF Agent six-layer map: select a module to read its article">
-<a href="/eff-agent-article/visuals/open-etf-agent/module-map.svg">Open clickable SVG</a>
+<object type="image/svg+xml" data="/eff-agent-article/visuals/open-etf-agent/module-map.fundlix.svg" style="display:block;width:1320px;max-width:none;height:1458px;" aria-label="Fundlix six-layer map: select a module to read its article">
+<a href="/eff-agent-article/visuals/open-etf-agent/module-map.fundlix.svg">Open clickable SVG</a>
 </object>
 </div>
 </PanoramaViewer>
 
-[Open the interactive SVG directly](https://hpoenixf.com/eff-agent-article/visuals/open-etf-agent/module-map.svg)
+[Open the interactive SVG directly](https://hpoenixf.com/eff-agent-article/visuals/open-etf-agent/module-map.fundlix.svg)
 
 <details>
 <summary>Article links by module (same destinations as the map)</summary>
@@ -76,8 +76,8 @@ Current scope: **v0.70.0** · [Fixed navigation source](https://github.com/hpoen
 
 ### L5 · Publication & delivery
 
-- **Main → Report** → [Start with a Report You Can Read Back: Open ETF Agent v0.1](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · Open walkthrough
-- **Report** → [Start with a Report You Can Read Back: Open ETF Agent v0.1](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · Open walkthrough
+- **Main → Report** → [Start with a Report You Can Read Back: Fundlix v0.1](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · Open walkthrough
+- **Report** → [Start with a Report You Can Read Back: Fundlix v0.1](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · Open walkthrough
 - **Artifact / Revision** → [A Report Is Generated: Why Can’t It Be Shared Yet?](https://hpoenixf.com/eff-agent-article/en/articles/agent-artifact-version-access-sharing) · Module article
 - **Publication** → [The Agent Has Generated an Answer. Why Does It Still Need a Separate Publication System?](https://hpoenixf.com/eff-agent-article/en/articles/019-agent-answer-publication) · Module article
 - **Report Review** → [After the report: source checks, specialist work, and independent review](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-report-review-workshop) · Workshop
@@ -87,9 +87,9 @@ Current scope: **v0.70.0** · [Fixed navigation source](https://github.com/hpoen
 - **Loopback Reader** → [Agent Deep Dive: From One Report to Durable Execution and Specialist Collaboration](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v010-system-design) · Open walkthrough
 - **Local Research GUI** → [Keep Chatting Is Not Keep Executing: Agent Conversation Admission and Task Continuation](https://hpoenixf.com/eff-agent-article/en/articles/agent-conversation-admission-task-continuation) · Module article
 - **Account Site** → [Agent Deep Dive: From One Report to Durable Execution and Specialist Collaboration](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v010-system-design) · Overview
-- **CLI Delivery Eval** → [Start with a Report You Can Read Back: Open ETF Agent v0.1](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · Open walkthrough
-- **Portable Report Bundle** → [Start with a Report You Can Read Back: Open ETF Agent v0.1](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · Open walkthrough
-- **ETF Snapshot Compare** → [Start with a Report You Can Read Back: Open ETF Agent v0.1](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · Open walkthrough
+- **CLI Delivery Eval** → [Start with a Report You Can Read Back: Fundlix v0.1](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · Open walkthrough
+- **Portable Report Bundle** → [Start with a Report You Can Read Back: Fundlix v0.1](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · Open walkthrough
+- **ETF Snapshot Compare** → [Start with a Report You Can Read Back: Fundlix v0.1](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · Open walkthrough
 - **Skill Author Preflight** → [How Is a Skill Different from a Prompt? From Loading to Script Execution](https://hpoenixf.com/eff-agent-article/en/articles/agent-skill-from-markdown-to-callable-research) · Module article
 - **Self-host Diagnostics** → [Agent Deep Dive: From One Report to Durable Execution and Specialist Collaboration](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v010-system-design) · Open walkthrough
 

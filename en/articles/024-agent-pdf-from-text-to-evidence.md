@@ -25,7 +25,7 @@ Our PDF capability evolved in stages: original-file acquisition, resumable long-
 
 ## Reproduce the Minimal PDF Path in the Public Project
 
-The fixed public v0.11 candidate of Open ETF Agent implements a small slice of this article in [fixed public source](https://github.com/hpoenixf/open-etf-agent/tree/9a00106703233754553acc04e49ead79fbe92cf9): explicitly select one local text-layer PDF, read a selected physical page, preserve the original file and page-text identities, and deliver them through the existing Result, report and Artifact owners. It reuses `pdf2json@4.1.0` rather than writing a PDF parser or copying the full research-reader system.
+The fixed public v0.11 candidate of Fundlix implements a small slice of this article in [fixed public source](https://github.com/hpoenixf/open-etf-agent/tree/9a00106703233754553acc04e49ead79fbe92cf9): explicitly select one local text-layer PDF, read a selected physical page, preserve the original file and page-text identities, and deliver them through the existing Result, report and Artifact owners. It reuses `pdf2json@4.1.0` rather than writing a PDF parser or copying the full research-reader system.
 
 After installing and building that version, run `node dist/src/cli.mjs --case local-pdf --output runs/article-pdf` to read page one of the bundled synthetic PDF; add `--pdf-page 3` to select physical page three explicitly. An operator can instead choose a local file with `--pdf /absolute/path/document.pdf`. The tool accepts a page number, not a model-selected path or URL. Use a fresh output directory for each experiment.
 

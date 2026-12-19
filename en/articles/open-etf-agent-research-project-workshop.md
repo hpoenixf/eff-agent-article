@@ -1,6 +1,6 @@
 ---
 title: "Bring Your Own Documents to an Agent: From the First Report to a Resumable Research Project"
-description: "Use fixed Open ETF Agent v0.24 to produce a checkable report, then combine retrieval with bounded Child work on the same question. Distinguish original evidence, derived advice, task recovery and project capacity."
+description: "Use fixed Fundlix v0.24 to produce a checkable report, then combine retrieval with bounded Child work on the same question. Distinguish original evidence, derived advice, task recovery and project capacity."
 readingBrief:
   takeaways:
     - "Bind a question to a source snapshot before approving model execution. Use a new task when the question or sources change."

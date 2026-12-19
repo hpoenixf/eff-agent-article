@@ -9,7 +9,7 @@ readingBrief:
   appliesTo:
     - "Developers planning covers and multilingual, multi-size research cards for a personal Agent."
   notFor:
-    - "Measured image success rates, provider billing guarantees or a released Open ETF Agent image feature."
+    - "Measured image success rates, provider billing guarantees or a released Fundlix image feature."
 ---
 
 # Recovering Only Missing AI Images: Visual Briefs and Multi-Variant Delivery
@@ -62,4 +62,4 @@ When all candidates are mandatory, publish a new batch only after all are availa
 
 Use a fixed synthetic background and fake provider: two cards succeed and the third download fails; retry only the third. Check that a stale worker cannot commit, read original candidates after restart and verify fixed text and charts across locales and sizes. Real image quality, billing and actual client visibility require separate qualification.
 
-Image generation and report cards are Planned in the Open ETF Agent [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md); this essay designs independently recoverable delivery.
+Image generation and report cards are Planned in the Fundlix [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md); this essay designs independently recoverable delivery.

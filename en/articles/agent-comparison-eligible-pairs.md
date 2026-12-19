@@ -101,4 +101,4 @@ Return to those two files. The lesson is not which agent to buy. It is what to c
 
 Further reading: [Honest Agent Evaluation](/en/articles/honest-agent-evaluation), on designing acceptance criteria around delivered work rather than model responses alone.
 
-If these verification methods are useful to you, consider starring [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) on GitHub.
+If these verification methods are useful to you, consider starring [Fundlix](https://github.com/hpoenixf/open-etf-agent) on GitHub.

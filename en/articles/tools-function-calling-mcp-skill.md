@@ -112,7 +112,7 @@ The assistant can now read both guides and still compare the wrong conditions. E
 
 A Skill packages task guidance and associated resources. A guide-comparison Skill can ask the assistant to read matching physical pages, preserve version-specific conditions and compare free and enterprise capabilities separately. [Agent Skills specification](https://agentskills.io/specification)
 
-The public Open ETF Agent comparison Skill provides exactly this kind of method. It guides how the assistant uses material, while the host retains responsibility for actual capabilities and execution boundaries. [Pinned comparison Skill](https://github.com/hpoenixf/open-etf-agent/blob/bcc12995c83abfbd5b37b9792f5a86ab74aa788e/fixtures/skills/compare/SKILL.md)
+The public Fundlix comparison Skill provides exactly this kind of method. It guides how the assistant uses material, while the host retains responsibility for actual capabilities and execution boundaries. [Pinned comparison Skill](https://github.com/hpoenixf/open-etf-agent/blob/bcc12995c83abfbd5b37b9792f5a86ab74aa788e/fixtures/skills/compare/SKILL.md)
 
 Hosts vary in their support for Skill resource loading, scripts and tool declarations. A script in a package establishes the presence of that resource. Its execution still depends on host support and the authorization for this task.
 
@@ -204,7 +204,7 @@ Next, [History, Context, Memory and Checkpoints](./conversation-context-memory-c
 
 ## Getting started: continue in order
 
-Previous: [Agent Intermediate: Ten Core Modules in Open ETF Agent](agent-ten-modules.md).
+Previous: [Agent Intermediate: Ten Core Modules in Fundlix](agent-ten-modules.md).
 
 Next: [History, Context, Memory and Checkpoints — How Does an Agent Continue?](conversation-context-memory-checkpoints.md).
 

@@ -44,7 +44,7 @@ Imagine receiving this request:
 
 > **"Compare product guides A and B. Which export formats are available in the free edition, and what restrictions do they share?"**
 
-This is a synthetic teaching example from [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent). The fictional product is called *Atlas Notes*. The documents contain three facts:
+This is a synthetic teaching example from [Fundlix](https://github.com/hpoenixf/open-etf-agent). The fictional product is called *Atlas Notes*. The documents contain three facts:
 
 - **Version A:** the free edition exports CSV.
 - **Version B:** the free edition exports CSV and Markdown.
@@ -113,7 +113,7 @@ Ordinary code is straightforward when steps are clear and rules are stable. Agen
 
 ## Try the example in five minutes
 
-The document comparison can be run locally using [Open ETF Agent v0.15](https://github.com/hpoenixf/open-etf-agent/tree/74bd5aa455ccaeb2994eb22aa744affde660bfa2). With Node.js 26.8.1–26.x installed, run:
+The document comparison can be run locally using [Fundlix v0.15](https://github.com/hpoenixf/open-etf-agent/tree/74bd5aa455ccaeb2994eb22aa744affde660bfa2). With Node.js 26.8.1–26.x installed, run:
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git
@@ -138,7 +138,7 @@ Read [Prompt, Context, RAG and Memory](./prompt-context-rag-memory.md) first to 
 
 You have already met three movements of the [six-layer responsibility map](./017-prompt-to-answer-six-layer-panorama-v3.md): **L1 accepts the task, L3 decides the next action, and L4 uses tools**. L4 means “tools and domain capabilities”: tools actually read, calculate, or save after the model proposes an action; an answer alone cannot establish that it happened. Intermediate adds ownership and context (L2); Deep Dive follows how results are saved and actually delivered (L5/L6). You do not need to memorize the numbers yet—just keep following the task.
 
-[Open ETF Agent source and examples](https://github.com/hpoenixf/open-etf-agent) · [中文版](/articles/agent-in-15-minutes) · [Engineering notes on GitHub (stars welcome)](https://github.com/hpoenixf/eff-agent-article)
+[Fundlix source and examples](https://github.com/hpoenixf/open-etf-agent) · [中文版](/articles/agent-in-15-minutes) · [Engineering notes on GitHub (stars welcome)](https://github.com/hpoenixf/eff-agent-article)
 
 
 <!-- introductory-series-links:start -->

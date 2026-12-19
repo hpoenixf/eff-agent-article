@@ -34,7 +34,7 @@ The phrase *this brief* matters. Today’s 9 a.m. brief is not tonight’s 8 p.m
 
 Suppose the saved brief compares this quarter with the same quarter last year. Ask the model to “write a shorter email version” and it might call the change quarter-on-quarter. Every number can survive intact while the comparison becomes false. Readers thought they were looking at two formats. They got two different claims.
 
-[Open ETF Agent’s documentation at v1.0.10](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.10/docs/local-gui-daily-watch.md) distinguishes link digests from full-text delivery. Not every message includes the full report by default. **When full-report delivery is selected for each watch**, the plain-text part carries that occurrence’s Markdown body; the HTML part formats the same material for mail, including headings and lists. The goal is the same research, not a pixel-for-pixel copy of the webpage.
+[Fundlix’s documentation at v1.0.10](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.10/docs/local-gui-daily-watch.md) distinguishes link digests from full-text delivery. Not every message includes the full report by default. **When full-report delivery is selected for each watch**, the plain-text part carries that occurrence’s Markdown body; the HTML part formats the same material for mail, including headings and lists. The goal is the same research, not a pixel-for-pixel copy of the webpage.
 
 That suggests a short diagnostic sequence: identify the date and slot, reopen its report, then check its mail record. Receiving the evening brief is no evidence that the morning one arrived. Generating a substitute is no proof that the original survived.
 

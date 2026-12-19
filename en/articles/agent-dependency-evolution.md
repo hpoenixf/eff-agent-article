@@ -50,4 +50,4 @@ When both replicas see the same occurrence, only the current writer may commit. 
 
 A small personal Agent does not need an abstraction platform for every supplier it may one day change. Put a deliberate seam where a real replacement is needed, specify the few behaviors that must survive, and test with one shared user task. A useful boundary lets the system still tell you where the report is, what supports its claims, and whether the notice was sent.
 
-For more architecture notes and runnable examples, see [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent). If it helps your work, consider starring the project on GitHub.
+For more architecture notes and runnable examples, see [Fundlix](https://github.com/hpoenixf/open-etf-agent). If it helps your work, consider starring the project on GitHub.

@@ -51,4 +51,4 @@ if (!response.ok || result.code !== 0) {
 | 链接可打开 | 使用对应账号验证应用权限 |
 | 撤销 | 未发送记录取消 |
 
-默认不把私人组合和报告全文发到共享群。先测试合成文本，再测试合成报告链接和失败恢复。Open ETF Agent 的 Lark adapter 仍为[计划接入](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)，不是可启用的既有功能。
+默认不把私人组合和报告全文发到共享群。先测试合成文本，再测试合成报告链接和失败恢复。Fundlix 的 Lark adapter 仍为[计划接入](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)，不是可启用的既有功能。

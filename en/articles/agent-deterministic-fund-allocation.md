@@ -119,7 +119,7 @@ With a fixed synthetic snapshot, policy, and fund restrictions, a minimum check 
 
 ETF Agent's historical engineering work recorded corrections to account-baseline reconstruction, read-only daily contributions, removal of amounts lacking per-fund evidence, and explicit return of residual cash. But that engineering evidence **does not certify that a model will faithfully cite and explain the result throughout a real research task**; independent historical research-quality samples still included failures.
 
-This essay explains the domain mechanism. The separate public [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) repository provides offline teaching exercises for synthetic documents, research, and delivery. It **does not ship the complete private fund allocation system** described here. Readers can independently check this CNY 300 example with arithmetic and stated constraints; they should not mistake the public demo for investment calculations or a trading route.
+This essay explains the domain mechanism. The separate public [Fundlix](https://github.com/hpoenixf/open-etf-agent) repository provides offline teaching exercises for synthetic documents, research, and delivery. It **does not ship the complete private fund allocation system** described here. Readers can independently check this CNY 300 example with arithmetic and stated constraints; they should not mistake the public demo for investment calculations or a trading route.
 
 ## Conclusion: A Sound Allocation Can Leave Money Unspent
 
@@ -127,4 +127,4 @@ If policy makes only CNY 230 eligible, the remaining CNY 70 must remain visible 
 
 Continue with [Read-only Portfolio MCP](./portfolio-mcp-readonly-investment-data.md), [Financial Data, Time and Reproducibility](./031-fintech-data-time-and-reproducible-numbers.md), [Numeric Kernel](./agent-numeric-kernel-exact-units-rounding.md), and [Research, Advice, and Trading Boundaries](./030-fintech-from-research-to-investment-advice.md).
 
-For related offline research-and-delivery mechanisms, try the synthetic examples in [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent). Stars and issues are welcome for discussion of reproducible financial tooling.
+For related offline research-and-delivery mechanisms, try the synthetic examples in [Fundlix](https://github.com/hpoenixf/open-etf-agent). Stars and issues are welcome for discussion of reproducible financial tooling.

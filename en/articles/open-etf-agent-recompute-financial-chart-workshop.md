@@ -41,7 +41,7 @@ Structured filings are a reasonable alternative. The [SEC EDGAR APIs](https://ww
 
 ## Run it locally and hand over more than a screenshot
 
-From the [Open ETF Agent v1.0.25](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.25) repository root, use its supported Node 26 version and install the locked dependencies. This demo uses the included **synthetic filings**; no model key is needed.
+From the [Fundlix v1.0.25](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.25) repository root, use its supported Node 26 version and install the locked dependencies. This demo uses the included **synthetic filings**; no model key is needed.
 
 ```bash
 work=$(mktemp -d)

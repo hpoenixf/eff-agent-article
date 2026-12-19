@@ -48,4 +48,4 @@ Record generation request, upstream result, retrieval, decoding, composition and
 
 Use a synthetic provider returning a fixed background to verify that text and charts in different locales and sizes agree with the same report revision. Simulate download failure, late jobs and missing candidates. Qualify actual image quality, unintended text and billing separately. This is a design, not a live image-generation test.
 
-Image generation and deterministic report cards are both Planned in the Open ETF Agent [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md). Research, calculation and evidence retain responsibility for financial facts.
+Image generation and deterministic report cards are both Planned in the Fundlix [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md). Research, calculation and evidence retain responsibility for financial facts.

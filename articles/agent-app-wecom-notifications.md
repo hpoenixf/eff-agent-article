@@ -47,4 +47,4 @@ const delivery = {
 
 群中可能有多个用户。默认只发送获准公开摘要，私人报告链接每次打开都核对应用权限。若将来支持消息触发研究，独立验证发送者、事件身份、重放和允许操作，不能把外发 webhook 当认证。
 
-先用合成文本在测试群验证，再模拟拒绝、超时与撤销，确认消息重试不重跑模型。企业微信与统一投递仍为 Open ETF Agent 的[计划工作](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)，相关入口见 [Lark 通知](/articles/agent-app-lark-notifications)。
+先用合成文本在测试群验证，再模拟拒绝、超时与撤销，确认消息重试不重跑模型。企业微信与统一投递仍为 Fundlix 的[计划工作](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)，相关入口见 [Lark 通知](/articles/agent-app-lark-notifications)。

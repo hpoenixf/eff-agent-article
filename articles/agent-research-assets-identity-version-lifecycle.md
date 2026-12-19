@@ -168,7 +168,7 @@ ResearchAsset 管文件身份，PDF Reader 管真实阅读范围，RAG 管候选
 
 长期 Research Workspace 的 P0 实现已进入主干，并在合成来源及脚本化模型路径下验证精确历史 Publication 的跨 Run 消费。早期合入时保留的类型检查与正式验收缺口，已随 2026 年 11 月 3 日不调用真实模型的正式工程验收和归档关闭。功能仍默认关闭；这不代表生产已启用，也不能证明真实模型长期投资研究质量。
 
-独立开源教学仓库 [Open ETF Agent v0.33.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.33.0) 已公开其中一个较小的闭环：**项目内的本地文本／PDF 资料登记、幂等导入、版本替换、停用和显式恢复**。这不是上文私有系统的完整移植，没有带入 MCP 附件取得、DOCX／XLSX／HTML 处理或长期 Research Workspace，也不把本地项目 ID 当作多租户权限。
+独立开源教学仓库 [Fundlix v0.33.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.33.0) 已公开其中一个较小的闭环：**项目内的本地文本／PDF 资料登记、幂等导入、版本替换、停用和显式恢复**。这不是上文私有系统的完整移植，没有带入 MCP 附件取得、DOCX／XLSX／HTML 处理或长期 Research Workspace，也不把本地项目 ID 当作多租户权限。
 
 回到 V1／V2 的例子，公开实现先完整导入新文件，再以预期修订号竞争一次版本提交；两个基于同一旧修订的不同替换，不能都成为下一版。复用判断同时考虑文件类型、原始字节与提取解释身份，不能只看文件名，也不能把同一份 PDF 的不同提取结果混为一谈。提交任务时显式选择资料版本，得到固定来源清单；后来激活 V2 不会改写已经接纳的 V1 任务，新版本也不能静默复用旧向量配置。
 
@@ -188,4 +188,4 @@ ResearchAsset 管文件身份，PDF Reader 管真实阅读范围，RAG 管候选
 
 ---
 
-延伸阅读：[PDF 从文本到证据](/articles/024-agent-pdf-from-text-to-evidence) · [为什么 Agent 需要 Workspace](/articles/agent-research-workspace-goal-continuity) · [研究结果如何按需进入模型上下文](/articles/tool-results-outside-model-context)。欢迎关注独立教学实现 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 并为它点个 Star。
+延伸阅读：[PDF 从文本到证据](/articles/024-agent-pdf-from-text-to-evidence) · [为什么 Agent 需要 Workspace](/articles/agent-research-workspace-goal-continuity) · [研究结果如何按需进入模型上下文](/articles/tool-results-outside-model-context)。欢迎关注独立教学实现 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 并为它点个 Star。

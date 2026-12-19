@@ -21,7 +21,7 @@ ETF Agent 和 LangGraph 有一段直接的技术关系：我们曾经使用 Lang
 
 **LangGraph 提供通用的有状态执行机制；ETF Agent 围绕研究任务，把执行、资料、授权和交付组织成一套应用框架。两者有明显重叠，也有不同的责任范围。** 判断是否采用 LangGraph，要看哪些执行职责真正交给了它，以及它是否减少了应用必须自己承担的工作。
 
-本文以 **2026 年 11 月 8 日核查的 ETF Agent 私有主工程**为比较对象；公开示例单独以 **Open ETF Agent v0.25.0** 为边界。LangGraph 的机制说明依据同日官方文档，API 示例采用 Python 术语；项目历史采用的是 LangGraph.js，不能混用两种语言的版本号和接口细节。
+本文以 **2026 年 11 月 8 日核查的 ETF Agent 私有主工程**为比较对象；公开示例单独以 **Fundlix v0.25.0** 为边界。LangGraph 的机制说明依据同日官方文档，API 示例采用 Python 术语；项目历史采用的是 LangGraph.js，不能混用两种语言的版本号和接口细节。
 
 
 
@@ -213,7 +213,7 @@ LangGraph 通常在超步边界形成完整检查点；同一步中已成功节�
 
 LangGraph 官方明确要求处理这类边界：节点重试可能再次执行外部动作，幂等键应来自已经持久的身份，外部服务也必须真正支持去重；确认丢失应保留为未知。把调用包进 `task`，能帮助复用已经保存的结果，但不能自动消除“效果已发生、结果还没保存”的窗口。[重试、幂等与未知结果](https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
 
-Open ETF Agent 提供了一个可读的对应实现：它区分模型请求已保留、提案已封存、工具已派发、结果已提交、结果已消费等阶段。遇到派发后结果未知的工具，恢复需要原执行方提供可核对依据；不能靠再调一次工具来制造一条新的成功历史。[公开运行时](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/src/runtime.mjs)
+Fundlix 提供了一个可读的对应实现：它区分模型请求已保留、提案已封存、工具已派发、结果已提交、结果已消费等阶段。遇到派发后结果未知的工具，恢复需要原执行方提供可核对依据；不能靠再调一次工具来制造一条新的成功历史。[公开运行时](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/src/runtime.mjs)
 
 公开教学实现借此展示有界恢复；当前主工程对普通 Root 崩溃采用下一节所述的较窄合同。这是两个实现各自明确的范围。
 
@@ -364,7 +364,7 @@ LangGraph 值得认真复用的场景，是流程有多个明确阶段、并行�
 
 ## 公开代码阅读入口
 
-如果想把文中的概念落到可读取的代码，可从 [Open ETF Agent v0.25.0 固定实现](https://github.com/hpoenixf/open-etf-agent/tree/99485ed3e7d45d462f9908e53ff5653a8c0791c1) 的运行时、会话、交互和发布代码入手，再通过[当前 main](https://github.com/hpoenixf/open-etf-agent)查看后续变化。它是独立的教学实现，文中的主工程模块表不能直接套用到它的目录。
+如果想把文中的概念落到可读取的代码，可从 [Fundlix v0.25.0 固定实现](https://github.com/hpoenixf/open-etf-agent/tree/99485ed3e7d45d462f9908e53ff5653a8c0791c1) 的运行时、会话、交互和发布代码入手，再通过[当前 main](https://github.com/hpoenixf/open-etf-agent)查看后续变化。它是独立的教学实现，文中的主工程模块表不能直接套用到它的目录。
 
 固定版本 README 提供的最小文档比较示例如下，要求 Node `>=26.8.1 <27`：
 
@@ -389,4 +389,4 @@ LangGraph 和 ETF Agent 的联系，就在这些职责可以由不同组合实�
 
 ---
 
-[English edition](/en/articles/etf-agent-vs-langgraph) · [工程文集](https://github.com/hpoenixf/eff-agent-article) · [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) · 如果本文帮助你理解 Agent 的架构取舍，欢迎 Star 并交流真实案例。
+[English edition](/en/articles/etf-agent-vs-langgraph) · [工程文集](https://github.com/hpoenixf/eff-agent-article) · [Fundlix](https://github.com/hpoenixf/open-etf-agent) · 如果本文帮助你理解 Agent 的架构取舍，欢迎 Star 并交流真实案例。

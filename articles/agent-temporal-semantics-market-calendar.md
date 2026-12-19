@@ -94,7 +94,7 @@ Schedule 的 occurrence 和时区另归原定时任务 Owner；本文的时间�
 
 ### 把冻结日期放进一个可运行任务
 
-[Open ETF Agent v0.12.0 的固定公开实现](https://github.com/hpoenixf/open-etf-agent/tree/46c2822be9865b99696bb70fb9e0ff1b5257ff35)只实现上面的任务时间这一小段：显式选择 IANA 时区，把任务接受时的 UTC 锚点与换算出的自然日封存在 Session 定义中，再交给原运行时和 Gateway 消费。它没有把原文的市场日历、账号偏好或自然语言时间解析一并搬入公开版。
+[Fundlix v0.12.0 的固定公开实现](https://github.com/hpoenixf/open-etf-agent/tree/46c2822be9865b99696bb70fb9e0ff1b5257ff35)只实现上面的任务时间这一小段：显式选择 IANA 时区，把任务接受时的 UTC 锚点与换算出的自然日封存在 Session 定义中，再交给原运行时和 Gateway 消费。它没有把原文的市场日历、账号偏好或自然语言时间解析一并搬入公开版。
 
 选定上述固定源码，使用 Node 26.8.1–26.x（此例实际验证为 26.11.1），按[该版本 README](https://github.com/hpoenixf/open-etf-agent/blob/46c2822be9865b99696bb70fb9e0ff1b5257ff35/README.zh-CN.md)安装依赖后，可以用下面这个合成任务观察跨时区差异：
 

@@ -119,7 +119,7 @@ ModelInterpretation --> Publication["发布"]
 
 ### 用公开代码观察一次结果消费
 
-这条交接问题也能缩小成不依赖 Python 的例子。[Open ETF Agent v0.10 的固定公开代码](https://github.com/hpoenixf/open-etf-agent/tree/ff5b9273ef0d239e804f61792702cd2e94174be7)从一份不可变合成表选取明确行，再由既有计算器比较 100 与 250。原行身份、USD 币种和数据截止日随计算引用一起进入后续请求；报告与 CSV 读取同一引用，不各算一遍。按该快照 README 安装后运行：
+这条交接问题也能缩小成不依赖 Python 的例子。[Fundlix v0.10 的固定公开代码](https://github.com/hpoenixf/open-etf-agent/tree/ff5b9273ef0d239e804f61792702cd2e94174be7)从一份不可变合成表选取明确行，再由既有计算器比较 100 与 250。原行身份、USD 币种和数据截止日随计算引用一起进入后续请求；报告与 CSV 读取同一引用，不各算一遍。按该快照 README 安装后运行：
 
 ```sh
 node src/cli.mjs --case result-consumption --output runs/result-consumption

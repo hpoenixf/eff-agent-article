@@ -152,4 +152,4 @@ readingBrief:
 
 再回到用户换设备时问的那句话：“要再点一次吗？”如果你能让系统取回那份报告，说清哪条结论仍需核对、通知为什么还在等，并知道下一步由谁接手，你就已经把原来熟悉的那一段工作往外多接了一步。
 
-延伸阅读：[一份日报背后的六层](/articles/agent-from-four-to-six-layers)。公开工程示例可见 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent)。
+延伸阅读：[一份日报背后的六层](/articles/agent-from-four-to-six-layers)。公开工程示例可见 [Fundlix](https://github.com/hpoenixf/open-etf-agent)。

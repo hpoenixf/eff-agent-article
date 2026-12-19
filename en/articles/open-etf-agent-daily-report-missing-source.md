@@ -1,6 +1,6 @@
 ---
 title: "One Source Won’t Open. Can the Agent Still Write the Brief?"
-description: Two earnings releases open and a third link does not. Work through which claims survive, then try an offline Open ETF Agent test that keeps evidence from successful reads.
+description: Two earnings releases open and a third link does not. Work through which claims survive, then try an offline Fundlix test that keeps evidence from successful reads.
 readingBrief:
   takeaways:
     - "Search results point to things worth checking. Claims need material you actually read, with matching periods and definitions."
@@ -44,7 +44,7 @@ Engineers need to know where a request failed and whether it was dispatched. Rea
 
 ## Try it: does a bad address erase two good reads?
 
-[A test pinned to Open ETF Agent v1.0.10](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.10/test/daily-web-url-refusal.test.mjs) asks a narrower, testable question. After one search, the agent requests three pages. Two return synthetic evidence; the third address is malformed and is rejected before dispatch. Does the next model turn still receive the two successful reads? Can a restarted service reopen the same saved answer without generating it again?
+[A test pinned to Fundlix v1.0.10](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.10/test/daily-web-url-refusal.test.mjs) asks a narrower, testable question. After one search, the agent requests three pages. Two return synthetic evidence; the third address is malformed and is rejected before dispatch. Does the next model turn still receive the two successful reads? Can a restarted service reopen the same saved answer without generating it again?
 
 From a fresh checkout of v1.0.10, use Node 26 (26.8.1 or later within that major release):
 

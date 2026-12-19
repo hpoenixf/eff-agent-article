@@ -112,7 +112,7 @@ MCP 客户端发现 read_page
 
 Skill（技能包）可以提供任务方法、说明和相关资源。一个比较指南的 Skill 可以提醒助手读取相同物理页、保留版本与版本内的适用条件，并分开比较免费版和企业版。[Agent Skills 格式说明](https://agentskills.io/specification)
 
-Open ETF Agent 的公开比较 Skill 正好采用这类方法说明。它告诉助手怎样使用资料，宿主仍负责实际能力与执行边界。[固定比较 Skill](https://github.com/hpoenixf/open-etf-agent/blob/bcc12995c83abfbd5b37b9792f5a86ab74aa788e/fixtures/skills/compare/SKILL.md)
+Fundlix 的公开比较 Skill 正好采用这类方法说明。它告诉助手怎样使用资料，宿主仍负责实际能力与执行边界。[固定比较 Skill](https://github.com/hpoenixf/open-etf-agent/blob/bcc12995c83abfbd5b37b9792f5a86ab74aa788e/fixtures/skills/compare/SKILL.md)
 
 不同宿主对 Skill 的资源加载、脚本执行和工具声明支持各有范围。Skill 目录中存在脚本，能说明包提供了资源，执行能力还取决于宿主的实现和本次授权。
 
@@ -204,7 +204,7 @@ npm run demo -- --case skill-mcp
 
 ## 入门系列：按顺序继续
 
-上一篇：[Agent 进阶：读懂 Open ETF Agent 的十个核心模块](agent-ten-modules.md)。
+上一篇：[Agent 进阶：读懂 Fundlix 的十个核心模块](agent-ten-modules.md)。
 
 下一篇：[聊天记录、上下文、记忆、检查点，Agent 怎样接上过去？](conversation-context-memory-checkpoints.md)。
 

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Fundlix：让财富管理与投资研究更可复核"
-description: "Fundlix（原 Open ETF Agent）是面向财富管理与投资研究的开源工作台。用 ETF 对比、财报复核和持仓整理的已有示例，学习怎样查回一份报告的来源。"
+description: "Fundlix是面向财富管理与投资研究的开源工作台。用 ETF 对比、财报复核和持仓整理的已有示例，学习怎样查回一份报告的来源。"
 ---
 
 <OpenEtfTopic language="zh">
@@ -17,15 +17,15 @@ description: "Fundlix（原 Open ETF Agent）是面向财富管理与投资研�
 
 当前范围: **v0.70.0** · [固定导航源](https://github.com/hpoenixf/open-etf-agent/tree/f69926638ec6a6b95285fc82105520529bd517bd) · [代码与验证边界](https://github.com/hpoenixf/open-etf-agent/blob/f69926638ec6a6b95285fc82105520529bd517bd/docs/module-status.zh-CN.md)
 
-<PanoramaViewer src="/eff-agent-article/visuals/open-etf-agent/module-map.zh-CN.svg" label="Open ETF Agent 六层模块地图：点击模块阅读对应文章" :canvas-width="2240" :canvas-height="2474">
+<PanoramaViewer src="/eff-agent-article/visuals/open-etf-agent/module-map.fundlix.zh-CN.svg" label="Fundlix 六层模块地图：点击模块阅读对应文章" :canvas-width="2240" :canvas-height="2474">
 <div style="overflow: auto; max-width: 100%;">
-<object type="image/svg+xml" data="/eff-agent-article/visuals/open-etf-agent/module-map.zh-CN.svg" style="display:block;width:1320px;max-width:none;height:1458px;" aria-label="Open ETF Agent 六层模块地图：点击模块阅读对应文章">
-<a href="/eff-agent-article/visuals/open-etf-agent/module-map.zh-CN.svg">打开可点击 SVG</a>
+<object type="image/svg+xml" data="/eff-agent-article/visuals/open-etf-agent/module-map.fundlix.zh-CN.svg" style="display:block;width:1320px;max-width:none;height:1458px;" aria-label="Fundlix 六层模块地图：点击模块阅读对应文章">
+<a href="/eff-agent-article/visuals/open-etf-agent/module-map.fundlix.zh-CN.svg">打开可点击 SVG</a>
 </object>
 </div>
 </PanoramaViewer>
 
-[在独立页面打开图](https://hpoenixf.com/eff-agent-article/visuals/open-etf-agent/module-map.zh-CN.svg)
+[在独立页面打开图](https://hpoenixf.com/eff-agent-article/visuals/open-etf-agent/module-map.fundlix.zh-CN.svg)
 
 <details>
 <summary>逐模块文章入口（与图内链接一致）</summary>
@@ -76,8 +76,8 @@ description: "Fundlix（原 Open ETF Agent）是面向财富管理与投资研�
 
 ### L5 · 结果发布与交付
 
-- **Main → Report** → [从第一份可回读报告开始：Open ETF Agent v0.1](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v01-first-readable-report) · Open 练手篇
-- **Report** → [从第一份可回读报告开始：Open ETF Agent v0.1](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v01-first-readable-report) · Open 练手篇
+- **Main → Report** → [从第一份可回读报告开始：Fundlix v0.1](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v01-first-readable-report) · Open 练手篇
+- **Report** → [从第一份可回读报告开始：Fundlix v0.1](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v01-first-readable-report) · Open 练手篇
 - **Artifact / Revision** → [报告已经生成，为什么还不能直接分享？](https://hpoenixf.com/eff-agent-article/articles/agent-artifact-version-access-sharing) · 模块专文
 - **Publication** → [Agent 已经生成答案，为什么还需要一个独立的发布系统？](https://hpoenixf.com/eff-agent-article/articles/019-agent-answer-publication) · 模块专文
 - **Report Review** → [报告写完以后：让 Agent 查证、协作，再独立复核](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-report-review-workshop) · 专题练手篇
@@ -87,9 +87,9 @@ description: "Fundlix（原 Open ETF Agent）是面向财富管理与投资研�
 - **Loopback Reader** → [Agent 深入：从一份报告到持续执行与专家协作](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v010-system-design) · Open 练手篇
 - **Local Research GUI** → [“接着聊”不等于“接着执行”：Agent 对话接纳与任务接续的设计](https://hpoenixf.com/eff-agent-article/articles/agent-conversation-admission-task-continuation) · 模块专文
 - **Account Site** → [Agent 深入：从一份报告到持续执行与专家协作](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v010-system-design) · 导读
-- **CLI Delivery Eval** → [从第一份可回读报告开始：Open ETF Agent v0.1](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v01-first-readable-report) · Open 练手篇
-- **Portable Report Bundle** → [从第一份可回读报告开始：Open ETF Agent v0.1](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v01-first-readable-report) · Open 练手篇
-- **ETF Snapshot Compare** → [从第一份可回读报告开始：Open ETF Agent v0.1](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v01-first-readable-report) · Open 练手篇
+- **CLI Delivery Eval** → [从第一份可回读报告开始：Fundlix v0.1](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v01-first-readable-report) · Open 练手篇
+- **Portable Report Bundle** → [从第一份可回读报告开始：Fundlix v0.1](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v01-first-readable-report) · Open 练手篇
+- **ETF Snapshot Compare** → [从第一份可回读报告开始：Fundlix v0.1](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v01-first-readable-report) · Open 练手篇
 - **Skill Author Preflight** → [Skill 与普通 Prompt 有什么不同？从按需加载到脚本执行](https://hpoenixf.com/eff-agent-article/articles/agent-skill-from-markdown-to-callable-research) · 模块专文
 - **Self-host Diagnostics** → [Agent 深入：从一份报告到持续执行与专家协作](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-v010-system-design) · Open 练手篇
 

@@ -1,6 +1,6 @@
 ---
 title: "Agent 深入：从一份报告到持续执行与专家协作"
-description: "合并原 v0.10 系统设计与 v0.15 专家协作，沿资料、执行和任务分工理解 Open ETF Agent，再进入六层全景。"
+description: "合并原 v0.10 系统设计与 v0.15 专家协作，沿资料、执行和任务分工理解 Fundlix，再进入六层全景。"
 readingBrief:
   takeaways:
     - "报告和 CSV 应共用计算结果，并能追溯到原表中的实际参与行。"
@@ -18,7 +18,7 @@ readingBrief:
 
 前两篇已经解释了 AI 怎样决定 Loop 的下一步，以及十个模块各自负责什么。这一篇往前走一步：**资料经过多个工具、任务交给另一个进程、部分工作交给另一个助手时，怎样继续完成同一件事？**
 
-这也是 Open ETF Agent 从 v0.10 演进到 v0.15 的一条阅读主线。原来的系统设计文章与新增专家协作内容在这里合为一篇，保留原链接；[v0.10 原稿](https://github.com/hpoenixf/eff-agent-article/blob/a377164e53e5f63b7a6114d54e2635c084dfbbcd/articles/open-etf-agent-v010-system-design.md)仍可按固定版本阅读。
+这也是 Fundlix 从 v0.10 演进到 v0.15 的一条阅读主线。原来的系统设计文章与新增专家协作内容在这里合为一篇，保留原链接；[v0.10 原稿](https://github.com/hpoenixf/eff-agent-article/blob/a377164e53e5f63b7a6114d54e2635c084dfbbcd/articles/open-etf-agent-v010-system-design.md)仍可按固定版本阅读。
 
 我们看三个具体问题：资料怎样变成报告，任务怎样持续执行，专家怎样参与主任务。它们对应独立示例，共享同一套执行基础。默认公开命令使用合成资料和脚本模拟的模型动作，实际执行工具、存储与进程交接。
 

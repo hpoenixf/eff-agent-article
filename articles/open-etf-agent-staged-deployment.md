@@ -1,6 +1,6 @@
 ---
-title: "从零上线 Open ETF Agent：把研究工作台部署到自己的服务器"
-description: "用一台 Linux 服务器、一个 systemd 服务和一条 SSH 隧道运行 Open ETF Agent。先用离线示例验证提问和历史回读，再按需接入自己的模型账户；整个过程不暴露应用端口。"
+title: "从零上线 Fundlix：把研究工作台部署到自己的服务器"
+description: "用一台 Linux 服务器、一个 systemd 服务和一条 SSH 隧道运行 Fundlix。先用离线示例验证提问和历史回读，再按需接入自己的模型账户；整个过程不暴露应用端口。"
 readingBrief:
   takeaways:
     - "固定一个公开版本，先让离线工作台在服务器上运行，再启用真实模型。"
@@ -13,13 +13,13 @@ readingBrief:
     - "需要开放注册、团队共享账号、公司单点登录或公网多租户部署的读者。"
 ---
 
-# 从零上线 Open ETF Agent：把研究工作台部署到自己的服务器
+# 从零上线 Fundlix：把研究工作台部署到自己的服务器
 
 <LearningPathNav />
 
 第一次部署 Agent，我建议不要从域名、账号体系和付费模型同时开始。先把一个问题从自己的浏览器送到服务器，拿到一份报告，再重启服务后从历史打开它。做到这里，安装、入口、界面、运行和数据落盘才是同一条走通过的链路。接真实模型只需要改变这一条链上的一个环节。
 
-本文固定使用 [Open ETF Agent v0.41.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.41.0)。这是按公开源码和[该版本发布说明](https://github.com/hpoenixf/open-etf-agent/blob/v0.41.0/docs/verification/v041-release-candidate.md)整理的自建步骤，不代表本文中的每条安装命令都在读者的机器上运行过。本教程里的「上线」指服务在自己的机器上常驻，自己能远程访问，不是把这个单人工作台公开给访客。
+本文固定使用 [Fundlix v0.41.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.41.0)。这是按公开源码和[该版本发布说明](https://github.com/hpoenixf/open-etf-agent/blob/v0.41.0/docs/verification/v041-release-candidate.md)整理的自建步骤，不代表本文中的每条安装命令都在读者的机器上运行过。本教程里的「上线」指服务在自己的机器上常驻，自己能远程访问，不是把这个单人工作台公开给访客。
 
 ## 1. 在服务器准备 Node 和固定源码
 

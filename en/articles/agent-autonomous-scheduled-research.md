@@ -157,7 +157,7 @@ Final notification has a separate outbox, delivery identity and retry rule. A fa
 
 ### Start with one independently executed Run
 
-To understand who continues the original work after its submitting process exits, you do not need to deploy a complete scheduling system. The [fixed Open ETF Agent v0.9 implementation](https://github.com/hpoenixf/open-etf-agent/tree/dad9c6e64f32c3d7579aea96613776b40917ec6d) extracts just this layer: admit a Run with an explicit identity, then let another process acquire its original Session execution lease and enter the same Runtime. The calendars, conditional triggers, Task History and notices described above remain capabilities of the full ETF Agent system; this small public slice does not include them.
+To understand who continues the original work after its submitting process exits, you do not need to deploy a complete scheduling system. The [fixed Fundlix v0.9 implementation](https://github.com/hpoenixf/open-etf-agent/tree/dad9c6e64f32c3d7579aea96613776b40917ec6d) extracts just this layer: admit a Run with an explicit identity, then let another process acquire its original Session execution lease and enter the same Runtime. The calendars, conditional triggers, Task History and notices described above remain capabilities of the full ETF Agent system; this small public slice does not include them.
 
 With Node 26 in the range declared by the README, use a new directory to run this synthetic example. The [stable main README checked for this update](https://github.com/hpoenixf/open-etf-agent/blob/e888ee911ca784d6488f33def31abf225293719a/README.md) provides the usage entry point.
 

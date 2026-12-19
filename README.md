@@ -60,7 +60,7 @@
 
 ## 读完之后，运行一个实现
 
-[Fundlix](https://github.com/hpoenixf/fundlix)（原 Open ETF Agent） 是独立的 MIT 开源教学实现，从合成离线示例到真实报告回读，按模块逐步演进。本仓库负责文章与图解；两者不是同一套源码，也不承诺功能完全对齐。
+[Fundlix](https://github.com/hpoenixf/fundlix)是独立的 MIT 开源教学实现，从合成离线示例到真实报告回读，按模块逐步演进。本仓库负责文章与图解；两者不是同一套源码，也不承诺功能完全对齐。
 
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布

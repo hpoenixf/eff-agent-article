@@ -60,7 +60,7 @@ readingBrief:
 
 Wind 可以不进入默认研究流程；但如果某个结论必须依赖相应行情，缺少数据就必须放弃那个结论。相反，用户主要问说明书的产品条款时，行情获取失败不应该抹掉已经核实的条款。
 
-即使工具成功，也还要检查语义。Open ETF Agent 在 [v0.38.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.38.0) 提供的可选 Wind 查询，针对的是场内 ETF 的**交易所未复权日收盘价**。它不是基金净值，更不是自动计算好的含分红再投资总收益。把“取到了价格”当成“回答了收益问题”，仍然是证据错误。
+即使工具成功，也还要检查语义。Fundlix 在 [v0.38.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.38.0) 提供的可选 Wind 查询，针对的是场内 ETF 的**交易所未复权日收盘价**。它不是基金净值，更不是自动计算好的含分红再投资总收益。把“取到了价格”当成“回答了收益问题”，仍然是证据错误。
 
 所以，研究执行至少要把四件事绑定到每项主张：**来源是否真的读到、来源所指的指标口径、数据所属时间，以及这些材料能支持到什么程度。** 搜索结果、摘要、计算结果与原文不能因为都写进上下文，就获得相同的证据资格。
 
@@ -122,7 +122,7 @@ flowchart TD
 
 ## 五、用一次练习，把“证据”和“历史”放到同一张验收表
 
-Open ETF Agent 的公开实践刚好给了几个不同的观察点：可选 Wind 查询用于检查数据语义；[v0.39.0](https://github.com/hpoenixf/open-etf-agent/blob/v0.39.0/docs/local-gui.md) 的离线 GUI 用于检查报告及来源回读；后续 [v0.41.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.41.0) 增加了显式开启的在线研究与网页来源路径。它们证明的是各自经过验证的有限路径，**不能合并成“真实模型已能稳定完成所有 ETF 研究”的结论**。
+Fundlix 的公开实践刚好给了几个不同的观察点：可选 Wind 查询用于检查数据语义；[v0.39.0](https://github.com/hpoenixf/open-etf-agent/blob/v0.39.0/docs/local-gui.md) 的离线 GUI 用于检查报告及来源回读；后续 [v0.41.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.41.0) 增加了显式开启的在线研究与网页来源路径。它们证明的是各自经过验证的有限路径，**不能合并成“真实模型已能稳定完成所有 ETF 研究”的结论**。
 
 最容易亲手复现的是历史这一半。准备 Node.js 26.8.1–26.x，在固定的 v0.39.0 上使用内置合成资料：
 

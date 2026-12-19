@@ -14,11 +14,11 @@ readingBrief:
 
 “Find a few ETFs with similar exposure, then compare how they have performed lately” is one sentence, but not one data request. The first part is about finding candidates. The second asks for time series on specific funds. A tool that can only return closing prices may produce genuine numbers yet still tell us nothing about why a fund qualified, how its NAV performed, or which fund is more suitable.
 
-Open ETF Agent started with a deliberately narrow entry point: specify one identifier and date range and look up exchange closes. That answers one clear question and makes the retrieval path independently testable without a model. A research task can then choose among distinct data tools while carrying their measurement basis into the report.
+Fundlix started with a deliberately narrow entry point: specify one identifier and date range and look up exchange closes. That answers one clear question and makes the retrieval path independently testable without a model. A research task can then choose among distinct data tools while carrying their measurement basis into the report.
 
 ## Run one direct lookup first
 
-From the [Open ETF Agent v0.38.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.38.0) checkout, install the dependencies with the supported Node.js version. Start by reading the help. Run the actual query only if you are authorized to access Wind and can provide `WIND_API_KEY` securely to the local process. Do not put the key in command arguments, project files, or logs.
+From the [Fundlix v0.38.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.38.0) checkout, install the dependencies with the supported Node.js version. Start by reading the help. Run the actual query only if you are authorized to access Wind and can provide `WIND_API_KEY` securely to the local process. Do not put the key in command arguments, project files, or logs.
 
 ```bash
 npm ci
@@ -50,4 +50,4 @@ The research integration and the released manual command are separate paths. In 
 
 For the next financial data source, I would test three things separately: **the tool fetches the intended measurement, the research workflow actually consumes it, and a fresh process reopens the report with attribution intact.** A failure in the first step is not a reason to tweak the prompt. A failure in the last cannot be fixed by generating a report that merely looks complete.
 
-Continue with [MCP integration from discovery to use](./mcp-host-from-discovery-to-consumption), [reading old reports after source files change](./open-etf-agent-material-version-workshop), and the [Open ETF Agent source](https://github.com/hpoenixf/open-etf-agent).
+Continue with [MCP integration from discovery to use](./mcp-host-from-discovery-to-consumption), [reading old reports after source files change](./open-etf-agent-material-version-workshop), and the [Fundlix source](https://github.com/hpoenixf/open-etf-agent).

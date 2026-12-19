@@ -146,7 +146,7 @@ Task 可以根据明确的持久续接意图创建后继 Root Run，但所有 Ro
 
 ### 先把独立执行缩到一个可运行的例子
 
-如果只想理解“提交进程退出以后，谁继续执行原来的工作”，不必先部署整套日程系统。[Open ETF Agent v0.9 的固定实现](https://github.com/hpoenixf/open-etf-agent/tree/dad9c6e64f32c3d7579aea96613776b40917ec6d)只提炼这一层：提交一个明确身份的 Run，另一进程拿到原 Session 的执行租约，再进入同一个 Runtime。本文前面的日历、条件触发、Task History 和通知仍是原 ETF Agent 的完整能力，不因这个小切片而一并成为公开版功能。
+如果只想理解“提交进程退出以后，谁继续执行原来的工作”，不必先部署整套日程系统。[Fundlix v0.9 的固定实现](https://github.com/hpoenixf/open-etf-agent/tree/dad9c6e64f32c3d7579aea96613776b40917ec6d)只提炼这一层：提交一个明确身份的 Run，另一进程拿到原 Session 的执行租约，再进入同一个 Runtime。本文前面的日历、条件触发、Task History 和通知仍是原 ETF Agent 的完整能力，不因这个小切片而一并成为公开版功能。
 
 使用 Node 26（README 声明的支持区间）在新目录中取代码后，可以运行下面的合成示例；[本次核对的稳定 main README](https://github.com/hpoenixf/open-etf-agent/blob/e888ee911ca784d6488f33def31abf225293719a/README.md)提供使用入口。
 

@@ -1,6 +1,6 @@
 ---
 title: 从 Chat 到 Copilot，再到 Agent：AI 系统的底层架构究竟发生了什么变化？
-description: 用同一项基金研究任务比较 Chat、Copilot、Agent 与长期助手的输入构造、执行控制、工具调用、持久化和恢复。结合 Open ETF Agent v0.24 解释模型提案如何成为受约束的真实执行。
+description: 用同一项基金研究任务比较 Chat、Copilot、Agent 与长期助手的输入构造、执行控制、工具调用、持久化和恢复。结合 Fundlix v0.24 解释模型提案如何成为受约束的真实执行。
 readingBrief:
   takeaways:
     - "Copilot 把工作环境交给模型，并让建议成为可审阅的修改，不一定要换模型。"
@@ -184,7 +184,7 @@ while (!done) {
 }
 ~~~
 
-难点在真实调用的生命期。可以对照 [Open ETF Agent v0.24 的固定 Runtime 源码](https://github.com/hpoenixf/open-etf-agent/blob/0d47e318e0f5fb36d45d8be274324a06bdd20d5c/src/runtime.mjs)。
+难点在真实调用的生命期。可以对照 [Fundlix v0.24 的固定 Runtime 源码](https://github.com/hpoenixf/open-etf-agent/blob/0d47e318e0f5fb36d45d8be274324a06bdd20d5c/src/runtime.mjs)。
 
 该实现中，`gateway.next()` 返回模型提案，`validateProposal()` 校验结构，`createToolHost()` 建立工具宿主，`host.execute()` 执行工具。Runtime 还控制轮次、工具预算、执行期限，以及持久化的运行状态。
 
@@ -208,7 +208,7 @@ result-consumed（结果进入后续执行历史）
 
 如果程序已经派发写入请求，却在收到回执前崩溃，外部操作可能成功、失败，也可能仍在进行。**未知不等于失败；不确认效果就重放，可能造成重复副作用。**
 
-Open ETF Agent 将 `model-reserved`、`proposal-sealed`、`tool-dispatched`、`result-committed`、`result-consumed` 等阶段作为不同的恢复事实。它不声称能对所有外部系统提供通用的“恰好一次”保证。
+Fundlix 将 `model-reserved`、`proposal-sealed`、`tool-dispatched`、`result-committed`、`result-consumed` 等阶段作为不同的恢复事实。它不声称能对所有外部系统提供通用的“恰好一次”保证。
 
 这与成熟后台中的事务、幂等和故障恢复一脉相承。Agent 的新增难点在于，动作顺序可能是模型运行时才决定的，因此约束不能只写在一条固定业务流程里。
 
@@ -226,7 +226,7 @@ Open ETF Agent 将 `model-reserved`、`proposal-sealed`、`tool-dispatched`、`r
 
 ### 执行完成，不等于成果正确
 
-在 [Open ETF Agent v0.24 真实模型验证记录](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/verification/v024-release.zh-CN.md)中，有一个具体的错引例子。
+在 [Fundlix v0.24 真实模型验证记录](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/verification/v024-release.zh-CN.md)中，有一个具体的错引例子。
 
 模型完成任务并保存报告，但报告中一句关于导入行数的引用指向了错误的来源。最终回复披露了错误，原报告文件却没有被修复。
 
@@ -336,10 +336,10 @@ Agent 阶段，模型开始根据观察参与决定执行路径；Runtime 必须
 - [Agent 开发与后台开发有什么不同：从一次请求到长期个人助手](/articles/agent-vs-backend-development-panorama)
 - [投研 Agent 的关键不是多调用工具：Model、Harness 与 Loop](/articles/etf-agent-model-harness-research-loop)
 - [十五分钟入门 Agent](/articles/agent-in-15-minutes)
-- [Open ETF Agent：固定 v0.24 Runtime](https://github.com/hpoenixf/open-etf-agent/blob/0d47e318e0f5fb36d45d8be274324a06bdd20d5c/src/runtime.mjs)
+- [Fundlix：固定 v0.24 Runtime](https://github.com/hpoenixf/open-etf-agent/blob/0d47e318e0f5fb36d45d8be274324a06bdd20d5c/src/runtime.mjs)
 - [Anthropic：Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 - [Anthropic：Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [GitHub Copilot：Agent mode](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode)
 - [LangGraph：Persistence](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
-如果这套实践对你有帮助，欢迎给 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 或 [Agent 工程文集](https://github.com/hpoenixf/eff-agent-article) 一个 Star，也欢迎交流具体的设计取舍。
+如果这套实践对你有帮助，欢迎给 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 或 [Agent 工程文集](https://github.com/hpoenixf/eff-agent-article) 一个 Star，也欢迎交流具体的设计取舍。

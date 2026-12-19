@@ -4,6 +4,14 @@ import { resolve } from 'node:path'
 // A deliberately narrow comparison, not an AI claim of semantic equivalence.
 // Ignore only known derived/layout metadata and ordinary prose whitespace; retain fenced code verbatim
 // (except CRLF), because whitespace can change executable examples and diagrams.
+// A label-only rebrand should not publish 190 articles as freshly edited.
+function unchangedBranding(text) {
+  return text
+    .replace(/(Fundlix(?:\][(][^\n)]+[)])?),\s*(?:formerly|previously)\s+Open ETF Agent,/gi, '$1')
+    .replace(/(Fundlix(?:\][(][^\n)]+[)])?)[（(]\s*(?:原名|原|曾用名)\s*Open ETF Agent\s*[）)]\s*/gi, '$1')
+    .replace(/\bOpen[ \t]+ETF[ \t]+Agent\b/gi, 'Fundlix')
+}
+
 export function comparableArticle(source) {
   const normalized = source.replace(/\r\n?/g, '\n')
   const header = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(normalized)
@@ -17,15 +25,15 @@ export function comparableArticle(source) {
     if (key) skip = ignored.has(key)
     if (!skip) metadata.push(line.trimEnd())
   }
-  const parts = metadata.join('\n').trim() ? ['frontmatter:\n' + metadata.join('\n').trim()] : []; let prose = []; let code = []; let fence = null
-  const flush = () => { if (prose.length) parts.push(prose.join('\n').replace(/\s+/g, ' ').trim()); prose = [] }
+  const parts = metadata.join('\n').trim() ? ['frontmatter:\n' + unchangedBranding(metadata.join('\n').trim())] : []; let prose = []; let code = []; let fence = null
+  const flush = () => { if (prose.length) parts.push(unchangedBranding(prose.join('\n').replace(/\s+/g, ' ').trim())); prose = [] }
   for (const line of body.split('\n')) {
     const marker = /^\s{0,3}(`{3,}|~{3,})/.exec(line)?.[1]
     if (!fence && marker) { flush(); fence = marker; code = [line] }
     else if (fence) {
       code.push(line)
       if (/^\s{0,3}(`{3,}|~{3,})[ \t]*$/.test(line) && marker && marker[0] === fence[0] && marker.length >= fence.length) { parts.push(code.join('\n')); code = []; fence = null }
-    } else if (line.includes('`')) { flush(); parts.push(line.trim()) }
+    } else if (line.includes('`')) { flush(); parts.push(line.trim().split(/(`+[^`]*`+)/).map((text, index) => index % 2 ? text : unchangedBranding(text)).join('')) }
     else prose.push(line)
   }
   flush(); if (code.length) parts.push(code.join('\n'))

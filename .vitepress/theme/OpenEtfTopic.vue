@@ -31,7 +31,7 @@ async function copyQuickstart() {
           <img class="oet-logo-light" :src="withBase('/fundlix-brand/fundlix-logo.svg')" width="405" height="120" alt="" />
           <img class="oet-logo-dark" :src="withBase('/fundlix-brand/fundlix-logo-dark.svg')" width="405" height="120" alt="" />
         </h1>
-        <p class="oet-deck">{{ t('Fundlix, formerly Open ETF Agent, is an open-source workspace for wealth management and investing research. Start with the existing ETF comparison, financial statement verification, or holdings examples. Open the report and trace its conclusions back to the original materials.', 'Fundlix（原 Open ETF Agent）是面向财富管理与投资研究的开源工作台。可以先跑 ETF 对比、财报复核或持仓整理的已有示例，再打开报告，沿着结论查回原始资料。') }}</p>
+        <p class="oet-deck">{{ t('Fundlix is an open-source workspace for wealth management and investing research. Start with the existing ETF comparison, financial statement verification, or holdings examples. Open the report and trace its conclusions back to the original materials.', 'Fundlix是面向财富管理与投资研究的开源工作台。可以先跑 ETF 对比、财报复核或持仓整理的已有示例，再打开报告，沿着结论查回原始资料。') }}</p>
         <div class="oet-actions"><a class="oet-primary" href="#reading">{{ t('Read the articles ↓', '阅读文章 ↓') }}</a><a href="#quickstart">{{ t('Run it locally ↓', '立即运行 ↓') }}</a><a :href="projectRepo">{{ t('Fundlix on GitHub ↗', 'GitHub 源码 ↗') }}</a></div>
         <p class="oet-hero-note">{{ t('The first local exercise uses synthetic data and needs no model key.', '首个本地练习使用合成材料，无需模型密钥。') }}</p>
       </div>
@@ -65,7 +65,7 @@ async function copyQuickstart() {
           <p id="xerj-listing-note">{{ t('v0.9 CLI Worker in', 'v0.9 CLI Worker 收录于') }} <a href="https://hub.xerj.org/corpus/hpoenixf--open-etf-agent">XERJ Corpus Hub</a></p>
         </div>
         <div class="oet-listing">
-          <a class="oet-listing-badge" href="https://toolpotion.ai/en/ai-apps/open-etf-agent?utm_source=toolpotion&amp;utm_medium=badge&amp;utm_campaign=listed" target="_blank" rel="noopener noreferrer" :title="t('Open ETF Agent — Listed on ToolPotion.ai', 'Open ETF Agent — 已收录于 ToolPotion.ai')" aria-describedby="toolpotion-listing-note"><img :src="'https://toolpotion.ai/badge/33838/listed-compact-light.svg' + (en ? '' : '?lang=zh')" :alt="t('Open ETF Agent — Listed on ToolPotion.ai', 'Open ETF Agent — 已收录于 ToolPotion.ai')" width="200" height="43" loading="lazy" referrerpolicy="no-referrer" /></a>
+          <a class="oet-listing-badge" href="https://toolpotion.ai/en/ai-apps/open-etf-agent?utm_source=toolpotion&amp;utm_medium=badge&amp;utm_campaign=listed" target="_blank" rel="noopener noreferrer" :title="t('Fundlix — Listed on ToolPotion.ai', 'Fundlix — 已收录于 ToolPotion.ai')" aria-describedby="toolpotion-listing-note"><img :src="'https://toolpotion.ai/badge/33838/listed-compact-light.svg' + (en ? '' : '?lang=zh')" :alt="t('Fundlix — Listed on ToolPotion.ai', 'Fundlix — 已收录于 ToolPotion.ai')" width="200" height="43" loading="lazy" referrerpolicy="no-referrer" /></a>
           <p id="toolpotion-listing-note">{{ t('AI tool directory listing', 'AI 工具目录收录') }}</p>
         </div>
       </div>

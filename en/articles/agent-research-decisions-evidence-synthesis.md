@@ -166,7 +166,7 @@ A useful final answer distinguishes verified facts, calculations under explicit 
 
 ## 8. Use the public implementation to distinguish working representations from original evidence
 
-The public [Open ETF Agent v0.15.2](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451) uses synthetic document examples to show how materials, derived working notes, and reports remain separate.
+The public [Fundlix v0.15.2](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451) uses synthetic document examples to show how materials, derived working notes, and reports remain separate.
 
 Its [working-note implementation](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/working-note.mjs) retains the note's identity as a derived summary whose semantics have not been reviewed, with bindings to source or memory references. A note cannot be repackaged as an original document. This matches the distinction here: organizing material can help the model continue working, but organization does not upgrade the evidence's authority.
 

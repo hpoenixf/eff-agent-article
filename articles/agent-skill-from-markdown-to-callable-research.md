@@ -193,7 +193,7 @@ Main 的模型请求可以看到短 Skill 目录；Child 则只看到按自己�
 
 ## 公开源码能实际验证到哪一步？
 
-上文的私有基金研究、组合数据准入和受审 Python 计算路径不能直接当作公开 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 的能力。
+上文的私有基金研究、组合数据准入和受审 Python 计算路径不能直接当作公开 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 的能力。
 
 固定公开版本提供了更小的 `compare-guides` Skill 示例：对两份合成软件指南按步骤核对版本、权限和数值口径，再形成可回读报告。可以直接查看 [Skill 文件](https://github.com/hpoenixf/open-etf-agent/blob/a79e89bf709d4a2245b5a8652882a591ba467519/fixtures/skills/compare/SKILL.md) 和 [目录实现](https://github.com/hpoenixf/open-etf-agent/blob/a79e89bf709d4a2245b5a8652882a591ba467519/src/skills.mjs)。
 

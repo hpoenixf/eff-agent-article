@@ -216,7 +216,7 @@ CoverageFacts --> NextModelRequest["下一次模型请求"]
 
 ## 用公开代码比较“找到了”和“读到了”
 
-[Open ETF Agent](https://github.com/hpoenixf/open-etf-agent)的公开 v0.4 切片把问题缩到两份合成文档：输入查询，取得候选页，实际读页，将原件保存为不可变结果，再用 `read_result` 精确回读并保存报告。查询不是装饰参数；它会改变真正进入 `read_page` 的页面。动作选择由脚本 fixture 完成，检索、结果保存、回读和报告文件则走真实实现。
+[Fundlix](https://github.com/hpoenixf/open-etf-agent)的公开 v0.4 切片把问题缩到两份合成文档：输入查询，取得候选页，实际读页，将原件保存为不可变结果，再用 `read_result` 精确回读并保存报告。查询不是装饰参数；它会改变真正进入 `read_page` 的页面。动作选择由脚本 fixture 完成，检索、结果保存、回读和报告文件则走真实实现。
 
 使用 Node.js 26.11.1–26.x，在独立目录运行：
 

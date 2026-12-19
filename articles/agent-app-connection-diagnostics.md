@@ -60,4 +60,4 @@ git remote get-url origin
 
 本机 /health 正常、外部 HTTPS 失败，先排查代理和 DNS；进程活着但 /ready 失败，则检查数据库和迁移。若两个接口均正常但报告丢失，按原 ID 验证业务读回。只有在明确恢复策略和旧任务状态后才考虑重新执行。
 
-本例没有操作真实主机。它是[个人部署练习](/articles/agent-app-compose-first-deployment)的排障补充，与 Open ETF Agent [自托管和交付观测路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)对应。
+本例没有操作真实主机。它是[个人部署练习](/articles/agent-app-compose-first-deployment)的排障补充，与 Fundlix [自托管和交付观测路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)对应。

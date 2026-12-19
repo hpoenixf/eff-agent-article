@@ -1,6 +1,6 @@
 ---
 title: 网页打不开，Agent 的日报还怎么写？
-description: 从一份虚构的公司季报练起：两条来源读到了，第三条打不开，哪些数字还能写？用 Open ETF Agent 的离线样例区分搜索结果、原始证据和正文结论。
+description: 从一份虚构的公司季报练起：两条来源读到了，第三条打不开，哪些数字还能写？用 Fundlix 的离线样例区分搜索结果、原始证据和正文结论。
 readingBrief:
   takeaways:
     - "搜索结果是去哪里查的线索。写进日报的数字，要能在读到的材料里找到，并核对期间和口径。"
@@ -44,7 +44,7 @@ readingBrief:
 
 ## 跑一次：坏地址有没有擦掉前两份材料？
 
-[Open ETF Agent 的固定版本用例](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.10/test/daily-web-url-refusal.test.mjs)把问题缩小到一件能验证的事：一次搜索后批量读取三条地址，前两条返回合成证据，第三条地址本身不合法，发送前就被拒绝。下一轮还能收到那两份证据吗？服务重启后能否读回同一份正文，而不是重新生成？
+[Fundlix 的固定版本用例](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.10/test/daily-web-url-refusal.test.mjs)把问题缩小到一件能验证的事：一次搜索后批量读取三条地址，前两条返回合成证据，第三条地址本身不合法，发送前就被拒绝。下一轮还能收到那两份证据吗？服务重启后能否读回同一份正文，而不是重新生成？
 
 在 v1.0.10 的新检出目录，使用仓库要求的 Node 26（至少 26.8.1）。先安装依赖，再点名运行这一项：
 

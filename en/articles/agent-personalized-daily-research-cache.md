@@ -169,7 +169,7 @@ The basic capability should not be described as already providing real-time nove
 
 ## 9. Adjacent public mechanisms are not the complete daily product
 
-Public [Open ETF Agent v0.15.2](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451) does not implement the account-level daily topic selection, database generation lock, or scheduled-result association described here. Scheduling a few CLI commands in Cron does not make them equivalent.
+Public [Fundlix v0.15.2](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451) does not implement the account-level daily topic selection, database generation lock, or scheduled-result association described here. Scheduling a few CLI commands in Cron does not make them equivalent.
 
 A useful foundation to compare is generating a synthetic report through the [fixed-version demo entry](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.md), then reopening it through the [read-only reader](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs). The latter invokes no model and makes the distinction between generation and later consumption observable.
 

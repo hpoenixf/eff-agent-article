@@ -26,7 +26,7 @@ readingBrief:
 
 理解它们，不必先背一串类名。沿着一次具体工作往下看就够了：**用户在延续什么目标，模型正在作哪一次判断，程序实际发出了哪些请求，又留下了哪些不可忽略的结果。**
 
-本文用基金比较作贯穿的教学案例，不讨论具体产品的投资结论。示例中的 C1、R1、M1 等只是方便追踪的编号，不是某个框架的统一字段。公开实现示例固定在 Open ETF Agent v0.28.0；通用设计与该版本的具体支持范围分开说明。
+本文用基金比较作贯穿的教学案例，不讨论具体产品的投资结论。示例中的 C1、R1、M1 等只是方便追踪的编号，不是某个框架的统一字段。公开实现示例固定在 Fundlix v0.28.0；通用设计与该版本的具体支持范围分开说明。
 
 <!-- legacy-section-anchors -->
 <span id="一、同一件研究-可以有不止一次运行"></span>
@@ -182,7 +182,7 @@ M1 可以同时提出读 A 和读 B，因为两次读取互不依赖。宿主可
 
 系统需要保存“正在等哪个问题的回答”。收到“三年以上”后，先关联原问题，再检查原运行是否仍可继续，然后把回答放入下一次模型输入。等待期间可以释放执行资源，并不需要保留一个正在生成的模型响应。
 
-Open ETF Agent 的普通问答机制就支持这个有限范围：原任务提出缺失信息问题，Worker 让出执行，明确关联的回答被保存并采用，再继续同一个 Run。等待不会延长原期限，也不会重置预算。收到回答、采用回答与完成报告分别有自己的状态。[普通问答说明](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/human-interaction.zh-CN.md)
+Fundlix 的普通问答机制就支持这个有限范围：原任务提出缺失信息问题，Worker 让出执行，明确关联的回答被保存并采用，再继续同一个 Run。等待不会延长原期限，也不会重置预算。收到回答、采用回答与完成报告分别有自己的状态。[普通问答说明](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/human-interaction.zh-CN.md)
 
 ### 不能把“新消息”一律解释为同一种继续
 
@@ -207,7 +207,7 @@ Open ETF Agent 的普通问答机制就支持这个有限范围：原任务提�
 
 *图五：这是不同职责与执行主线的关系地图，不是五层架构，也不是要求新建五个服务。图中“执行状态存储”只对应具有这种职责的 Session。*
 
-“Session”尤其容易误导。某些 SDK 用它管理跨多次运行的聊天历史；Open ETF Agent 的 `Session` 则保存 Run 状态、检查点、执行租约等。相同名字，并不保证相同寿命或相同数据内容。[会话管理](https://openai.github.io/openai-agents-python/running_agents/) · [公开 Session 实现](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/src/session.mjs)
+“Session”尤其容易误导。某些 SDK 用它管理跨多次运行的聊天历史；Fundlix 的 `Session` 则保存 Run 状态、检查点、执行租约等。相同名字，并不保证相同寿命或相同数据内容。[会话管理](https://openai.github.io/openai-agents-python/running_agents/) · [公开 Session 实现](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/src/session.mjs)
 
 与其争论名字，不如把三份东西分清：
 
@@ -230,7 +230,7 @@ Worker 是推进执行的程序或进程，不是又一个“投资专家”。�
 
 一个进程可以先后处理多个 Run；有恢复支持的一个 Run，也可能跨多个进程继续。进程的寿命与工作的寿命不必相同。
 
-Open ETF Agent 的 Worker 设计记录里，有一个具体动因：原先的外部停止路径与取消相连，但“运行主机停了”并不总是“用户撤销任务”。公开适配因此复用原 Runtime 和 Session，同时区分主机中断与用户取消，而不是复制第二套模型循环。[Worker 设计来路](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/evolution/v09-worker-lineage.md)
+Fundlix 的 Worker 设计记录里，有一个具体动因：原先的外部停止路径与取消相连，但“运行主机停了”并不总是“用户撤销任务”。公开适配因此复用原 Runtime 和 Session，同时区分主机中断与用户取消，而不是复制第二套模型循环。[Worker 设计来路](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/evolution/v09-worker-lineage.md)
 
 ### 恢复不是统一的“再调用一次模型”
 
@@ -268,7 +268,7 @@ Schedule 保存的是经确认的时间约定，以及它关联的工作定义�
 
 一个设计可以用“计划身份、定义版本、计划时刻”识别这次机会；具体字段由系统决定。重要的是先认出“这是同一次触发的重复观察，还是下一次真正的新执行”，再决定创建或关联哪个 Run。
 
-Open ETF Agent v0.28.0 提供的是更小的一次性方案：必须显式调用 `run-due`，由既有机制检查和物化任务。错过允许窗口的计划记为 `missed`，不会自动创建替代 Run；重复扫描已物化或已完成的计划，也不会自动重派。它没有常驻调度、周期任务或通知服务。[一次性计划说明](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/scheduled-tasks.zh-CN.md)
+Fundlix v0.28.0 提供的是更小的一次性方案：必须显式调用 `run-due`，由既有机制检查和物化任务。错过允许窗口的计划记为 `missed`，不会自动创建替代 Run；重复扫描已物化或已完成的计划，也不会自动重派。它没有常驻调度、周期任务或通知服务。[一次性计划说明](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/scheduled-tasks.zh-CN.md)
 
 还要问一句：明早比较的资料从哪里来？如果计划绑定的是今天选定的资料快照，明早执行只意味着晚一点处理这些资料，不代表自动获取明天的新公告。时间约定与资料更新，是两个需要分别定义的机制。
 

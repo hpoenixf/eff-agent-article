@@ -53,4 +53,4 @@ const authOptions = {
 
 账户重置和后台研究任务是不同的事实。是否停止既有计划任务或待发送通知，要遵循实际授权与账户状态，不默认重跑研究，也不默许已经撤销的凭据继续进入应用。
 
-该例不是 Open ETF Agent 当前密码恢复实现的资格声明；可选身份接入、投递与观测可按[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)演进。邮件的接纳与最终送达见[邮件投递文章](/articles/agent-app-email-delivery)。
+该例不是 Fundlix 当前密码恢复实现的资格声明；可选身份接入、投递与观测可按[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)演进。邮件的接纳与最终送达见[邮件投递文章](/articles/agent-app-email-delivery)。

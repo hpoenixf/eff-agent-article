@@ -152,7 +152,7 @@ Revocation applies to subsequent access. It cannot recall a copy already downloa
 
 Complete account-specific sharing is not implemented in the public teaching version corresponding to this article. The public code is useful for observing a narrower foundation: **reports and attachments have fixed identities, and rereading returns saved bytes rather than invoking the model again.**
 
-In the [fixed Open ETF Agent v0.15.2 source](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451), [Artifact storage](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/artifacts.mjs) stores objects and report revisions separately. A revision binds the report, attachments, and source snapshots. The [read-only entry](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs) opens a selected run directory without making another model call.
+In the [fixed Fundlix v0.15.2 source](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451), [Artifact storage](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/artifacts.mjs) stores objects and report revisions separately. A revision binds the report, attachments, and source snapshots. The [read-only entry](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs) opens a selected run directory without making another model call.
 
 Following that version's README, the steps below use Node.js 26.8.1–26.x. They are a cross-check of the fixed version's documented commands and actual entry points, not results newly executed in this writing environment.
 

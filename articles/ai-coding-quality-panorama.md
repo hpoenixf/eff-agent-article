@@ -22,7 +22,7 @@ readingBrief:
 
 这让工程师的注意力从某一段代码，延伸到完整的研发过程。需求定义了什么值得接受，架构决定变化如何落地，测试与审查提供判断依据，实际交付检验这些依据是否接到了用户结果，运行反馈则修正下一轮工作。
 
-下文沿这条关系展开。我们的 Agent Engineering Suite、Open ETF Agent，以及行业里的规格驱动、测试和审查方案，会在相应位置作为具体参照。文章的中心始终是：**对于这次改动，我们为什么有理由接受它；下一次条件变化时，这些理由能否重新检查？**
+下文沿这条关系展开。我们的 Agent Engineering Suite、Fundlix，以及行业里的规格驱动、测试和审查方案，会在相应位置作为具体参照。文章的中心始终是：**对于这次改动，我们为什么有理由接受它；下一次条件变化时，这些理由能否重新检查？**
 
 ![业务约定指导设计与实现，验证和审查支持交付判断，真实反馈再修正下一轮工作。](../visuals/ai-coding-quality-panorama/quality-map.svg)
 
@@ -76,7 +76,7 @@ readingBrief:
 
 这并不要求马上拆微服务、增加管理器或重建平台。已有模块内部的一次职责收拢，可能就能减少重复状态。只有现有边界无法承载真实需求时，新增机制才有充分理由。
 
-Open ETF Agent 的一个公开提案体现了这种取舍：把原始资料中的指定值用于计算，再进入报告和 CSV，继续复用原来的结果、工具执行与文件交付职责，没有为了这项需求另建一套结果仓库。[公开设计](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/openspec/changes/result-reference-consumption/proposal.md) 这个选择的可取之处，是让来源和比较条件有统一的判断位置，后续消费者能够复用同一结论。
+Fundlix 的一个公开提案体现了这种取舍：把原始资料中的指定值用于计算，再进入报告和 CSV，继续复用原来的结果、工具执行与文件交付职责，没有为了这项需求另建一套结果仓库。[公开设计](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/openspec/changes/result-reference-consumption/proposal.md) 这个选择的可取之处，是让来源和比较条件有统一的判断位置，后续消费者能够复用同一结论。
 
 ### 让改动围绕一个完整行为，也让约束能够执行
 
@@ -106,7 +106,7 @@ OpenAI 在 [Harness engineering](https://openai.com/index/harness-engineering/) 
 
 例如，集合导出可以检查记录身份与目标集合一致，而不仅是总条数相同；排序可以检查顺序与元素保留；金额计算需要明确币种、精度和舍入规则。预期不一定复杂，关键是它能约束被测实现，而不是复述实现。
 
-我们的 [Open ETF Agent 选行测试](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/test/result-consumption.test.mjs) 使用一个很小的合成表格：100、999、250，约定比较第一行与第三行。若本次读取窗口只有前两行，即使窗口完整返回，也必须拒绝比较，不能用 999 顶替 250。这个反例检验的是操作数是否真正进入选区；只断言“读取成功”就会漏掉关键条件。
+我们的 [Fundlix 选行测试](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/test/result-consumption.test.mjs) 使用一个很小的合成表格：100、999、250，约定比较第一行与第三行。若本次读取窗口只有前两行，即使窗口完整返回，也必须拒绝比较，不能用 999 顶替 250。这个反例检验的是操作数是否真正进入选区；只断言“读取成功”就会漏掉关键条件。
 
 这里的独立性来自判断依据，而不只是另开一个 Agent。不同审查者如果都只拿到相同的错误摘要，仍可能重复同一个误解。
 
@@ -156,7 +156,7 @@ AI 很容易同时修改实现与测试。因此，“现在全部通过”还�
 
 测试可以修改，但理由应该明确。业务约定正式变化，旧断言需要更新；如果只是为了让候选实现通过而删掉关键条件，就失去了保护。
 
-审查还需要寻找已有测试没有覆盖的失败边界。Open ETF Agent 的一段[公开开发记录](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/openspec/changes/result-reference-consumption/evidence.md)展示了这种价值：正常路径的相关检查通过后，后续审查仍发现，可选计算或附件的错误引用会使整次运行失败，连独立有效的正文也无法交付。修复把这类失败限定在局部不可用，同时保留了独立正文的交付能力。
+审查还需要寻找已有测试没有覆盖的失败边界。Fundlix 的一段[公开开发记录](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/openspec/changes/result-reference-consumption/evidence.md)展示了这种价值：正常路径的相关检查通过后，后续审查仍发现，可选计算或附件的错误引用会使整次运行失败，连独立有效的正文也无法交付。修复把这类失败限定在局部不可用，同时保留了独立正文的交付能力。
 
 这项发现的价值，在于它提出了原有检查没有覆盖的条件，并说明为什么该条件违背任务约定。它也提示我们：增加 Reviewer 的数量，只有在带来新的依据、视角或反例时，才增加了判断的信息量。
 
@@ -188,7 +188,7 @@ Suite 的[证据工具](https://github.com/hpoenixf/agent-engineering-suite/blob
 
 [Playwright 的最佳实践](https://playwright.dev/docs/best-practices)强调用户可见行为、面向用户的定位方式，以及测试之间的隔离。它让前端检查接近用户实际操作的路径。断言仍然需要对应业务结果：按钮出现、请求返回成功，未必代表业务已经完成。
 
-我们在 Open ETF Agent 的[交付检查](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/test/result-consumption-cli.test.mjs)中采用了另一个具体做法：生成进程退出后，另一个进程通过原读取入口取回报告和 CSV，并确认它们对应同一次计算和原始来源。这比内存里得到一个成功结果，多检查了保存与后续消费之间的交接。
+我们在 Fundlix 的[交付检查](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/test/result-consumption-cli.test.mjs)中采用了另一个具体做法：生成进程退出后，另一个进程通过原读取入口取回报告和 CSV，并确认它们对应同一次计算和原始来源。这比内存里得到一个成功结果，多检查了保存与后续消费之间的交接。
 
 内容身份也有边界。读回内容的哈希与保存回执一致，可以核对取得的是保存时对应的内容，却不能证明报告中的全部文字正确。前面的取数、计算与语义检查，仍然各有作用。
 
@@ -235,7 +235,7 @@ Suite 的[证据工具](https://github.com/hpoenixf/agent-engineering-suite/blob
 
 ## 实现与延伸阅读
 
-[Agent Engineering Suite](https://github.com/hpoenixf/agent-engineering-suite) 提供本文涉及的任务组织、审查与证据维护方法；[Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 提供对应的公开设计、实现与检查。两者分别承载研发方法与可运行案例。
+[Agent Engineering Suite](https://github.com/hpoenixf/agent-engineering-suite) 提供本文涉及的任务组织、审查与证据维护方法；[Fundlix](https://github.com/hpoenixf/open-etf-agent) 提供对应的公开设计、实现与检查。两者分别承载研发方法与可运行案例。
 
 希望动手的读者，可以下载配套的<a href="/eff-agent-article/downloads/ai-coding-quality-panorama/practice-guide.zh.md" download>实验说明</a>与<a href="/eff-agent-article/downloads/ai-coding-quality-panorama/readback-result-consumption.mjs" download>读回脚本</a>，运行合成数据案例、查看实际报告与 CSV，再检查历史任务记录。正文中的行业方案按各节的一手链接继续阅读即可，无需一次采用全部工具。
 

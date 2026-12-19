@@ -1,16 +1,16 @@
 ---
-description: "Follow one ETF premium-and-discount question through Open ETF Agent: choose a research mode, tell a search preview from a source excerpt, and reopen the answer that was actually saved."
+description: "Follow one ETF premium-and-discount question through Fundlix: choose a research mode, tell a search preview from a source excerpt, and reopen the answer that was actually saved."
 readingBrief:
   takeaways:
     - "Start in Standard when you have one source and a focused question. Use Deep when the question needs several checks."
     - "Treat search results as leads. A retrieved excerpt is not the whole page, and reading it does not make the answer correct."
     - "To recover the same answer, open the original conversation. Saving the answer and completing the task are separate outcomes."
   appliesTo:
-    - "Open ETF Agent readers who want an answer they can check and return to later."
+    - "Fundlix readers who want an answer they can check and return to later."
   notFor:
     - "Readers looking for live quotes, an online PDF reader, or independent verification of every financial claim."
 ---
-# From First Question to Readback: Research You Can Reopen in Open ETF Agent
+# From First Question to Readback: Research You Can Reopen in Fundlix
 
 <LearningPathNav />
 

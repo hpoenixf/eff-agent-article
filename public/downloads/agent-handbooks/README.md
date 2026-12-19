@@ -10,6 +10,6 @@
 | [03 · 可恢复的 Agent 运行时](03-durable-runtime.pdf) | 任务身份、检查点、结算与恢复；113 页实质正文。 |
 | [04 · 可信交付、评测与运营](04-evaluation-and-operations.pdf) | 回读、分层测评、上线与排障；127 页实质正文。 |
 
-[四册详细目录](CONTENTS.md) · [Open ETF Agent 离线练习包](https://github.com/hpoenixf/open-etf-agent/tree/main/docs/agent-handbook-library/reader-kit)
+[四册详细目录](CONTENTS.md) · [Fundlix 离线练习包](https://github.com/hpoenixf/open-etf-agent/tree/main/docs/agent-handbook-library/reader-kit)
 
 样例用于教学，不表示实际金融结论或某个产品已实现所有能力。

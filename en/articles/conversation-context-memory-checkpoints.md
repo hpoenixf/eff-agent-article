@@ -165,7 +165,7 @@ The public compaction example gives the derived note and original page distinct 
 
 This adds storage, references and reads. A short conversation can simply carry its full content. Long tasks, repeated source inspection and cross-process execution provide reasons to add the corresponding mechanisms around real needs.
 
-## Observe the parts in Open ETF Agent
+## Observe the parts in Fundlix
 
 This article pins published **v0.26.0**. Prepare the project with the [input guide's setup](./prompt-context-rag-memory.md#observe-the-relationship-in-open-etf-agent), then run these independent offline examples.
 

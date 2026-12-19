@@ -16,7 +16,7 @@ readingBrief:
 
 Suppose I maintain a personal research site and a separate report reader. They originally had independent sign-in systems, but I now want a common identity provider. Changing the login page to OIDC is easy to demonstrate. If old reports already belong to a business ID, however, successful login does not prove the user can still open them.
 
-This is a synthetic migration scenario. Existing Open ETF Agent account isolation is not the same as the proposed third-party sign-in.
+This is a synthetic migration scenario. Existing Fundlix account isolation is not the same as the proposed third-party sign-in.
 
 ## Preserve existing business identities
 

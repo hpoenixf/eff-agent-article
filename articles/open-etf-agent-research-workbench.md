@@ -6,7 +6,7 @@ readingBrief:
     - "每日对照用同一问题版本下最近一次可回读的完成报告；失败不是没有变化，改题则另起基线。"
     - "两个人问同一个问题也应各读各的历史；只做单人离线练习不必安装账户模块。"
   appliesTo:
-    - "第一次运行 Open ETF Agent 的读者，或想理解一次性问答怎样变成持续研究的开发者。"
+    - "第一次运行 Fundlix 的读者，或想理解一次性问答怎样变成持续研究的开发者。"
   notFor:
     - "想直接获得实时投资判断，或配置面向外网的多用户生产服务。"
 ---
@@ -16,7 +16,7 @@ readingBrief:
 
 你周一问 Agent：「这只 ETF 的跟踪表现怎么样？说明书里该看什么？」周二想补一句：「跟昨天比，有哪些变化？」第二个问题看似只是多聊一句，却要求系统知道：昨天哪份报告真的完成了、引用了什么、今天问的是不是同一件事。要是别人也用这套工作台，还要先分清这份历史属于谁。
 
-Open ETF Agent 从命令行走到浏览器，不只是把按钮搬到网页上。[Wind 入门篇](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-wind-fund-workshop)讲的是怎么拿到口径正确的基金数据；这篇换一个问题：拿到结果之后，怎么重新打开、沿原文追问、把同一个问题留到明天，又怎么让另一个人从自己的工作区开始？下面用同一个跟踪表现问题走一遍。起步用内置示例，不用 API 密钥，也不需要真实基金数据。
+Fundlix 从命令行走到浏览器，不只是把按钮搬到网页上。[Wind 入门篇](https://hpoenixf.com/eff-agent-article/articles/open-etf-agent-wind-fund-workshop)讲的是怎么拿到口径正确的基金数据；这篇换一个问题：拿到结果之后，怎么重新打开、沿原文追问、把同一个问题留到明天，又怎么让另一个人从自己的工作区开始？下面用同一个跟踪表现问题走一遍。起步用内置示例，不用 API 密钥，也不需要真实基金数据。
 
 ## 第一次：先试试能不能找回昨天的报告
 
@@ -53,4 +53,4 @@ npm run gui -- --project ./test-output/local-gui --port 4179
 
 回到最开始的问题：要让研究下次还能接着做，先验证你能不能**重开原报告、点到它用过的原文、分清复用的是哪一次结果**。有了这个基础，再决定用追问、每日对照还是独立账户。否则页面越像工作台，你反而越难回答那句最简单的话：「我现在看到的，到底是哪一次研究？」
 
-接着读：[从第一次提问到重新打开：用 Open ETF Agent 做一次可回看的研究](open-etf-agent-verify-and-reopen-research.md)。 · [喜欢这个项目，欢迎在 GitHub 点 Star](https://github.com/hpoenixf/open-etf-agent)
+接着读：[从第一次提问到重新打开：用 Fundlix 做一次可回看的研究](open-etf-agent-verify-and-reopen-research.md)。 · [喜欢这个项目，欢迎在 GitHub 点 Star](https://github.com/hpoenixf/open-etf-agent)

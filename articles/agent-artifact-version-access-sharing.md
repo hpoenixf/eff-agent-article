@@ -153,7 +153,7 @@ Grant -- 是 --> Read["读取并核对<br/>原文件字节"]
 
 完整的账户定向分享，不在本文对应的公开教学版本中。公开版适合先观察更基础的一段：**报告和附件有固定身份，重新阅读取得的是保存的字节，而不是再次调用模型生成。**
 
-在 [Open ETF Agent 的固定 v0.15.2 源码](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451)中，[Artifact 存储](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/artifacts.mjs)分别保存对象和报告修订：修订绑定报告、附件及来源快照。[只读阅读入口](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs)打开指定运行目录，不进行新的模型调用。
+在 [Fundlix 的固定 v0.15.2 源码](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451)中，[Artifact 存储](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/artifacts.mjs)分别保存对象和报告修订：修订绑定报告、附件及来源快照。[只读阅读入口](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs)打开指定运行目录，不进行新的模型调用。
 
 按照该版本 README，在 Node.js 26.8.1–26.x 环境下，可使用下列步骤。它们是固定版本的文档与入口对照，不是本次写作环境中新跑的结果。
 

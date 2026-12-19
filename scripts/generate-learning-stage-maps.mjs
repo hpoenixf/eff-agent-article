@@ -17,8 +17,8 @@ const STAGES={
       "en": "Stage 1: User task → Gateway / Runtime → Tool Host → report.md"
     },
     "footer": {
-      "zh": "固定代码：Open ETF Agent v0.15.0。T1 默认由脚本模拟模型动作；真实执行读页、工具与报告保存。图中不包含未验证的生产能力。",
-      "en": "Pinned code: Open ETF Agent v0.15.0. T1 scripts the model actions, while page reads, tools, and report writing execute. Unverified product capabilities are omitted."
+      "zh": "固定代码：Fundlix v0.15.0。T1 默认由脚本模拟模型动作；真实执行读页、工具与报告保存。图中不包含未验证的生产能力。",
+      "en": "Pinned code: Fundlix v0.15.0. T1 scripts the model actions, while page reads, tools, and report writing execute. Unverified product capabilities are omitted."
     },
     "columns": [
       {

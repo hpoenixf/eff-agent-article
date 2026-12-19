@@ -1,6 +1,6 @@
 ---
 title: "The Agent Answered. How Do You Know It Delivered?"
-description: Read a saved report and its sources back through Open ETF Agent, deliberately invalidate a copy of its receipt, and distinguish a delivery failure from missing observations or a wrong answer.
+description: Read a saved report and its sources back through Fundlix, deliberately invalidate a copy of its receipt, and distinguish a delivery failure from missing observations or a wrong answer.
 readingBrief:
   takeaways:
     - "Verify delivery from the reader's entry point by reopening the original report and evidence. A completed run cannot substitute for readback."
@@ -34,7 +34,7 @@ Observability is separate, too. A missing timeline means it is harder to reconst
 
 ## Run T4, then check it from the reading side
 
-This exercise uses [Open ETF Agent v0.51.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.51.0), Node 26.11.1, and the bundled synthetic documents. Installing dependencies accesses npm. Once installed, the exercise uses local loopback HTTP and needs no model, account, or API key. Check out the version in a fresh directory:
+This exercise uses [Fundlix v0.51.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.51.0), Node 26.11.1, and the bundled synthetic documents. Installing dependencies accesses npm. Once installed, the exercise uses local loopback HTTP and needs no model, account, or API key. Check out the version in a fresh directory:
 
 ```bash
 git clone --branch v0.51.0 --depth 1 https://github.com/hpoenixf/open-etf-agent.git
@@ -125,4 +125,4 @@ Direct file inspection is useful for testing persistence. For end-to-end deliver
 
 The [fixed CLI guide](https://github.com/hpoenixf/open-etf-agent/blob/988c23edf3afb571750c7cecd6f08a68c6e22299/docs/evaluation-cli.md) includes the full suite and comparison commands. For evaluating claims in a report after delivery, see [Agent Evaluation Panorama](./honest-agent-evaluation.md).
 
-Next: [Deploy Open ETF Agent from Scratch](./open-etf-agent-staged-deployment.md). · [Star the project on GitHub if it is useful](https://github.com/hpoenixf/open-etf-agent).
+Next: [Deploy Fundlix from Scratch](./open-etf-agent-staged-deployment.md). · [Star the project on GitHub if it is useful](https://github.com/hpoenixf/open-etf-agent).

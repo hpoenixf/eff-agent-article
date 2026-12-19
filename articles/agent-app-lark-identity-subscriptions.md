@@ -70,4 +70,4 @@ const payload = {
 
 在将来的接入测试中，用两个合成账号分别绑定私聊，确保只收到自己的提醒；加入授权测试群，发布合成报告，再移出并验证后续通知取消。模拟重复回调、乱序回调、撤销后积压投递及私聊解绑。消息链接打开时仍由业务应用检查访问权限。
 
-Open ETF Agent 的群推送、后续私聊、事件触发仍为[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)中的计划范围。该设计不承诺已接入 Lark，更不让群事件直接授权模型调用。
+Fundlix 的群推送、后续私聊、事件触发仍为[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)中的计划范围。该设计不承诺已接入 Lark，更不让群事件直接授权模型调用。

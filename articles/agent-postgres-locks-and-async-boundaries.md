@@ -22,7 +22,7 @@ import { withBase } from "vitepress";
 
 想象你开着两个浏览器标签页。左边是一份还在生成的研究报告，你点了「停止」；右边只是想打开昨天的对话。左边慢一点还能理解，右边为什么也一直转圈？
 
-作为前端，你可能先查 loading 状态有没有串、浏览器是不是取消了请求。这些都值得看，但这里有一个更有区分度的问题：**发起停止请求后，另一条毫不相干的请求能不能先返回？** 我们在 Open ETF Agent 做 PostgreSQL 改造的这一周，顺着这个问题查出了三件常被混在一起的事：锁挡住了谁、连接够不够用、谁还有权写入同一个任务。
+作为前端，你可能先查 loading 状态有没有串、浏览器是不是取消了请求。这些都值得看，但这里有一个更有区分度的问题：**发起停止请求后，另一条毫不相干的请求能不能先返回？** 我们在 Fundlix 做 PostgreSQL 改造的这一周，顺着这个问题查出了三件常被混在一起的事：锁挡住了谁、连接够不够用、谁还有权写入同一个任务。
 
 ## 一、数据库只挡了一条写入，为什么两个标签页都转圈？
 
@@ -87,6 +87,6 @@ import { withBase } from "vitepress";
 
 前两步检查的是**不相关的请求有没有被连坐**，最后一步检查的是**同一任务有没有丢掉顺序**。两边都成立，才说明改造把等待留在了该等的地方。
 
-延伸阅读：[Agent 为什么还在等：从用户交付目标到关键路径](./agent-delivery-critical-path.md)。如果这篇排查对你有用，欢迎给 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 点个 Star。
+延伸阅读：[Agent 为什么还在等：从用户交付目标到关键路径](./agent-delivery-critical-path.md)。如果这篇排查对你有用，欢迎给 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 点个 Star。
 
 项目的应用接入方向另见[公开路线图](https://github.com/hpoenixf/open-etf-agent/blob/v1.1.5/docs/plan/application-integration-roadmap.md)，其中的规划不是本文的上线结论。

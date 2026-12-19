@@ -169,7 +169,7 @@ Reviewer 可以指出遗漏和矛盾，但其评价仍是一项供主研究者�
 
 ## 八、从公开实现看清“工作表示”与“原始证据”的区别
 
-公开的 [Open ETF Agent v0.15.2](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451)使用合成文档示例，让开发者观察资料、派生工作便笺和报告如何分开。
+公开的 [Fundlix v0.15.2](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451)使用合成文档示例，让开发者观察资料、派生工作便笺和报告如何分开。
 
 其中，[工作便笺实现](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/working-note.mjs)明确保留它是派生摘要、语义尚未复核的身份，并绑定对应来源或记忆引用。它不能被重新包装成原始文档。这与本文的判断一致：模型对材料的整理有助于继续工作，但不能借整理动作提高证据等级。
 

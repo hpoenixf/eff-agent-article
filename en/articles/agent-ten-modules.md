@@ -1,6 +1,6 @@
 ---
-title: "Agent Intermediate: Ten Core Modules in Open ETF Agent"
-description: "Use actual Open ETF Agent v0.15 code to understand the loop, tools and methods, information and memory, sessions, and specialist collaboration."
+title: "Agent Intermediate: Ten Core Modules in Fundlix"
+description: "Use actual Fundlix v0.15 code to understand the loop, tools and methods, information and memory, sessions, and specialist collaboration."
 readingBrief:
   takeaways:
     - "Start with a minimal loop; add modules when you need source records, preferences, or tasks that can continue later."
@@ -12,7 +12,7 @@ readingBrief:
     - "A single demo using every module, or a complete production recovery and publication design."
 ---
 
-# Agent Intermediate: Ten Core Modules in Open ETF Agent
+# Agent Intermediate: Ten Core Modules in Fundlix
 
 <LearningPathNav />
 
@@ -92,7 +92,7 @@ These three parts form the main execution path. The capabilities below connect b
 
 A product-guide comparison can align edition scope, identify changes and common conditions, and present a table. A Skill packages that reusable method so the model can read it when needed.
 
-Open ETF Agent includes comparison instructions and a supporting checklist. Focus first on how the method enters a task, then on how tools perform its operations. The general format is described by [Agent Skills](https://agentskills.io/home).
+Fundlix includes comparison instructions and a supporting checklist. Focus first on how the method enters a task, then on how tools perform its operations. The general format is described by [Agent Skills](https://agentskills.io/home).
 
 Code entry: [skills.mjs](https://github.com/hpoenixf/open-etf-agent/blob/74bd5aa455ccaeb2994eb22aa744affde660bfa2/src/skills.mjs).
 
@@ -187,7 +187,7 @@ Three decisions matter. The model may choose an action, but Runtime and Host dec
 
 ### What actually crosses between modules?
 
-Frontend and backend developers often think in DTOs; an agent also benefits from explicit handoff contracts. This is a **conceptual illustration, not the real Open ETF Agent API schema**:
+Frontend and backend developers often think in DTOs; an agent also benefits from explicit handoff contracts. This is a **conceptual illustration, not the real Fundlix API schema**:
 
 ```json
 {
@@ -295,7 +295,7 @@ Next, read [Tools, Function Calling, MCP and Skills](./tools-function-calling-mc
 
 Continue to [Deep Dive](./open-etf-agent-v010-system-design.md) for source tracing, cross-process continuation and specialist handoffs. Follow it with the [Workshop](./open-etf-agent-research-project-workshop.md) and the [Six-Layer Request Lifecycle](./017-prompt-to-answer-six-layer-panorama-v3.md).
 
-[Back to Introduction](./agent-in-15-minutes.md) · [中文](../../articles/agent-ten-modules.md) · [Open ETF Agent (stars welcome)](https://github.com/hpoenixf/open-etf-agent)
+[Back to Introduction](./agent-in-15-minutes.md) · [中文](../../articles/agent-ten-modules.md) · [Fundlix (stars welcome)](https://github.com/hpoenixf/open-etf-agent)
 
 
 <!-- introductory-series-links:start -->

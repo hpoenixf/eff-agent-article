@@ -151,4 +151,4 @@ Replace research.example.com with an authorized test domain. Start the proxy fol
 
 From an external client, check the certificate, /health, /ready and /report separately. If health passes but readiness fails, inspect database and permissions. If loopback works but public requests return 502, inspect the proxy and listener rather than resetting the database.
 
-For supported Open ETF Agent installation, see its [deployment recovery documentation](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md); this Node 22 example is not its Runtime. Further self-hosting work is in the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md).
+For supported Fundlix installation, see its [deployment recovery documentation](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md); this Node 22 example is not its Runtime. Further self-hosting work is in the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md).

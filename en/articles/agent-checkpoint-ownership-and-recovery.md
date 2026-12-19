@@ -344,7 +344,7 @@ Existing initial-checkpoint handling remains narrow, and its separate qualificat
 
 ## 8. Observe two exits in public teaching code
 
-The private system's complete protocol is not a capability list for the public teaching project. To inspect the distinction between a committed result and an unknown external outcome, use this [fixed Open ETF Agent snapshot](https://github.com/hpoenixf/open-etf-agent/tree/5f70dc0b4760ad70ef211f4823828ab2fee5c525). It comes from the v0.7 development stage and demonstrates a limited slice rather than packaging this entire design as a library.
+The private system's complete protocol is not a capability list for the public teaching project. To inspect the distinction between a committed result and an unknown external outcome, use this [fixed Fundlix snapshot](https://github.com/hpoenixf/open-etf-agent/tree/5f70dc0b4760ad70ef211f4823828ab2fee5c525). It comes from the v0.7 development stage and demonstrates a limited slice rather than packaging this entire design as a library.
 
 With Node.js `>=26.8.1 <27`:
 

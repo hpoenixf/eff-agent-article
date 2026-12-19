@@ -1,5 +1,5 @@
 ---
-title: "Start with a Report You Can Read Back: Open ETF Agent v0.1"
+title: "Start with a Report You Can Read Back: Fundlix v0.1"
 description: Run the fixed offline example to inspect source identity, tool execution, partial writes, and independent file readback, then separate known facts from gaps in a real-model rejection.
 readingBrief:
   takeaways:
@@ -14,15 +14,15 @@ readingBrief:
     - "A current feature manual or proof of investment quality, browser delivery, or durable recovery."
 ---
 
-# Start with a Report You Can Read Back: Open ETF Agent v0.1
+# Start with a Report You Can Read Back: Fundlix v0.1
 
-> For the later system design, start with [From the First Report to a Resumable Research Program — Open ETF Agent’s Second Stage](./open-etf-agent-v010-system-design.md). This article preserves the v0.1 engineering starting point.
+> For the later system design, start with [From the First Report to a Resumable Research Program — Fundlix’s Second Stage](./open-etf-agent-v010-system-design.md). This article preserves the v0.1 engineering starting point.
 
 After reading an article about agent architecture, a natural question remains: how do these components actually run together?
 
 We have already written about tool calls, context, memory, subagents, and publication. Putting all of them into the public project on day one would make it harder to see which responsibilities a task needs immediately and which ones emerged from later problems.
 
-Open ETF Agent therefore starts with something smaller: **read two documents, compare them, save a report, and let another process read back the same file.**
+Fundlix therefore starts with something smaller: **read two documents, compare them, save a report, and let another process read back the same file.**
 
 v0.1 makes that engineering path publicly available. Its default example uses a script to choose actions while executing real reads, calculations, and saves. This lets us inspect how the program works; it does not establish whether a real model understands the documents. This article explains the first path. Later increments will connect runnable source code to the module articles we already have.
 

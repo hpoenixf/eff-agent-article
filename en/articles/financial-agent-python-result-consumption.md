@@ -133,7 +133,7 @@ Adding one more universal reviewer might look safer, but it could turn a local m
 
 ### Observe one result handoff in the public code
 
-The same handoff problem can be reduced to an example without Python. A [fixed public Open ETF Agent v0.10 snapshot](https://github.com/hpoenixf/open-etf-agent/tree/ff5b9273ef0d239e804f61792702cd2e94174be7) selects explicit rows from an immutable synthetic table, then uses the existing calculator to compare 100 with 250. Original row identities, the USD currency and the data cutoff travel with the calculation reference into the next request. The report and CSV read that same reference instead of computing again. After installing the selected snapshot as its README describes, run:
+The same handoff problem can be reduced to an example without Python. A [fixed public Fundlix v0.10 snapshot](https://github.com/hpoenixf/open-etf-agent/tree/ff5b9273ef0d239e804f61792702cd2e94174be7) selects explicit rows from an immutable synthetic table, then uses the existing calculator to compare 100 with 250. Original row identities, the USD currency and the data cutoff travel with the calculation reference into the next request. The report and CSV read that same reference instead of computing again. After installing the selected snapshot as its README describes, run:
 
 ```sh
 node src/cli.mjs --case result-consumption --output runs/result-consumption

@@ -119,7 +119,7 @@ If we distill these engineering lessons into a single investment-research story,
 A good investment-research Agent need not know every answer. It should recognize when to continue investigating, when to revise a belief, and when only a qualified conclusion is justified. **The goal is not a loop that never stops; it is a system that can be corrected by evidence without losing the evidence.**
 
 
-**Public implementation scope:** As of October 28, 2026, [Open ETF Agent's pinned v0.11 development commit](https://github.com/hpoenixf/open-etf-agent/tree/5f42c33892d57ed05e8cd09cad48573e6901995b) contains synthetic document comparison, result consumption, and bounded local text-layer PDF work. That commit's README still designated v0.10 as the qualified stable development baseline; the v0.11 PDF path was work in progress, not a separately qualified full research release. Neither the code nor the private design establishes live-model research quality.
+**Public implementation scope:** As of October 28, 2026, [Fundlix's pinned v0.11 development commit](https://github.com/hpoenixf/open-etf-agent/tree/5f42c33892d57ed05e8cd09cad48573e6901995b) contains synthetic document comparison, result consumption, and bounded local text-layer PDF work. That commit's README still designated v0.10 as the qualified stable development baseline; the v0.11 PDF path was work in progress, not a separately qualified full research release. Neither the code nor the private design establishes live-model research quality.
 
 ---
 

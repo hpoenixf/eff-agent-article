@@ -42,7 +42,7 @@ readingBrief:
 
 反过来，如果业务服务、执行机制、模型能力、定时与投递各有清楚的契约和状态归属，技术选型就可以推迟到组合入口，评价标准也可以先于具体实现存在。本文以这几次变化来检验架构，而不是提供一次性的迁移教程。我们要设计的是一个能持续交付业务价值、同时允许不同技术部件独立演进的系统。
 
-本文以这个教学场景为主线，结合 Open ETF Agent 已有的研究、工具、预算和定时交付实践，以及正在建设的 Invest Agent Eval 测评工作台，讨论如何做到这一点。Pi 与 Claude 的初始组合、老板的要求及后面的迁移过程均为教学假设，不是对项目当前运行配置或已完成迁移的描述。
+本文以这个教学场景为主线，结合 Fundlix 已有的研究、工具、预算和定时交付实践，以及正在建设的 Invest Agent Eval 测评工作台，讨论如何做到这一点。Pi 与 Claude 的初始组合、老板的要求及后面的迁移过程均为教学假设，不是对项目当前运行配置或已完成迁移的描述。
 
 [![四种变化对应不同层级，最终都要接受同一客户服务承诺的验证。](../visuals/agent-independent-evolution-panorama/01-change-map.svg)](../visuals/agent-independent-evolution-panorama/01-change-map.svg)
 
@@ -163,7 +163,7 @@ Pi 并非仅仅提供模型 API。其 Agent Core 包含工具执行循环、事�
 
 旧架构如果直接在 Pi 的扩展中实现基金数据读取、账户权限和报告保存，迁移就会变成逐项搬运业务功能。更合理的办法是让应用维护有明确业务含义的工具，例如读取授权组合、查询基金成分、计算风险敞口、提交报告。Pi 的自定义工具和 AI SDK 的 `tool` 只是注册与协议转换方式。
 
-下面是简化的目标接口，用于表达责任，不是 Open ETF Agent 当前存在的 API：
+下面是简化的目标接口，用于表达责任，不是 Fundlix 当前存在的 API：
 
 ```typescript
 interface ResearchExecutor {
@@ -197,7 +197,7 @@ Vercel AI SDK 在 2026 年 12 月 12 日（UTC+8）合入其 HarnessV2 开发分
 
 预算同样如此。客户可能购买了固定研究额度，某一任务还受到模型请求、搜索、工具和成本上限限制。一次 SDK 调用返回 `usage` 不代表总账已经正确；`stopWhen` 也不代表硬预算已经被实施，因为前面可能已经产生请求、并行工具或重试。严格额度需要在真正派发前进行预留，结算已知用量，保留结果未知的预留，并把重试和内部调用纳入同一口径。对于无法受控的模型或工具路径，应限制其使用范围，而不是把它标为已经合规。
 
-Open ETF Agent 的研究预算策略就体现了业务与执行约束之间的差别：[研究预算源码](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/src/research-budget-policy.mts) 对证据获取、普通工具、本地计算及交付区分计量，并在证据额度达到不同阶段时给出收敛建议。原因并非所有工具都消耗相同资源，而是研究不能把全部额度用在搜索上，最后没有机会计算、修正和交付。
+Fundlix 的研究预算策略就体现了业务与执行约束之间的差别：[研究预算源码](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/src/research-budget-policy.mts) 对证据获取、普通工具、本地计算及交付区分计量，并在证据额度达到不同阶段时给出收敛建议。原因并非所有工具都消耗相同资源，而是研究不能把全部额度用在搜索上，最后没有机会计算、修正和交付。
 
 ### 4.3 执行状态与业务状态必须分离
 
@@ -258,7 +258,7 @@ Pi 的 SessionManager、上下文与压缩方式，和 AI SDK 的消息、流式
 
 *图 5 · 报告已提交之后，明确未发送和结果未知需要分别处理，不能重新研究。*
 
-Open ETF Agent 已经朝这个方向拆分。2026 年 12 月 4 日提交的可恢复定时交付能力，将任务定义、生成记录和邮件记录分开保存，继续复用原 Research Project 与 Worker，邮件通过宿主传输适配器完成。其[定时研究与投递文档](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/docs/schedule-delivery.md)描述了 PostgreSQL 状态、并发、重启、已知与未知回执。文档中的测试使用假邮件传输；新的 Harness 生成器或 Lark 真实投递仍须独立验证。现有 `tick` 是一次有界扫描，也不是一个会自动安装的后台定时服务。
+Fundlix 已经朝这个方向拆分。2026 年 12 月 4 日提交的可恢复定时交付能力，将任务定义、生成记录和邮件记录分开保存，继续复用原 Research Project 与 Worker，邮件通过宿主传输适配器完成。其[定时研究与投递文档](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/docs/schedule-delivery.md)描述了 PostgreSQL 状态、并发、重启、已知与未知回执。文档中的测试使用假邮件传输；新的 Harness 生成器或 Lark 真实投递仍须独立验证。现有 `tick` 是一次有界扫描，也不是一个会自动安装的后台定时服务。
 
 ### 6.2 调度契约必须显式表达业务时间
 
@@ -288,9 +288,9 @@ Open ETF Agent 已经朝这个方向拆分。2026 年 12 月 4 日提交的可�
 
 同时，不应要求每次增加一条研究方法都为未来所有可能出现的框架编写适配。先在当前一个合格执行路径上实现业务；如果变更触及共同契约，再对计划支持的其他执行器运行相应回归。对只进行简单单轮数据问答的场景，甚至不需要完整 Harness，直接业务计算加一次模型总结即可。增加复杂执行机制要有可观察的业务收益，而不是为了四层架构整齐。
 
-## 八、回到真实项目：Open ETF Agent 的边界在哪里？
+## 八、回到真实项目：Fundlix 的边界在哪里？
 
-Open ETF Agent 目前采用自有 Runtime，而不是本文假设的 Pi + Claude 生产组合。公开代码已将通用 Agent CLI 和金融研究工作台作为不同入口，但二者共用底层 Runtime。以 2026 年 12 月 13 日核查的固定源码 `01ddb97`（包版本 1.1.17）为例，可以看到以下具有迁移价值的责任：
+Fundlix 目前采用自有 Runtime，而不是本文假设的 Pi + Claude 生产组合。公开代码已将通用 Agent CLI 和金融研究工作台作为不同入口，但二者共用底层 Runtime。以 2026 年 12 月 13 日核查的固定源码 `01ddb97`（包版本 1.1.17）为例，可以看到以下具有迁移价值的责任：
 
 | 责任 | 已有实现及意义 |
 | --- | --- |
@@ -461,5 +461,5 @@ Invest Agent Eval 现有的投资横评设计，默认将研究质量分为七�
 - Vercel AI SDK：[Agent Loop Control](https://ai-sdk.dev/docs/agents/loop-control)、[ToolLoopAgent](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent)、[工具调用与审批](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling)、[OpenAI Provider](https://ai-sdk.dev/providers/ai-sdk-providers/openai)。
 - Pi：[Agent Core（固定提交）](https://github.com/earendil-works/pi/blob/552ada1ad5e1571f438580a820c6fdee56ee5bf3/packages/agent/README.md)、[Coding Agent SDK（固定提交）](https://github.com/earendil-works/pi/blob/552ada1ad5e1571f438580a820c6fdee56ee5bf3/packages/coding-agent/docs/sdk.md)。
 - OpenAI：[API 文档](https://developers.openai.com/api/docs/)，按实际模型与供应商接入核对协议和能力。
-- Open ETF Agent：[公开源码（固定提交）](https://github.com/hpoenixf/open-etf-agent/tree/01ddb97e4322d0f1acc0303958ab316201c7faa5)、[定时研究与投递](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/docs/schedule-delivery.md)。
+- Fundlix：[公开源码（固定提交）](https://github.com/hpoenixf/open-etf-agent/tree/01ddb97e4322d0f1acc0303958ab316201c7faa5)、[定时研究与投递](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/docs/schedule-delivery.md)。
 - 相关阅读：[ETF Agent 的四方架构对照](https://hpoenixf.com/eff-agent-article/articles/etf-agent-framework-comparison-panorama)、[Agent 测评全景](https://hpoenixf.com/eff-agent-article/articles/honest-agent-evaluation)、[定时研究：会话结束后继续](https://hpoenixf.com/eff-agent-article/articles/agent-autonomous-scheduled-research)。

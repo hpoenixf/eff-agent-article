@@ -109,7 +109,7 @@ Five alternating pairs on Linux and Node 24.22.3 gave median HTTP readiness of 2
 
 ### Check the same waiting edge with the actual MCP protocol
 
-A second experiment pinned the [Open ETF Agent v1.0.14 MCP client](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.14/src/mcp.mjs) and used a synthetic MCP subprocess for the stdio handshake, discovery, and a real `read_page` call. The tool list was deliberately delayed by 250 ms. The client, tool, synthetic text, and arguments were the same. Only the host's HTTP listen dependency changed. On Linux and Node 26.11.1, with eight alternating trials per variant, median timings from parent initialization were:
+A second experiment pinned the [Fundlix v1.0.14 MCP client](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.14/src/mcp.mjs) and used a synthetic MCP subprocess for the stdio handshake, discovery, and a real `read_page` call. The tool list was deliberately delayed by 250 ms. The client, tool, synthetic text, and arguments were the same. Only the host's HTTP listen dependency changed. On Linux and Node 26.11.1, with eight alternating trials per variant, median timings from parent initialization were:
 
 | Milestone | Listen after discovery | Overlap listen and discovery |
 | --- | ---: | ---: |

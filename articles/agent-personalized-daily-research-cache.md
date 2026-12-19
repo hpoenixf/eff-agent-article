@@ -170,7 +170,7 @@ Window --> Links["返回对应核查入口"]
 
 ## 九、公开代码里的相邻机制，不是完整每日产品
 
-公开的 [Open ETF Agent v0.15.2](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451)没有实现本文的账户级每日选题、数据库生成锁或定时结果关联。不能把几个 CLI 命令排进 Cron，就称为同一能力。
+公开的 [Fundlix v0.15.2](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451)没有实现本文的账户级每日选题、数据库生成锁或定时结果关联。不能把几个 CLI 命令排进 Cron，就称为同一能力。
 
 可以对照的基础是：先通过[固定版本的演示入口](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.zh-CN.md)生成一份合成报告，再通过[只读阅读入口](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs)重开原结果。后者不调用模型，适合观察“生成”和“再次消费”为什么需要分离。
 

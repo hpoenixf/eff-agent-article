@@ -51,4 +51,4 @@ readingBrief:
 小型个人 Agent 不必为了将来也许会换供应商，今天就造一套抽象平台。先给实际发生的替换留一个明确入口，把两三个不能破的行为写下来，拿同一个任务验收。真正值得投入的边界，是当依赖改变时，系统仍能告诉你：这份报告在哪、这个判断根据什么、这一封信到底发没发。
 
 
-更多 Agent 架构与可运行示例见 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent)。如果对你的工程实践有帮助，欢迎在 GitHub 给项目点个 Star。
+更多 Agent 架构与可运行示例见 [Fundlix](https://github.com/hpoenixf/open-etf-agent)。如果对你的工程实践有帮助，欢迎在 GitHub 给项目点个 Star。

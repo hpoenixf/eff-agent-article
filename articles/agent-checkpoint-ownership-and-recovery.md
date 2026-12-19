@@ -344,7 +344,7 @@ Temporal 是持久工作流平台，不是另一个同构的 Agent 图库。它�
 
 ## 八、用公开教学代码观察两个关键出口
 
-私有系统的完整恢复协议不是开源教学版的能力清单。想亲手观察“结果已提交”和“外部结果未知”的差别，可以使用 [Open ETF Agent 的固定公开快照](https://github.com/hpoenixf/open-etf-agent/tree/5f70dc0b4760ad70ef211f4823828ab2fee5c525)。这是 v0.7 开发阶段的教学实现，不是把本文全部设计打包成了库。
+私有系统的完整恢复协议不是开源教学版的能力清单。想亲手观察“结果已提交”和“外部结果未知”的差别，可以使用 [Fundlix 的固定公开快照](https://github.com/hpoenixf/open-etf-agent/tree/5f70dc0b4760ad70ef211f4823828ab2fee5c525)。这是 v0.7 开发阶段的教学实现，不是把本文全部设计打包成了库。
 
 在 Node.js `>=26.8.1 <27` 环境中：
 
@@ -361,7 +361,7 @@ node --test --test-concurrency=1 --test-name-pattern='after result commit|dispat
 - 结果已经提交：断言工具派发总数为 1，恢复后只保存一条工具消息与一个已消费标识。
 - 已派发但没有结果：断言得到 `TOOL_OUTCOME_UNKNOWN`，未确认效果只有一条，实际效果调用记录仍为 1 次。
 
-观察重点是调用次数、原回执和最终状态，而不是模型生成了多少文字。这些用例不用真实模型调用；它们也不是上文私有系统故障隔离的完整复刻。当前项目入口见 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent)，新版本行为应按相应版本说明阅读。
+观察重点是调用次数、原回执和最终状态，而不是模型生成了多少文字。这些用例不用真实模型调用；它们也不是上文私有系统故障隔离的完整复刻。当前项目入口见 [Fundlix](https://github.com/hpoenixf/open-etf-agent)，新版本行为应按相应版本说明阅读。
 
 ## 结语：从下一次交接出发设计检查点
 

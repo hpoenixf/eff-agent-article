@@ -359,6 +359,6 @@ Coord 消耗短交互资格；它可以独立回答问题，也可能请求调�
 
 ## 入门系列：按顺序继续
 
-上一篇：[从零上线 Open ETF Agent：把研究工作台部署到自己的服务器](open-etf-agent-staged-deployment.md)。
+上一篇：[从零上线 Fundlix：把研究工作台部署到自己的服务器](open-etf-agent-staged-deployment.md)。
 
 <!-- introductory-series-links:end -->

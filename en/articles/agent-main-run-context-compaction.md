@@ -108,7 +108,7 @@ Different mechanisms reduce different kinds of bulk. Clearing or externalizing o
 
 ## 6. A Runnable Public Teaching Slice
 
-The public [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) provides a pinned synthetic exercise: create a derived working note under byte pressure, include it in a subsequent request, then reread original source material by `resultRef`. It demonstrates **actual note adoption with unchanged source identity**, not the private Main Recovery implementation in its entirety.
+The public [Fundlix](https://github.com/hpoenixf/open-etf-agent) provides a pinned synthetic exercise: create a derived working note under byte pressure, include it in a subsequent request, then reread original source material by `resultRef`. It demonstrates **actual note adoption with unchanged source identity**, not the private Main Recovery implementation in its entirety.
 
 ~~~bash
 git clone https://github.com/hpoenixf/open-etf-agent.git open-etf-agent-compaction-demo

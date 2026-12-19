@@ -266,7 +266,7 @@ flowchart LR
 
 ### 公开教学代码能看到哪一段
 
-本文引用的 Open ETF Agent 固定 v0.21 提供本地单用户的普通顺序人机问答：问题和回答沿原任务关联，用户显式继续同一个 Run，并读回持久报告。它不是私有产品的完整 Web 客户端，也没有公开上述 Progress 时间线和 SSE 交付链。读者可以从[公开 README](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)与[v0.21 固定源码](https://github.com/hpoenixf/open-etf-agent/tree/427315b5554b1c9af8fa50b8ab622747045e691a)了解这一公开版本的范围；[普通问答合同](https://github.com/hpoenixf/open-etf-agent/blob/427315b5554b1c9af8fa50b8ab622747045e691a/docs/human-interaction.md)展示了另一项跨模块能力如何复用原任务，而不是创建第二套执行器。
+本文引用的 Fundlix 固定 v0.21 提供本地单用户的普通顺序人机问答：问题和回答沿原任务关联，用户显式继续同一个 Run，并读回持久报告。它不是私有产品的完整 Web 客户端，也没有公开上述 Progress 时间线和 SSE 交付链。读者可以从[公开 README](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)与[v0.21 固定源码](https://github.com/hpoenixf/open-etf-agent/tree/427315b5554b1c9af8fa50b8ab622747045e691a)了解这一公开版本的范围；[普通问答合同](https://github.com/hpoenixf/open-etf-agent/blob/427315b5554b1c9af8fa50b8ab622747045e691a/docs/human-interaction.md)展示了另一项跨模块能力如何复用原任务，而不是创建第二套执行器。
 
 ## 九、如果从头再做一次，我会先做得更少
 

@@ -48,4 +48,4 @@ readingBrief:
 
 使用合成 provider 返回固定底图，先验证不同语言、尺寸的文字及图表与同一报告版本一致。再模拟取图失败、旧任务迟到和候选缺失。真实图片质量、无字效果和供应商实际计费另验。本例为设计方案，没有运行真实生图请求。
 
-图片生成与确定性研究卡片均在 Open ETF Agent 的[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)中标为 Planned；不影响现有研究、计算与证据的职责。
+图片生成与确定性研究卡片均在 Fundlix 的[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)中标为 Planned；不影响现有研究、计算与证据的职责。

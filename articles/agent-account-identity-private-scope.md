@@ -154,7 +154,7 @@ Confirm -- 否 --> Unknown["显示退出未确认<br/>不恢复旧私有视图"]
 
 ## 七、公开教学版为什么没有“顺便支持多用户”
 
-[Open ETF Agent 的固定 v0.15.2 说明](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.zh-CN.md)明确定位为本地、单用户、合成案例。它的[阅读入口](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs)只打开操作者选择的运行目录，并声明仅供 loopback 使用。
+[Fundlix 的固定 v0.15.2 说明](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.zh-CN.md)明确定位为本地、单用户、合成案例。它的[阅读入口](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs)只打开操作者选择的运行目录，并声明仅供 loopback 使用。
 
 读者可以用它理解“重新阅读不执行研究”，但不能把本地 Session、文件目录或随机标识理解成本文的账户认证与私有范围实现。把服务监听地址改成公网，也不会自动补出这些能力。
 

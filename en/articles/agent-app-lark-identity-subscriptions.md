@@ -70,4 +70,4 @@ If joining should send the latest public report, commit the subscription and cat
 
 In a future integration test, bind two synthetic accounts separately and check each receives only its own notification. Add the bot to an authorized test group, publish a synthetic report, remove it and verify cancellation of future notifications. Simulate duplicate and reordered callbacks, queued delivery after revocation and direct-message unbinding. Report links still require application authorization.
 
-Group push, subsequent direct messages and event triggers are Planned in the Open ETF Agent [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md). This design neither claims live Lark support nor treats membership events as authorization to invoke a model.
+Group push, subsequent direct messages and event triggers are Planned in the Fundlix [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md). This design neither claims live Lark support nor treats membership events as authorization to invoke a model.

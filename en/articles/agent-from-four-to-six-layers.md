@@ -127,4 +127,4 @@ Instrumentation records whether a user reconnected. Observability follows the sa
 
 If I could start with one step, I would give the **task, report and delivery attempt** independently checkable identities. Start with one local workbench and two public documents if that is enough. First prove that a disconnect returns to the same task, a citation opens the original page and swapping the channel never regenerates a saved report. Those are the promises the six-layer map is meant to protect.
 
-For a concrete rollout review, see [Changing Dependencies Without Changing the Model](/en/articles/agent-dependency-evolution). More runnable examples are in [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent). If it helps, consider starring the project.
+For a concrete rollout review, see [Changing Dependencies Without Changing the Model](/en/articles/agent-dependency-evolution). More runnable examples are in [Fundlix](https://github.com/hpoenixf/open-etf-agent). If it helps, consider starring the project.

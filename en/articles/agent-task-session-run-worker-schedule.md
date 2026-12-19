@@ -25,7 +25,7 @@ Now suppose the agent asks how long you plan to hold the investment and you repl
 
 You do not need to memorize a list of class names first. Follow one piece of work downward: **which goal the user is advancing, which decision the model is making, which requests the program actually sends, and which results it must preserve.**
 
-This article uses fund comparison as a teaching example, not as an investment conclusion about particular products. Identifiers such as C1, R1, and M1 are illustrative labels, not a standard framework schema. Public implementation examples are pinned to Open ETF Agent v0.28.0; general design choices are distinguished from that version's supported behavior.
+This article uses fund comparison as a teaching example, not as an investment conclusion about particular products. Identifiers such as C1, R1, and M1 are illustrative labels, not a standard framework schema. Public implementation examples are pinned to Fundlix v0.28.0; general design choices are distinguished from that version's supported behavior.
 
 <!-- legacy-section-anchors -->
 <span id="_1-one-research-task-can-involve-more-than-one-run"></span>
@@ -179,7 +179,7 @@ If the product treats this as clarification within the original research, the Ru
 
 The system needs to preserve which question is awaiting an answer. On receiving “Three years or longer,” it associates the reply with that question, checks whether the original execution remains eligible, and includes the reply in the next model input. Execution resources can be released during the wait; a live model response is unnecessary.
 
-Open ETF Agent's ordinary interaction mechanism supports this bounded case: a task asks for missing information, the Worker yields, an explicitly associated reply is saved and adopted, and the same Run can continue. Waiting neither extends its original deadline nor replenishes its budget. Receiving the reply, adopting it, and finishing the report have distinct states. [Ordinary question-and-answer guide](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/human-interaction.zh-CN.md)
+Fundlix's ordinary interaction mechanism supports this bounded case: a task asks for missing information, the Worker yields, an explicitly associated reply is saved and adopted, and the same Run can continue. Waiting neither extends its original deadline nor replenishes its budget. Receiving the reply, adopting it, and finishing the report have distinct states. [Ordinary question-and-answer guide](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/human-interaction.zh-CN.md)
 
 ### A new message is not always the same kind of continuation
 
@@ -204,7 +204,7 @@ That can describe part of a particular product, not a universal model. Conversat
 
 *Figure 5. A relationship map of execution and supporting responsibilities, not a five-layer architecture or a requirement to build five services. “Execution state storage” applies only to a Session that has that responsibility.*
 
-Session is particularly ambiguous. Some SDKs use it to manage conversation history across several runs; Open ETF Agent's `Session` preserves Run state, checkpoints, execution leases, and related records. Identical names do not imply identical lifetimes or data. [Conversation management](https://openai.github.io/openai-agents-python/running_agents/) · [Public Session implementation](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/src/session.mjs)
+Session is particularly ambiguous. Some SDKs use it to manage conversation history across several runs; Fundlix's `Session` preserves Run state, checkpoints, execution leases, and related records. Identical names do not imply identical lifetimes or data. [Conversation management](https://openai.github.io/openai-agents-python/running_agents/) · [Public Session implementation](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/src/session.mjs)
 
 Instead of arguing about the name, distinguish these three sets of information:
 
@@ -227,7 +227,7 @@ A Worker is a program or process that advances execution, not another investment
 
 One process can handle several Runs over time. With suitable recovery support, one Run can span several processes. The lifetime of a process does not need to equal the lifetime of the work.
 
-Open ETF Agent's Worker design record describes a concrete reason for separating them. The earlier external-stop path was connected to cancellation, but stopping an execution host does not always mean that the user canceled the task. The public adaptation therefore reuses the existing Runtime and Session while distinguishing host interruption from user cancellation, rather than copying another model loop. [Worker design history](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/evolution/v09-worker-lineage.md)
+Fundlix's Worker design record describes a concrete reason for separating them. The earlier external-stop path was connected to cancellation, but stopping an execution host does not always mean that the user canceled the task. The public adaptation therefore reuses the existing Runtime and Session while distinguishing host interruption from user cancellation, rather than copying another model loop. [Worker design history](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/evolution/v09-worker-lineage.md)
 
 ### Recovery is not one universal “call the model again” operation
 
@@ -265,7 +265,7 @@ For recurring work, also distinguish a **schedule definition** from **one execut
 
 A design can identify an occurrence by its schedule identity, definition revision, and scheduled instant; the actual fields depend on the system. Recognize whether you are observing the same opportunity again or reaching a genuinely new occurrence before deciding which Run to create or associate.
 
-Open ETF Agent v0.28.0 provides a narrower, one-time mechanism. `run-due` must be invoked explicitly, after which existing mechanisms check and materialize the task. A schedule that misses its allowed window becomes `missed`, without an automatic replacement Run. Repeated scans do not automatically redispatch already materialized or completed schedules. There is no resident scheduler, recurring-task service, or notification service in this slice. [One-time scheduling guide](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/scheduled-tasks.zh-CN.md)
+Fundlix v0.28.0 provides a narrower, one-time mechanism. `run-due` must be invoked explicitly, after which existing mechanisms check and materialize the task. A schedule that misses its allowed window becomes `missed`, without an automatic replacement Run. Repeated scans do not automatically redispatch already materialized or completed schedules. There is no resident scheduler, recurring-task service, or notification service in this slice. [One-time scheduling guide](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/scheduled-tasks.zh-CN.md)
 
 There is another question: which material will tomorrow's comparison use? If the confirmed work binds today's selected source snapshot, execution tomorrow means processing that snapshot later—not automatically acquiring tomorrow's new announcements. Timing and source refresh are separate mechanisms to define.
 

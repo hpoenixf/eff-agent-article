@@ -42,7 +42,7 @@ The opposite extreme is equally problematic. Being able to switch SDKs, call an 
 
 Conversely, with clear contracts and state ownership for business services, execution, inference, scheduling and delivery, concrete technology selection can be deferred to the composition root and evaluation criteria can predate implementations. The proposed changes are architectural stress tests, not the organizing steps of a migration tutorial. The object of design is an agent product that keeps delivering business value while its technical components evolve independently.
 
-This teaching scenario draws on existing Open ETF Agent research, tool, budget and scheduled-delivery practices and the Invest Agent Eval workbench under development. The initial Pi + Claude combination, management request and proposed migration are illustrative, not a description of the project's current production configuration or a completed migration.
+This teaching scenario draws on existing Fundlix research, tool, budget and scheduled-delivery practices and the Invest Agent Eval workbench under development. The initial Pi + Claude combination, management request and proposed migration are illustrative, not a description of the project's current production configuration or a completed migration.
 
 [![Four changes at different layers are judged against one customer commitment.](../../visuals/en/agent-independent-evolution-panorama/01-change-map.svg)](../../visuals/en/agent-independent-evolution-panorama/01-change-map.svg)
 
@@ -161,7 +161,7 @@ Both support multi-turn research, but their messages, tool batching, terminal st
 
 If financial data, account permissions and report saving live directly in Pi extensions, migration becomes a business rewrite. Instead, maintain tools with business meanings: read an authorized portfolio, retrieve fund holdings, calculate exposure and submit a report. Pi custom tools and AI SDK `tool` then handle registration and protocol translation.
 
-This simplified target contract expresses responsibility; it is not an existing Open ETF Agent API:
+This simplified target contract expresses responsibility; it is not an existing Fundlix API:
 
 ```typescript
 interface ResearchExecutor {
@@ -195,7 +195,7 @@ The Vercel AI SDK [#26021](https://github.com/vercel/ai/pull/26021) and [#26143]
 
 A customer may purchase a fixed research allowance, and individual tasks may have limits on inference, search, tools and cost. SDK `usage` does not establish correct total accounting. Nor does `stopWhen` implement a strict budget: requests, parallel tools or retries may already have occurred. Reserve before real dispatch, settle known consumption, retain reservations for unknown outcomes and include retries and internal calls. Restrict uncontrolled model or tool paths rather than marking them compliant.
 
-Open ETF Agent's [research budget policy](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/src/research-budget-policy.mts) distinguishes evidence collection, ordinary tools, local calculation and delivery. It suggests convergence at different stages of evidence-budget consumption. Research cannot spend its entire allowance searching and then have nothing left for calculation, correction and publication.
+Fundlix's [research budget policy](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/src/research-budget-policy.mts) distinguishes evidence collection, ordinary tools, local calculation and delivery. It suggests convergence at different stages of evidence-budget consumption. Research cannot spend its entire allowance searching and then have nothing left for calculation, correction and publication.
 
 ### 4.3 Separate execution state from business state
 
@@ -256,7 +256,7 @@ If the external system received a request but a network interruption lost the re
 
 *Figure 5 · After commitment, known non-dispatch and unknown delivery outcomes require different recovery; neither requires new research.*
 
-Open ETF Agent has begun this separation. Its recoverable scheduled-delivery capability, committed on December 4, 2026, stores definitions, generation records and email records independently, reusing the original Research Project and Worker and injecting mail through a host transport adapter. The [schedule and delivery documentation](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/docs/schedule-delivery.md) covers PostgreSQL state, concurrency, restart and known or unknown receipts. Tests use fake mail transport; a different Harness generator and real Lark delivery need independent validation. The existing `tick` is a bounded scan, not a self-installed background timer.
+Fundlix has begun this separation. Its recoverable scheduled-delivery capability, committed on December 4, 2026, stores definitions, generation records and email records independently, reusing the original Research Project and Worker and injecting mail through a host transport adapter. The [schedule and delivery documentation](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/docs/schedule-delivery.md) covers PostgreSQL state, concurrency, restart and known or unknown receipts. Tests use fake mail transport; a different Harness generator and real Lark delivery need independent validation. The existing `tick` is a bounded scan, not a self-installed background timer.
 
 ### 6.2 Scheduling contracts must express business time explicitly
 
@@ -286,9 +286,9 @@ A simple exposure question can directly use domain calculation without a full lo
 
 Do not implement adapters for every possible future framework whenever a research method changes. Build the feature on one qualified route first; if a shared contract changes, regress other intended execution routes. A simple single-turn data question may need no full Harness at all, only business calculation and a model summary. Additional execution machinery should have observable business value.
 
-## 8. Return to the real project: where are Open ETF Agent's boundaries?
+## 8. Return to the real project: where are Fundlix's boundaries?
 
-Open ETF Agent uses its own Runtime, not the hypothetical Pi + Claude production setup. Its public code distinguishes the general Agent CLI from the financial research workbench while sharing the underlying Runtime. In the source examined on December 13, 2026, at `01ddb97` (package version 1.1.17), several responsibilities are relevant to migration:
+Fundlix uses its own Runtime, not the hypothetical Pi + Claude production setup. Its public code distinguishes the general Agent CLI from the financial research workbench while sharing the underlying Runtime. In the source examined on December 13, 2026, at `01ddb97` (package version 1.1.17), several responsibilities are relevant to migration:
 
 | Responsibility | Existing implementation and significance |
 | --- | --- |
@@ -459,5 +459,5 @@ When operations changes mail or scheduling and product adds portfolio research, 
 - Vercel AI SDK: [Agent Loop Control](https://ai-sdk.dev/docs/agents/loop-control), [ToolLoopAgent](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent), [tool calling and approval](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling), [OpenAI Provider](https://ai-sdk.dev/providers/ai-sdk-providers/openai).
 - Pi: [Agent Core (pinned)](https://github.com/earendil-works/pi/blob/552ada1ad5e1571f438580a820c6fdee56ee5bf3/packages/agent/README.md), [Coding Agent SDK (pinned)](https://github.com/earendil-works/pi/blob/552ada1ad5e1571f438580a820c6fdee56ee5bf3/packages/coding-agent/docs/sdk.md).
 - OpenAI: [API documentation](https://developers.openai.com/api/docs/); verify protocol and capabilities against the actual integration.
-- Open ETF Agent: [public source (pinned)](https://github.com/hpoenixf/open-etf-agent/tree/01ddb97e4322d0f1acc0303958ab316201c7faa5), [scheduled research and delivery](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/docs/schedule-delivery.md).
+- Fundlix: [public source (pinned)](https://github.com/hpoenixf/open-etf-agent/tree/01ddb97e4322d0f1acc0303958ab316201c7faa5), [scheduled research and delivery](https://github.com/hpoenixf/open-etf-agent/blob/01ddb97e4322d0f1acc0303958ab316201c7faa5/docs/schedule-delivery.md).
 - Related reading: [Four-way ETF Agent architecture comparison](https://hpoenixf.com/eff-agent-article/en/articles/etf-agent-framework-comparison-panorama), [Agent evaluation panorama](https://hpoenixf.com/eff-agent-article/en/articles/honest-agent-evaluation), [Scheduled research after the conversation ends](https://hpoenixf.com/eff-agent-article/en/articles/agent-autonomous-scheduled-research).

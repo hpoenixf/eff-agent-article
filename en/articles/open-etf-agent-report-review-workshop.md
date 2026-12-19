@@ -25,7 +25,7 @@ Typing “check it more carefully” can help. But as reports grow, sources chan
 
 [The first workshop](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-research-project-workshop) brought in your own sources and retained a research project and report. This installment takes the next step: supplement the material with selected Web pages, use a specialist method for a bounded check, and independently review the saved report.
 
-The first five sections use **released Open ETF Agent v0.28.0**, commit `b34750d1515982dbaaaf4c1aa4da4c380173d753`. Three modules handle source acquisition, research delegation, and review of a finished report. The service terms in this example are teaching material, not actual product prices. Real research requires your own model service and explicit authorization for data and cost. To check the numbers directly, skip to the v1.0.13 offline recalculation exercise near the end.
+The first five sections use **released Fundlix v0.28.0**, commit `b34750d1515982dbaaaf4c1aa4da4c380173d753`. Three modules handle source acquisition, research delegation, and review of a finished report. The service terms in this example are teaching material, not actual product prices. Real research requires your own model service and explicit authorization for data and cost. To check the numbers directly, skip to the v1.0.13 offline recalculation exercise near the end.
 
 > Validation boundary: the default review prepare/run/read lifecycle was exercised with no external model calls; cold readback matched and the original report stayed unchanged. Provider configuration and live report-generation instructions were checked against source and interface documentation, not claimed as a fully executed live end-to-end tutorial.
 

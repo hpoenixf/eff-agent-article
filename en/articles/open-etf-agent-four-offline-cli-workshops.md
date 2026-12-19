@@ -1,16 +1,16 @@
 ---
-description: "Learn Open ETF Agent through four command-line exercises for report readback, ETF calculations, Skill preflight, and local deployment diagnosis."
+description: "Learn Fundlix through four command-line exercises for report readback, ETF calculations, Skill preflight, and local deployment diagnosis."
 readingBrief:
   takeaways:
     - "Keep the report body, citation index, and checksum manifest together."
     - "Match observation dates, currency, and return basis before comparing two ETFs."
     - "Preview the actual Skill text and diagnose each startup condition locally."
   appliesTo:
-    - "New readers who want to try Open ETF Agent with synthetic inputs."
+    - "New readers who want to try Fundlix with synthetic inputs."
   notFor:
     - "Tasks that need live prices, personal holdings, or model quality evaluation."
 ---
-# Four Exercises to Get Started with Open ETF Agent Without a Model Key
+# Four Exercises to Get Started with Fundlix Without a Model Key
 
 Opening a research report is the first step. You may also want to know whether the file is complete, whether its citations can be found, and whether two numbers describe the same time period. These four exercises let you check each of those things on its own. The source checkout includes all the sample inputs.
 

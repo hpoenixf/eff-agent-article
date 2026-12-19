@@ -44,7 +44,7 @@ readingBrief:
 
 > **“帮我对比 A、B 两版产品指南：免费版支持哪些导出格式？两版有什么共同限制？”**
 
-这是 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 开源项目里的合成教学案例，产品叫 *Atlas Notes*。两份文档里的信息很简单：
+这是 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 开源项目里的合成教学案例，产品叫 *Atlas Notes*。两份文档里的信息很简单：
 
 - **A 版：** 免费版支持 CSV 导出。
 - **B 版：** 免费版支持 CSV 和 Markdown 导出。
@@ -113,7 +113,7 @@ Agent 则把一部分任务推进的选择交给 AI：**读哪份资料、调用
 
 ## 自己跑一次：五分钟体验
 
-上面的文档比较有可运行的开源示例。使用 [Open ETF Agent v0.15](https://github.com/hpoenixf/open-etf-agent/tree/74bd5aa455ccaeb2994eb22aa744affde660bfa2)，准备好 Node.js 26.8.1–26.x，然后在终端执行：
+上面的文档比较有可运行的开源示例。使用 [Fundlix v0.15](https://github.com/hpoenixf/open-etf-agent/tree/74bd5aa455ccaeb2994eb22aa744affde660bfa2)，准备好 Node.js 26.8.1–26.x，然后在终端执行：
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git
@@ -138,7 +138,7 @@ npm run demo -- --case T1
 
 现在你已经碰到了[六层职责地图](./017-prompt-to-answer-six-layer-panorama-v3.md)中的三个动作：**L1 收到任务、L3 决定下一步、L4 使用工具**。L4 指“工具与领域能力”：模型提出动作后，由工具真正读取资料、计算或保存，而不是靠一句回答宣告完成。进阶篇会补上“任务属于谁、资料如何进入上下文（L2）”，深入篇再回答“答案怎样被保存和真正交给用户（L5/L6）”。此处不必背编号，先记住这条任务链即可。
 
-[Open ETF Agent 源码与示例](https://github.com/hpoenixf/open-etf-agent) · [English version](/en/articles/agent-in-15-minutes) · [工程文集（欢迎 Star）](https://github.com/hpoenixf/eff-agent-article)
+[Fundlix 源码与示例](https://github.com/hpoenixf/open-etf-agent) · [English version](/en/articles/agent-in-15-minutes) · [工程文集（欢迎 Star）](https://github.com/hpoenixf/eff-agent-article)
 
 
 <!-- introductory-series-links:start -->

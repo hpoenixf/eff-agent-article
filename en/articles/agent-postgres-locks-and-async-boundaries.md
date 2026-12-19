@@ -21,7 +21,7 @@ import { withBase } from "vitepress";
 
 Imagine two open browser tabs. In the left tab, you click **Stop** on a research report still being generated. In the right tab, you only want to open yesterday's conversation. You can forgive the first tab for taking a moment. Why is the second one still spinning?
 
-As a frontend developer, you might first check for shared loading state or a canceled browser request. Those are worth checking, but there is a more telling question: **After you request cancellation, can a completely unrelated request return first?** During a week of PostgreSQL work on Open ETF Agent, that question helped us separate three issues: what the lock blocks, whether there are enough connections, and who can still write to the same task.
+As a frontend developer, you might first check for shared loading state or a canceled browser request. Those are worth checking, but there is a more telling question: **After you request cancellation, can a completely unrelated request return first?** During a week of PostgreSQL work on Fundlix, that question helped us separate three issues: what the lock blocks, whether there are enough connections, and who can still write to the same task.
 
 ## 1. The database blocked one write. Why did both tabs stall?
 
@@ -86,6 +86,6 @@ First create a **delay you can control**, such as a held lock on a write in an i
 
 The first two checks ask **whether unrelated requests are getting held up**. The last asks **whether one task lost its write ordering**. The migration works only when the waiting stays where it belongs.
 
-Further reading: [Why Is the Agent Still Waiting? Working Backward from Delivery](./agent-delivery-critical-path.md). If this case study helped, consider starring [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent).
+Further reading: [Why Is the Agent Still Waiting? Working Backward from Delivery](./agent-delivery-critical-path.md). If this case study helped, consider starring [Fundlix](https://github.com/hpoenixf/open-etf-agent).
 
 See the [public integration roadmap](https://github.com/hpoenixf/open-etf-agent/blob/v1.1.5/docs/plan/application-integration-roadmap.md) for planned application integrations, not as evidence of what this migration shipped.

@@ -26,7 +26,7 @@ The need for financial domain capabilities can be discussed at the level of prin
 
 This is not a product leaderboard. The four systems have not been run on a shared model, source window, budget and question set for this article. No comparative win rate, financial accuracy or cost ranking is claimed. The comparison uses two kinds of evidence: mechanisms documented by the general frameworks, and specific behaviors supported by inspected ETF Agent implementation and original verification records.
 
-The source cutoff is November 2, 2026. Private ETF Agent is an evolving research application. Public Open ETF Agent is a separate teaching implementation; its reproducible reference here is the commit corresponding to v0.15.2. Neither establishes the other's complete capabilities, and private features are not presented as immediately available to public-code readers.[8]
+The source cutoff is November 2, 2026. Private ETF Agent is an evolving research application. Public Fundlix is a separate teaching implementation; its reproducible reference here is the commit corresponding to v0.15.2. Neither establishes the other's complete capabilities, and private features are not presented as immediately available to public-code readers.[8]
 
 The main judgment is this: **preserve financial methods, relationships between facts and authority, research-result identity and checkable delivery; continuously test whether Pi, Claude Agent SDK or LangGraph can replace unnecessary custom execution infrastructure.** Existing code is not evidence that it must exist forever.
 
@@ -244,7 +244,7 @@ The meaningful questions concern task identity, readable sources, budgets, cance
 
 A child may read a source and produce advice such as “check this assumption further.” The main agent must distinguish the source from that interpretation. Naming a role Reviewer does not grant its prose factual certification authority.
 
-The public Open ETF Agent serial source-checking Child example separates original results from derived advice. The main agent consumes both without promoting advice into original-source authority. This is a bounded teaching mechanism, not a complete parallel expert platform.[8]
+The public Fundlix serial source-checking Child example separates original results from derived advice. The main agent consumes both without promoting advice into original-source authority. This is a bounded teaching mechanism, not a complete parallel expert platform.[8]
 
 Claude SDK's context isolation prevents the main agent from absorbing every intermediate detail. Applications needing exact financial evidence should additionally design controlled source references or artifact handoffs. Summaries improve efficiency but cannot replace original numbers that require independent inspection.[6]
 
@@ -386,7 +386,7 @@ A sanitized log is not the complete effective model input. Recording that an ima
 
 ### Tool-call identity can span streaming fragments
 
-Open ETF Agent v0.15.2 handles a narrow case: once a nonempty tool-call ID exists for an index, a later SSE fragment with `id: null` preserves that identity. A first null ID, null on a new index, conflicting strings and invalid final arguments remain rejection cases.[9]
+Fundlix v0.15.2 handles a narrow case: once a nonempty tool-call ID exists for an index, a later SSE fragment with `id: null` preserves that identity. A first null ID, null on a new index, conflicting strings and invalid final arguments remain rejection cases.[9]
 
 The predicate is small, but it sits at a critical gateway-to-executor seam. Excessive strictness rejects a usable continuation; excessive permissiveness can confuse calls. A sound repair retains positive and negative cases rather than deleting identity validation.
 
@@ -493,7 +493,7 @@ Conversely, if a mature framework satisfies most contracts, retaining a duplicat
 
 ### Fixed versions are more useful than floating screenshots
 
-The public reference is Open ETF Agent commit `34124cefc6df289e08518173789210b45a716451`, package version 0.15.2. Its README describes a module-by-module teaching research agent using synthetic default examples, not a live fund-research or trading service.[8]
+The public reference is Fundlix commit `34124cefc6df289e08518173789210b45a716451`, package version 0.15.2. Its README describes a module-by-module teaching research agent using synthetic default examples, not a live fund-research or trading service.[8]
 
 Use the Node.js version supported by that repository and run the default document comparison. Dependency installation may access the network; the example needs no model key. The commands below are a fixed reproduction entry, not a receipt of a fresh execution performed for this article.
 
@@ -551,7 +551,7 @@ The next objective is not to declare victory over another framework. It is to co
 
 [7] [Claude Agent SDK sessions](https://code.claude.com/docs/en/agent-sdk/sessions) and [file checkpointing](https://code.claude.com/docs/en/agent-sdk/file-checkpointing): session resumption, file restoration and external transactions are distinct.
 
-[8] [Open ETF Agent fixed-version README](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.md) and [package.json](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/package.json).
+[8] [Fundlix fixed-version README](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.md) and [package.json](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/package.json).
 
 [9] [v0.15.2 streaming-ID continuation repair and verification scope](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/docs/verification/v0152-stream-null-continuation.md).
 

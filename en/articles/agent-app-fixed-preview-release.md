@@ -54,4 +54,4 @@ Do not describe Preview testing as necessarily promoting identical bytes. [Verce
 
 Keep the last healthy deployment's compatibility conditions. Code rollback does not undo database migrations, external messages or model calls. Incompatible schema changes require a compatible migration, roll-forward or separate data recovery strategy.
 
-This is a release design, not a claim of actual Vercel configuration changes or cloud deployment. See [minimal deployment and recovery](/en/articles/agent-app-deployment-recovery), [database readiness](/en/articles/agent-app-database-readiness), and the [Open ETF Agent application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md).
+This is a release design, not a claim of actual Vercel configuration changes or cloud deployment. See [minimal deployment and recovery](/en/articles/agent-app-deployment-recovery), [database readiness](/en/articles/agent-app-database-readiness), and the [Fundlix application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md).

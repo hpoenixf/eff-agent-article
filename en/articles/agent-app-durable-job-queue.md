@@ -53,4 +53,4 @@ Leases cannot cancel an external request. Connection loss after dispatch may hid
 
 Simulate competing workers, a failed post-commit wakeup, a worker crash, a late expired execution and an external simulator that loses the response after executing. Verify tasks persist, stale workers cannot publish and unknown effects are not unconditionally replayed. Qualify real providers separately.
 
-Open ETF Agent has its own [scheduled research and delivery contract](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md); this SQL is not its implementation. Future event and messaging integrations are in the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md).
+Fundlix has its own [scheduled research and delivery contract](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md); this SQL is not its implementation. Future event and messaging integrations are in the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md).

@@ -1,6 +1,6 @@
 ---
 title: "资料更新以后：让 Agent 用新版继续研究，旧报告还能查证"
-description: "用 Open ETF Agent v0.33.0 登记两份合成费率表，提交并读回两次任务的版本绑定。无需模型或 API key。"
+description: "用 Fundlix v0.33.0 登记两份合成费率表，提交并读回两次任务的版本绑定。无需模型或 API key。"
 readingBrief:
   takeaways:
     - "选版返回的清单指纹才是任务绑定的依据，不是文件名。"
@@ -21,7 +21,7 @@ readingBrief:
 
 在共享文件夹里，直接覆盖原文件通常就够了。但在研究项目里，**“现在应该用哪一版？”和“当时用的是哪一版？”是两个问题。** 如果任务只记住文件名，下次打开同名文件时，系统可能已经看不到当时的那一份。
 
-这一篇用 [Open ETF Agent v0.33.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.33.0) 做一个小实验。两份费率表都是合成材料，不代表真实产品。练习只登记资料、提交任务和核验依据，不执行推理，不需要 API key。
+这一篇用 [Fundlix v0.33.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.33.0) 做一个小实验。两份费率表都是合成材料，不代表真实产品。练习只登记资料、提交任务和核验依据，不执行推理，不需要 API key。
 
 ## 一、先把资料和研究任务分开
 
@@ -137,7 +137,7 @@ research material remove --project "$PROJECT" --id fee-sheet --revision 1
 
 ## 在工作台里，把选定资料与开始研究分开
 
-[Open ETF Agent v1.3.4 的本地工作台](https://github.com/hpoenixf/open-etf-agent/blob/v1.3.4/docs/handoffs/v1.3.4-workspace-material-preflight.md)把前面的选择过程变成可以核对的操作。在显式启用资料绑定的本地所有者工作台，最多选一份已登记保留的 PDF 和一份 UTF-8 文本或 CSV。先预览：哪些可用，哪些已移除或无法解析。再冻结这次选择的具体版本。**冻结不会启动研究**；用户还要单独确认，提交时仍要通过原有的模型服务授权和项目范围检查。CSV 按文本查看，不执行；PDF 保留原件字节与物理页身份。
+[Fundlix v1.3.4 的本地工作台](https://github.com/hpoenixf/open-etf-agent/blob/v1.3.4/docs/handoffs/v1.3.4-workspace-material-preflight.md)把前面的选择过程变成可以核对的操作。在显式启用资料绑定的本地所有者工作台，最多选一份已登记保留的 PDF 和一份 UTF-8 文本或 CSV。先预览：哪些可用，哪些已移除或无法解析。再冻结这次选择的具体版本。**冻结不会启动研究**；用户还要单独确认，提交时仍要通过原有的模型服务授权和项目范围检查。CSV 按文本查看，不执行；PDF 保留原件字节与物理页身份。
 
 用同一份费率表再想一步：如果预览后、提交前资料被停用了，冻结清单不是通行证，新的研究不会因此获准。如果任务已经被接纳，停用不改写任务的原绑定；在仍有权查看的前提下，回看应读原件与原回执，而不是重新跑一次。这也解释了为什么预览、冻结、确认不该合并成一个按钮。这个入口不是默认工作台能力，也不适用于访客、托管工作台或可选网页来源；前面的零模型 CLI 实验不依赖它。
 

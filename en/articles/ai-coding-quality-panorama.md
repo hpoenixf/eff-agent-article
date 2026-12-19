@@ -22,7 +22,7 @@ Judging quality therefore requires three questions to be answered together: **Is
 
 This extends an engineer's attention from a piece of code to the whole development process. Requirements define what is acceptable. Architecture determines how a change fits into the system. Tests and review provide grounds for judgment. Actual delivery checks whether those grounds carry through to the user's result. Feedback from operation informs the next round of work.
 
-This article follows those relationships. Our Agent Engineering Suite and Open ETF Agent, alongside industry approaches to specifications, testing, and review, serve as concrete references where they help explain the argument. The central question remains: **Why do we have reason to accept this change, and can we re-examine those reasons when the conditions change?**
+This article follows those relationships. Our Agent Engineering Suite and Fundlix, alongside industry approaches to specifications, testing, and review, serve as concrete references where they help explain the argument. The central question remains: **Why do we have reason to accept this change, and can we re-examine those reasons when the conditions change?**
 
 ![Behavior contracts guide design and implementation; verification and review support delivery decisions; real feedback informs the next round of work.](../../visuals/en/ai-coding-quality-panorama/quality-map.svg)
 
@@ -76,7 +76,7 @@ A good interface hides internal coordination while preserving meaningful outcome
 
 This does not require immediately adopting microservices, adding managers, or rebuilding a platform. Bringing related responsibilities together inside an existing module may already reduce duplicated state. A new mechanism has a sound justification when the existing boundary cannot support the real requirement.
 
-A public Open ETF Agent proposal illustrates this tradeoff. Selected values from source material are used in a calculation and then in a report and CSV, while the design continues to use the existing responsibilities for results, tool execution, and file delivery. It does not introduce a separate results store for this feature. The [published design](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/openspec/changes/result-reference-consumption/proposal.md) gives source provenance and comparison conditions a common place to be checked, allowing downstream consumers to reuse the same determination.
+A public Fundlix proposal illustrates this tradeoff. Selected values from source material are used in a calculation and then in a report and CSV, while the design continues to use the existing responsibilities for results, tool execution, and file delivery. It does not introduce a separate results store for this feature. The [published design](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/openspec/changes/result-reference-consumption/proposal.md) gives source provenance and comparison conditions a common place to be checked, allowing downstream consumers to reuse the same determination.
 
 ### Organize a change around one complete behavior, and make constraints enforceable
 
@@ -106,7 +106,7 @@ Independent expectations can come from explicit business rules, small examples t
 
 For example, an export can check that the record identities match the intended set, not merely that the totals are equal. A sort can check both ordering and preservation of elements. Monetary calculations need explicit currency, precision, and rounding rules. The expectation need not be complicated; it must constrain the implementation rather than restate it.
 
-Our [Open ETF Agent row-selection test](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/test/result-consumption.test.mjs) uses a small synthetic table containing 100, 999, and 250, with a requirement to compare the first and third rows. If the current read window contains only the first two rows, the comparison must be rejected even when that window was returned in full. It must not substitute 999 for 250. This counterexample checks whether the operands actually entered the selection; an assertion that “the read succeeded” would miss the essential condition.
+Our [Fundlix row-selection test](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/test/result-consumption.test.mjs) uses a small synthetic table containing 100, 999, and 250, with a requirement to compare the first and third rows. If the current read window contains only the first two rows, the comparison must be rejected even when that window was returned in full. It must not substitute 999 for 250. This counterexample checks whether the operands actually entered the selection; an assertion that “the read succeeded” would miss the essential condition.
 
 The independence comes from the grounds for judgment, not simply from starting another agent. Different reviewers given the same incorrect summary can still repeat the same misunderstanding.
 
@@ -156,7 +156,7 @@ AI can readily change the implementation and its tests together. “Everything p
 
 Tests can change, but the reason should be explicit. When the business contract formally changes, old assertions need updating. Removing an essential condition merely to make a candidate implementation pass removes the protection it provided.
 
-Review also needs to seek failure boundaries absent from the existing tests. A [public development record](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/openspec/changes/result-reference-consumption/evidence.md) from Open ETF Agent illustrates this value. After the relevant happy-path checks passed, a later review still found that invalid references for optional calculations or attachments could fail the entire run, preventing delivery even of independently valid main text. The fix confined these failures to the affected parts being unavailable while preserving delivery of the independent text.
+Review also needs to seek failure boundaries absent from the existing tests. A [public development record](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/openspec/changes/result-reference-consumption/evidence.md) from Fundlix illustrates this value. After the relevant happy-path checks passed, a later review still found that invalid references for optional calculations or attachments could fail the entire run, preventing delivery even of independently valid main text. The fix confined these failures to the affected parts being unavailable while preserving delivery of the independent text.
 
 The finding mattered because it identified a condition the existing checks had missed and explained why that condition violated the task contract. It also shows why more reviewers add information only when they contribute new grounds, perspectives, or counterexamples.
 
@@ -188,7 +188,7 @@ For a page feature, acceptance should reach the actual page interaction and resu
 
 [Playwright's best practices](https://playwright.dev/docs/best-practices) emphasize user-visible behavior, user-facing locators, and test isolation. These practices bring frontend checks closer to the path users actually take. The assertions still need to represent the business outcome: the appearance of a button or a successful request does not necessarily mean the business operation has completed.
 
-Open ETF Agent's [delivery checks](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/test/result-consumption-cli.test.mjs) use another concrete technique. After the generating process exits, a separate process retrieves the report and CSV through the existing read interface and checks that they refer to the same calculation and original source. Compared with obtaining a successful result in memory, this also checks the handoff between persistence and later consumption.
+Fundlix's [delivery checks](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/test/result-consumption-cli.test.mjs) use another concrete technique. After the generating process exits, a separate process retrieves the report and CSV through the existing read interface and checks that they refer to the same calculation and original source. Compared with obtaining a successful result in memory, this also checks the handoff between persistence and later consumption.
 
 Content identity has limits too. Matching the hash of the retrieved content to the persistence receipt can establish that the retrieved content corresponds to what was saved. It cannot establish that every statement in a report is correct. Data selection, calculation, and semantic checks each still serve their own purpose.
 
@@ -235,7 +235,7 @@ Engineers can delegate much of the implementation and execution to AI while reta
 
 ## Implementations and further reading
 
-[Agent Engineering Suite](https://github.com/hpoenixf/agent-engineering-suite) provides the task organization, review, and evidence maintenance methods discussed here. [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) provides the corresponding public designs, implementations, and checks. The two projects respectively supply development methods and runnable examples.
+[Agent Engineering Suite](https://github.com/hpoenixf/agent-engineering-suite) provides the task organization, review, and evidence maintenance methods discussed here. [Fundlix](https://github.com/hpoenixf/open-etf-agent) provides the corresponding public designs, implementations, and checks. The two projects respectively supply development methods and runnable examples.
 
 Readers who want hands-on practice can use the <a href="/eff-agent-article/downloads/ai-coding-quality-panorama/practice-guide.en.md" download>experiment guide</a> and <a href="/eff-agent-article/downloads/ai-coding-quality-panorama/readback-result-consumption.mjs" download>readback script</a> to run the synthetic-data example, inspect the actual report and CSV, and examine historical task records. Follow the primary-source links in each section for the industry approaches; there is no need to adopt every tool at once.
 

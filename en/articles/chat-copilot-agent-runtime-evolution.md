@@ -1,6 +1,6 @@
 ---
 title: "From Chat to Copilot to Agent: What Actually Changes in the Architecture?"
-description: "Trace one fund-research task through Chat, Copilot, Agents, and long-term assistants: context construction, execution control, tool calls, durable state, and recovery, grounded in Open ETF Agent v0.24."
+description: "Trace one fund-research task through Chat, Copilot, Agents, and long-term assistants: context construction, execution control, tool calls, durable state, and recovery, grounded in Fundlix v0.24."
 readingBrief:
   takeaways:
     - "Copilots add work-environment context and reviewable changes; they need not use a different model."
@@ -184,7 +184,7 @@ while (!done) {
 }
 ~~~
 
-The hard part is the lifecycle of actual operations. Consider [the fixed Open ETF Agent v0.24 Runtime source](https://github.com/hpoenixf/open-etf-agent/blob/0d47e318e0f5fb36d45d8be274324a06bdd20d5c/src/runtime.mjs).
+The hard part is the lifecycle of actual operations. Consider [the fixed Fundlix v0.24 Runtime source](https://github.com/hpoenixf/open-etf-agent/blob/0d47e318e0f5fb36d45d8be274324a06bdd20d5c/src/runtime.mjs).
 
 In that implementation, `gateway.next()` obtains a model proposal, `validateProposal()` checks its structure, `createToolHost()` creates a constrained tool host, and `host.execute()` invokes tools. The Runtime also manages rounds, tool budgets, deadlines, and durable execution state.
 
@@ -208,7 +208,7 @@ result-consumed (result enters subsequent history)
 
 If a process crashes after dispatching an external write but before receiving a receipt, that operation may have succeeded, failed, or remained in progress. **Unknown does not mean failed. Blind replay can duplicate an external effect.**
 
-Open ETF Agent treats phases such as `model-reserved`, `proposal-sealed`, `tool-dispatched`, `result-committed`, and `result-consumed` as distinct recovery facts. It does not claim a universal exactly-once guarantee for arbitrary external systems.
+Fundlix treats phases such as `model-reserved`, `proposal-sealed`, `tool-dispatched`, `result-committed`, and `result-consumed` as distinct recovery facts. It does not claim a universal exactly-once guarantee for arbitrary external systems.
 
 This is continuous with transactions, idempotency, and failure recovery in mature backend engineering. The added Agent difficulty is that the model may choose the action sequence at runtime, so the constraints cannot live only in one predefined business path.
 
@@ -226,7 +226,7 @@ To investigate why an Agent took the wrong path, it is therefore insufficient to
 
 ### Execution Completion Does Not Establish Answer Correctness
 
-The [Open ETF Agent v0.24 real-model validation record](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/verification/v024-release.zh-CN.md) contains a precise citation error.
+The [Fundlix v0.24 real-model validation record](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/verification/v024-release.zh-CN.md) contains a precise citation error.
 
 A saved report attached a sentence about imported rows to the wrong source. The final reply disclosed the error, but the previously saved report was not repaired.
 
@@ -336,10 +336,10 @@ Stronger models can make more open-ended tasks feasible. Whether the surrounding
 - [How Agent Development Differs from Backend Development](/en/articles/agent-vs-backend-development-panorama)
 - [The Model, Harness, and Loop in Research Agents](/en/articles/etf-agent-model-harness-research-loop)
 - [Agents in 15 Minutes](/en/articles/agent-in-15-minutes)
-- [Open ETF Agent: Fixed v0.24 Runtime](https://github.com/hpoenixf/open-etf-agent/blob/0d47e318e0f5fb36d45d8be274324a06bdd20d5c/src/runtime.mjs)
+- [Fundlix: Fixed v0.24 Runtime](https://github.com/hpoenixf/open-etf-agent/blob/0d47e318e0f5fb36d45d8be274324a06bdd20d5c/src/runtime.mjs)
 - [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 - [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [GitHub Copilot: Agent mode](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode)
 - [LangGraph: Persistence](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
-If this work helps you, consider starring [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) or the [Agent engineering article collection](https://github.com/hpoenixf/eff-agent-article). Concrete engineering tradeoffs and counterexamples are welcome.
+If this work helps you, consider starring [Fundlix](https://github.com/hpoenixf/open-etf-agent) or the [Agent engineering article collection](https://github.com/hpoenixf/eff-agent-article). Concrete engineering tradeoffs and counterexamples are welcome.

@@ -27,7 +27,7 @@ We studied Agent Plugins and the Claude, Pi, and Codex ecosystems with one firm 
 
 The result should remain *one Agent with extensions*, not a chain of loosely connected Agents.
 
-The main article retains the original system's third-party integration design and history. A public v0.7 slice in [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) now makes a smaller lifecycle runnable: select trusted local packages, expose their contributions, read materials, save a report and release owned resources. It implements part of the lifecycle discussed below, not the original system's complete Claude, Pi or Codex compatibility layer.
+The main article retains the original system's third-party integration design and history. A public v0.7 slice in [Fundlix](https://github.com/hpoenixf/open-etf-agent) now makes a smaller lifecycle runnable: select trusted local packages, expose their contributions, read materials, save a report and release owned resources. It implements part of the lifecycle discussed below, not the original system's complete Claude, Pi or Codex compatibility layer.
 
 ## 1. A Plugin Is More Than a Markdown File
 

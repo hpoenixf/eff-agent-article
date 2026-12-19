@@ -14,11 +14,11 @@ readingBrief:
 
 「筛出几只同方向的 ETF，再看看它们最近的表现」是一句话，却不是一个数据请求。前半句要找候选，后半句才涉及具体基金和时间序列。如果工具只会查收盘价，Agent 即使拿到了真实数字，也回答不了基金如何入选、净值表现如何，更不能据此断言哪只更适合买。
 
-Open ETF Agent 先从一个刻意窄的入口开始：指定代码和日期，只查场内日收盘。它足以回答一个清楚的问题，也让我们有一条独立于模型的取数路径。研究任务才需要在这条路径之外，引入不同数据工具，并把它们的口径带回报告。
+Fundlix 先从一个刻意窄的入口开始：指定代码和日期，只查场内日收盘。它足以回答一个清楚的问题，也让我们有一条独立于模型的取数路径。研究任务才需要在这条路径之外，引入不同数据工具，并把它们的口径带回报告。
 
 ## 先自己跑一次，只问一个明确的问题
 
-在 [Open ETF Agent v0.38.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.38.0) 的代码目录，用文档要求的 Node.js 版本安装依赖。先看帮助；只有自己已获准访问 Wind，才在本地以安全方式向进程提供 `WIND_API_KEY` 并执行第二条查询。不要把密钥抄到命令、项目文件或日志里。
+在 [Fundlix v0.38.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.38.0) 的代码目录，用文档要求的 Node.js 版本安装依赖。先看帮助；只有自己已获准访问 Wind，才在本地以安全方式向进程提供 `WIND_API_KEY` 并执行第二条查询。不要把密钥抄到命令、项目文件或日志里。
 
 ```bash
 npm ci
@@ -50,4 +50,4 @@ npm run wind:fund -- 588200.SH 2026-06-01 2026-06-05
 
 接入下一个金融数据源时，我会沿这三层分别检查：**工具先独立取到正确口径，研究流程再验证确实消费它，最后用新进程读回报告并核查出处。** 第一层出问题，不急着改提示词；最后一层不成立，也不能靠生成一份看起来完整的文本补上。
 
-继续读：[从接上 MCP 到真正用上工具](./mcp-host-from-discovery-to-consumption) · [资料更新以后怎样查证旧报告](./open-etf-agent-material-version-workshop) · [Open ETF Agent 源码](https://github.com/hpoenixf/open-etf-agent)
+继续读：[从接上 MCP 到真正用上工具](./mcp-host-from-discovery-to-consumption) · [资料更新以后怎样查证旧报告](./open-etf-agent-material-version-workshop) · [Fundlix 源码](https://github.com/hpoenixf/open-etf-agent)

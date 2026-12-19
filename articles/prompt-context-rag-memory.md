@@ -1,6 +1,6 @@
 ---
 title: "Prompt、Context、RAG、Memory，模型的输入从哪里来？"
-description: "用同一项文档比较任务，分清任务要求、当前输入、外部检索和长期记忆。结合 Open ETF Agent 的离线示例，判断回答出问题时该补哪一类信息。"
+description: "用同一项文档比较任务，分清任务要求、当前输入、外部检索和长期记忆。结合 Fundlix 的离线示例，判断回答出问题时该补哪一类信息。"
 readingBrief:
   takeaways:
     - "提示词表达要求，上下文包含本轮可见输入。任务指令本身也在其中。"
@@ -171,7 +171,7 @@ Memory（记忆）关注跨任务保存和再使用。Context 关注本轮输入
 
 这里也能看到四个概念的连接。提示词说明现在要做什么，检索与读取供应相关原文，记忆补充适用背景，上下文构建把它们组织成这一次真正发出的请求。我们最终要检查的是这份请求里的内容关系。
 
-## 在 Open ETF Agent 中观察一次
+## 在 Fundlix 中观察一次
 
 本文采用已发布的 **v0.26.0**。先按固定版本 README 准备 Node.js 26.8.1–26.x 并安装依赖，然后执行下面的离线例子。[固定版本](https://github.com/hpoenixf/open-etf-agent/tree/bcc12995c83abfbd5b37b9792f5a86ab74aa788e) · [当前使用入口](https://github.com/hpoenixf/open-etf-agent)
 
@@ -207,6 +207,6 @@ npm run demo -- --case retrieve-reread --query "Markdown"
 
 上一篇：[十五分钟入门 Agent](agent-in-15-minutes.md)。
 
-下一篇：[Agent 进阶：读懂 Open ETF Agent 的十个核心模块](agent-ten-modules.md)。
+下一篇：[Agent 进阶：读懂 Fundlix 的十个核心模块](agent-ten-modules.md)。
 
 <!-- introductory-series-links:end -->

@@ -47,4 +47,4 @@ sha256sum -c demo-release.sha256
 
 Git 能恢复代码，却不知道昨天哪条提醒已发送、哪份报告已完成。受控备份保存任务、报告版本和外部效果回执。参照 [PostgreSQL 备份说明](https://www.postgresql.org/docs/current/backup.html)，根据可容忍数据丢失量选择备份频率。恢复到隔离库后关闭调度及外发，按原 ID 读回报告、任务和投递记录，测量恢复时间。不要用补跑代替读回。
 
-故障定位按入口、数据库、worker、业务读回逐层检查，一个 HTTP 200 不代表全部成功。Open ETF Agent 已有[部署恢复文档](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md)，后续自托管增强见[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。
+故障定位按入口、数据库、worker、业务读回逐层检查，一个 HTTP 200 不代表全部成功。Fundlix 已有[部署恢复文档](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md)，后续自托管增强见[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。

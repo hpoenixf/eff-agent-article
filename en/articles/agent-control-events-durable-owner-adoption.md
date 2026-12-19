@@ -20,7 +20,7 @@ This is the reliability problem ETF Agent has had to make explicit: **reliably d
 
 The durable-control component owns a narrow channel: command identity, ordering, claims, eligibility and delivery settlement. It does not acquire authority to terminate a Run, admit a correction, create a scheduled Task or resume a Child. Those effects remain with their original Owners.
 
-This article first explains the original system's durable-control handoff design, then uses the [public Open ETF Agent implementation](https://github.com/hpoenixf/open-etf-agent) to inspect a narrower path: SQLite-backed claims, cancellation and restart recovery for the same Run. That slice runs independently; it is not a port of the original multi-Owner control-event bus. The distinction matters throughout the comparison.
+This article first explains the original system's durable-control handoff design, then uses the [public Fundlix implementation](https://github.com/hpoenixf/open-etf-agent) to inspect a narrower path: SQLite-backed claims, cancellation and restart recovery for the same Run. That slice runs independently; it is not a port of the original multi-Owner control-event bus. The distinction matters throughout the comparison.
 
 ## 1. Why an ordinary event bus is not durable control
 

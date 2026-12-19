@@ -7,12 +7,12 @@ const props = withDefaults(defineProps<{ compact?: boolean }>(), { compact: fals
 const { lang } = useData()
 const isEnglish = computed(() => lang.value.startsWith('en'))
 const copy = computed(() => isEnglish.value ? {
-  eyebrow: 'OPEN ETF AGENT · READING PATH',
+  eyebrow: 'Fundlix · READING PATH',
   label: 'From concepts to a working research system',
   action: 'Read this step →',
   principles: 'Architecture principles · optional reference →'
 } : {
-  eyebrow: 'OPEN ETF AGENT · 学习路线',
+  eyebrow: 'Fundlix · 学习路线',
   label: '从概念到可运行的研究系统',
   action: '进入这一站 →',
   principles: '架构原则 · 按需查阅 →'

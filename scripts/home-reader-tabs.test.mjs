@@ -65,7 +65,7 @@ test('tabs render six accessible controls, ordered links, locale base paths and 
 test('standalone topic map links keep a single site base in both languages', async () => {
   const { createMarkdownRenderer } = await import('vitepress')
   const md = await createMarkdownRenderer(process.cwd(), { highlight: code => code })
-  for (const [page, asset] of [['open-etf-agent.md','module-map.zh-CN.svg'],['en/open-etf-agent.md','module-map.svg']]) {
+  for (const [page, asset] of [['open-etf-agent.md','module-map.fundlix.zh-CN.svg'],['en/open-etf-agent.md','module-map.fundlix.svg']]) {
     const source = readFileSync(page,'utf8')
     const link = source.split('\n').find(line => line.includes('interactive SVG directly') || line.includes('在独立页面打开图'))
     const expected = 'https://hpoenixf.com/eff-agent-article/visuals/open-etf-agent/'+asset

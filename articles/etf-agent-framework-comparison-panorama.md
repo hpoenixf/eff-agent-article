@@ -26,7 +26,7 @@ readingBrief:
 
 本文不做四个产品的分数排行榜。我们没有让它们在相同模型、资料窗口、预算和题集下完成一次横向实测，因此不能给出胜率、金融准确率或成本排名。比较采用两个坐标：通用框架官方提供的机制，以及 ETF Agent 已核对实现与原始验收能够支持的具体行为。
 
-本文取材截至 2026 年 11 月 2 日。私有 ETF Agent 是持续演进的研究应用；公开的 Open ETF Agent 是独立的教学实现，本文可复现入口固定在 v0.15.2 的对应提交。两者不能互相代替，更不能把私有实现的全部能力写成开源读者下载后立即可用。[8]
+本文取材截至 2026 年 11 月 2 日。私有 ETF Agent 是持续演进的研究应用；公开的 Fundlix 是独立的教学实现，本文可复现入口固定在 v0.15.2 的对应提交。两者不能互相代替，更不能把私有实现的全部能力写成开源读者下载后立即可用。[8]
 
 最重要的结论先放在前面：**ETF Agent 最值得保留的是金融方法、事实与权限关系、研究结果身份以及可核对交付；自有执行内核则应持续接受 Pi、Claude Agent SDK 和 LangGraph 的替代性检验。** 自研代码存在，不是它必须永久存在的理由。
 
@@ -246,7 +246,7 @@ Claude Agent SDK 支持独立上下文、专门指令和工具限制的子代理
 
 子代理可能读取了一份来源，又给出“建议继续核对”这样的派生意见。主代理应能区分来源本身与专家解释，不能因为意见来自一个叫作“审核员”的角色，就自动把它当成事实认证。
 
-公开 Open ETF Agent 的串行来源核对 Child 示例，明确把原始结果与派生意见区分；主代理消费二者时，派生意见不获得原始来源权威。这是一个适合教学的有限机制，不等于完整并行专家平台。[8]
+公开 Fundlix 的串行来源核对 Child 示例，明确把原始结果与派生意见区分；主代理消费二者时，派生意见不获得原始来源权威。这是一个适合教学的有限机制，不等于完整并行专家平台。[8]
 
 Claude SDK 默认的上下文隔离使主代理不必承受全部中间材料，但在需要精确金融证据的应用中，还需要设计受控的来源引用或产物交接。摘要有助于效率，不能替代需要独立核对的原始数字。[6]
 
@@ -388,7 +388,7 @@ ETF Agent 的 Scorecard 将工程能力与金融自用价值分开，正是在�
 
 ### 1. 工具调用的流式 ID 可能跨多个分片出现
 
-Open ETF Agent v0.15.2 的公开修复处理一个窄场景：同一工具调用索引已经收到非空 ID，后续 SSE 分片的 ID 为 `null` 时，保留原有身份，不把它当成新的非法身份。首次为空、换索引为空、冲突字符串以及最终参数无效等情形仍然应拒绝。[9]
+Fundlix v0.15.2 的公开修复处理一个窄场景：同一工具调用索引已经收到非空 ID，后续 SSE 分片的 ID 为 `null` 时，保留原有身份，不把它当成新的非法身份。首次为空、换索引为空、冲突字符串以及最终参数无效等情形仍然应拒绝。[9]
 
 这个变化看起来很小，却位于模型网关和执行器的关键交接处。过严会拒绝可接受的延续分片，过松又可能让两个调用混淆。正确修复需要同时保留正常路径与反例，而不是简单删除 ID 校验。
 
@@ -495,7 +495,7 @@ ETF Agent 的现有对标方法包含基金研究、Claude SDK 能力包络、Pi
 
 ### 1. 固定版本比浮动截图更有用
 
-本文公开实现入口固定在 Open ETF Agent 提交 `34124cefc6df289e08518173789210b45a716451`，其 package 版本为 0.15.2。公开 README 把它定位为逐模块构建研究 Agent 的教学项目，默认示例采用合成资料；它不是实时基金研究或交易服务。[8]
+本文公开实现入口固定在 Fundlix 提交 `34124cefc6df289e08518173789210b45a716451`，其 package 版本为 0.15.2。公开 README 把它定位为逐模块构建研究 Agent 的教学项目，默认示例采用合成资料；它不是实时基金研究或交易服务。[8]
 
 读者可以按仓库支持的 Node.js 版本准备环境，再运行默认文档比较示例。依赖安装可能访问网络，示例本身不需要模型密钥。下面是固定版本的复现入口，不是本文重新执行过的运行回执。
 
@@ -553,7 +553,7 @@ ETF Agent 已有的工程工作，真正有辨识度的部分，是围绕投资�
 
 [7] [Claude Agent SDK sessions](https://code.claude.com/docs/en/agent-sdk/sessions)；[file checkpointing](https://code.claude.com/docs/en/agent-sdk/file-checkpointing)：会话恢复、文件回退与外部事务不是同一个概念。
 
-[8] [Open ETF Agent 固定版本 README](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.zh-CN.md)；[package.json](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/package.json)。
+[8] [Fundlix 固定版本 README](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.zh-CN.md)；[package.json](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/package.json)。
 
 [9] [v0.15.2 流式 ID 延续修复与验证边界](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/docs/verification/v0152-stream-null-continuation.md)。
 

@@ -57,4 +57,4 @@ Message-ID 有助于对账，不是 SMTP 的全局幂等键。提交前生成稳
 
 先用合成邮件验证发信域、TLS、平台回执与实际收件箱。然后保存合成报告并从同一 ID 投递；点击链接确认权限。最后用模拟传输覆盖临时错误、永久错误、发出后断开及重复触发，确认不会重新生成报告或盲目补发。
 
-Open ETF Agent 已有[定时研究与邮件投递合同](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md)。多渠道统一投递是[后续路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)的一部分。邮件、[Lark](/articles/agent-app-lark-notifications)与[企业微信](/articles/agent-app-wecom-notifications)共用稳定报告身份，但保留各自的送达证据。
+Fundlix 已有[定时研究与邮件投递合同](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md)。多渠道统一投递是[后续路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)的一部分。邮件、[Lark](/articles/agent-app-lark-notifications)与[企业微信](/articles/agent-app-wecom-notifications)共用稳定报告身份，但保留各自的送达证据。

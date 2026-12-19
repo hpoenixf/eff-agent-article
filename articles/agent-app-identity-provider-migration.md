@@ -16,7 +16,7 @@ readingBrief:
 
 假设我有一个个人研究站和一个独立的报告阅读器。早期两边分别登录，后来希望使用同一个身份提供方。最简单的做法是将登录页改成 OIDC，但如果历史报告已经属于旧的业务 ID，登录成功并不保证用户仍能看到这些报告。
 
-这是一个合成迁移案例。当前 Open ETF Agent 的账户隔离与这里规划的第三方登录不是一件事。
+这是一个合成迁移案例。当前 Fundlix 的账户隔离与这里规划的第三方登录不是一件事。
 
 ## 不改变已经存在的业务身份
 
@@ -45,4 +45,4 @@ readingBrief:
 
 选择两个合成账号及不同报告。先验证旧账号通过新入口仍能打开原报告；另一个账号不能读取该报告。再测试并发刷新、旧入口关闭、身份提供方不可用和成员资格撤销，确认下载也执行权限检查。保留可审查的迁移映射与回退条件；不要把真实映射公开。
 
-Open ETF Agent 现有身份边界见[账户身份文章](/articles/agent-account-identity-private-scope)，可选身份提供方仍属于[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)的计划能力。本文重点是如何迁移业务身份，而不是重新实现账户隔离。
+Fundlix 现有身份边界见[账户身份文章](/articles/agent-account-identity-private-scope)，可选身份提供方仍属于[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)的计划能力。本文重点是如何迁移业务身份，而不是重新实现账户隔离。

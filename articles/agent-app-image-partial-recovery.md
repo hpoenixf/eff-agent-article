@@ -9,7 +9,7 @@ readingBrief:
   appliesTo:
     - "计划生成个人研究卡片、封面与多语言、多画幅产物的开发者。"
   notFor:
-    - "已测生图成功率、任意供应商费用保证或已上线的 Open ETF Agent 生图功能。"
+    - "已测生图成功率、任意供应商费用保证或已上线的 Fundlix 生图功能。"
 ---
 
 # AI 图片任务失败后，如何只补缺失的图：从视觉简报到多画幅交付
@@ -62,4 +62,4 @@ readingBrief:
 
 验收可以用固定合成底图与模拟 provider：前两张成功、第三张下载失败，只重试第三张；模拟迟到 worker 不能写回；中断重启后读回原候选；对不同语言、尺寸检查固定文字与图表。真实图像质量、供应商计费和真实客户端仍要独立验证。
 
-图片生成与报告卡片列在 Open ETF Agent 的[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)，本篇用于规划独立、可恢复的交付机制。
+图片生成与报告卡片列在 Fundlix 的[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)，本篇用于规划独立、可恢复的交付机制。

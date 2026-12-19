@@ -97,7 +97,7 @@ The distinction matters because one system may effectively prevent revoked text 
 
 ## A Local Experiment: Saved Before Does Not Mean Readable Now
 
-The historical case above concerns the full system. To observe the same principle on a smaller surface, use the [Open ETF Agent v0.16 fixed qualified source](https://github.com/hpoenixf/open-etf-agent/tree/35f244f2e06da447c110325d2ac5a5c39f36e842). It operates on two public synthetic documents, without private files or a model service. The original Session, source identity, results, report and Reader form the chain; it does not introduce another authorization platform.
+The historical case above concerns the full system. To observe the same principle on a smaller surface, use the [Fundlix v0.16 fixed qualified source](https://github.com/hpoenixf/open-etf-agent/tree/35f244f2e06da447c110325d2ac5a5c39f36e842). It operates on two public synthetic documents, without private files or a model service. The original Session, source identity, results, report and Reader form the chain; it does not introduce another authorization platform.
 
 The experiment searches, reads original pages and produces a CSV and report. Explicitly revoke one document, then read the same Publication or attachment again. **A successful save records a past effect; a later disclosure must respect the current eligibility of its dependencies.** Document information already disclosed by a search hint remains a dependency even if the page body was never subsequently acquired.
 

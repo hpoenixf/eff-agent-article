@@ -9,7 +9,7 @@ readingBrief:
   appliesTo:
     - "让模型生成研究摘要、翻译、标签或其他可写入业务数据的应用开发者。"
   notFor:
-    - "模型准确率评测或现有 Open ETF Agent 自动写入功能认证。"
+    - "模型准确率评测或现有 Fundlix 自动写入功能认证。"
 ---
 
 # 模型回答正确，也可能不该写入：AI 应用的版本化写回
@@ -59,4 +59,4 @@ const result = await transaction(async tx => {
 
 ## 为什么这不只是翻译问题
 
-长研究、人机协作、报告补充都可能让结果与当前业务状态分离。将生成视为候选、采用视为条件提交，是跨应用的设计原则。现有 [研究产物与版本](/articles/agent-artifact-version-access-sharing)讲如何管理已保存结果；本文关注候选何时有资格变成新结果。若未来在 Open ETF Agent 引入更多应用侧自动写入，应该沿现有报告身份和授权合同扩展，不增加平行存储。相关规划见[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)；本文没有宣称自动写入功能已经发布。
+长研究、人机协作、报告补充都可能让结果与当前业务状态分离。将生成视为候选、采用视为条件提交，是跨应用的设计原则。现有 [研究产物与版本](/articles/agent-artifact-version-access-sharing)讲如何管理已保存结果；本文关注候选何时有资格变成新结果。若未来在 Fundlix 引入更多应用侧自动写入，应该沿现有报告身份和授权合同扩展，不增加平行存储。相关规划见[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)；本文没有宣称自动写入功能已经发布。

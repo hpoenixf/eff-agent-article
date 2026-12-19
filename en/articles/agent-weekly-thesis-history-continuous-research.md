@@ -32,7 +32,7 @@ During the second and third phases of building weekly portfolio reviews in ETF A
 
 This does not mean adding a longer prompt-based Memory or copying every old conversation into a new one. We need to retain different historical facts: portfolio observations, the actual structured thesis produced by an investment method, later user corrections, and the provenance and access boundaries of each.
 
-> **Implementation and public-release scope (October 2026):** This is an account of phased work and controlled verification in the private ETF Agent application, under specified authorization, database, and fixed model-gateway conditions. It does **not** mean that the public [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) release offers a runnable complete weekly-review, Investment Thesis, or user-correction workflow. Multi-period research quality and decision usefulness still require independent evaluation.
+> **Implementation and public-release scope (October 2026):** This is an account of phased work and controlled verification in the private ETF Agent application, under specified authorization, database, and fixed model-gateway conditions. It does **not** mean that the public [Fundlix](https://github.com/hpoenixf/open-etf-agent) release offers a runnable complete weekly-review, Investment Thesis, or user-correction workflow. Multi-period research quality and decision usefulness still require independent evaluation.
 
 ## 1. The real problem begins after delivering the first report
 

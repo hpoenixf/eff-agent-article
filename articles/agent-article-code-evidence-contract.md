@@ -1,6 +1,6 @@
 ---
 title: "文章说能运行，代码真的支持吗？——技术文章与开源实现的证据契约"
-description: "用 Open ETF Agent 的 Memory 最小示例，说明技术文章如何连接固定源码、可运行目标、验证回执与真实站点发布。"
+description: "用 Fundlix 的 Memory 最小示例，说明技术文章如何连接固定源码、可运行目标、验证回执与真实站点发布。"
 date: 2026-10-29
 readingBrief:
   takeaways:
@@ -23,7 +23,7 @@ readingBrief:
 
 这未必意味着文章写错了。更常见的问题是：**技术主张、实际代码、运行版本和验证结果之间，缺少一条可以核对的关系。**
 
-最近整理 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 的公开工程时，我尝试把这条关系明确下来。目标不是为每篇文章附上长长的测试报告，而是让读者能回答三个实际问题：**它在哪里实现？我怎样运行？运行结果究竟证明了什么？**
+最近整理 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 的公开工程时，我尝试把这条关系明确下来。目标不是为每篇文章附上长长的测试报告，而是让读者能回答三个实际问题：**它在哪里实现？我怎样运行？运行结果究竟证明了什么？**
 
 ## 一、为什么只贴 GitHub 地址还不够？
 
@@ -49,7 +49,7 @@ readingBrief:
 
 现在只检查三个动作：保存这条偏好，修订它，再遗忘它。每一步留下实际操作回执；遗忘后，核对未来的输入，而不只是检查“已删除”的提示。
 
-[Open ETF Agent v0.5 固定源码](https://github.com/hpoenixf/open-etf-agent/tree/05c0dd2dc550f4f7e5da034340ff5c3159768fcf)提供了 `explicit-memory` 演示。它使用明确选择的本地合成记忆库和预设的显式操作意图，运行保存、修订、遗忘三个独立 Run，保留本地操作回执并检查后续输入的处理。
+[Fundlix v0.5 固定源码](https://github.com/hpoenixf/open-etf-agent/tree/05c0dd2dc550f4f7e5da034340ff5c3159768fcf)提供了 `explicit-memory` 演示。它使用明确选择的本地合成记忆库和预设的显式操作意图，运行保存、修订、遗忘三个独立 Run，保留本地操作回执并检查后续输入的处理。
 
 这个最小实现没有完整账户级 Memory 服务，也没有自动语义学习或真实模型自主决定保存什么。**它证明的是一段范围明确的 Runtime 行为，而不是完整的长期记忆平台已经公开。**
 
@@ -80,7 +80,7 @@ npm run demo -- --case explicit-memory --memory-library runs/selected-synthetic-
 
 两个时间身份都值得保留，但它们回答的问题不同。
 
-在 Open ETF Agent 的[文章与代码映射](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/articles-and-code.zh-CN.md)中，使用了这组字段：
+在 Fundlix 的[文章与代码映射](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/articles-and-code.zh-CN.md)中，使用了这组字段：
 
 | 字段 | 回答的问题 | Memory 示例 |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ npm run demo -- --case explicit-memory --memory-library runs/selected-synthetic-
 
 确定最小能力后，下一步才是建立对应关系。
 
-Open ETF Agent 维护了结构化的[覆盖清单](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/verification/article-coverage.json)：文章用稳定的 slug 定位，关联已有 CLI 场景或测试目标，并保留适用范围和验证身份。
+Fundlix 维护了结构化的[覆盖清单](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/verification/article-coverage.json)：文章用稳定的 slug 定位，关联已有 CLI 场景或测试目标，并保留适用范围和验证身份。
 
 这份清单并不负责重新实现研究功能。**它登记哪些已存在的真实入口，能够支持哪些有限的公开声明。**
 
@@ -166,7 +166,7 @@ node scripts/check-article-coverage.mjs --smoke
 
 还没有。技术文章从源文件走到读者屏幕，也是一次交接。
 
-Open ETF Agent 的代码、技术文集和正式站点由不同仓库承担。代码更新后，文章可能仍引用旧版；文章合并后，站点又可能继续发布上一份固定快照。
+Fundlix 的代码、技术文集和正式站点由不同仓库承担。代码更新后，文章可能仍引用旧版；文章合并后，站点又可能继续发布上一份固定快照。
 
 因此，至少要分清：
 
@@ -197,7 +197,7 @@ Open ETF Agent 的代码、技术文集和正式站点由不同仓库承担。�
 
 固定源码和验证证据的作用，是让读者进一步核对**能够被代码检查的那部分事实**，而不是取代文章的解释。
 
-固定版本、可复现执行、文件指纹和来源追溯都是已有工程方法。Open ETF Agent 的实践，是把它们用在“文章到底声称了哪一段可运行能力”这个具体问题上。
+固定版本、可复现执行、文件指纹和来源追溯都是已有工程方法。Fundlix 的实践，是把它们用在“文章到底声称了哪一段可运行能力”这个具体问题上。
 
 **好的文章让人理解方案；可核对的文章，让人知道应该相信方案的哪一部分。**
 

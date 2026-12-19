@@ -153,7 +153,7 @@ The project has local verification material across account, HTTP, database, and 
 
 ## 7. Why the public teaching version does not “also support multiple users”
 
-The [fixed Open ETF Agent v0.15.2 README](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.md) describes a local, single-user, synthetic-example environment. Its [reader entry](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs) opens the run directory selected by the operator and is explicitly loopback-only.
+The [fixed Fundlix v0.15.2 README](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.md) describes a local, single-user, synthetic-example environment. Its [reader entry](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs) opens the run directory selected by the operator and is explicitly loopback-only.
 
 It demonstrates why rereading should not execute research. A local Session, directory, or random identifier must not be mistaken for the account authentication and private scopes described here. Changing the listening address to a public interface does not add those capabilities.
 

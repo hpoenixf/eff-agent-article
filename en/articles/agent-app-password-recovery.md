@@ -53,4 +53,4 @@ The callback should finish secure enqueueing promptly rather than wait for actua
 
 Account reset and background research are distinct facts. Whether existing schedules and pending notifications stop depends on actual authorization and account state. Do not rerun research by default or continue allowing revoked credentials into the application.
 
-This example does not qualify an existing Open ETF Agent password recovery implementation. Optional identity integration, delivery and observability can evolve under the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md). See [email delivery](/en/articles/agent-app-email-delivery) for the distinction between acceptance and final receipt.
+This example does not qualify an existing Fundlix password recovery implementation. Optional identity integration, delivery and observability can evolve under the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md). See [email delivery](/en/articles/agent-app-email-delivery) for the distinction between acceptance and final receipt.

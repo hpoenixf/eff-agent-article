@@ -189,7 +189,7 @@ Host 首先在真实会话范围里读取父 Run：`run-102` 必须是可接续�
 
 ### 历史 Session 示例
 
-[Open ETF Agent 的公开代码](https://github.com/hpoenixf/open-etf-agent)可以复现 Session、原 Run 与持久恢复的基础区别。以公开提交 [`34124cef`](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451) 的 [Session 实现](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/session.mjs) 为依据，使用 Node.js 26.8.1–26.x，安装并构建后运行：
+[Fundlix 的公开代码](https://github.com/hpoenixf/open-etf-agent)可以复现 Session、原 Run 与持久恢复的基础区别。以公开提交 [`34124cef`](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451) 的 [Session 实现](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/session.mjs) 为依据，使用 Node.js 26.8.1–26.x，安装并构建后运行：
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git

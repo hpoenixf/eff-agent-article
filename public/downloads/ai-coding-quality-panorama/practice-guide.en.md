@@ -6,7 +6,7 @@ Use a Bash terminal with Node 26.11.1 and npm. The commands below share path var
 
 ## 1. Run the public example
 
-Use Open ETF Agent commit `afbfb9865539c18c9358ac65c822f929aaa6e872` (v0.24.0). The initial dependency installation accesses npm. This example uses scripted responses at the model-call boundary and does not require a model API key; calculations and file operations use the actual implementation.
+Use Fundlix commit `afbfb9865539c18c9358ac65c822f929aaa6e872` (v0.24.0). The initial dependency installation accesses npm. This example uses scripted responses at the model-call boundary and does not require a model API key; calculations and file operations use the actual implementation.
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git
@@ -105,7 +105,7 @@ Give the agent that has loaded the skills a real requirement. Ask it to clarify 
 
 ## Optional regression checks
 
-In Open ETF Agent, you can run the existing test selection related to the article's example:
+In Fundlix, you can run the existing test selection related to the article's example:
 
 ```bash
 cd "$OPENETF_ROOT"

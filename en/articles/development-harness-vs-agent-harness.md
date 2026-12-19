@@ -117,13 +117,13 @@ If an SDK already supplies a tool loop and context management, continuing to use
 
 ## 5. How ETF Agent’s Implementation Reflects the Distinction
 
-Our Agent Engineering Suite and the public Open ETF Agent implementation provide two observations with clearly defined scope.
+Our Agent Engineering Suite and the public Fundlix implementation provide two observations with clearly defined scope.
 
 The development suite’s evidence tooling distinguishes structural checks from semantic judgments. A well-formed evidence record does not automatically establish that a requirement was implemented correctly. Reading an existing verification status is also different from running that verification again. The source explicitly distinguishes states such as structural checks only and verification not rerun.[5]
 
 This is a development harness responsibility: leave inspectable evidence of the work while preserving what that evidence actually means. An acceptance record must first answer what was actually checked. Its mere existence does not establish that the software meets its requirements.
 
-The public Open ETF Agent runtime handles another kind of state. Around model and tool dispatch, it reserves budget and records execution state according to the applicable rules. When a persistent task resumes, it checks the original task’s budget and authorization bindings. Its results also preserve a separate state indicating that the research content has not yet undergone semantic review.[6]
+The public Fundlix runtime handles another kind of state. Around model and tool dispatch, it reserves budget and records execution state according to the applicable rules. When a persistent task resumes, it checks the original task’s budget and authorization bindings. Its results also preserve a separate state indicating that the research content has not yet undergone semantic review.[6]
 
 This code expresses the control responsibilities of a runtime harness. It needs to know what an execution consumed and which boundaries must carry over during recovery. At the same time, it does not automatically equate reaching the end of execution with producing a correct research conclusion.
 
@@ -188,7 +188,7 @@ If the object is a software change, connect requirements, implementation, and ve
 3. Anthropic: [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents), 2025-11-26.
 4. Anthropic: [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09.
 5. Agent Engineering Suite: [Spec evidence tooling source](https://github.com/hpoenixf/agent-engineering-suite/blob/89c272c22c19f79582fde01eb25859547b6ac3ff/skills/aes-spec-flow/toolkit/src/evidence.mjs), pinned commit `89c272c`.
-6. Open ETF Agent: [Runtime control source](https://github.com/hpoenixf/open-etf-agent/blob/73e6b126df51d3d0c6bf57f2a7103e967ed73ab0/src/runtime.mjs), pinned commit `73e6b12`.
+6. Fundlix: [Runtime control source](https://github.com/hpoenixf/open-etf-agent/blob/73e6b126df51d3d0c6bf57f2a7103e967ed73ab0/src/runtime.mjs), pinned commit `73e6b12`.
 
 <!-- agent-article-sync:guidance:start -->
 ## Further Reading and Discussion

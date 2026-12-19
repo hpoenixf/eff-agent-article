@@ -191,7 +191,7 @@ Registration does not establish current authorization; activation does not grant
 
 ## What can readers verify in public code?
 
-The internal fund research package, private-portfolio admission, and reviewed Python calculation path above are not automatically features of public [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent).
+The internal fund research package, private-portfolio admission, and reviewed Python calculation path above are not automatically features of public [Fundlix](https://github.com/hpoenixf/open-etf-agent).
 
 A fixed public source revision includes a smaller `compare-guides` Skill for comparing synthetic software guide versions, checking source snapshots and numeric units, and producing a readable report. Inspect its [SKILL.md](https://github.com/hpoenixf/open-etf-agent/blob/a79e89bf709d4a2245b5a8652882a591ba467519/fixtures/skills/compare/SKILL.md) and [catalog implementation](https://github.com/hpoenixf/open-etf-agent/blob/a79e89bf709d4a2245b5a8652882a591ba467519/src/skills.mjs).
 

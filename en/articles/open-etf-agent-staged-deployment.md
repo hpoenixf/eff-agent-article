@@ -1,6 +1,6 @@
 ---
-title: "Deploy Open ETF Agent from Scratch: Run the Research Workspace on Your Own Server"
-description: "Run Open ETF Agent with a Linux server, a systemd service, and an SSH tunnel. First verify that an offline report survives a restart, then optionally connect your own model account without exposing the application port."
+title: "Deploy Fundlix from Scratch: Run the Research Workspace on Your Own Server"
+description: "Run Fundlix with a Linux server, a systemd service, and an SSH tunnel. First verify that an offline report survives a restart, then optionally connect your own model account without exposing the application port."
 readingBrief:
   takeaways:
     - "Pin a public release and get the offline workbench running before connecting a real model."
@@ -13,13 +13,13 @@ readingBrief:
     - "You need public signup, shared team accounts, enterprise single sign-on, or a public multi-tenant deployment."
 ---
 
-# Deploy Open ETF Agent from Scratch: Run the Research Workspace on Your Own Server
+# Deploy Fundlix from Scratch: Run the Research Workspace on Your Own Server
 
 <LearningPathNav />
 
 For a first agent deployment, I would not start with a domain name, accounts, and a paid model all at once. First send a question from your browser to the server, get a report, and open that report from History after restarting the service. That checks the installation, access path, interface, execution, and storage together. Connecting a real model can then be a change to one part of that working path.
 
-This guide pins [Open ETF Agent v0.41.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.41.0). The steps are based on the public source and its [release verification notes](https://github.com/hpoenixf/open-etf-agent/blob/v0.41.0/docs/verification/v041-release-candidate.md); they have not been run on your server. Here, deployment means keeping a workbench running on your own server and reaching it remotely, not opening it to visitors.
+This guide pins [Fundlix v0.41.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.41.0). The steps are based on the public source and its [release verification notes](https://github.com/hpoenixf/open-etf-agent/blob/v0.41.0/docs/verification/v041-release-candidate.md); they have not been run on your server. Here, deployment means keeping a workbench running on your own server and reaching it remotely, not opening it to visitors.
 
 ## 1. Install Node and check out a fixed release
 

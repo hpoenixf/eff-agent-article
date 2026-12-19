@@ -27,7 +27,7 @@ import { withBase } from 'vitepress'
 
 在 ETF Agent 中，我们没有为后一类任务重新搭建一套 Agent。做法是让**同一个 Native Research Loop**获得经过授权的更高资源档位，再根据当前实际生效的研究模式调整交付指导：研究过程中持续反馈进度，已有独立依据的部分允许先交付，关键结论则更倾向于在完成证据比较后组织成文。
 
-这篇文章先看业界如何处理长研究，再回答 ETF Agent 的三个问题：为什么原有 Research 不够；Deep 在代码与运行时究竟改变了什么；真实 Standard/Deep 配对运行交出了什么结果。这里所述的 Deep 实现依据 ETF Agent 工程仓，不把它冒称为当前公开版 Open ETF Agent 已经具备的功能。
+这篇文章先看业界如何处理长研究，再回答 ETF Agent 的三个问题：为什么原有 Research 不够；Deep 在代码与运行时究竟改变了什么；真实 Standard/Deep 配对运行交出了什么结果。这里所述的 Deep 实现依据 ETF Agent 工程仓，不把它冒称为当前公开版 Fundlix 已经具备的功能。
 
 ## 一、为什么要单独做 Deep？
 
@@ -256,7 +256,7 @@ ETF Agent 已经有工具循环、Child、资源与收尾阶段、进度事件�
 
 **实现与证据**：本文按 2026 年 11 月 10 日核实的 ETF Agent 工程实现撰写；配对结果来自此前 A/B 两题及当日四组研究的保存答案、来源视图和独立评审记录。完整原始输入与评审材料未公开，本文保留能核查的结果口径、反例和未知项。这些合成实验不包含真实个人持仓或交易。
 
-**延伸阅读**：[研究什么时候该停](./agent-research-decisions-evidence-synthesis.md)解释模型如何选择下一步，[长研究全景](./agent-long-horizon-research-panorama.md)讨论跨时间持续执行。本文只聚焦 Deep 的资源模式、交付节奏与对照效果。公开的 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 可用于了解基础 Agent 项目，**不要将本文工程版 Deep 能力直接等同于该公开版本的已发布功能**；如果项目对你有帮助，欢迎为公开仓库 Star。
+**延伸阅读**：[研究什么时候该停](./agent-research-decisions-evidence-synthesis.md)解释模型如何选择下一步，[长研究全景](./agent-long-horizon-research-panorama.md)讨论跨时间持续执行。本文只聚焦 Deep 的资源模式、交付节奏与对照效果。公开的 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 可用于了解基础 Agent 项目，**不要将本文工程版 Deep 能力直接等同于该公开版本的已发布功能**；如果项目对你有帮助，欢迎为公开仓库 Star。
 
 <style scoped>
 .deep-research-figure { margin: 28px 0; }

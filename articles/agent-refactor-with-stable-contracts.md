@@ -53,7 +53,7 @@ readingBrief:
 
 ### 开源实现对照：谁判断，谁落库
 
-[Open ETF Agent v1.3.0 的核心职责拆分](https://github.com/hpoenixf/open-etf-agent/blob/v1.3.0/docs/handoffs/v1.3.0-core-owner-boundaries.md)保留了三条不同的边界：**会话层保留最终落库权**，写入仍走原事务，过期的任务认领凭证不能补写结果；**运行时决定恢复出的终态能否返回**，重启后要先通过原工具宿主核验原历史；**工具宿主只核验工具证据**，例如向原子任务或专用执行器核对拒绝记录，核验本身不会重新调工具或扣额度。
+[Fundlix v1.3.0 的核心职责拆分](https://github.com/hpoenixf/open-etf-agent/blob/v1.3.0/docs/handoffs/v1.3.0-core-owner-boundaries.md)保留了三条不同的边界：**会话层保留最终落库权**，写入仍走原事务，过期的任务认领凭证不能补写结果；**运行时决定恢复出的终态能否返回**，重启后要先通过原工具宿主核验原历史；**工具宿主只核验工具证据**，例如向原子任务或专用执行器核对拒绝记录，核验本身不会重新调工具或扣额度。
 
 所以，遇到「客户端没收到成功确认」，第一步可以是查原结果和证据，而不是重新执行。丢确认是前面教学案例给出的验收条件；这里引用的是开源版本的职责和回读边界，不是一次线上事故复盘。
 
@@ -78,4 +78,4 @@ readingBrief:
 
 回退不是把数据库拨回昨天，更不能把一次已经发生的外部调用变成「没发生」。把新任务路由切回去，和处理已接纳、已提交、结果未知的旧任务，要写成不同动作。这样每一批都能单独解释、验收和停止，不需要等整套架构搬完才知道成败。
 
-如果你正在划分长期职责，可以先读[四层如何独立演进](/articles/agent-independent-evolution-panorama)；如果已经在设计交付流程，把这张表放进[现有 Spec 与验收流程](/articles/agent-spec-driven-development-panorama)。原则负责指出边界，Spec 把某一次交接变成可检查的承诺。想看公开的 Agent 工程示例，也可以关注 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent)。
+如果你正在划分长期职责，可以先读[四层如何独立演进](/articles/agent-independent-evolution-panorama)；如果已经在设计交付流程，把这张表放进[现有 Spec 与验收流程](/articles/agent-spec-driven-development-panorama)。原则负责指出边界，Spec 把某一次交接变成可检查的承诺。想看公开的 Agent 工程示例，也可以关注 [Fundlix](https://github.com/hpoenixf/open-etf-agent)。

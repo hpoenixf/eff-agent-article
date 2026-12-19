@@ -13,7 +13,7 @@ const english = computed(() => lang.value.startsWith('en'))
 <template>
   <aside v-if="visible" class="open-source-bridge" :aria-label="english ? 'Runnable companion project' : '可运行的配套开源项目'">
     <div class="open-source-bridge__copy">
-      <strong>{{ english ? 'Runnable code: Open ETF Agent (MIT)' : '可运行源码：Open ETF Agent（MIT）' }}</strong>
+      <strong>{{ english ? 'Runnable code: Fundlix (MIT)' : '可运行源码：Fundlix（MIT）' }}</strong>
       <p>{{ english
         ? 'A separate staged teaching implementation with offline demos and verifiable receipts—not the complete internal ETF Agent product or a live investing system.'
         : '独立的分阶段教学实现，包含离线 Demo、测试与可回读交付；不是内部完整 ETF Agent 产品源码，也不代表实时投研或生产就绪。' }}</p>

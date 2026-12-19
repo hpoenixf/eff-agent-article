@@ -175,4 +175,4 @@ import { withBase } from 'vitepress'
 - [Worker、Run、Schedule 的运行身份](agent-task-session-run-worker-schedule.md)
 - [Run 断线与崩溃恢复为何不同](agent-disconnect-is-not-crash-recovery-contract.md)
 
-**实现依据：** ETF Agent 研发仓库 [三宿主实现](https://github.com/hpoenixf/etf-agent/commit/6490b06e714f30e8359f2b107d54b6252f7b8406)、[Provider/Task 交接](https://github.com/hpoenixf/etf-agent/commit/8baf8cc14b016cd71d3e70c996a2d76a0cae959b) 与 [设计及原始验收](https://github.com/hpoenixf/etf-agent/tree/4ce419d8fa532a3b9349ce0d85ed978af9d50411/openspec/changes/archive/2026-11-11-agent-separate-product-and-background-processes)。本篇描述的是受控工程验证，不宣称开源 Open ETF Agent v0.28 已包含完整三宿主拓扑。
+**实现依据：** ETF Agent 研发仓库 [三宿主实现](https://github.com/hpoenixf/etf-agent/commit/6490b06e714f30e8359f2b107d54b6252f7b8406)、[Provider/Task 交接](https://github.com/hpoenixf/etf-agent/commit/8baf8cc14b016cd71d3e70c996a2d76a0cae959b) 与 [设计及原始验收](https://github.com/hpoenixf/etf-agent/tree/4ce419d8fa532a3b9349ce0d85ed978af9d50411/openspec/changes/archive/2026-11-11-agent-separate-product-and-background-processes)。本篇描述的是受控工程验证，不宣称开源 Fundlix v0.28 已包含完整三宿主拓扑。

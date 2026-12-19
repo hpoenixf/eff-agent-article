@@ -1,6 +1,6 @@
 ---
 title: Agent 回答了，怎么证明它真的交付了？
-description: 用 Open ETF Agent 的离线练习核对报告和来源，故意改坏一份回执，再从同一轮运行分辨交付失败、观测缺失和回答错误。
+description: 用 Fundlix 的离线练习核对报告和来源，故意改坏一份回执，再从同一轮运行分辨交付失败、观测缺失和回答错误。
 readingBrief:
   takeaways:
     - "判断交付，先从使用方入口重开同一份正文和证据；程序报完成并不能替代回读。"
@@ -34,7 +34,7 @@ readingBrief:
 
 ## 跑一次 T4，再从读取方重查
 
-以下练习用 [Open ETF Agent v0.51.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.51.0)、Node 26.11.1 和仓库自带的合成材料。安装依赖需要访问 npm；安装完成后，练习只用本机环回 HTTP，不需要模型、账号或密钥。用新的目录检出该版本：
+以下练习用 [Fundlix v0.51.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.51.0)、Node 26.11.1 和仓库自带的合成材料。安装依赖需要访问 npm；安装完成后，练习只用本机环回 HTTP，不需要模型、账号或密钥。用新的目录检出该版本：
 
 ```bash
 git clone --branch v0.51.0 --depth 1 https://github.com/hpoenixf/open-etf-agent.git
@@ -125,4 +125,4 @@ cat "$RUN_DIR/comparison.json"
 
 [固定版本 CLI 指南](https://github.com/hpoenixf/open-etf-agent/blob/988c23edf3afb571750c7cecd6f08a68c6e22299/docs/evaluation-cli.md)还提供了全量和基线比较入口。想继续看如何评价已交付文本中的结论，可以读[《Agent 测评全景》](./honest-agent-evaluation.md)。
 
-接着读：[从零上线 Open ETF Agent](./open-etf-agent-staged-deployment.md)。 · [喜欢这个项目，欢迎在 GitHub 点 Star](https://github.com/hpoenixf/open-etf-agent)。
+接着读：[从零上线 Fundlix](./open-etf-agent-staged-deployment.md)。 · [喜欢这个项目，欢迎在 GitHub 点 Star](https://github.com/hpoenixf/open-etf-agent)。

@@ -111,7 +111,7 @@ Vercel AI SDK 的 [#25580](https://github.com/vercel/ai/pull/25580) 放开工作
 
 ### 再走一轮真的 MCP 协议，看等待是否仍在原处
 
-仅靠定时器演示，无法验证接入真实协议后是否仍是这个因果关系。因此又固定了 [Open ETF Agent v1.0.14 的 MCP 客户端](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.14/src/mcp.mjs)，用独立的合成 MCP 子进程走 stdio 握手、工具发现和一次 `read_page` 调用。子进程的工具列表固定晚 250 毫秒返回，两个方案使用同一工具、同一份合成正文和同一客户端。变动只在外层宿主：是否让 HTTP 监听等完工具发现。Linux、Node 26.11.1，交替各跑八次；下表从父进程开始本次初始化计时，报中位数。
+仅靠定时器演示，无法验证接入真实协议后是否仍是这个因果关系。因此又固定了 [Fundlix v1.0.14 的 MCP 客户端](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.14/src/mcp.mjs)，用独立的合成 MCP 子进程走 stdio 握手、工具发现和一次 `read_page` 调用。子进程的工具列表固定晚 250 毫秒返回，两个方案使用同一工具、同一份合成正文和同一客户端。变动只在外层宿主：是否让 HTTP 监听等完工具发现。Linux、Node 26.11.1，交替各跑八次；下表从父进程开始本次初始化计时，报中位数。
 
 | 观察点 | 先等工具再监听 | 监听和发现重叠 |
 | --- | ---: | ---: |

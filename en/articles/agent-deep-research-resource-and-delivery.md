@@ -27,7 +27,7 @@ An ordinary investment-research question may require checking one fund's fee sch
 
 In ETF Agent, we did not build a second agent for the more demanding task. We gave the **same Native Research Loop** an authorized higher resource profile and adjusted guidance according to the mode that had actually taken effect: provide genuine progress as work continues, publish independently supported findings when useful, and be more deliberate when synthesizing conclusions that depend on several pieces of evidence.
 
-After examining how industry systems approach long research, this article asks three questions about ETF Agent: why ordinary Research was insufficient; precisely what Deep changes in the runtime; and what matched Standard/Deep runs actually showed. The Deep implementation discussed here comes from the ETF Agent engineering repository. It should not be mistaken for a feature already shipped in the public Open ETF Agent repository.
+After examining how industry systems approach long research, this article asks three questions about ETF Agent: why ordinary Research was insufficient; precisely what Deep changes in the runtime; and what matched Standard/Deep runs actually showed. The Deep implementation discussed here comes from the ETF Agent engineering repository. It should not be mistaken for a feature already shipped in the public Fundlix repository.
 
 ## 1. Why introduce a separate Deep mode?
 
@@ -256,7 +256,7 @@ For an agent that already has a mature Native Loop, Deep can start as a **bounde
 
 **Implementation and evidence:** This article describes the ETF Agent engineering implementation verified on November 10, 2026. Paired results draw on saved answers, source views, and independent reviews from the earlier two-case A/B study and the four-case study completed that day. Full raw inputs and review materials are not public; the article retains verifiable result definitions, counterexamples, and unknowns. These synthetic evaluations involved no real personal holdings or trades.
 
-**Further reading:** [When should research stop?](./agent-research-decisions-evidence-synthesis.md) discusses choosing the next evidence-gathering action. The [long-horizon research panorama](./agent-long-horizon-research-panorama.md) covers continuity across time. This article focuses specifically on Deep resource mode, delivery cadence, and comparative outcomes. The public [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) repository provides a starting point for exploring the broader Agent project; **do not assume that this engineering Deep implementation is already shipped in that public version**. If the project is useful, consider starring the public repository.
+**Further reading:** [When should research stop?](./agent-research-decisions-evidence-synthesis.md) discusses choosing the next evidence-gathering action. The [long-horizon research panorama](./agent-long-horizon-research-panorama.md) covers continuity across time. This article focuses specifically on Deep resource mode, delivery cadence, and comparative outcomes. The public [Fundlix](https://github.com/hpoenixf/open-etf-agent) repository provides a starting point for exploring the broader Agent project; **do not assume that this engineering Deep implementation is already shipped in that public version**. If the project is useful, consider starring the public repository.
 
 <style scoped>
 .deep-research-figure { margin: 28px 0; }

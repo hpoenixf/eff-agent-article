@@ -51,4 +51,4 @@ Construct messages from committed titles, summaries and protected links. Recipie
 | Link access | Verify application authorization with the recipient account |
 | Revocation | Cancel undispatched records |
 
-Do not send private holdings or full reports to shared groups by default. Test synthetic text first, then synthetic report links and failure recovery. The Open ETF Agent Lark adapter is [Planned](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md), not an existing feature to enable.
+Do not send private holdings or full reports to shared groups by default. Test synthetic text first, then synthetic report links and failure recovery. The Fundlix Lark adapter is [Planned](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md), not an existing feature to enable.

@@ -1,6 +1,6 @@
 ---
 title: "Does the Code Really Support the Article? An Evidence Contract for Technical Writing"
-description: "Using a small Open ETF Agent Memory example to connect claims in technical articles to pinned code, executable examples, validation evidence, and the published page."
+description: "Using a small Fundlix Memory example to connect claims in technical articles to pinned code, executable examples, validation evidence, and the published page."
 date: 2026-10-29
 readingBrief:
   takeaways:
@@ -23,7 +23,7 @@ Imagine reading an article about an AI agent's long-term memory. It explains how
 
 That does not necessarily mean the article is wrong. More often, **the claims in the article, the actual code, the version being run, and the test evidence are not linked in a way readers can check.**
 
-While organizing the public [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) project, I tried to make those links explicit. The goal was not to attach a huge testing ledger to every article. It was to let a reader answer three practical questions: **Where is this implemented? How can I run it? What does the result actually establish?**
+While organizing the public [Fundlix](https://github.com/hpoenixf/open-etf-agent) project, I tried to make those links explicit. The goal was not to attach a huge testing ledger to every article. It was to let a reader answer three practical questions: **Where is this implemented? How can I run it? What does the result actually establish?**
 
 ## 1. Why a GitHub link is not enough
 
@@ -49,7 +49,7 @@ To make this understandable, we do not need to build a complete account system, 
 
 Now check only three actions: save that preference, revise it, and forget it. Each operation should leave a real receipt. After forgetting, check what can enter future input rather than trusting a successful-looking "deleted" message.
 
-The [pinned Open ETF Agent v0.5 source](https://github.com/hpoenixf/open-etf-agent/tree/05c0dd2dc550f4f7e5da034340ff5c3159768fcf) includes an `explicit-memory` demo. It uses an explicitly selected local synthetic memory library and predefined explicit operation intents. Three separate Runs perform saving, revision, and forgetting, retain local operation receipts, and check what is projected into later input.
+The [pinned Fundlix v0.5 source](https://github.com/hpoenixf/open-etf-agent/tree/05c0dd2dc550f4f7e5da034340ff5c3159768fcf) includes an `explicit-memory` demo. It uses an explicitly selected local synthetic memory library and predefined explicit operation intents. Three separate Runs perform saving, revision, and forgetting, retain local operation receipts, and check what is projected into later input.
 
 This minimal implementation is not a complete account-level Memory service. It does not implement automatic semantic learning or independent live-model decisions about what to store. **It verifies a bounded Runtime behavior, not a complete long-term-memory platform.**
 
@@ -80,7 +80,7 @@ Suppose explicit Memory existed in v0.5. Its tests were subsequently repaired, a
 
 Both points in time matter, but they answer different questions.
 
-In the [Open ETF Agent article-to-code mapping](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/articles-and-code.md), we use these fields:
+In the [Fundlix article-to-code mapping](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/articles-and-code.md), we use these fields:
 
 | Field | Question answered | Memory example |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ If these identities are mixed together, an article can unintentionally use today
 
 Once the smallest meaningful capability is identified, the next step is to connect it to the writing.
 
-Open ETF Agent maintains a structured [coverage manifest](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/verification/article-coverage.json). Each article has a stable slug, a corresponding existing CLI scenario or test target when one exists, and a stated scope and verification identity.
+Fundlix maintains a structured [coverage manifest](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/verification/article-coverage.json). Each article has a stable slug, a corresponding existing CLI scenario or test target when one exists, and a stated scope and verification identity.
 
 The manifest does not implement research functionality. **It records which existing execution paths can support which limited public claims.**
 
@@ -168,7 +168,7 @@ Programs are good at checking whether files, commands, versions, and structures 
 
 Not necessarily. Getting an article from source Markdown to the reader's screen is another handoff.
 
-Open ETF Agent's implementation, article collection, and canonical reading site live in separate repositories. The code can change before its article is updated. An article can be merged while the public site still serves an older pinned snapshot.
+Fundlix's implementation, article collection, and canonical reading site live in separate repositories. The code can change before its article is updated. An article can be merged while the public site still serves an older pinned snapshot.
 
 So we need to distinguish:
 
@@ -199,7 +199,7 @@ A good technical article first explains why a problem matters, why an earlier ap
 
 Pinned source and verification evidence let readers check **the part of the explanation that code can actually establish**. They do not replace the explanation.
 
-Version pinning, reproducible execution, file fingerprints, and provenance are established engineering techniques. The Open ETF Agent practice applies them to a narrower question: what runnable capability is this article actually claiming?
+Version pinning, reproducible execution, file fingerprints, and provenance are established engineering techniques. The Fundlix practice applies them to a narrower question: what runnable capability is this article actually claiming?
 
 **A good article helps readers understand a design. A checkable article also helps them know which part of it they have grounds to trust.**
 

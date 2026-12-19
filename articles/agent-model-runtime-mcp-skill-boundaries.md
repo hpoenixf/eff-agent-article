@@ -432,4 +432,4 @@ Runtime → 过程复杂度
 
 ## 阅读与实现口径（2026 年 10 月）
 
-本文以 ETF Agent 的设计演进解释职责边界，而非把所有历史尝试视为现行完整功能。想动手观察一条范围明确的公开路径，可以看 [Open ETF Agent v0.11 固定源码](https://github.com/hpoenixf/open-etf-agent/tree/5f42c33892d57ed05e8cd09cad48573e6901995b)和[当前运行说明](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)：公开版的文档比较、结果传递与本地 PDF 演示主要使用合成资料和脚本动作，不能代表完整内部投研系统或真实模型效果。
+本文以 ETF Agent 的设计演进解释职责边界，而非把所有历史尝试视为现行完整功能。想动手观察一条范围明确的公开路径，可以看 [Fundlix v0.11 固定源码](https://github.com/hpoenixf/open-etf-agent/tree/5f42c33892d57ed05e8cd09cad48573e6901995b)和[当前运行说明](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)：公开版的文档比较、结果传递与本地 PDF 演示主要使用合成资料和脚本动作，不能代表完整内部投研系统或真实模型效果。

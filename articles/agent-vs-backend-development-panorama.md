@@ -32,7 +32,7 @@ import { withBase } from 'vitepress'
 
 前半篇沿一个教学任务比较控制方式：读取两份基金披露并生成报告，再看工具、状态与成熟框架怎样组织工作。后半篇转向我们私有研究应用中已经做过的异步交付、人工回复、记忆消费和每日复读，用实际成功与反例解释视野为什么扩大。教学案例、脚本模型验收和小规模真实模型观察分别标明，不代表真实投资研究或自动交易能力。
 
-前半篇的公开教学实现以 **2026 年 11 月 3 日核对的 Open ETF Agent v0.19.0** 为基线，主流体系采用同日查阅的官方资料。Open ETF Agent 是适合拆解机制的本地教学项目；Claude Agent SDK、Codex、OpenAI Agents SDK 和 LangGraph 则提供不同层次的运行能力。它们在本文中承担比较坐标，不构成产品排名。[版本与源码入口](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.19.0)
+前半篇的公开教学实现以 **2026 年 11 月 3 日核对的 Fundlix v0.19.0** 为基线，主流体系采用同日查阅的官方资料。Fundlix 是适合拆解机制的本地教学项目；Claude Agent SDK、Codex、OpenAI Agents SDK 和 LangGraph 则提供不同层次的运行能力。它们在本文中承担比较坐标，不构成产品排名。[版本与源码入口](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.19.0)
 
 ## 一、从同一个任务，看见控制方式的变化 {#一、从同一个任务-看见控制方式的变化}
 
@@ -79,7 +79,7 @@ import { withBase } from 'vitepress'
 
 Claude Agent SDK 已把 Claude Code 使用的循环、工具和上下文管理提供给应用；OpenAI Agents SDK 的 runner 也会围绕工具调用、交接和最终输出继续运行。这说明今天未必需要自己从零写一套循环，但仍须理解它把哪些责任交给了应用。[Claude SDK](https://code.claude.com/docs/en/agent-sdk/overview) · [OpenAI runner](https://developers.openai.com/api/docs/guides/agents/running-agents)
 
-以 Open ETF Agent 为例，模型可以提议读取某页、执行计算或保存报告。工具宿主会检查工具范围、文档范围和参数，运行时记录实际派发及结果。模型说“已经保存”，和宿主留下可回读的文件回执，是两种不同的证据。[公开运行时与工具实现](https://github.com/hpoenixf/open-etf-agent/tree/fbefc074f161ae8de5b93060beae5b542de31038/src)
+以 Fundlix 为例，模型可以提议读取某页、执行计算或保存报告。工具宿主会检查工具范围、文档范围和参数，运行时记录实际派发及结果。模型说“已经保存”，和宿主留下可回读的文件回执，是两种不同的证据。[公开运行时与工具实现](https://github.com/hpoenixf/open-etf-agent/tree/fbefc074f161ae8de5b93060beae5b542de31038/src)
 
 ### 工具接口不仅供程序调用，也在教模型如何行动 {#工具接口不仅供程序调用-也在教模型如何行动}
 
@@ -87,13 +87,13 @@ Claude Agent SDK 已把 Claude Code 使用的循环、工具和上下文管理�
 
 更好的工具表面会让关键区别直接可见。例如“读取已授权文档的某一页”，就比“读取任意路径”更容易限定范围；返回文档版本、页码和完整性信息，也比只返回一段字符串更容易支持后续核查。
 
-Open ETF Agent 的 `read_result` 回读已经取得的原始结果，而不是悄悄获取同一位置的最新内容；绑定来源的计算保留输入引用，CSV 可以继续消费同一个计算结果。这样，报告中的数字、附件中的数字和当时读到的依据才有机会对上。[工具合同](https://github.com/hpoenixf/open-etf-agent/blob/fbefc074f161ae8de5b93060beae5b542de31038/src/tools.mjs)
+Fundlix 的 `read_result` 回读已经取得的原始结果，而不是悄悄获取同一位置的最新内容；绑定来源的计算保留输入引用，CSV 可以继续消费同一个计算结果。这样，报告中的数字、附件中的数字和当时读到的依据才有机会对上。[工具合同](https://github.com/hpoenixf/open-etf-agent/blob/fbefc074f161ae8de5b93060beae5b542de31038/src/tools.mjs)
 
 ### Skill、MCP 与权限回答的是不同问题 {#skill、mcp-与权限回答的是不同问题}
 
 Skill 适合封装一种可复用的方法：先查什么、如何比较、遇到缺口怎样处理，以及必要的模板和资源。MCP 提供外部工具与数据接入的协议。它们能改善 Agent 的工作方式，却不自动证明某个动作已经获得当前用户的授权。
 
-这里也不能把某一项目的规则说成所有平台的共同规定。Open ETF Agent 中，Skill 不自行扩大原授权；Claude SDK 则允许宿主根据受信项目或个人 Skill 的 `allowed-tools` 配置预批准工具，并受组织设置约束。决定权限的是宿主接受的可信配置和策略，外部资料正文不能凭一句指令取得相同地位。[Claude Skill 机制](https://code.claude.com/docs/en/agent-sdk/skills)
+这里也不能把某一项目的规则说成所有平台的共同规定。Fundlix 中，Skill 不自行扩大原授权；Claude SDK 则允许宿主根据受信项目或个人 Skill 的 `allowed-tools` 配置预批准工具，并受组织设置约束。决定权限的是宿主接受的可信配置和策略，外部资料正文不能凭一句指令取得相同地位。[Claude Skill 机制](https://code.claude.com/docs/en/agent-sdk/skills)
 
 Codex 对另一组区别的表达很直观：沙箱限定执行时可接触的文件、网络等资源，审批策略决定什么时候需要进一步批准。审批通过与执行隔离各有作用，不能用更聪明的模型替代其中任何一项。[Codex 执行边界](https://learn.chatgpt.com/docs/agent-approvals-security)
 
@@ -154,7 +154,7 @@ Codex 对另一组区别的表达很直观：沙箱限定执行时可接触的�
 
 LangGraph 将线程内的 checkpoint 与跨线程 store 分开；Claude SDK 也明确区分会话历史和文件系统状态，会话恢复或分叉不会自动复制、回滚文件。不同体系的实现不同，但共同提醒我们：**恢复对话、恢复计算位置和恢复外部工作成果，不能混用同一个“恢复成功”。** [LangGraph 持久化](https://docs.langchain.com/oss/python/langgraph/persistence) · [Claude 会话](https://code.claude.com/docs/en/agent-sdk/sessions)
 
-上下文管理还会改变资源分配。摘要、专家核查和补充检索都是实际工作，应计入同一项任务的预算，而不只是限制主对话轮数。Open ETF Agent 曾出现报告已保存、主任务未结束却重复摘要同一批材料的情况；它的修复转向校验并复用仍有效的摘要范围，而不是单纯放大调用额度。这个例子提示：维护上下文的机制也要有停止条件。教学实现主要约束调用额度，不等于完整的 token 或费用账本。[设计来路](https://github.com/hpoenixf/open-etf-agent/blob/fbefc074f161ae8de5b93060beae5b542de31038/openspec/changes/v019-module-composition/design.md)
+上下文管理还会改变资源分配。摘要、专家核查和补充检索都是实际工作，应计入同一项任务的预算，而不只是限制主对话轮数。Fundlix 曾出现报告已保存、主任务未结束却重复摘要同一批材料的情况；它的修复转向校验并复用仍有效的摘要范围，而不是单纯放大调用额度。这个例子提示：维护上下文的机制也要有停止条件。教学实现主要约束调用额度，不等于完整的 token 或费用账本。[设计来路](https://github.com/hpoenixf/open-etf-agent/blob/fbefc074f161ae8de5b93060beae5b542de31038/openspec/changes/v019-module-composition/design.md)
 
 ## 四、任务越长，越要承认“我还不知道发生了什么” {#四、任务越长-越要承认-我还不知道发生了什么}
 
@@ -172,7 +172,7 @@ LangGraph 将线程内的 checkpoint 与跨线程 store 分开；Claude SDK 也�
   <figcaption>图 2 · unknown 是需要处理的真实状态。进程已经停止，不代表外部动作已经停止。<a class="diagram-original" :href="withBase('/diagrams/agent-vs-backend/unknown-outcome-zh.svg')" target="_blank" rel="noopener noreferrer">查看完整图</a></figcaption>
 </figure>
 
-Open ETF Agent 从持久恢复设计开始，就把原 Run 的提案、工具派发、结果提交和结果消费分别记录。完整提案已经保存时，可以继续消费原提案；工具已经派发而结果未知时，不能重新执行来假装恢复。只有明确支持核对的适配器，才可以查询原操作是否完成。原授权、预算和截止时间也不会随着重启刷新。[恢复设计](https://github.com/hpoenixf/open-etf-agent/blob/fbefc074f161ae8de5b93060beae5b542de31038/openspec/changes/v07-trusted-recovery/design.md) · [运行时恢复分支](https://github.com/hpoenixf/open-etf-agent/blob/fbefc074f161ae8de5b93060beae5b542de31038/src/runtime.mjs)
+Fundlix 从持久恢复设计开始，就把原 Run 的提案、工具派发、结果提交和结果消费分别记录。完整提案已经保存时，可以继续消费原提案；工具已经派发而结果未知时，不能重新执行来假装恢复。只有明确支持核对的适配器，才可以查询原操作是否完成。原授权、预算和截止时间也不会随着重启刷新。[恢复设计](https://github.com/hpoenixf/open-etf-agent/blob/fbefc074f161ae8de5b93060beae5b542de31038/openspec/changes/v07-trusted-recovery/design.md) · [运行时恢复分支](https://github.com/hpoenixf/open-etf-agent/blob/fbefc074f161ae8de5b93060beae5b542de31038/src/runtime.mjs)
 
 这不是通用的外部“恰好执行一次”保证。数据库状态与外部动作通常不在同一个事务里，还需要业务幂等键、结果查询或明确的人工核对路径。LangGraph 官方也提醒：恢复 `interrupt()` 所在节点时可能重新运行代码，即使副作用放在审批之后，写入已成功、节点尚未完成时的故障仍可能导致重复写入。[LangGraph 中断与副作用](https://docs.langchain.com/oss/python/langgraph/interrupts)
 
@@ -188,7 +188,7 @@ Open ETF Agent 从持久恢复设计开始，就把原 Run 的提案、工具派
 
 对开头的报告任务，至少有三个不同问题：流程是否正确结束，结论是否站得住，用户是否拿到了可读的成果。
 
-工具成功读取文件，只说明文件读到了；保存报告成功，只说明某些字节保存了；报告引用了真实页面，也不能自动证明每句话都由该页面支持。Open ETF Agent 的运行结果保留 `semanticStatus: unreviewed`，就是把执行完成与语义评审分开。[结果与回读说明](https://github.com/hpoenixf/open-etf-agent/blob/fbefc074f161ae8de5b93060beae5b542de31038/README.zh-CN.md)
+工具成功读取文件，只说明文件读到了；保存报告成功，只说明某些字节保存了；报告引用了真实页面，也不能自动证明每句话都由该页面支持。Fundlix 的运行结果保留 `semanticStatus: unreviewed`，就是把执行完成与语义评审分开。[结果与回读说明](https://github.com/hpoenixf/open-etf-agent/blob/fbefc074f161ae8de5b93060beae5b542de31038/README.zh-CN.md)
 
 因此，传统测试仍然有明确位置：权限、参数、计算、事务、恢复和产物完整性，需要确定性的断言。模型引入的新问题，则要用任务样本检查它有没有找对依据、识别不可比条件、解释不确定性，并在证据不足时适当停止。
 
@@ -246,7 +246,7 @@ Checkpointer 保存线程内执行状态，store 承载跨线程数据。持久�
 
 Codex 同样说明执行边界与审批策略需要分别理解：允许运行一条命令，不意味着它可以访问所有文件和网络；命令运行成功，也不等于改动符合产品需求。工作区、验证与发布仍有独立的条件。[Codex 安全边界](https://learn.chatgpt.com/docs/agent-approvals-security)
 
-这些能力有重叠，上表是比较视角，不是排他分类。Open ETF Agent 则继续充当可拆解的教学样本：原始证据、共享预算、未知结果与有限组合可以沿固定源码检查，但不能凭教学样本的约束推断成熟框架也缺少对应能力。真正值得比较的是：同一份资料、同一次审批、同一个外部效果，在选定框架里分别由谁保存和验证。
+这些能力有重叠，上表是比较视角，不是排他分类。Fundlix 则继续充当可拆解的教学样本：原始证据、共享预算、未知结果与有限组合可以沿固定源码检查，但不能凭教学样本的约束推断成熟框架也缺少对应能力。真正值得比较的是：同一份资料、同一次审批、同一个外部效果，在选定框架里分别由谁保存和验证。
 
 ### 什么时候值得承担动态路径的代价？
 
@@ -365,5 +365,5 @@ Codex 同样说明执行边界与审批策略需要分别理解：允许运行�
 
 如果进一步追问“为什么加了保护，局部失败反而更容易阻断整项任务”，可以读[脆弱与反脆弱全景](/articles/agent-fragility-and-antifragility)，沿终结权收敛和工程历史理解故障传播与后续设计的关系。
 
-[English edition](/en/articles/agent-vs-backend-development-panorama) · [全景系列](/panorama)。如果这些文章与可运行示例对你有帮助，欢迎给 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 或[工程文集](https://github.com/hpoenixf/eff-agent-article)一个 Star，也欢迎用具体场景讨论不同的工程选择。
+[English edition](/en/articles/agent-vs-backend-development-panorama) · [全景系列](/panorama)。如果这些文章与可运行示例对你有帮助，欢迎给 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 或[工程文集](https://github.com/hpoenixf/eff-agent-article)一个 Star，也欢迎用具体场景讨论不同的工程选择。
 <!-- agent-article-sync:guidance:end -->

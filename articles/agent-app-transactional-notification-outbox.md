@@ -56,4 +56,4 @@ COMMIT;
 
 验收可以使用合成报告、两个模拟渠道和可控时钟：报告提交后即时唤醒成功；故意让唤醒失败，下一轮扫描找到同一事件；一个渠道临时失败，另一个继续；固定 cutoff 阻止本轮反复领取延期记录；外部已接收但响应丢失时，不无条件重发。
 
-Open ETF Agent 已有[定时研究与邮件投递机制](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md)，统一多渠道投递仍在[后续应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。本文给出扩展设计，未声称上述 SQL、回执或延迟已经在真实服务验证。
+Fundlix 已有[定时研究与邮件投递机制](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md)，统一多渠道投递仍在[后续应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。本文给出扩展设计，未声称上述 SQL、回执或延迟已经在真实服务验证。

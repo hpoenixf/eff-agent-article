@@ -54,4 +54,4 @@ vercel inspect <deployment-url>
 
 回退前保存上一健康部署的兼容条件。应用回退不撤销已执行数据库迁移、外部发送或模型调用；不兼容 schema 要先制定兼容迁移、前滚或单独数据恢复方案。
 
-本文是发布流程设计，未更改真实 Vercel 项目或云主机。相关实践见[低成本部署与恢复](/articles/agent-app-deployment-recovery)、[数据库就绪](/articles/agent-app-database-readiness)和 [Open ETF Agent 应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。
+本文是发布流程设计，未更改真实 Vercel 项目或云主机。相关实践见[低成本部署与恢复](/articles/agent-app-deployment-recovery)、[数据库就绪](/articles/agent-app-database-readiness)和 [Fundlix 应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。

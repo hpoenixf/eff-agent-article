@@ -48,7 +48,7 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 
 ## Read it, then run an implementation
 
-[Fundlix](https://github.com/hpoenixf/fundlix), formerly Open ETF Agent, is a separate MIT-licensed teaching implementation, evolving module by module from synthetic offline examples to reports that can be read back. This repository owns the essays and diagrams. The two repositories do not share one codebase or promise full feature parity.
+[Fundlix](https://github.com/hpoenixf/fundlix) is a separate MIT-licensed teaching implementation, evolving module by module from synthetic offline examples to reports that can be read back. This repository owns the essays and diagrams. The two repositories do not share one codebase or promise full feature parity.
 
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases

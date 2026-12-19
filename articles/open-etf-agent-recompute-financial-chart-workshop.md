@@ -41,7 +41,7 @@ readingBrief:
 
 ## 本机跑一次，把图和算法一起交出去
 
-在 [Open ETF Agent v1.0.25](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.25) 的仓库根目录，用仓库要求的 Node 26、安装锁定依赖。下面使用随仓库附带的**合成财报**，不需要模型密钥。
+在 [Fundlix v1.0.25](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.25) 的仓库根目录，用仓库要求的 Node 26、安装锁定依赖。下面使用随仓库附带的**合成财报**，不需要模型密钥。
 
 ```bash
 work=$(mktemp -d)

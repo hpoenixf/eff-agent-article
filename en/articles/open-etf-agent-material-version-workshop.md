@@ -1,6 +1,6 @@
 ---
 title: "After the source changes: let the agent use the new version without losing the evidence behind old reports"
-description: "With Open ETF Agent v0.33.0, register two synthetic fee sheets and verify the exact version bound to each submitted task. No model or API key is needed."
+description: "With Fundlix v0.33.0, register two synthetic fee sheets and verify the exact version bound to each submitted task. No model or API key is needed."
 readingBrief:
   takeaways:
     - "A task records the selected source manifest fingerprint, not a filename."
@@ -21,7 +21,7 @@ Last week, you asked an agent to check a fund's management fee against a fee she
 
 In a shared folder, overwriting the file may be enough. A research project has to answer two different questions: **“Which version should I use now?” and “Which version did I use then?”** If a task remembers only the filename, opening the same path later might not retrieve the same document.
 
-This workshop uses [Open ETF Agent v0.33.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.33.0). Both fee sheets are synthetic and do not represent actual products. You will register material, submit tasks, and verify their source bindings. You will not run inference or need an API key.
+This workshop uses [Fundlix v0.33.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.33.0). Both fee sheets are synthetic and do not represent actual products. You will register material, submit tasks, and verify their source bindings. You will not run inference or need an API key.
 
 ## 1. Separate research material from the task
 
@@ -135,7 +135,7 @@ The expected result is `MATERIAL_CONFLICT`, not the removal of someone else's ne
 
 ## In the workspace, choosing sources is not starting research
 
-[Open ETF Agent v1.3.4's local workspace](https://github.com/hpoenixf/open-etf-agent/blob/v1.3.4/docs/handoffs/v1.3.4-workspace-material-preflight.md) puts those choices on screen. In an explicitly enabled local Owner Workspace with source binding, select up to one registered, retained PDF and one UTF-8 text or CSV file. Preview which items are usable, removed, or unresolved. Then freeze the exact versions you selected. **Freezing does not start research.** Submission still needs separate confirmation, and the original provider consent and project scope checks still apply. CSV is inspected as text; the PDF retains its original bytes and physical page identity.
+[Fundlix v1.3.4's local workspace](https://github.com/hpoenixf/open-etf-agent/blob/v1.3.4/docs/handoffs/v1.3.4-workspace-material-preflight.md) puts those choices on screen. In an explicitly enabled local Owner Workspace with source binding, select up to one registered, retained PDF and one UTF-8 text or CSV file. Preview which items are usable, removed, or unresolved. Then freeze the exact versions you selected. **Freezing does not start research.** Submission still needs separate confirmation, and the original provider consent and project scope checks still apply. CSV is inspected as text; the PDF retains its original bytes and physical page identity.
 
 Suppose someone disables the fee sheet after you preview it but before you submit. A frozen manifest is not permission to use a removed source: the new run is refused. If a run was already accepted, retirement does not rewrite its binding. With the appropriate access, review the original material and receipt instead of running the task again. That is why preview, freeze, and confirm are separate actions. This feature is not available in the default, guest, or hosted workspace and does not cover optional Web sources. The earlier no-inference CLI exercise is independent of it.
 

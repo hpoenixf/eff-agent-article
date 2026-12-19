@@ -117,13 +117,13 @@ Anthropic 的《Effective harnesses for long-running agents》就是一个直观
 
 ## 五、ETF Agent 的实践，怎样体现这条分界
 
-我们的 Agent Engineering Suite 与公开版 Open ETF Agent，可以提供两个范围很明确的观察。
+我们的 Agent Engineering Suite 与公开版 Fundlix，可以提供两个范围很明确的观察。
 
 开发套件中的证据工具，会区分结构检查与语义判断。一个证据记录格式完整，并不会因此自动证明需求实现正确；读取现有验证状态，也不等于重新执行了验证。源码中对“只做结构检查”“未重跑”等状态作了明确区分。[5]
 
 这属于开发 harness 的职责：让开发过程留下可检查的依据，同时保留依据本身的含义。它提醒我们，验收记录首先要回答“实际检查过什么”，不能仅凭记录存在就推导出软件已经合格。
 
-公开版 Open ETF Agent 的运行代码则处理另一类状态：围绕模型与工具派发，按适用规则预留预算、记录执行状态；持久任务恢复时核对原任务的预算和授权绑定；运行结果中还保留了研究语义尚未复核的状态。[6]
+公开版 Fundlix 的运行代码则处理另一类状态：围绕模型与工具派发，按适用规则预留预算、记录执行状态；持久任务恢复时核对原任务的预算和授权绑定；运行结果中还保留了研究语义尚未复核的状态。[6]
 
 这些代码体现的是运行 harness 的控制职责。它需要知道一次执行消耗了什么、恢复时应继承哪些边界。与此同时，它没有把流程走完自动等同于研究结论已经正确。
 
@@ -188,7 +188,7 @@ flowchart TD
 3. Anthropic：[Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)，2025-11-26。
 4. Anthropic：[Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)，2026-01-09。
 5. Agent Engineering Suite：[Spec 证据工具源码](https://github.com/hpoenixf/agent-engineering-suite/blob/89c272c22c19f79582fde01eb25859547b6ac3ff/skills/aes-spec-flow/toolkit/src/evidence.mjs)，固定提交 `89c272c`。
-6. Open ETF Agent：[运行控制源码](https://github.com/hpoenixf/open-etf-agent/blob/73e6b126df51d3d0c6bf57f2a7103e967ed73ab0/src/runtime.mjs)，固定提交 `73e6b12`。
+6. Fundlix：[运行控制源码](https://github.com/hpoenixf/open-etf-agent/blob/73e6b126df51d3d0c6bf57f2a7103e967ed73ab0/src/runtime.mjs)，固定提交 `73e6b12`。
 
 <!-- agent-article-sync:guidance:start -->
 ## 延伸阅读与交流

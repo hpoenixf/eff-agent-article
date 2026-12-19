@@ -6,7 +6,7 @@
 
 ## 1. 运行公开案例
 
-固定 Open ETF Agent 提交 `afbfb9865539c18c9358ac65c822f929aaa6e872`（v0.24.0）。首次安装依赖访问 npm；该示例使用固定脚本的模型调用入口，不需要模型密钥，计算与文件读写走真实实现。
+固定 Fundlix 提交 `afbfb9865539c18c9358ac65c822f929aaa6e872`（v0.24.0）。首次安装依赖访问 npm；该示例使用固定脚本的模型调用入口，不需要模型密钥，计算与文件读写走真实实现。
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git
@@ -105,7 +105,7 @@ node "$AES_ROOT/scripts/install-skills.mjs" \
 
 ## 可选回归
 
-在 Open ETF Agent 中，可运行正文案例涉及的现存测试选集：
+在 Fundlix 中，可运行正文案例涉及的现存测试选集：
 
 ```bash
 cd "$OPENETF_ROOT"

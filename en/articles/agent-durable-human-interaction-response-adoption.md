@@ -17,7 +17,7 @@ A fund-risk report has collected the relevant disclosures but still lacks a comp
 
 It depends on the next operation. Checking fund fees and disclosure dates does not require the benchmark. Computing relative returns and assessing relative risk does. Stopping everything wastes work that could proceed in parallel. Asking the question while silently calculating against an assumed benchmark creates rework and may turn a guess into a conclusion.
 
-**Human interaction starts with dependencies, then messaging: continue work that does not depend on the answer, wait where it does, and return the reply to the original execution point.** This article follows that research task through mode selection, execution handoff, response adoption and recovery. The first part discusses ETF Agent's full HIO mechanism. The later section shows the ordinary-response path currently available in public Open ETF Agent. Their scopes differ.
+**Human interaction starts with dependencies, then messaging: continue work that does not depend on the answer, wait where it does, and return the reply to the original execution point.** This article follows that research task through mode selection, execution handoff, response adoption and recovery. The first part discusses ETF Agent's full HIO mechanism. The later section shows the ordinary-response path currently available in public Fundlix. Their scopes differ.
 
 <span id="_2-asking-a-question-does-not-necessarily-stop-research"></span>
 
@@ -162,7 +162,7 @@ The useful shared HIO machinery is therefore request identity, inbox presentatio
 
 ## 6. Adopting the Public Implementation: Start with Sequential Questions
 
-Open ETF Agent does not expose the entire full-HIO system. The [fixed v0.13 implementation](https://github.com/hpoenixf/open-etf-agent/tree/300f78f7066ab76fcc4e9efb54137ff021ecc278) established durable receipt and original-call adoption for one question. The [fixed public v0.21 source](https://github.com/hpoenixf/open-etf-agent/tree/427315b5554b1c9af8fa50b8ab622747045e691a) connects it to local research projects with a bounded sequence of questions.
+Fundlix does not expose the entire full-HIO system. The [fixed v0.13 implementation](https://github.com/hpoenixf/open-etf-agent/tree/300f78f7066ab76fcc4e9efb54137ff021ecc278) established durable receipt and original-call adoption for one question. The [fixed public v0.21 source](https://github.com/hpoenixf/open-etf-agent/tree/427315b5554b1c9af8fa50b8ab622747045e691a) connects it to local research projects with a bounded sequence of questions.
 
 Here, “fixed public source” means an inspectable candidate implementation with bounded qualification. The final package's original CI and formal tag/Release still require separate verification; a source commit is not proof of a completed release.
 

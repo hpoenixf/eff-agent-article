@@ -119,7 +119,7 @@ readingBrief:
 
 ETF Agent 的既有工程复盘已记录过：重建账户基线、只读定投、按单只基金撤回不可靠金额，以及将余额返回未分配项的修正路径。但这类工程验证**不代表模型能在真实完整投研任务中忠实引用和解释计算结果**；历史独立研究质量复验仍出现过未通过的样本。
 
-本文讨论的是领域计算的机制。独立公开的 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 提供离线合成文档、研究与交付的教学路径，**不提供本文所述完整私有基金金额分配系统**。读者可以用本节 300 元示例手工复算守恒与限制；不要把公开教学 Demo 当成投资计算或交易通道。
+本文讨论的是领域计算的机制。独立公开的 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 提供离线合成文档、研究与交付的教学路径，**不提供本文所述完整私有基金金额分配系统**。读者可以用本节 300 元示例手工复算守恒与限制；不要把公开教学 Demo 当成投资计算或交易通道。
 
 ## 结语：好的金额计算允许答案不是“全部买完”
 
@@ -127,4 +127,4 @@ ETF Agent 的既有工程复盘已记录过：重建账户基线、只读定投�
 
 进一步阅读：[只读 Portfolio MCP](./portfolio-mcp-readonly-investment-data.md)、[金融数字的时点与口径](./031-fintech-data-time-and-reproducible-numbers.md)、[精确数值核](./agent-numeric-kernel-exact-units-rounding.md)、[研究与交易边界](./030-fintech-from-research-to-investment-advice.md)。
 
-如果这篇机制分析有帮助，可从 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 的合成示例开始学习研究和交付链路，并在 GitHub Star 或 Issue 中交流可复算的金融工具设计。
+如果这篇机制分析有帮助，可从 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 的合成示例开始学习研究和交付链路，并在 GitHub Star 或 Issue 中交流可复算的金融工具设计。

@@ -47,7 +47,7 @@ For example, this teaching method card focuses only on fee definitions:
 
 The main agent or a subagent could use this method. **A reusable method does not require a new execution unit.** For a simple question, adding these instructions to the existing prompt is often more direct than introducing scheduling.
 
-Open ETF Agent makes method management explicit through project specialist profiles: an operator maintains the profile, a task selects a particular revision at submission, and that revision is frozen into the task. Editing the profile later should not silently change the method of an ongoing investigation. This answers “Which method revision did this research use?” It does not grant the model a new identity or new permissions.
+Fundlix makes method management explicit through project specialist profiles: an operator maintains the profile, a task selects a particular revision at submission, and that revision is frozen into the task. Editing the profile later should not silently change the method of an ongoing investigation. This answers “Which method revision did this research use?” It does not grant the model a new identity or new permissions.
 
 The project extended its earlier bounded Child execution with a specialist catalog rather than creating another budget and permission system. Profiles select existing constrained methods. Main may select a method from the frozen set, or select none; a preset list is not a mandatory pipeline that runs every expert. The [public profile contract](https://github.com/hpoenixf/open-etf-agent/blob/d53abf0acc0944664ca2df6a0eb60d0529449f01/docs/v027-specialist-profiles.zh-CN.md) preserves this distinction.
 

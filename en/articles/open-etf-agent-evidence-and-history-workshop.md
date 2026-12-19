@@ -60,7 +60,7 @@ The essential distinction is that **an optional integration does not make the ev
 
 Wind can be disabled in the default research path. But if a claim requires its market-data series, that claim must not be published without suitable evidence. If the user primarily asks what the prospectus says, on the other hand, a market-data outage should not invalidate the terms already checked.
 
-Successful tool execution is not enough either. The optional Wind query introduced in [Open ETF Agent v0.38.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.38.0) returns **unadjusted daily exchange closes** for an exchange-listed ETF. Those are not fund NAVs, and they are not automatically total returns with distributions reinvested. Treating “prices retrieved” as “returns established” would still be an evidence error.
+Successful tool execution is not enough either. The optional Wind query introduced in [Fundlix v0.38.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.38.0) returns **unadjusted daily exchange closes** for an exchange-listed ETF. Those are not fund NAVs, and they are not automatically total returns with distributions reinvested. Treating “prices retrieved” as “returns established” would still be an evidence error.
 
 For each claim, an agent therefore needs to distinguish **what source was actually read, which metric it represents, the time to which it applies, and what conclusion it can support**. A search hit, a summary, a calculation and an original document cannot acquire equal evidentiary standing merely by appearing in the same context.
 
@@ -122,7 +122,7 @@ The decisive point occurs before publication: **unsupported text cannot become f
 
 ## 5. Turn evidence and history into one acceptance exercise
 
-Open ETF Agent offers bounded observations of different parts of this contract. The opt-in Wind query provides a data-semantics example. The [v0.39.0 offline GUI](https://github.com/hpoenixf/open-etf-agent/blob/v0.39.0/docs/local-gui.md) demonstrates reopening reports and source excerpts. Later, [v0.41.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.41.0) added opt-in online research and web-source paths. Each verifies a limited slice. **They must not be combined into a claim that a real model can reliably perform complete ETF research.**
+Fundlix offers bounded observations of different parts of this contract. The opt-in Wind query provides a data-semantics example. The [v0.39.0 offline GUI](https://github.com/hpoenixf/open-etf-agent/blob/v0.39.0/docs/local-gui.md) demonstrates reopening reports and source excerpts. Later, [v0.41.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.41.0) added opt-in online research and web-source paths. Each verifies a limited slice. **They must not be combined into a claim that a real model can reliably perform complete ETF research.**
 
 The historical half is easy to try yourself. With Node.js 26.8.1–26.x, use bundled synthetic sources at the fixed v0.39.0 tag:
 

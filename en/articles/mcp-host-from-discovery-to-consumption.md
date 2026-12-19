@@ -343,7 +343,7 @@ It is:
 
 ## 7. Run Discovery, Reading and Saving in the Public Code
 
-The [Open ETF Agent public code repository](https://github.com/hpoenixf/open-etf-agent) provides a narrow, independently runnable path: discover and explicitly read a local comparison method, acquire pages from two synthetic documents through a real MCP stdio child process, and save a sourced report through the same Runtime. It makes several handoffs in this article observable without claiming to port the original system's full remote integration.
+The [Fundlix public code repository](https://github.com/hpoenixf/open-etf-agent) provides a narrow, independently runnable path: discover and explicitly read a local comparison method, acquire pages from two synthetic documents through a real MCP stdio child process, and save a sourced report through the same Runtime. It makes several handoffs in this article observable without claiming to port the original system's full remote integration.
 
 The distinction is deliberate: **a scripted fixture proposes actions in a fixed order; transport and file effects actually execute**. Reading a Skill does not show that a model learned its method. Starting an MCP child does not show that a real model independently chose to use it. This experiment helps developers inspect integration before evaluating answer quality.
 

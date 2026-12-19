@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="902" viewBox="0 0 600 902" role="img" aria-labelledby="title desc">
-<title id="title">多轮问答，也可能始终是同一个 Run</title><desc id="desc">Open ETF Agent 普通阻塞问答的教学示意，界面并非产品截图。原 Run 比较基金时缺少持有期限，向用户提问并保存等待状态。用户回答关联原问题，Worker 再次进入原 Run，经模型与工具调用完成报告。</desc>
+<title id="title">多轮问答，也可能始终是同一个 Run</title><desc id="desc">Fundlix 普通阻塞问答的教学示意，界面并非产品截图。原 Run 比较基金时缺少持有期限，向用户提问并保存等待状态。用户回答关联原问题，Worker 再次进入原 Run，经模型与工具调用完成报告。</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#738691" stroke-width="1.5"/></marker></defs>
 <style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-feature-settings:"palt";fill:#172D3F} .muted{fill:#516475}</style>
 <rect width="600" height="902" rx="22" fill="#F5F5F1"/>

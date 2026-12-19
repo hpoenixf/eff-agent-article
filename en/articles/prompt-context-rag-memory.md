@@ -1,6 +1,6 @@
 ---
 title: "Prompt, Context, RAG and Memory — Where Does the Model Input Come From?"
-description: "Follow one document comparison to distinguish instructions, current input, retrieval and lasting memory. Use Open ETF Agent's offline examples to decide which information needs attention when an answer goes wrong."
+description: "Follow one document comparison to distinguish instructions, current input, retrieval and lasting memory. Use Fundlix's offline examples to decide which information needs attention when an answer goes wrong."
 readingBrief:
   takeaways:
     - "Instructions belong to the current context, alongside the other inputs available to that model call."
@@ -171,7 +171,7 @@ The arrangement adds rereading cost and depends on retained material remaining a
 
 The four concepts now connect through one actual request. Instructions state the current task, retrieval and reading supply original passages, memory supplies applicable background, and context construction organizes what is sent. The relationships within that request are what we ultimately need to inspect.
 
-## Observe the relationship in Open ETF Agent
+## Observe the relationship in Fundlix
 
 This article uses published **v0.26.0**. Prepare Node.js 26.8.1–26.x and install the pinned dependencies before running the offline example. [Fixed source](https://github.com/hpoenixf/open-etf-agent/tree/bcc12995c83abfbd5b37b9792f5a86ab74aa788e) · [Current entry point](https://github.com/hpoenixf/open-etf-agent)
 
@@ -196,7 +196,7 @@ The same inspection works for contracts, product manuals and internal policies. 
 
 When an answer fails, inspect four things in sequence. Are the requirements specific? Is the necessary original text in this request? Did retrieval acquire applicable sources? Is the recalled memory still suitable? Locating the change makes the next adjustment clearer.
 
-Continue to [Ten Core Modules in Open ETF Agent](./agent-ten-modules.md) to connect these input relationships to actual code.
+Continue to [Ten Core Modules in Fundlix](./agent-ten-modules.md) to connect these input relationships to actual code.
 
 LienJack's concept-oriented explanation helped motivate this topic. This article organizes its own explanation around Atlas Notes and the public implementation. [Prompt, Context and RAG](https://blog.lienjack.com/blog/AI/1.%E6%A6%82%E5%BF%B5%E4%BB%8B%E7%BB%8D/02.%E5%A6%82%E4%BD%95%E8%AE%A9LLM%E6%9B%B4%E8%81%AA%E6%98%8E)
 
@@ -207,6 +207,6 @@ LienJack's concept-oriented explanation helped motivate this topic. This article
 
 Previous: [Agents in 15 Minutes](agent-in-15-minutes.md).
 
-Next: [Agent Intermediate: Ten Core Modules in Open ETF Agent](agent-ten-modules.md).
+Next: [Agent Intermediate: Ten Core Modules in Fundlix](agent-ten-modules.md).
 
 <!-- introductory-series-links:end -->

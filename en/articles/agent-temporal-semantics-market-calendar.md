@@ -94,7 +94,7 @@ Schedule occurrences and their own time zones still belong to the existing sched
 
 ### Put the Frozen Date into a Runnable Task
 
-The [fixed public v0.12.0 implementation of Open ETF Agent](https://github.com/hpoenixf/open-etf-agent/tree/46c2822be9865b99696bb70fb9e0ff1b5257ff35) implements just this task-time slice: select an explicit IANA zone, seal the accepted UTC anchor and derived calendar dates in the Session definition, and let the existing runtime and Gateway consume them. It does not bring the original article's market calendar, account preferences, or natural-language time interpretation into the public slice.
+The [fixed public v0.12.0 implementation of Fundlix](https://github.com/hpoenixf/open-etf-agent/tree/46c2822be9865b99696bb70fb9e0ff1b5257ff35) implements just this task-time slice: select an explicit IANA zone, seal the accepted UTC anchor and derived calendar dates in the Session definition, and let the existing runtime and Gateway consume them. It does not bring the original article's market calendar, account preferences, or natural-language time interpretation into the public slice.
 
 Select that fixed source and use Node 26.8.1–26.x (this example was checked on 26.11.1). After installing dependencies as described in [that version’s README](https://github.com/hpoenixf/open-etf-agent/blob/46c2822be9865b99696bb70fb9e0ff1b5257ff35/README.md), this synthetic task illustrates the time-zone difference:
 

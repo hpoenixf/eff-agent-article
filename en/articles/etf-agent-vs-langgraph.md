@@ -21,7 +21,7 @@ That history invites two premature conclusions. Did removing the graph mean that
 
 **LangGraph is a general-purpose, stateful orchestration runtime. ETF Agent is a research application and harness that assigns ownership to execution, evidence, authorization, and delivery.** Some of their mechanisms overlap; others belong to different layers. Whether adopting LangGraph is valuable depends on which responsibilities it takes over—and what complexity actually disappears from the application.
 
-This comparison is grounded in the **ETF Agent private application reviewed on November 8, 2026**. The publicly runnable teaching project is **Open ETF Agent v0.25.0**, which has a different scope. The LangGraph API references below use Python terminology, while our historical integration used LangGraph.js; language-specific APIs and versions should not be conflated.
+This comparison is grounded in the **ETF Agent private application reviewed on November 8, 2026**. The publicly runnable teaching project is **Fundlix v0.25.0**, which has a different scope. The LangGraph API references below use Python terminology, while our historical integration used LangGraph.js; language-specific APIs and versions should not be conflated.
 
 **Public disclosure boundary:** Private-application module names appear as architectural landmarks, not as links to private source files or as promises that their implementation is public. The independently inspectable teaching code is linked near the end.
 
@@ -192,7 +192,7 @@ LangGraph normally creates full checkpoints at superstep boundaries; writes from
 
 Take a difficult failure window: a report-save API has already written its file, but the process crashes before local success is persisted. Retrying could create a second file; assuming success could reference a nonexistent one. LangGraph's durable execution guidance warns that re-entered nodes may repeat external effects and that durable tasks are not a universal exactly-once guarantee. Stable idempotency identity and reconciliation by the external owner are needed; a timeout does not prove that no effect occurred. See [fault tolerance](https://docs.langchain.com/oss/python/langgraph/fault-tolerance).
 
-Open ETF Agent provides an inspectable example of a bounded Host-owned contract: model-reserved, proposal-sealed, tool-dispatched, result-committed, result-consumed, and other phases are distinguished. Once a tool was dispatched, the original adapter must reconcile an unknown outcome; blind redispatch would fabricate a new execution history. See the [public runtime](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/src/runtime.mjs).
+Fundlix provides an inspectable example of a bounded Host-owned contract: model-reserved, proposal-sealed, tool-dispatched, result-committed, result-consumed, and other phases are distinguished. Once a tool was dispatched, the original adapter must reconcile an unknown outcome; blind redispatch would fabricate a new execution history. See the [public runtime](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/src/runtime.mjs).
 
 **That teaching implementation does not define the full crash-resume promise of the private application.**
 
@@ -256,7 +256,7 @@ In ETF Agent, Main may delegate a narrow document verification to Child. That Ch
 
 The critical point is on the return path. **Child reading a document does not imply Main read every passage. Child summarizing an opinion does not prove that opinion is grounded.** More children do not inherently improve research quality; what matters is the additional facts, calculations, or counterarguments that make it into the final analysis.
 
-The same constraints could be placed around LangGraph subgraph calls. The hard work is making the execution and consumption contract explicit. Public Open ETF Agent v0.25.0 intentionally offers bounded, read-only, sequential Child execution—not arbitrary nesting or a general parallel subgraph framework. See [public Child limits](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/docs/child-execution.md).
+The same constraints could be placed around LangGraph subgraph calls. The hard work is making the execution and consumption contract explicit. Public Fundlix v0.25.0 intentionally offers bounded, read-only, sequential Child execution—not arbitrary nesting or a general parallel subgraph framework. See [public Child limits](https://github.com/hpoenixf/open-etf-agent/blob/99485ed3e7d45d462f9908e53ff5653a8c0791c1/docs/child-execution.md).
 
 ## 10. Streaming and `END` are not the same as delivering a report
 
@@ -327,7 +327,7 @@ We previously delegated part of the first category to LangGraph and subsequently
 
 ## Inspectable public code and scope
 
-The fixed [Open ETF Agent v0.25.0 source](https://github.com/hpoenixf/open-etf-agent/tree/99485ed3e7d45d462f9908e53ff5653a8c0791c1) includes an inspectable runtime, sessions, bounded human interaction, and publication. The private-application mapping table above must not be mistaken for that repository's directory structure.
+The fixed [Fundlix v0.25.0 source](https://github.com/hpoenixf/open-etf-agent/tree/99485ed3e7d45d462f9908e53ff5653a8c0791c1) includes an inspectable runtime, sessions, bounded human interaction, and publication. The private-application mapping table above must not be mistaken for that repository's directory structure.
 
 The README's offline demonstration uses scripted model responses and synthetic documents; it tests mechanics, not real-model investment research. With the repository's stated Node runtime requirements, an example is:
 
@@ -343,4 +343,4 @@ It produces a local report and execution record according to the corresponding [
 
 ---
 
-[中文版](/articles/etf-agent-vs-langgraph) · [Engineering articles](https://github.com/hpoenixf/eff-agent-article) · [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent). If these examples help you reason about Agent architecture, you are welcome to Star the open-source project or discuss concrete counterexamples.
+[中文版](/articles/etf-agent-vs-langgraph) · [Engineering articles](https://github.com/hpoenixf/eff-agent-article) · [Fundlix](https://github.com/hpoenixf/open-etf-agent). If these examples help you reason about Agent architecture, you are welcome to Star the open-source project or discuss concrete counterexamples.

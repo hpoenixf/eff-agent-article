@@ -54,4 +54,4 @@ pg_restore --exit-on-error --single-transaction --no-owner --no-privileges \
 
 RPO 是可容忍的恢复点损失，RTO 是可容忍的服务恢复时间。按需要选择备份频率和归档策略；一次逻辑导出的耗时不是已测服务恢复时间。真实 RPO/RTO 应通过完整演练记录，必要时再评估 WAL 归档和时间点恢复。
 
-上述演练为独立方案，未访问或恢复真实数据库。Open ETF Agent 已有[部署恢复](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md)文档，继续增强的范围见[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。与[版本发布](/articles/agent-app-fixed-preview-release)一起使用，可区分制品回退和业务数据恢复。
+上述演练为独立方案，未访问或恢复真实数据库。Fundlix 已有[部署恢复](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md)文档，继续增强的范围见[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。与[版本发布](/articles/agent-app-fixed-preview-release)一起使用，可区分制品回退和业务数据恢复。

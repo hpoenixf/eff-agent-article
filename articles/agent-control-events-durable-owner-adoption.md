@@ -20,7 +20,7 @@ readingBrief:
 
 持久控制通道的工作不是管理整个 Agent，而是把持久控制事件作为一条有身份、顺序、领取资格和交付回执的窄通道。实际终止 Run、接纳 Correction、建立 Task 或恢复 Child 的权力，仍由它们各自的原 Owner 持有。
 
-本文先解释原系统持久控制通道的完整交接设计，再用 [Open ETF Agent 的公开实现](https://github.com/hpoenixf/open-etf-agent)对照其中一条更窄的路径：同一个 Run 的 SQLite 领取、取消和重启恢复。公开切片已经能独立运行，但没有搬出原系统的多 Owner 控制事件总线；两者的能力范围会分别说明。
+本文先解释原系统持久控制通道的完整交接设计，再用 [Fundlix 的公开实现](https://github.com/hpoenixf/open-etf-agent)对照其中一条更窄的路径：同一个 Run 的 SQLite 领取、取消和重启恢复。公开切片已经能独立运行，但没有搬出原系统的多 Owner 控制事件总线；两者的能力范围会分别说明。
 
 ## 一、为什么普通事件总线不等于持久控制事件
 

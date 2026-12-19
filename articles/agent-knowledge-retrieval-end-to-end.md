@@ -68,7 +68,7 @@ RAG 通常有两条主线。
 
 这些对应关系来自各自官方说明：[LlamaIndex 入库](https://developers.llamaindex.ai/python/framework/module_guides/loading/ingestion_pipeline/)、[查询](https://developers.llamaindex.ai/python/framework/understanding/rag/querying/)与[回答合成](https://developers.llamaindex.ai/python/framework/module_guides/querying/response_synthesizers/)，[LangChain 生态的检索说明](https://docs.langchain.com/oss/python/deepagents/retrieval)，以及 Haystack 的[预处理](https://docs.haystack.deepset.ai/docs/documentpreprocessor)、[写入](https://docs.haystack.deepset.ai/docs/documentwriter)、[精排](https://docs.haystack.deepset.ai/docs/sentencetransformerssimilarityranker)和[提示词装配](https://docs.haystack.deepset.ai/docs/promptbuilder)。框架中的具体类名与 API 应以使用版本为准。
 
-**我们在 ETF Agent 私有系统中的落点**，已有[此前公开的知识检索文章](https://github.com/hpoenixf/eff-agent-article/blob/a629e450e9e3a505089b54d68a14eaecf3b9a2fb/articles/agent-knowledge-retrieval-end-to-end.md)作过公开说明：知识导入处理资料，PostgreSQL 保存文档和片段，pgvector 提供向量检索，词法检索与向量候选经过 RRF 合并，可选本地 TEI 做重排；Native Knowledge 工具把结果交给原来的 Agent 研究流程，Host 负责结果与引用的绑定。后面逐步展开这条此前公开文章描述的私有系统实现路径。公开教学仓库 Open ETF Agent 提供另一套范围更小的词法检索示例；私有系统与公开教学版的能力在本文分开说明，文末给出公开版可直接检查的代码入口。
+**我们在 ETF Agent 私有系统中的落点**，已有[此前公开的知识检索文章](https://github.com/hpoenixf/eff-agent-article/blob/a629e450e9e3a505089b54d68a14eaecf3b9a2fb/articles/agent-knowledge-retrieval-end-to-end.md)作过公开说明：知识导入处理资料，PostgreSQL 保存文档和片段，pgvector 提供向量检索，词法检索与向量候选经过 RRF 合并，可选本地 TEI 做重排；Native Knowledge 工具把结果交给原来的 Agent 研究流程，Host 负责结果与引用的绑定。后面逐步展开这条此前公开文章描述的私有系统实现路径。公开教学仓库 Fundlix 提供另一套范围更小的词法检索示例；私有系统与公开教学版的能力在本文分开说明，文末给出公开版可直接检查的代码入口。
 
 <span id="二、知识进入系统之前-先回答-我们究竟拥有什么"></span>
 
@@ -360,7 +360,7 @@ ETF Agent 的知识生命周期区分只读变化检查与需要审查的同步�
 
 可选组件的价值由同题对照决定。精排收益不稳定，可以回到 RRF；向量通道没有补足实际缺口，可以保留词法路径；用户已指定两页公告时，直接读原文就能完成任务。来源许可、账户隔离、版本和实际阅读范围则应始终保留。
 
-公开教学仓库 [Open ETF Agent](https://github.com/hpoenixf/open-etf-agent) 提供了一个容易看懂的小切面。在[固定 v0.15.0 的词法检索代码](https://github.com/hpoenixf/open-etf-agent/blob/v0.15.0/src/retrieval.mjs)里，`searchPages` 接收查询、文档和获准文档列表，对获准页面统计查询词命中，返回文档 ID、页码和分数。候选驱动后续原页读取，再进入来源关联报告。
+公开教学仓库 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 提供了一个容易看懂的小切面。在[固定 v0.15.0 的词法检索代码](https://github.com/hpoenixf/open-etf-agent/blob/v0.15.0/src/retrieval.mjs)里，`searchPages` 接收查询、文档和获准文档列表，对获准页面统计查询词命中，返回文档 ID、页码和分数。候选驱动后续原页读取，再进入来源关联报告。
 
 按该版本的安装与构建说明准备好环境后，可以用[运行说明](https://github.com/hpoenixf/open-etf-agent/blob/v0.15.0/docs/module-guide.md)中的示例观察这一段：
 
@@ -370,7 +370,7 @@ npm run demo -- --case retrieve-reread --query "offline editing"
 
 然后把查询改成 `Markdown`，检查候选页面、实际回读的原文与报告来源如何变化。这个固定版本示例使用合成文档和脚本化 Gateway，不需要真实模型调用；它演示受限词法检索与回读，没有复现前文私有系统的 PostgreSQL/pgvector、混合召回和 TEI 全套路径。这里提供的是可运行入口，本次改稿没有重新运行该示例。
 
-公开实现后来又向前走了一步。[Open ETF Agent v0.23 的固定 Knowledge 实现](https://github.com/hpoenixf/open-etf-agent/blob/4e893ead9ebe8cdd13146ddc96fe1d56a1e56365/src/knowledge.mjs)不再只是先找候选、再由示例读取：用户先明确导入一组资料，Run 固定原件快照与准入范围；模型在获准工具表面调用 `knowledge_query`，Host 把命中的**完整原文页**登记到原有 Result，并携带准确的 `sourceId`、`resultRef`。后续报告与 Reader 回读同一原始来源身份，不靠搜索分数来认证结论。它仍是有界的词法检索，没有在公开版实现私有系统的向量召回、融合和精排。
+公开实现后来又向前走了一步。[Fundlix v0.23 的固定 Knowledge 实现](https://github.com/hpoenixf/open-etf-agent/blob/4e893ead9ebe8cdd13146ddc96fe1d56a1e56365/src/knowledge.mjs)不再只是先找候选、再由示例读取：用户先明确导入一组资料，Run 固定原件快照与准入范围；模型在获准工具表面调用 `knowledge_query`，Host 把命中的**完整原文页**登记到原有 Result，并携带准确的 `sourceId`、`resultRef`。后续报告与 Reader 回读同一原始来源身份，不靠搜索分数来认证结论。它仍是有界的词法检索，没有在公开版实现私有系统的向量召回、融合和精排。
 
 这条真实调用路径带来几个容易忽略的选择。查询文字最多 512 UTF-8 字节，结果受已准入数量和原文字节限制；`complete` 只代表这次获准集合的词法命中全部返回，`partial` 要说明容量或条数省略，`no-evidence` 不证明资料库外不存在答案。超限时宁可不返回某个完整页面，也不截短正文却沿用它原来的哈希。Context 还要计入实际模型请求里工具定义与 JSON 再转义后的字节，而不能只统计检索器返回的文本长度。
 

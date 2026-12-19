@@ -151,4 +151,4 @@ research.example.com {
 
 外部客户端分别检查 HTTPS 证书、/health、/ready、/report。健康能通但就绪失败时查库和权限；本机接口能通而公网 502 时查代理及监听。不要因 502 就重置数据库。
 
-Open ETF Agent 的受支持安装方式见[项目文档](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md)，不是把本例的 Node 22 服务直接当成其 Runtime。后续简化自托管见[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。
+Fundlix 的受支持安装方式见[项目文档](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md)，不是把本例的 Node 22 服务直接当成其 Runtime。后续简化自托管见[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。

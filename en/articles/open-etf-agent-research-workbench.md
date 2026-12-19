@@ -6,7 +6,7 @@ readingBrief:
     - "Daily comparison uses the most recent verifiable completed report for the same question version. A failed run is not evidence of no change, and editing the question starts a new baseline."
     - "Two people asking the same question should see their own histories. The single-user offline exercise needs no account module."
   appliesTo:
-    - "First-time Open ETF Agent readers and developers exploring how one-off answers become ongoing research."
+    - "First-time Fundlix readers and developers exploring how one-off answers become ongoing research."
   notFor:
     - "Real-time investment judgments or setting up a public multi-user production service."
 ---
@@ -16,7 +16,7 @@ readingBrief:
 
 On Monday you ask an agent, “How well did this ETF track its benchmark? What should I look for in the prospectus?” On Tuesday you add, “What changed since yesterday?” That sounds like one more chat message, but now the system needs to know which report actually finished yesterday, what it cited, and whether today’s question is still the same one. Once someone else uses the workspace, the system also needs to know whose history this is.
 
-Moving Open ETF Agent from the command line to a browser was more than moving buttons to a web page. The [introductory Wind article](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-wind-fund-workshop) explains how to get fund data on the correct measurement basis. This article asks what happens after you get a result: how to reopen it, follow up on the original sources, ask the same question again tomorrow, and give another person a workspace of their own. We’ll use one tracking question throughout. The first exercise uses the bundled examples and needs neither an API key nor real fund data.
+Moving Fundlix from the command line to a browser was more than moving buttons to a web page. The [introductory Wind article](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-wind-fund-workshop) explains how to get fund data on the correct measurement basis. This article asks what happens after you get a result: how to reopen it, follow up on the original sources, ask the same question again tomorrow, and give another person a workspace of their own. We’ll use one tracking question throughout. The first exercise uses the bundled examples and needs neither an API key nor real fund data.
 
 ## First: see whether you can find yesterday’s report
 
@@ -53,4 +53,4 @@ So far, you have been the only operator. If someone else asks the same ETF quest
 
 To pick up the research next time, first check whether you can **reopen the original report, follow the citations back to the sources it used, and identify which previous result you are reusing**. Then decide whether you need a follow-up, a daily comparison, or a separate account. Otherwise, the more the page looks like a research workspace, the harder it can be to answer a simple question: “Which run produced what I’m looking at?”
 
-Continue with [From First Question to Readback: Research You Can Reopen in Open ETF Agent](open-etf-agent-verify-and-reopen-research.md). · [Star the project on GitHub if it is useful](https://github.com/hpoenixf/open-etf-agent)
+Continue with [From First Question to Readback: Research You Can Reopen in Fundlix](open-etf-agent-verify-and-reopen-research.md). · [Star the project on GitHub if it is useful](https://github.com/hpoenixf/open-etf-agent)

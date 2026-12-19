@@ -1,6 +1,6 @@
 ---
-title: "Agent 进阶：读懂 Open ETF Agent 的十个核心模块"
-description: "以 Open ETF Agent v0.15 的实际代码为底座，分组认识运行循环、工具与方法、资料与记忆、会话和专家协作。"
+title: "Agent 进阶：读懂 Fundlix 的十个核心模块"
+description: "以 Fundlix v0.15 的实际代码为底座，分组认识运行循环、工具与方法、资料与记忆、会话和专家协作。"
 readingBrief:
   takeaways:
     - "从最小循环起步，需要保存来源、记住偏好或继续任务时，再加入对应模块。"
@@ -12,13 +12,13 @@ readingBrief:
     - "寻找一次运行包含全部模块的示例，或完整的生产恢复与发布方案。"
 ---
 
-# Agent 进阶：读懂 Open ETF Agent 的十个核心模块
+# Agent 进阶：读懂 Fundlix 的十个核心模块
 
 <LearningPathNav />
 
 上一篇已经走过一个 Agent Loop：**AI 根据当前信息选择动作，工具返回结果，AI 再决定下一步。**
 
-现在打开 Open ETF Agent 的源码，你会看到更多名字：Gateway、Skill、MCP、Memory、Session、Child。它们为什么出现？怎样接回刚刚看懂的循环？
+现在打开 Fundlix 的源码，你会看到更多名字：Gateway、Skill、MCP、Memory、Session、Child。它们为什么出现？怎样接回刚刚看懂的循环？
 
 我们以 [v0.15 固定版本](https://github.com/hpoenixf/open-etf-agent/tree/74bd5aa455ccaeb2994eb22aa744affde660bfa2)为底座，按学习顺序分成十组能力。继续用同一个任务理解它们：比较 Atlas Notes A、B 两版指南，整理免费版导出的变化与共同条件。这是仓库里的合成教学资料。
 
@@ -92,7 +92,7 @@ Runtime 驱动循环：调用模型，接收动作，交给工具执行，再把
 
 比较产品指南，可以先统一版本范围，再整理变化与共同条件，最后按表格表达。把这种可复用的做法写成 Skill，模型就能按需读到方法。
 
-Open ETF Agent 包含比较用的技能说明和辅助清单。读它时，重点看“方法怎样进入任务”，再看模型如何用已有工具完成操作。Skill 的通用格式可以参考 [Agent Skills](https://agentskills.io/home)。
+Fundlix 包含比较用的技能说明和辅助清单。读它时，重点看“方法怎样进入任务”，再看模型如何用已有工具完成操作。Skill 的通用格式可以参考 [Agent Skills](https://agentskills.io/home)。
 
 源码入口：[skills.mjs](https://github.com/hpoenixf/open-etf-agent/blob/74bd5aa455ccaeb2994eb22aa744affde660bfa2/src/skills.mjs)。
 
@@ -187,7 +187,7 @@ flowchart TD
 
 ### 模块之间传递的究竟是什么？
 
-前后端工程里习惯传 DTO；Agent 也需要清楚的数据契约。下面是**帮助理解的概念化示例**，不是 Open ETF Agent 的真实 API schema：
+前后端工程里习惯传 DTO；Agent 也需要清楚的数据契约。下面是**帮助理解的概念化示例**，不是 Fundlix 的真实 API schema：
 
 ```json
 {
@@ -295,7 +295,7 @@ node src/specialist-cli.mjs run --session runs/learning-specialist
 
 再进入[深入篇](./open-etf-agent-v010-system-design.md)，检查数字来源、跨进程接续与专家交接。读完后到[练手篇](./open-etf-agent-research-project-workshop.md)使用自己的资料，再展开[六层全景](./017-prompt-to-answer-six-layer-panorama-v3.md)。
 
-[返回入门](./agent-in-15-minutes.md) · [English](../en/articles/agent-ten-modules.md) · [Open ETF Agent（欢迎 Star）](https://github.com/hpoenixf/open-etf-agent)
+[返回入门](./agent-in-15-minutes.md) · [English](../en/articles/agent-ten-modules.md) · [Fundlix（欢迎 Star）](https://github.com/hpoenixf/open-etf-agent)
 
 
 <!-- introductory-series-links:start -->

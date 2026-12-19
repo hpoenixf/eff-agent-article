@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="902" viewBox="0 0 600 902" role="img" aria-labelledby="title desc" lang="en" xml:lang="en">
-<title id="title">Several exchanges can still belong to one Run</title><desc id="desc">A teaching illustration of ordinary blocking questions in Open ETF Agent, not a product screenshot. The original Run needs a holding period to compare funds, asks the user, and saves its waiting state. The reply is linked to the original question. A Worker re-enters the same Run, and model and tool calls complete the report.</desc>
+<title id="title">Several exchanges can still belong to one Run</title><desc id="desc">A teaching illustration of ordinary blocking questions in Fundlix, not a product screenshot. The original Run needs a holding period to compare funds, asks the user, and saves its waiting state. The reply is linked to the original question. A Worker re-enters the same Run, and model and tool calls complete the report.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#738691" stroke-width="1.5" /></marker></defs>
 <style>text{font-family:"Noto Sans",Arial,sans-serif;fill:#172D3F} .muted{fill:#516475}</style>
 <rect width="600" height="902" rx="22" fill="#F5F5F1" />

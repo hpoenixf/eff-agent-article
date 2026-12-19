@@ -165,7 +165,7 @@ private 因此提供了 `describeTool(name)`：程序按名称查阅本轮已经
 
 这些代码已进入 private 主线，`run_tool_program` 需要显式、受审启用；行情读取等更宽范围也需要单独审阅。本次材料没有提供生产账户已启用的证据，不能把合并代码当作默认上线。
 
-公开版也要单独核对：本文检查的 Open ETF Agent v1.0.6 中，未找到等价的 Code Mode 调用入口。因此，上述实践来自 private，前面的伪代码用于解释机制。[公开版本核对入口](https://github.com/hpoenixf/open-etf-agent/tree/89205ac08ddfa53cefefcce5b6d0bfd78e5eb219) · [当前 main](https://github.com/hpoenixf/open-etf-agent/tree/main)
+公开版也要单独核对：本文检查的 Fundlix v1.0.6 中，未找到等价的 Code Mode 调用入口。因此，上述实践来自 private，前面的伪代码用于解释机制。[公开版本核对入口](https://github.com/hpoenixf/open-etf-agent/tree/89205ac08ddfa53cefefcce5b6d0bfd78e5eb219) · [当前 main](https://github.com/hpoenixf/open-etf-agent/tree/main)
 
 工程路径接通之后，接下来要问的是：模型自己选择工具时，会不会用好这段程序？
 

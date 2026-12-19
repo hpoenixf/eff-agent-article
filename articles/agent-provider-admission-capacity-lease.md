@@ -104,7 +104,7 @@ Provider Admission 的 `release` 还需要区分传输完成、暂态失败与�
 
 ## 从两个进程、一个位置开始理解共享准入
 
-完整服务需要处理的协调范围很大，但最小问题可以更小：两个进程使用同一条模型路由，为什么不能各自认为那个空位属于自己？[Open ETF Agent 的 v0.17 固定源码快照](https://github.com/hpoenixf/open-etf-agent/tree/8137e592b0a07bcb0dfdd8756409c5bbc7d909ce)把这个问题收敛为一个本地 SQLite 容量组、一个位置，以及原 Runtime 的一次模型请求。
+完整服务需要处理的协调范围很大，但最小问题可以更小：两个进程使用同一条模型路由，为什么不能各自认为那个空位属于自己？[Fundlix 的 v0.17 固定源码快照](https://github.com/hpoenixf/open-etf-agent/tree/8137e592b0a07bcb0dfdd8756409c5bbc7d909ce)把这个问题收敛为一个本地 SQLite 容量组、一个位置，以及原 Runtime 的一次模型请求。
 
 原 Runtime 仍负责扣除请求额度，准入层只接收这次预留的 Run、序号、fence 和输入身份。排到位置之后才调用原 Gateway；如果数据库不可用，不改走一个没有协调的备用入口。这样既避免两个进程各数各的，也避免为了排队再扣一次预算。
 
@@ -134,7 +134,7 @@ node src/admission-demo.mjs unknown output/admission-demo
 
 ### 更换模型配置以后，仍是同一份项目容量
 
-[Open ETF Agent v0.24.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.24.0)进一步处理了配置修订：同一个新格式项目中，只要规范化端点相同，更换模型、流式选项或凭据环境变量别名就不会意外得到第二个容量位置。按[固定版本手册](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/provider-capacity.zh-CN.md)准备项目后，`node src/research-cli.mjs capacity inspect --project DIR --run RUN_ID` 可以只读原票据与容量归属，不调用模型，也不结算 unknown。旧任务保留原配置；缺失容量状态时拒绝执行，而不是创建空库冒充没有占用。
+[Fundlix v0.24.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.24.0)进一步处理了配置修订：同一个新格式项目中，只要规范化端点相同，更换模型、流式选项或凭据环境变量别名就不会意外得到第二个容量位置。按[固定版本手册](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/provider-capacity.zh-CN.md)准备项目后，`node src/research-cli.mjs capacity inspect --project DIR --run RUN_ID` 可以只读原票据与容量归属，不调用模型，也不结算 unknown。旧任务保留原配置；缺失容量状态时拒绝执行，而不是创建空库冒充没有占用。
 
 [同版验证入口](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/verification/v024-release.zh-CN.md)把真实模型顺序执行与合成传输下的跨进程竞争分开记录。容量范围仍是一个项目、一个规范化端点和一个本地位置，不是账号级或分布式限流。正常交付也不保证引用语义正确：其中一份已保存报告把导入材料的引文指向导出来源，最终回答披露了错误，但没有重存修正后的报告。原报告与这个缺口都保留，不能用交付成功替代内容核对。
 

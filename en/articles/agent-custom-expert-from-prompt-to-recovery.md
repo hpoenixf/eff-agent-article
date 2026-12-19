@@ -191,7 +191,7 @@ Isolated PostgreSQL and authenticated browser tests using a scripted model inter
 The account does not thereby gain arbitrary executable-package installation, an expert-specific model or budget, or trading permission from a preference. The narrower engineering conclusion is that **versioned personal methods can use the existing Child and result system without a second Expert Manager**.
 
 
-### Reproduce the boundary in Open ETF Agent
+### Reproduce the boundary in Fundlix
 
 As of November 11, 2026, [v0.27.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v0.27.0) provides a smaller runnable slice: **project-local specialist profiles and ordered presets**. Methods execute through the existing serial Child. The public slice does not include the full system's account settings UI, `@` selection, soft preferences, contribution UI, or Child-authored task revisions discussed above. Those account and browser observations retain their historical scope; they are not the public edition's feature list.
 

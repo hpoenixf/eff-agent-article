@@ -23,7 +23,7 @@ readingBrief:
 
 ## 在公开工程中复现最小 PDF 路径
 
-Open ETF Agent 的 v0.11 固定公开候选将本文的一小段能力落到了[固定公开源码](https://github.com/hpoenixf/open-etf-agent/tree/9a00106703233754553acc04e49ead79fbe92cf9)：显式选取一个本地含文本层的 PDF，读取指定物理页，保留原始文件与页面文本的身份，再沿既有 Result、报告和 Artifact 路径交付。它复用 `pdf2json@4.1.0`，没有重新实现 PDF 解析器，也没有复制完整的研究阅读系统。
+Fundlix 的 v0.11 固定公开候选将本文的一小段能力落到了[固定公开源码](https://github.com/hpoenixf/open-etf-agent/tree/9a00106703233754553acc04e49ead79fbe92cf9)：显式选取一个本地含文本层的 PDF，读取指定物理页，保留原始文件与页面文本的身份，再沿既有 Result、报告和 Artifact 路径交付。它复用 `pdf2json@4.1.0`，没有重新实现 PDF 解析器，也没有复制完整的研究阅读系统。
 
 在该版本安装并构建后，运行 `node dist/src/cli.mjs --case local-pdf --output runs/article-pdf` 可读取内置合成 PDF 的第一页；加上 `--pdf-page 3` 可明确选择第三页。也可通过 `--pdf /absolute/path/document.pdf` 由操作者选择本地文件，工具调用只接收页码，不让模型选择路径或 URL。每次实验使用新的输出目录。
 

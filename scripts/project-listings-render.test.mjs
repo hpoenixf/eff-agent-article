@@ -37,7 +37,7 @@ test('project listings render together in both languages with bounded and access
     assert.match(listings, /aria-describedby="toolpotion-listing-note"/)
     assert.match(listings, language === 'en' ? /AI tool directory listing/ : /AI 工具目录收录/)
     assert.ok(listings.includes('src="https://toolpotion.ai/badge/33838/listed-compact-light.svg' + (language === 'en' ? '' : '?lang=zh') + '"'))
-    assert.ok(listings.includes(language === 'en' ? 'alt="Open ETF Agent — Listed on ToolPotion.ai"' : 'alt="Open ETF Agent — 已收录于 ToolPotion.ai"'))
+    assert.ok(listings.includes(language === 'en' ? 'alt="Fundlix — Listed on ToolPotion.ai"' : 'alt="Fundlix — 已收录于 ToolPotion.ai"'))
     assert.match(listings, /width="199" height="20"/)
     assert.match(listings, /width="200" height="43"/)
     assert.equal((listings.match(/referrerpolicy="no-referrer"/g) || []).length, 2)

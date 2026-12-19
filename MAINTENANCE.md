@@ -92,7 +92,7 @@ The article repository is the source, not a second publishing owner. The blog's 
 release pin selects the source commit; its deployment receipt and exact public HTML bytes
 must agree on the canonical domain. Legacy GitHub Pages serves redirects only.
 
-## Open ETF Agent topic
+## Fundlix topic
 
 - English-first entry: `/en/open-etf-agent`; Chinese equivalent: `/open-etf-agent`. Keep both home entries, nav discovery, explicit language selection and base-path routing.
 - `book.mjs` is the only article identity/order owner. `open-etf-topic.mjs` joins its module groups with exact public-repository snapshots in `data/open-etf-agent/`; do not hand-maintain a second article list.
@@ -162,7 +162,7 @@ The independent bilingual catalogue defaults to newest site-created first, offer
 
 Catalogue state lives in the URL, not browser storage. User edits push history; traversal restores without pushing. Defaults may be omitted, invalid fields are normalized, pages are clamped after filtering, and unrelated query/hash values survive. Language switching preserves the corresponding catalogue query; other routes keep their existing behaviour. Static HTML retains the default first page and all article links.
 
-首页第六个入口复用现有中英 Open ETF Agent 专题，与原五个入口同属 `features`，不新增分类或推广面板；沿用桌面三列与窄屏单列规则。链接只表达可运行开源教学实现入口，不提高文章关联、测试或真实金融效果的资格。
+首页第六个入口复用现有中英 Fundlix 专题，与原五个入口同属 `features`，不新增分类或推广面板；沿用桌面三列与窄屏单列规则。链接只表达可运行开源教学实现入口，不提高文章关联、测试或真实金融效果的资格。
 
 ## 页面结构化语义 / Landing structured data
 
@@ -226,4 +226,4 @@ README。`npm run check:catalog` 包含生成一致性与导航检查。必须�
 
 ## Application engineering and infrastructure
 
-The fourth canonical collection is `application`. It covers personal Agent deployment, persistence, background jobs, identity, messaging and multimodal delivery. It is not a seventh runtime layer. Keep one article identity and a complete bilingual pair. Use synthetic examples and publicly checkable sources. Do not publish private identities, project details, source, logs, screenshots, deployment configuration or proprietary implementation; never recast private incidents as verified personal-project events. Distinguish a design, an independently exercised example, a public implementation and a verified deployment. Future integrations remain Planned in the [Open ETF Agent application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md); essays do not qualify implementation. The personal blog retains its own curated architecture scope.
+The fourth canonical collection is `application`. It covers personal Agent deployment, persistence, background jobs, identity, messaging and multimodal delivery. It is not a seventh runtime layer. Keep one article identity and a complete bilingual pair. Use synthetic examples and publicly checkable sources. Do not publish private identities, project details, source, logs, screenshots, deployment configuration or proprietary implementation; never recast private incidents as verified personal-project events. Distinguish a design, an independently exercised example, a public implementation and a verified deployment. Future integrations remain Planned in the [Fundlix application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md); essays do not qualify implementation. The personal blog retains its own curated architecture scope.

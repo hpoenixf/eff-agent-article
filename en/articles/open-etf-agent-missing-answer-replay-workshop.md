@@ -27,7 +27,7 @@ Three capabilities answer different parts of that question: ordered delivery tel
 | No complete receipt from a dispatched model request | Keep the outcome unknown and check that attempt | A timeout does not prove the provider never received it |
 | The run says completed but the report file is missing | Check the original recording and its artifacts | A newly generated report replaces the evidence rather than fixing the old one |
 
-A stream is not the same as recoverable delivery. Tokens displayed during generation may not be recoverable. A committed section saves its body and binds the evidence and any generated charts it used before displaying them. The published Open ETF Agent code makes [ordered delivery](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.25/docs/research-recovery.md) a project opt-in. Its [provider diagnostics](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.25/docs/provider-failover-design.md) distinguish a confirmed rejection from an unknown outcome; they are not a blanket retry switch.
+A stream is not the same as recoverable delivery. Tokens displayed during generation may not be recoverable. A committed section saves its body and binds the evidence and any generated charts it used before displaying them. The published Fundlix code makes [ordered delivery](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.25/docs/research-recovery.md) a project opt-in. Its [provider diagnostics](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.25/docs/provider-failover-design.md) distinguish a confirmed rejection from an unknown outcome; they are not a blanket retry switch.
 
 ## Break one copy of a report
 
