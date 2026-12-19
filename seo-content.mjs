@@ -22,7 +22,7 @@ export function seoDescription({ title, headers = [], frontmatter = {}, english 
     .map((h) => clean(h.title))
     .filter(Boolean)
     .slice(0, 3)
-  const name = clean(title) || (english ? 'ETF Agent engineering notes' : 'ETF Agent 工程手记')
+  const name = clean(title) || (english ? 'Fundlix engineering notes' : 'Fundlix 工程手记')
   const topics = headingText.join(english ? '; ' : '、')
   if (!topics) return name + (english ? '. ' + fallback.en : '：' + fallback.zh)
   return english
@@ -37,7 +37,7 @@ export function socialHead({ title, description, canonical, image, article = fal
     ['meta', { property: 'og:description', content: description }],
     ['meta', { property: 'og:url', content: canonical }],
     ['meta', { property: 'og:image', content: image }],
-    ['meta', { property: 'og:image:alt', content: english ? 'ETF Agent Engineering Notes' : 'ETF Agent 工程手记' }],
+    ['meta', { property: 'og:image:alt', content: english ? 'Fundlix Engineering Notes' : 'Fundlix 工程手记' }],
     ['meta', { property: 'og:locale', content: english ? 'en_US' : 'zh_CN' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:title', content: title }],
