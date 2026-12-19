@@ -166,6 +166,8 @@ Then bring data, evaluation and scheduled delivery under the same language. Dist
 
 The longer-term ambition is to explain a grant from beginning to end: requested by whom, approved by whom, delivered to which executor, for what use, withdrawn when, and with which dependent checks still pending. Small teams may need only a versioned list of purposes and a repeatable drill. Larger organizations may connect institutional approval and issuer-side controls. Neither is evidence that all those capabilities ship in the public package today. A good outcome is ordinary: swapping one data entitlement doesn't force inference, mail and grading to reauthenticate, and research doesn't begin with “send me your key.”
 
+Further reading: the [Fundlix application integration roadmap](https://github.com/hpoenixf/fundlix/blob/v1.4.3/docs/plan/application-integration-roadmap.md). The roadmap covers planned integrations; it does not certify that the illustrative deployment in this article is live.
+
 ## Leave a handover sheet a new maintainer can actually use
 
 Without opening a secret-bearing configuration, ask a new colleague how to pause candidate model testing for a day. Which identity stops? Which consumers may already have a copy? Where can the last successful retrieval be confirmed? If the answer requires reading several projects' environment variables, green lights on a dashboard have not made the system governable.
