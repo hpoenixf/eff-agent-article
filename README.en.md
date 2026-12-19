@@ -52,7 +52,7 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
-- 2026-12-19 · New · [One way to hand off a model key, not one key for every environment](en/articles/fundlix-credential-lifecycle-panorama.md)
+- 2026-12-19 · Updated · [One way to hand off a model key, not one key for every environment](en/articles/fundlix-credential-lifecycle-panorama.md)
 - 2026-12-19 · New · [Where Did 4.31% Come From? Fundlix Data, from Source to Report](en/articles/fundlix-data-source-to-report-panorama.md)
 - 2026-12-19 · New · [From Ten Live Questions to a Release: The Fundlix Eval Evidence Trail](en/articles/fundlix-eval-release-evidence-panorama.md)
 

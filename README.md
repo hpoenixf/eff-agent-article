@@ -52,7 +52,7 @@
 
 ## 最近更新
 
-- 2026-12-19 · 新增 · [把模型 Key 收到一个入口，不是让所有环境共用一把 Key](articles/fundlix-credential-lifecycle-panorama.md)
+- 2026-12-19 · 更新 · [把模型 Key 收到一个入口，不是让所有环境共用一把 Key](articles/fundlix-credential-lifecycle-panorama.md)
 - 2026-12-19 · 新增 · [4.31% 的来路：Fundlix Data 从数据源到研究报告](articles/fundlix-data-source-to-report-panorama.md)
 - 2026-12-19 · 新增 · [从十道真题到一次发版：Fundlix Eval 的证据链](articles/fundlix-eval-release-evidence-panorama.md)
 

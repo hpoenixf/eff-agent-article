@@ -60,6 +60,18 @@ const descriptions: Record<string, { zh: [string, string]; en: [string, string] 
     zh: ['测评全景', '从声明、样本与分母，到裁判、实际交付、可比对照和成本，判断一项研究到底证明了什么。'],
     en: ['EVALUATION', 'Follow claims, samples, denominators, graders, delivered content, comparable trials and cost to understand what a result establishes.']
   },
+  'fundlix-credential-lifecycle-panorama': {
+    zh: ["凭据管理全景","从一次任务领用 Key 出发，分清环境权限、交接方式和撤销的两道边界。"],
+    en: ["CREDENTIAL LIFECYCLE","Follow one model job through environment scope, secure delivery, rotation and revocation."]
+  },
+  'fundlix-data-source-to-report-panorama': {
+    zh: ["数据到报告全景","沿两个 SOFR 日期回查数字、时点、缺值与来源，分清安装、联网和可复算。"],
+    en: ["DATA TO REPORT","Trace two SOFR dates through installation, network access, missing values and report evidence."]
+  },
+  'fundlix-eval-release-evidence-panorama': {
+    zh: ["发布评测全景","追踪一次真实发版，分清十份原答、九项合格与一次受到约束的发布判断。"],
+    en: ["RELEASE EVALUATION","Follow one release through ten original answers, nine passes and a scoped release decision."]
+  },
   'agent-subagent-context-specialization': {
     zh: ['Subagent 全景', '讲透独立上下文、专业方法、真实依赖、成果交接、恢复和总开销，让局部自主回到整体交付。'],
     en: ['SUBAGENTS', 'Connect context isolation, methods, dependencies, handoffs, recovery and total cost so local autonomy serves one delivered result.']

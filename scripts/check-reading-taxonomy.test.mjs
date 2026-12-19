@@ -69,6 +69,9 @@ test('panorama tag curates full-scope essays without a fourth primary class', ()
     'agent-context-governance-actions',
     '025-agent-langfuse-from-trace-to-trustworthy-observability',
     'honest-agent-evaluation',
+    'fundlix-credential-lifecycle-panorama',
+    'fundlix-data-source-to-report-panorama',
+    'fundlix-eval-release-evidence-panorama',
     'agent-subagent-context-specialization',
     'agent-long-horizon-research-panorama',
     'vertical-financial-agent-principles-panorama',
@@ -429,7 +432,7 @@ test('execution identity panorama keeps its learning route, localized figures an
 
 test('application engineering has one canonical identity and complete bilingual essays', () => {
   const app = collection('application')
-  const expected = ["agent-app-deployment-recovery","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-compose-first-deployment","agent-app-connection-diagnostics","agent-app-fixed-preview-release","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-wecom-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-lark-identity-subscriptions","agent-app-transactional-notification-outbox","agent-app-image-partial-recovery","agent-app-identity-provider-migration","agent-app-password-recovery","agent-app-versioned-ai-writeback"]
+  const expected = ["agent-app-deployment-recovery","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-compose-first-deployment","agent-app-connection-diagnostics","agent-app-fixed-preview-release","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-wecom-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-lark-identity-subscriptions","agent-app-transactional-notification-outbox","agent-app-image-partial-recovery","agent-app-identity-provider-migration","fundlix-credential-lifecycle-panorama","agent-app-password-recovery","agent-app-versioned-ai-writeback"]
   assert.deepEqual(slugs(app), expected)
   for (const slug of expected) {
     assert.ok(englishArticleSlugs.includes(slug))
