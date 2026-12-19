@@ -32,8 +32,8 @@ test('both language homes describe one bilingual website, not invented provenanc
     assert.equal(data['@type'], 'WebSite')
     assert.equal(data['@id'], SITE_URL + '#website')
     assert.equal(data.url, SITE_URL)
-    assert.equal(data.name, english ? 'ETF Agent · Engineering Notes' : 'ETF Agent · 工程手记')
-    assert.equal(data.alternateName, english ? 'ETF Agent · 工程手记' : 'ETF Agent · Engineering Notes')
+    assert.equal(data.name, english ? 'Fundlix · Engineering Notes' : 'Fundlix · 工程手记')
+    assert.equal(data.alternateName, english ? 'Fundlix · 工程手记' : 'Fundlix · Engineering Notes')
     assert.deepEqual(data.inLanguage, ['zh-CN', 'en'])
     assert.equal(data.description, 'Visible introduction.')
     for (const key of ['author', 'publisher', 'datePublished', 'dateModified', 'image', 'aggregateRating', 'potentialAction']) assert.ok(!(key in data))
@@ -48,7 +48,7 @@ test('catalogue and existing curated topics share localized collection semantics
       '@context': 'https://schema.org', '@type': 'CollectionPage',
       name: 'Visible title', description: 'Visible description.', url: canonical,
       inLanguage: prefix ? 'en' : 'zh-CN',
-      isPartOf: { '@type': 'WebSite', name: 'ETF Agent · Engineering Notes', url: SITE_URL }
+      isPartOf: { '@type': 'WebSite', name: 'Fundlix · Engineering Notes', url: SITE_URL }
     })
   }
 })

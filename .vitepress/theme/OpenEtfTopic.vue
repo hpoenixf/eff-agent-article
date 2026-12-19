@@ -22,7 +22,7 @@ async function copyQuickstart() {
 
 <template>
   <div class="oet-topic">
-    <header class="oet-topline"><a :href="withBase(en ? '/en/' : '/')">ETF AGENT / NOTES</a><nav aria-label="Language"><a :href="withBase(topicPath('en'))" lang="en" :aria-current="en ? 'page' : undefined">English</a><span aria-hidden="true">/</span><a :href="withBase(topicPath('zh')) + '?lang=zh'" lang="zh-CN" :aria-current="!en ? 'page' : undefined">简体中文</a></nav></header>
+    <header class="oet-topline"><a :href="withBase(en ? '/en/' : '/')">FUNDLIX / NOTES</a><nav aria-label="Language"><a :href="withBase(topicPath('en'))" lang="en" :aria-current="en ? 'page' : undefined">English</a><span aria-hidden="true">/</span><a :href="withBase(topicPath('zh')) + '?lang=zh'" lang="zh-CN" :aria-current="!en ? 'page' : undefined">简体中文</a></nav></header>
     <section class="oet-hero" aria-labelledby="oet-title">
       <div class="oet-hero-intro">
         <p class="oet-eyebrow">{{ t("OPEN-SOURCE RESEARCH WORKSPACE", "开源研究工作台") }}</p>

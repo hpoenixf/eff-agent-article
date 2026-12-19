@@ -24,7 +24,7 @@ export default defineConfig({
       label: 'English',
       lang: READER_LANGUAGES.en,
       link: '/en/',
-      title: 'ETF Agent · Engineering Notes',
+      title: 'Fundlix · Engineering Notes',
       description: 'Engineering notes on AI agent mechanisms, architecture and development.',
       themeConfig: {
         nav: [{ text: 'All articles', link: '/en/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: 'https://hpoenixf.com/fundlix/' }],
@@ -60,7 +60,7 @@ export default defineConfig({
       }
     }
   },
-  title: 'ETF Agent · 工程手记',
+  title: 'Fundlix · 工程手记',
   description: '从真实工程问题出发，沿模块机制、架构判断和 AI 研发实践连续阅读，并以金融专题串联领域案例。',
   lang: READER_LANGUAGES.zh,
   base: '/eff-agent-article/',
@@ -181,7 +181,7 @@ export default defineConfig({
   },
   themeConfig: {
     logo: '/brand.svg',
-    siteTitle: 'ETF Agent / Notes',
+    siteTitle: 'Fundlix / Notes',
     nav: [{ text: '全部文章', link: '/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: 'https://hpoenixf.com/fundlix/zh-CN/' }],
     sidebar: {
       '/open-etf-agent': openEtfSidebar('zh'),

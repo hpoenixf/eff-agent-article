@@ -97,7 +97,7 @@ export function articleStructuredData({ title, description, canonical, english =
     url: canonical,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
     inLanguage: english ? READER_LANGUAGES.en : READER_LANGUAGES.zh,
-    isPartOf: { '@type': 'WebSite', name: 'ETF Agent · Engineering Notes', url: 'https://hpoenixf.com/eff-agent-article/' },
+    isPartOf: { '@type': 'WebSite', name: 'Fundlix · Engineering Notes', url: 'https://hpoenixf.com/eff-agent-article/' },
     ...editorialMetadata(metadata)
   }
 }
@@ -116,8 +116,8 @@ export function landingStructuredData({ relativePath, title, description, canoni
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': SITE_URL + '#website',
-      name: english ? 'ETF Agent · Engineering Notes' : 'ETF Agent · 工程手记',
-      alternateName: english ? 'ETF Agent · 工程手记' : 'ETF Agent · Engineering Notes',
+      name: english ? 'Fundlix · Engineering Notes' : 'Fundlix · 工程手记',
+      alternateName: english ? 'Fundlix · 工程手记' : 'Fundlix · Engineering Notes',
       description,
       url: SITE_URL,
       inLanguage: [READER_LANGUAGES.zh, READER_LANGUAGES.en]
@@ -131,7 +131,7 @@ export function landingStructuredData({ relativePath, title, description, canoni
     description,
     url: canonical,
     inLanguage: english ? READER_LANGUAGES.en : READER_LANGUAGES.zh,
-    isPartOf: { '@type': 'WebSite', name: 'ETF Agent · Engineering Notes', url: SITE_URL }
+    isPartOf: { '@type': 'WebSite', name: 'Fundlix · Engineering Notes', url: SITE_URL }
   }
 }
 

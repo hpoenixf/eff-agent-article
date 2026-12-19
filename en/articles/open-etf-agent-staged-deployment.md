@@ -77,7 +77,7 @@ Save this file as `/etc/systemd/system/open-etf-agent.service`, for example with
 
 ```ini
 [Unit]
-Description=Open ETF Agent research workbench
+Description=Fundlix research workbench
 After=network.target
 
 [Service]

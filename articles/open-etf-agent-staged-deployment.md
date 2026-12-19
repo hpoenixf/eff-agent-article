@@ -77,7 +77,7 @@ sudo useradd --system --user-group --no-create-home \
 
 ```ini
 [Unit]
-Description=Open ETF Agent research workbench
+Description=Fundlix research workbench
 After=network.target
 
 [Service]
