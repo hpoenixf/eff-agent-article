@@ -1,6 +1,7 @@
 // English presentation only. The canonical article IDs and ordering live in book.mjs.
 import { collections, mergedArticles } from './book.mjs'
 export const englishTitles = {
+  "fundlix-eval-score-is-not-verdict": "Full Marks. Still Blocked.",
   "open-source-contribution-loop": "A Stranger Opens a Pull Request. Is Your Project Really Open Yet?",
   "agent-role-transition-across-six-layers": "How Do Frontend and Backend Developers Move into Building Agents?",
   "agent-refactor-with-stable-contracts": "How to Refactor a Live Agent Without Breaking Its Contracts",
@@ -229,6 +230,7 @@ export const englishArticleSlugs = [
 
   "agent-cleanup-result-ownership",
   "agent-evaluation-set-for-iteration",
+  "fundlix-eval-score-is-not-verdict",
   "agent-comparison-eligible-pairs",
   "etf-agent-vs-langgraph",
   "ai-coding-quality-panorama",
