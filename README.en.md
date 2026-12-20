@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
+- 2026-12-20 · New · [The CLI wrote JSON. Why can't my automation read it?](en/articles/cli-json-errors-beyond-stderr.md)
+- 2026-12-20 · New · [Did you test the package your users actually download?](en/articles/test-the-artifact-you-ship.md)
 - 2026-12-19 · Updated · [One way to hand off a model key, not one key for every environment](en/articles/fundlix-credential-lifecycle-panorama.md)
-- 2026-12-19 · Updated · [Where Did 4.31% Come From? Fundlix Data, from Source to Report](en/articles/fundlix-data-source-to-report-panorama.md)
-- 2026-12-19 · Updated · [From Ten Live Questions to a Release: The Fundlix Eval Evidence Trail](en/articles/fundlix-eval-release-evidence-panorama.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 

@@ -275,6 +275,8 @@ export const collections = [
           ["open-etf-agent-v01-first-readable-report", "Fundlix v0.1：从第一份可回读报告开始"],
           ["honest-agent-evaluation", "Agent 测评全景：从测试绿灯到真实任务价值"],
           ["fundlix-eval-score-is-not-verdict", "这道题拿了满分，为什么还没通过？"],
+          ["test-the-artifact-you-ship", "发版前测过的，是用户下载的那一份吗？"],
+          ["cli-json-errors-beyond-stderr", "CLI 返回了 JSON，为什么自动化还是读不懂？"],
           ["fundlix-eval-release-evidence-panorama", "从十道真题到一次发版：Fundlix Eval 的证据链"],
           ["agent-evaluation-effective-identity-reuse", "Agent 测评的身份难题：一次任务换了模型，历史成绩还能算数吗？"],
           ["agent-evaluation-set-for-iteration", "怎样建立贯穿研发与验收的 Agent 评测集"],
