@@ -1,0 +1,92 @@
+---
+title: "Did the Server Act on My GitHub Issue?"
+description: "Use a healthy but stale receipt to test a pull-based start request. Separate a queued action from a service that started, was already running, or remains unconfirmed."
+readingBrief:
+  takeaways:
+    - "A login page that worked before you sent the request can hide a stopped worker."
+    - "Give each new request a fresh challenge so an earlier receipt fails even when the environment and version match."
+    - "After a timeout, look up the original request before doing anything that could interrupt the service."
+  appliesTo:
+    - "Small teams that want a fixed operation in GitHub while keeping control of services on the host."
+  notFor:
+    - "Running arbitrary commands from issues or authenticating a host with a JSON file alone."
+---
+
+# Did the Server Act on My GitHub Issue?
+
+I wanted a remote start button. Open a GitHub issue, wait a few minutes, then check the login page. There was a simple way to find the flaw in that test. **Skip opening the issue. The test still passes.**
+
+Consider an app that writes a research brief every morning. The web process serves past reports. A worker produces the next one. The worker stopped last night, but yesterday's brief still loads. If I request a start and refresh the page, it loads again. I could even switch off the program that receives start requests without affecting that test.
+
+I need answers to two questions. Did the host see the particular request I just sent? Which process did it start, if any?
+
+## Give the issue one job
+
+[Tencent Cloud Automation Tools (TAT)](https://cloud.tencent.com/document/product/1340/52695) can run commands on an instance. Where cloud permissions and auditing are already in place, letting a restricted identity invoke a registered command is a straightforward option. A team with Jenkins could use a controlled execution node. My priority was keeping the final decision about services and approved versions on the host, even if I replaced GitHub Actions later.
+
+Here is a synthetic single-host design. The public application repository builds and verifies packages. An operator opens an issue titled `/start stage` in a separate private repository. Actions records the request. The host polls for it over an outbound connection. The public repository needs no cloud credentials, and the button needs no inbound management port. Polling adds latency, and the receiver itself has to start at boot.
+
+```mermaid
+flowchart TD
+  A["New issue in the private repository"] --> B{"Actor and action authorized?"}
+  B -->|No| C["Reject request"]
+  B -->|Yes| D["Record an expiring request"]
+  D --> E["Host pulls and checks local registration"]
+  E --> F["Start only missing roles"]
+  F --> G["Host returns its observations"]
+  G --> H{"Matches the original request?"}
+  H -->|Yes| I["Report roles started or already running"]
+  H -->|No| J["Leave outcome unconfirmed"]
+```
+
+Keep the input small enough to review at a glance. Handle only newly opened issues. Check the repository and actor by numeric ID, then look up the actor's permissions for the environment. Require the exact title `/start stage` or `/start production` and an empty body. Labels grant no authority. Editing an old issue, adding a comment or appending a version to the title produces no command.
+
+[GitHub's guidance on script injection](https://docs.github.com/en/actions/concepts/security/script-injections) specifically calls out issue titles. Read the title from the event JSON and map it to a fixed value. By the time a shell script checks a title interpolated directly into its `run` block, the shell may have parsed it as code.
+
+The host uses read-only credentials to fetch a small file from a protected branch. Limit its size, fields and lifetime. Restrict writes too. Anyone able to bypass review and write requests directly can effectively trigger the operation. The host looks up the approved installation for the environment locally. The request carries no installation path, download URL, service name or script. Version changes go through the [release process](/en/articles/agent-app-fixed-preview-release).
+
+## A failure before the first network call
+
+I reduced an import from a neighboring Python file to two lines. Try this in an empty directory. It creates two sample files.
+
+```sh
+printf 'VALUE = 42\n' > article_helper.py
+printf 'from article_helper import VALUE\nprint(VALUE)\n' > queue.py
+python3 -B queue.py
+python3 -I -B queue.py
+```
+
+The first command prints `42`. The second raises `ModuleNotFoundError`. Python's [isolated mode](https://docs.python.org/3/using/cmdline.html#cmdoption-I), often useful in CI, removes the script directory from the module search path. A test runner can import the function while the real entry point fails before it writes a request. No amount of debugging host permissions will turn up that file.
+
+A small example can locate its trusted code directory with `Path(__file__).resolve().parent` and explicitly add it to the import path. A packaged application can install its dependencies in a fixed environment. The regression test I keep launches a subprocess from a different working directory with the workflow's exact `-I -B` flags, then checks its exit code and output. That exercises the entry point too.
+
+## Try yesterday's correct answer on today's request
+
+Suppose issue 42 requests a start in staging. The host finds a healthy web process and starts only the worker. Both roles report ready, both show version 2.0.3, their package digests agree and there is one scheduler lease. All of that sounds convincing. Yesterday's successful start could have produced the same report.
+
+I give each new request a fresh challenge. Generate 32 bytes with a secure random source and encode them as 64 lowercase hexadecimal characters. The host hashes the ASCII text of those characters with SHA-256 and returns the digest. The receiver retains the original request and checks the following.
+
+| Check | What it catches |
+| --- | --- |
+| Environment, issue number and challenge digest | A different environment or an earlier response |
+| Creation time ≤ observation time ≤ now, with the request still valid | A stale cache entry, clock problems or excessive delay |
+| Each role's package digest against the approved digest | Both roles agree because both run the same old package |
+| Readiness, one scheduler lease and the list of roles actually started | Only the web process is healthy, or a no-op is reported as a start |
+
+Two details matter. **The challenge only associates a receipt with a request.** Anyone who can read the request can calculate the digest. Fetch receipts through an authenticated channel, such as a result endpoint written by the controlled host. Verify service identity, restrict reads and writes, and disable caching. Probe the public login page separately.
+
+Also, reading a valid receipt twice within the window can produce two matches. To prevent duplicate execution, the host records request IDs and progress durably under a write lock. Return the original outcome for a completed request. If execution stopped halfway, inspect the actual state first. A system with one outstanding request can keep the highest processed issue number per environment and reject late arrivals below it. For concurrent requests, keep separate records. A higher number could otherwise displace a legitimate earlier request.
+
+## Change one value
+
+The [offline example and instructions](https://github.com/hpoenixf/fundlix/tree/f9a5309444f4190e4b05f9168b2851f34be9bae9/examples/start-receipt) include two Python files. Download them into the same empty directory. This teaching format uses a 15-minute window and needs no GitHub account or cloud instance.
+
+```sh
+python3 -I -B test_verify.py -v
+```
+
+In the manual exercise, the first check prints `started` and returns 0. Keep the entire receipt, including the issue number, and change only the challenge in the request. The second check prints `unconfirmed` and returns 1. That mismatch is deliberate. On a genuinely new request with both roles healthy, the host should report `already-running` with an empty list of started roles.
+
+The state I most want next to the button is “still waiting for confirmation.” The host may have started the worker while the response is still in transit. Keep the original request number visible and let the operator check again. Automatically escalating to a restart could interrupt the very job that just recovered.
+
+Even after the host confirms that it started the worker, [how do we know it produced today's brief only once](/en/articles/recover-web-worker-without-duplicate-jobs)?
