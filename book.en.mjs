@@ -2,6 +2,8 @@
 import { collections, mergedArticles } from './book.mjs'
 export const englishTitles = {
   "fundlix-eval-score-is-not-verdict": "Full Marks. Still Blocked.",
+  "test-the-artifact-you-ship": "Did you test the package your users actually download?",
+  "cli-json-errors-beyond-stderr": "The CLI wrote JSON. Why can't my automation read it?",
   "fundlix-eval-release-evidence-panorama": "From Ten Live Questions to a Release: The Fundlix Eval Evidence Trail",
   "open-source-contribution-loop": "A Stranger Opens a Pull Request. Is Your Project Really Open Yet?",
   "agent-role-transition-across-six-layers": "How Do Frontend and Backend Developers Move into Building Agents?",
@@ -235,6 +237,8 @@ export const englishArticleSlugs = [
   "agent-cleanup-result-ownership",
   "agent-evaluation-set-for-iteration",
   "fundlix-eval-score-is-not-verdict",
+  "test-the-artifact-you-ship",
+  "cli-json-errors-beyond-stderr",
   "fundlix-eval-release-evidence-panorama",
   "agent-comparison-eligible-pairs",
   "etf-agent-vs-langgraph",
