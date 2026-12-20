@@ -102,7 +102,7 @@ else:
 
 ## 我会怎样演练
 
-在隔离的预发环境里只建一条计划，关闭单条邮件和汇总邮件。记录两个角色的启动标识。等计划被领取后，只让 Web 异常退出。恢复后，核对原 Worker 没换、原计划在对应时刻只有一条历史、同一 Run 已完成且结果可以读回。再提交一次[相同的启动请求](/articles/github-issue-start-service-receipt)，两个启动标识和执行记录都应保持不变。
+[Fundlix 应用路线图](https://github.com/hpoenixf/fundlix/blob/4be1720d128296f9d986f9cf0c65022f9b60ad0c/docs/plan/application-integration-roadmap.zh-CN.md)把队列、模型供应商和投递渠道分开观察。为了单独检查队列，我会在隔离的预发环境里只建一条计划，关闭单条邮件和汇总邮件。记录两个角色的启动标识。等计划被领取后，只让 Web 异常退出。恢复后，核对原 Worker 没换、原计划在对应时刻只有一条历史、同一 Run 已完成且结果可以读回。再提交一次[相同的启动请求](/articles/github-issue-start-service-receipt)，两个启动标识和执行记录都应保持不变。
 
 另外单独演练 Worker 故障和整机重启。前者检查旧会话退出后谁持有锁，后者检查在无人登录的情况下谁负责首次启动。手动启动成功，不能替这两项交卷。
 

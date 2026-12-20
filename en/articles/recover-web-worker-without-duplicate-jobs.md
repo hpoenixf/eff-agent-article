@@ -102,7 +102,7 @@ Keep all three rows and the replay reaches `completed run-7`. Remove the last ro
 
 ## The drill I would run
 
-Create one schedule in isolated staging with both individual and digest email disabled. Record both invocation IDs. After the claim, cause only the web process to fail. Check that the original worker survived, that the scheduled slot has one history entry, and that the same Run completed with a readable result. Submit the [same start request](/en/articles/github-issue-start-service-receipt) again. Neither invocation ID nor the execution record should change.
+The [Fundlix application roadmap](https://github.com/hpoenixf/fundlix/blob/4be1720d128296f9d986f9cf0c65022f9b60ad0c/docs/plan/application-integration-roadmap.md) separates queue, provider and delivery status. To test the first of these, create one schedule in isolated staging with both individual and digest email disabled. Record both invocation IDs. After the claim, cause only the web process to fail. Check that the original worker survived, that the scheduled slot has one history entry, and that the same Run completed with a readable result. Submit the [same start request](/en/articles/github-issue-start-service-receipt) again. Neither invocation ID nor the execution record should change.
 
 Test a worker failure and a full reboot separately. The first asks who holds the lock after the old session exits. The second asks who performs the initial start when nobody logs in. A successful manual start cannot answer either question.
 

@@ -24,7 +24,7 @@ I need answers to two questions. Did the host see the particular request I just 
 
 [Tencent Cloud Automation Tools (TAT)](https://cloud.tencent.com/document/product/1340/52695) can run commands on an instance. Where cloud permissions and auditing are already in place, letting a restricted identity invoke a registered command is a straightforward option. A team with Jenkins could use a controlled execution node. My priority was keeping the final decision about services and approved versions on the host, even if I replaced GitHub Actions later.
 
-Here is a synthetic single-host design. The public application repository builds and verifies packages. An operator opens an issue titled `/start stage` in a separate private repository. Actions records the request. The host polls for it over an outbound connection. The public repository needs no cloud credentials, and the button needs no inbound management port. Polling adds latency, and the receiver itself has to start at boot.
+The [Fundlix application roadmap](https://github.com/hpoenixf/fundlix/blob/4be1720d128296f9d986f9cf0c65022f9b60ad0c/docs/plan/application-integration-roadmap.md) raises a useful question about event triggers. How do we keep a predefined action from becoming an arbitrary command? Here is a synthetic single-host design. The public application repository builds and verifies packages. An operator opens an issue titled `/start stage` in a separate private repository. Actions records the request. The host polls for it over an outbound connection. The public repository needs no cloud credentials, and the button needs no inbound management port. Polling adds latency, and the receiver itself has to start at boot.
 
 ```mermaid
 flowchart TD

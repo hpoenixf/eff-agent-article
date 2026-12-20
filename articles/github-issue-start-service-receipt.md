@@ -24,7 +24,7 @@ readingBrief:
 
 [腾讯云自动化助手 TAT](https://cloud.tencent.com/document/product/1340/52695) 可以在实例上执行命令。如果团队已经有云端授权和审计，让一个受限身份调用预先登记的命令很直接。换成 Jenkins，也可以把这件事交给受控的执行节点。我这里更在意另一件事。即使以后换掉 GitHub Actions，谁能启动哪个服务、能启动哪个版本，最后的决定仍在主机上。
 
-下面用一个合成的单机方案拆开讲。应用的公开仓负责构建和验包。运维人员在独立私仓新开一条标题为 `/start stage` 的 Issue。Actions 只登记请求，主机定时向外拉取。这样不用给公开仓云密钥，也不用为了这个按钮开放入站管理端口。代价是多了一段轮询等待，而且接收程序本身得能随主机启动。
+[Fundlix 应用路线图](https://github.com/hpoenixf/fundlix/blob/4be1720d128296f9d986f9cf0c65022f9b60ad0c/docs/plan/application-integration-roadmap.zh-CN.md)里提到一个约束，外部事件只能触发预先定义的动作。怎样让这个限制在机器上也生效？下面用一个合成的单机方案拆开讲。应用的公开仓负责构建和验包。运维人员在独立私仓新开一条标题为 `/start stage` 的 Issue。Actions 只登记请求，主机定时向外拉取。这样不用给公开仓云密钥，也不用为了这个按钮开放入站管理端口。代价是多了一段轮询等待，而且接收程序本身得能随主机启动。
 
 ```mermaid
 flowchart TD
