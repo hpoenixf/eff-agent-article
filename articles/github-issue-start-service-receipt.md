@@ -1,6 +1,6 @@
 ---
 title: "用 GitHub Issue 启动服务，怎么知道服务器真的执行了？"
-description: "把启动请求交给主机拉取，再用一份旧回执做反例。看 GitHub Actions 如何区分已登记、已启动、原本就在运行和结果未知。"
+description: "GitHub 上只看到请求入队，主机到底领没领？对照两条预发记录，用 Suite 0.3.0 重放一次超时，再检查服务实际启动了哪些角色。"
 readingBrief:
   takeaways:
     - "登录页在提交请求前就可能正常，拿它验收后台进程会漏掉故障。"
@@ -43,7 +43,7 @@ flowchart TD
 
 [GitHub 的脚本注入说明](https://docs.github.com/en/actions/concepts/security/script-injections)专门列出了 Issue 标题。解析时从事件 JSON 读取，查表得到固定枚举。把标题插进 shell 的 `run` 块，再在里面判断它是否合法，顺序已经晚了。
 
-主机用只读凭据读取受保护分支上的小文件，限制大小、字段和有效期。仓库写权限也要收紧，能绕开审核直接写请求的人，实际上拥有触发权。主机再按环境查本地批准的安装记录。请求里没有安装路径、下载地址、服务名或脚本。要换版本，另走[发版流程](/articles/agent-app-fixed-preview-release)。
+主机用只读凭据读取受保护分支上的小文件，限制大小、字段和有效期。仓库写权限也要收紧，能绕开审核直接写请求的人，实际上拥有触发权。主机再按环境查本地批准的安装记录。请求里没有安装路径、下载地址、服务名或脚本。要换版本，另走[发版流程](/articles/agent-app-fixed-preview-release)。实际交接见 [Fundlix 从合并 PR 到生产上线](/articles/fundlix-pr-to-production)。
 
 ## 在第一步就可能踩坑
 
@@ -76,6 +76,47 @@ python3 -I -B queue.py
 这里有两个容易混淆的细节。**随机值只能把回执和请求配对。** 能读到请求的人也能算出摘要。回执要从已认证的渠道取得，例如由受控主机写入的结果端点，校验服务身份、限制读写权限并禁用缓存。公网登录页可以另外探测，不能拿它替代回执。
 
 第二，同一回执在有效期内读两遍，两次都可以匹配。防止重复执行靠主机在写锁内持久记录请求标识和进度。已经完成就返回原结果，执行中断就先核对现场。一个只允许一项在途请求的小系统，可以按环境记录最高已处理编号，同时拒绝迟到的旧编号。要支持并发排队，就为每条请求单独留记录，否则后到的高编号会挤掉前一条。
+
+## 等了十五分钟，主机到底领没领？
+
+我们有一条预发预检，当时在 GitHub 上只能查到登记成功。过了领取期限再去看，仍然没有结果。后来按原登记查主机日志，发现请求在登记后 59 秒就送到了。紧接着，同一个请求文件触发的服务拒绝了输入。那条旧错误日志里没有 Issue 编号，只能靠文件和相邻的唯一一次执行关联。**如果当时把超时记成“无人领取”，排查方向就会从输入格式偏到网络。**
+
+后来我们让主机在接受请求时先写一次进度，开始执行时再写一次，最终回执保留这两个时间。Actions 轮询时补齐没见过的阶段。哪怕操作在两次轮询之间就结束，也能看出主机何时接手。下面是 2026 年 12 月 21 日另一条预发只读检查的脱敏记录，时间均为北京时间。
+
+| 时间 | 事件 | 谁看到了什么 |
+| --- | --- | --- |
+| 14:59:17 | `QUEUED` | Actions 确认登记，开始等待 |
+| 14:59:29 | `CLAIMED` | 主机接受了这条请求，后面的检查仍可能拒绝它 |
+| 14:59:29 | `RUNNING` | 主机开始检查 |
+| 14:59:36 | `SUCCEEDED` | Actions 核验了这次检查的最终回执 |
+
+这份回执里 Web 和 Worker 都在运行，调度租约只有一个，重启列表为空。它证明检查完成了。要回答“谁被启动了”，还得回到启动操作自己的结果。两端的时钟也各有来源，不能把表里相邻两行的时间差当成精确网络延迟。
+
+## 在自己电脑上重放一次超时
+
+在一个空的 npm 项目里安装 [Suite 0.3.0](https://www.npmjs.com/package/@fundlix/suite/v/0.3.0)。下面用的是包内虚构的第 17 号预检，和前面的现场记录、Python 启动回执各自独立。安装后可以断网运行。
+
+```sh
+npm install --ignore-scripts --no-audit --no-fund @fundlix/suite@0.3.0
+cli=./node_modules/.bin/agent-engineering-suite
+sample=node_modules/@fundlix/suite/skills/aes-ops/example.json
+"$cli" ops status "$sample" --issue 17
+"$cli" ops doctor "$sample"
+```
+
+四条事件都在，`doctor` 返回 0。现在保持前三条不动，把最后一条换成“等待超时”，另存为新文件。
+
+```sh
+node -e 'const e = require("./" + process.argv[1])
+e[3].status = "UNKNOWN"
+e[3].code = "TIMEOUT"
+console.log(JSON.stringify(e))' "$sample" > interrupted.json
+"$cli" ops doctor interrupted.json
+```
+
+这次退出码是 1。输出里 `claim` 仍是 `confirmed`，`lastConfirmed` 仍是 `RUNNING`，`retryAuthorized` 为 `false`。值班的人知道主机已经动手，可以沿原请求找结果。若只有排队记录，领取状态才是 `unobserved`。只有登记方明确确认无人领取，才能写成 `EXPIRED`。这套主机没有提供这种证明。
+
+查自己的请求时，打开原 Issue 对应的 Actions 作业，包括失败作业。把含 `Ops event ` 行的日志保存到本地，运行 `"$cli" ops status job.log --issue 17`，把 17 换成自己的编号。先核对环境和操作，再按 `requestId` 看每一组。文件缺失或事件顺序不合法时，`doctor` 返回 2。[解析器](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.3.0/skills/aes-ops/scripts/ops.mjs)只检查保存下来的记录，来源和时效仍要回原作业核实。
 
 ## 试着只改一个值
 

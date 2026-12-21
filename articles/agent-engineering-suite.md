@@ -1,11 +1,11 @@
 ---
-description: "换一轮会话，Agent 如何接住需求、决策和验证证据？用后台报告案例串起 Spec、架构审查、History、成熟度与路线图，介绍可按需采用的工具组合、安装方式及它不能代替的验收与发布判断。"
+description: "后台报告从需求走到上线，下一位 Agent 靠什么接手？看 Spec、History 和 Ops 如何保留决定与回执，再用 Suite 0.3.0 的 npm 发布排查一次下载失败。"
 readingBrief:
   takeaways:
     - "跨会话交接写清目标、版本、产物、遗留问题和下一步，不能只说“已完成”。"
     - "Spec 写要求，History 留原因，评分找缺口，Roadmap 排工作；分数提高不等于完成。"
     - "验收需检查用户能否取得结果，以及恢复、取消、权限等关键路径。"
-    - "按需选模块，不必每次运行全套；保留现有 Git、CI 和发布流程。"
+    - "Ops 可以离线检查主机回执。生成 Issue 标题后，提交权仍在获准操作的人员和工具手里。"
     - "结构检查只证明记录格式合规，不证明功能正确或获准发布。"
   appliesTo:
     - "多 Agent 或多轮会话协作，需要保留需求、证据和交接信息的研发项目。"
@@ -14,7 +14,7 @@ readingBrief:
 ---
 # Agent Engineering Suite：让 Agent 从需求一路接到发布
 
-> 本文基于 [Agent Engineering Suite 的固定公开版本](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0)。后台报告功能是合成教学案例，用于说明工作方式；下文的安装结论来自实际受控验证。
+> 后台报告是教学案例。[原版九个模块和插件安装实验](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0)保留当时的版本。第 6 节用 [Suite 0.3.0](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.3.0) 演示新增的第十个模块 Ops，并复盘这次真实的 npm 发布。
 
 一个 Agent 很快写出了后台任务接口，测试通过，README 也补好了。换一个会话继续开发时，新的 Agent 却不知道取消操作应该终止计算，还是只隐藏结果；它找到一份旧提案，把已经放弃的设计重新实现；最后，项目评分提高了，路线图里的恢复任务却仍然没有真实验收。
 
@@ -279,20 +279,20 @@ Roadmap 则把模糊愿望收敛为一个可执行事项。下列是依据模块
 
 *图 6：四种安装选择共享核心内容。平台适配与分发包装独立，修复不应在四份手写副本中重复。*
 
-统一仓库维护一份核心内容，通过构建脚本生成 Skill 与 Codex 插件两种形态。目前模块划分为 Spec Flow、History、Grilling、架构深化、代码审查、文档维护、成熟度评估、Roadmap 和可选 Workflow 入口。前面案例中的环节由这些模块分担，验收与发布模板属于 Workflow，并非额外实现了一套运行平台。
+统一仓库维护一份核心内容，通过构建脚本生成 Skill 与 Codex 插件两种形态。图 1 的九个模块包括 Spec Flow、History、Grilling、架构深化、代码审查、文档维护、成熟度评估、Roadmap 和可选 Workflow 入口。前面案例中的环节由这些模块分担，验收与发布模板属于 Workflow，并非额外实现了一套运行平台。
 
 旧 Spec 和 History 仓库的来源、提交历史和发布元数据保存在[迁移记录](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/docs/legacy)中，既有中英文文章也使用统一入口。保留的旧版本用于追溯与恢复，不是另一份要继续维护的现行实现。
 
 - **独立 Skill**：适合已经有自己的工作流，只想补一个环节的人。例如只采用架构深化，或者只接入 History。
 - **Codex 插件**：把模块所需的入口、说明与相关资源按宿主格式打包，减少手工组织成本。
 
-每个模块都有单独包，也提供完整套件包，均由同一份源内容生成。完整安装带来的是选择上的方便，不意味着每次任务必须启动全部模块。修复一个拼写错误，不需要先做需求访谈和成熟度评分。
+构建脚本从同一份源内容生成单模块和完整套件的插件包。完整安装带来的是选择上的方便，不意味着每次任务必须启动全部模块。修复一个拼写错误，不需要先做需求访谈和成熟度评分。
 
 这项整理没有把现有插件目录直接拼起来。有些原组件依赖特定平台的工具；有些带着 ETF 项目的路径、指标和发布习惯。通用版把项目配置与工作方法分开：核心规定怎样识别证据、怎样交接和检查，项目配置提供目录、命令、领域指标及授权边界。例如文档维护改为本地适配与精确清理计划，没有假装移植了原先专属的 ChatGPT GitHub 集成，也不自动永久删除文件。
 
 只安装 Roadmap，不需要被迫接受 ETF 项目的评分表；选择独立 Skill，也不需要暗中安装整个插件集合。安装器会先给出计划，默认不修改目标；已存在的同名 Skill 不直接覆盖，更新与移除需要核对安装记录和文件内容。它还检查已知范围内的重叠安装，但无法保证发现另一个远端宿主或未知缓存中的冲突。
 
-在 Linux 的 Codex CLI 0.163.0 上，已从上述固定公开提交完成真实 Git marketplace 获取，并分别验证单个 History 插件和整套插件的安装、列表读取、全部安装文件字节比对与移除。它证明的是这条安装路径，不代表模型任务质量、其他平台兼容性或公开插件商店审批。
+在 Linux 的 Codex CLI 0.163.0 上，已从原版九个模块的固定公开提交完成真实 Git marketplace 获取，并分别验证单个 History 插件和整套插件的安装、列表读取、全部安装文件字节比对与移除。它证明的是这条安装路径，不代表模型任务质量、其他平台兼容性或公开插件商店审批。
 
 如果希望先使用 History，可以沿已验证的固定版本安装：
 
@@ -304,6 +304,40 @@ codex plugin add agent-engineering-suite-history@agent-engineering-suite
 完整套件改用 `codex plugin add agent-engineering-suite@agent-engineering-suite`，不要与已安装的单模块重叠。独立 Skill 的计划预览、更新与移除见[安装说明](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/docs/installation.md)；它们与插件来自同一核心，但使用不同安装机制。当前持续维护入口在[仓库首页](https://github.com/hpoenixf/agent-engineering-suite)。
 
 具体保留、适配与未实现范围列在[模块边界表](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/docs/module-parity.md)；需要了解交接材料时，可以读 [Workflow 模板](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-workflow/references/handoff.md)，而不是假设存在一个隐藏的自动验收服务。
+
+### 只想查一条运维记录，要装什么？
+
+假设报告功能上线了，下一位同事只想查昨晚的预检。给他一个带云密钥的部署工具，权限给多了。只给他一张绿色截图，他连主机是否领过这次请求都看不出来。我们把可以公开复用的部分放进 [Ops](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.3.0/skills/aes-ops)，让它读保存下来的事件。仓库授权、主机程序和凭证仍由各项目管理。
+
+用 Node.js 22.x、24.x 或 26.11.1 至 26.x，在空的 npm 项目里试一遍。想看命令会生成什么，执行到第三行就够了。
+
+```sh
+npm install --save-dev --save-exact --ignore-scripts @fundlix/suite@0.3.0
+cli=./node_modules/.bin/agent-engineering-suite
+"$cli" ops plan preflight stage release/1.2.3
+"$cli" init custom ops
+"$cli" init custom ops --apply
+"$cli" doctor --require ops --json
+```
+
+第三行给出 `/preflight stage release/1.2.3` 和 `submitted: false`。它只拟好了标题。下一行预览要写入的文件，加上 `--apply` 才会把 Ops 放进项目。最后一行检查模块是否装好。要查主机有没有领取，用的是另一个命令 `"$cli" ops doctor job.log`，输入是原作业导出的日志。[这里有一份能离线重放的例子](/articles/github-issue-start-service-receipt)。
+
+### npm 已经收下包，为什么 Actions 还是红的？
+
+[Suite 0.3.0 的发布记录](https://github.com/hpoenixf/agent-engineering-suite/actions/runs/50750988407)里出现过两种红灯。第一回，`verify` 已经验过包，`publish` 却收到 `ENEEDAUTH`。我们在另一台电脑登录 npm，打开这个包的 [Trusted Publisher 设置](https://docs.npmjs.com/trusted-publishers/)，把发布权限绑定到 `hpoenixf/agent-engineering-suite` 的 `publish.yml` 和 `npm-production` 环境。登录让维护者能改设置。保存绑定后，GitHub 才能用工作流自己的短期身份发布。
+
+[发布工作流](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.3.0/.github/workflows/publish.yml)只给上传作业申请身份令牌的权限。它按产物编号取回验过的压缩包，复核摘要，再向 npm 上传。我们沿用原来的 `npm-v0.3.0` 标签重跑，日志里出现了 `+ @fundlix/suite@0.3.0`。可整条工作流又红了。
+
+这回失败的是 `consumer`。它能读到版本信息和来源证明，下载压缩包却收到 `404`。这时最有用的问题是，**如果再点一次，究竟想重复哪一步？** 上传已经有回执，缺的是一次成功的下载。等公开地址能取到包后，我们[只重跑失败的作业](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/re-running-workflows-and-jobs)。空目录安装成功，Ops 也能读懂包内示例。下载文件的 SHA-256 与验包时一致，缩写为 `9c68fb7a…2caad625`。
+
+在刚才的项目里还可以查两项。
+
+```sh
+npm view @fundlix/suite@0.3.0 dist.integrity dist.attestations
+npm audit signatures
+```
+
+第一行读出指定版本的完整性和证明信息，第二行验证已安装依赖的注册表签名和来源证明。这个只装了 Suite 的项目两项都通过了。换成团队项目，审计范围会扩大到项目里的其他依赖。至于那份后台报告有没有按时生成，仍得查它自己的任务记录。
 
 ### 为什么需要四种入口，而不是只给一个压缩包
 
