@@ -1,6 +1,6 @@
 ---
 title: "A Stranger Opens a Pull Request. Is Your Project Really Open Yet?"
-description: "A no-key documentation task and an outside contribution show how to separate claiming, CI approval, and replenishing the queue, and why people who only want to try the product need a different entrance."
+description: "Follow an outside contribution through assignment, CI approval and merge. See when a new commit invalidates permission, how to replenish tasks and where to let visitors try the product."
 date: 2026-12-19
 readingBrief:
   takeaways:
@@ -36,6 +36,26 @@ Both are easier to hand off than “improve the docs” or “make the CLI bette
 Fundlix uses a standalone `/claim` comment as a request. The [claim rules](https://github.com/hpoenixf/fundlix/pull/462) auto-confirm only unambiguous requests: the issue is eligible and unassigned, there's no visible conflict or linked PR, and the necessary lookups are complete. On a newcomer-priority issue, the workflow also needs to verify that the account has no merged PR in this repository. Incomplete lookups, evidence of work in progress, or a discussion already coordinated by a maintainer go to manual handling. Automation reads back the Assignees field before it replies that the contributor can start. Old comments do not become new claims.
 
 A claim answers “who is taking this issue?” After a pull request arrives from a fork, any requirement for maintainer approval to run CI answers a different question: “may this version of the code start running on a runner?” It tells you nothing yet about the test results. [GitHub documents that approval](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks). In this case, one check on the [docs PR](https://github.com/hpoenixf/fundlix/pull/463) and two on the [usage-receipt example PR](https://github.com/hpoenixf/fundlix/pull/464) were awaiting approval. The maintainer reviewed the diffs and what the tests covered, approved the runs individually, and then saw the [docs check](https://github.com/hpoenixf/fundlix/actions/runs/50342343857) and the usage example’s [Verify](https://github.com/hpoenixf/fundlix/actions/runs/50394690051) and [Compose](https://github.com/hpoenixf/fundlix/actions/runs/50394690122) checks complete. Both PRs eventually merged. Local verification, permission to run CI, and merging each have their own place on the timeline.
+
+## I said “run it.” Then another commit arrived.
+
+Suppose I review a document and two tests and approve one CI run. While I get a glass of water, the contributor pushes again. Same PR number, different test script. A bot that remembers only “PR approved” has just extended my decision to code I never read.
+
+[Eval #115](https://github.com/hpoenixf/fundlix-eval/pull/115) was a real, merged outside contribution explaining how two evaluation paths handle failure reasons, with regression tests. The extra push above is hypothetical. Even a docs title calls for checking what will execute, including test scripts and the [workflow changes GitHub highlights](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks).
+
+Two jobs can be delegated separately.
+
+**Identify the contribution.** In [Fundlix #609](https://github.com/hpoenixf/fundlix/pull/609), GitHub blocked an event before any job started. A zero-permission workflow now signals without checking out code. A default-branch listener checks GitHub metadata and stops on stale, repeated or ambiguous events. It downloads no upstream artifacts and leaves `pull_request_target` disabled. The 31 offline checks with #603 cover event filtering.
+
+**Narrow the permission to run.** [Eval #107](https://github.com/hpoenixf/fundlix-eval/pull/107) binds one maintainer confirmation to a repository, PR, head SHA, Package workflow and original run ID. Three changes expose accidental extensions of authority.
+
+| What happens after confirmation | Executor response |
+| --- | --- |
+| A new commit, a different run or an expired confirmation | Recheck immediately before writing and reject the stale grant. |
+| A duplicate request or a timeout on the first call | Reserve once. Check the original run when the outcome is unknown. Never retry blindly. |
+| The approval endpoint returns 201 | Record approval and fetch CI results for that commit separately. Merge rules still apply. |
+
+Seven offline tests passed. A dedicated GitHub App, persistent approval ledger and live write still require verification. Earlier manual approvals and the merge of #115 cannot establish that a bot approved a run. If this moves into Agent Engineering Suite, start acceptance testing with that glass of water.
 
 ## Put one task back, not ten cards on the board
 

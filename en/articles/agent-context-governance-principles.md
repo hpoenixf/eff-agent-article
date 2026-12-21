@@ -1,6 +1,6 @@
 ---
 title: "Agent Context Governance Panorama · Principles: Keep Every Decision Aligned with the Goal"
-description: "Understand context through goals, evidence, boundaries, memory, discovery and progress: how stable system guidance and revisable long-term memory work together to support sustained decisions."
+description: "Three memory slots and a tuition deadline illustrate how to budget context. Use goals, evidence, permissions and progress to decide what must be visible now and what can wait."
 article_type: panorama
 tags: ["Panorama series"]
 series: "Agent Context Governance Panorama"
@@ -95,6 +95,21 @@ Unknowns also differ. Not yet searched, searched without a result, access denied
 The model's own earlier judgments also need to retain their identity. “I think overlap is high” can be a hypothesis to test. Repeating it in history does not create an independent source of fact.
 
 **This part of context tells the model what its judgments can rest on and how far that support extends.** Accurate input does not guarantee an accurate answer, but it is an important prerequisite for checking one.
+
+### With three slots left, what must survive?
+
+“How long can I leave this money untouched?” Ten past conversations mention a preference for stability. One mentions tuition due next month. Fill three slots with the preference and every line is relevant, yet together they cannot answer “how long.” Compressing those lines into one saves space. Whether the deadline returns to that space determines the value of the change.
+
+Use three placement decisions and a common accounting layer.
+
+| Layer | How it applies to tuition |
+| --- | --- |
+| Mandatory | Keep the current question, a deadline just confirmed by the user and access boundaries visible. |
+| Selective | Look for payment plans in permitted memory. Confirm an old date if it is in doubt. |
+| Deferred | Expose an identifier for the notice and retrieve the right version when exact terms matter. |
+| Accounting | Count standing material, recalled excerpts and later reads separately. Check whether the answer respects the deadline. |
+
+Token use is measurable. To find out whether a fact changed the decision, replay the task without it. To assess completion, judge both answers against the same criterion. A size ranking alone cannot tell us what the model attended to.
 
 ## 3. Boundaries: needing information does not grant access
 

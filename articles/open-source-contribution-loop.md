@@ -1,6 +1,6 @@
 ---
 title: "陌生人来提 PR 以后，开源项目才算真的开门了吗？"
-description: "从一条免密钥的文档任务和一个外部贡献出发，拆开开源项目的认领、测试审批和补位，再说明为什么还要给只想试用的人另一扇门。"
+description: "从一次外部贡献看认领、CI 审批和合并如何衔接。维护者点头后又来了新提交，机器人该在哪一步停下？再看合并后怎样补位，怎样给试用者留入口。"
 date: 2026-12-19
 readingBrief:
   takeaways:
@@ -36,6 +36,26 @@ Apache Kafka 的[贡献指南](https://cwiki.apache.org/confluence/spaces/KAFKA/
 Fundlix 用独立一行 `/claim` 表示请求。[认领规则](https://github.com/hpoenixf/fundlix/pull/462)只核准清楚的请求：Issue 在适用范围内、没人认领、没有可见的争用或关联 PR，相关查询也完整。对新人优先的题，还要能确认这个账号在本仓库没有已合并的 PR。查不全、有人已经在做，或评论里已有人工协调，就留给维护者继续处理。自动分配后还要回读 Assignees，确认结果才回复可以开工；旧留言不会被拿来重新认领。
 
 认领只回答「谁做这道题」。提交后，外部 Fork 的 CI 如果等维护者批准执行，屏幕上的状态回答的是「这段代码能不能开始在 runner 上跑」，并没有给测试下结论。[GitHub 的审批规则](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks)保留了这一步。在这次整理时，[文档 PR](https://github.com/hpoenixf/fundlix/pull/463)有一条、[用量样例 PR](https://github.com/hpoenixf/fundlix/pull/464)有两条检查等审批。维护者看过改动和测试范围后逐条放行，才读到[文档检查](https://github.com/hpoenixf/fundlix/actions/runs/50342343857)和用量样例的[核验](https://github.com/hpoenixf/fundlix/actions/runs/50394690051)、[Compose 检查](https://github.com/hpoenixf/fundlix/actions/runs/50394690122)完成。两份 PR 后来合入；此前的离线验证、允许 CI 执行和最终合并，在时间线上各有位置。
+
+## 我说「可以跑」，十分钟后又来了一次提交
+
+假设我看过一份文档和两条测试，同意跑一次 CI。去倒杯水的工夫，贡献者又推了一次提交。PR 编号没变，测试脚本换了。机器人要是只记得「这条 PR 已批准」，我刚才就顺手批准了一段没看过的代码。
+
+[Eval #115](https://github.com/hpoenixf/fundlix-eval/pull/115) 是一份真实合入的外部贡献，解释两条评测路径怎样处理失败原因，还带了回归测试。上面的追加提交是假设。哪怕标题写着文档，维护者也得看实际会执行什么，包括测试脚本和 [GitHub 特别提醒检查的工作流改动](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks)。
+
+有两件事可以分开交给程序。
+
+**先把谁在贡献弄清楚。** [Fundlix #609](https://github.com/hpoenixf/fundlix/pull/609) 遇到的阻塞发生在任务启动之前。修复方案让零权限工作流只发信号，不检出代码。默认分支上的监听器只查 GitHub 元数据，事件过期、重复或无法唯一匹配就停下。它不下载上游产物，也没有重新启用 `pull_request_target`。与 #603 联测的 31 项离线检查通过，只能说明事件筛选规则通过了这些用例。
+
+**再限定这次允许跑什么。** [Eval #107](https://github.com/hpoenixf/fundlix-eval/pull/107) 把维护者的一次确认绑定到仓库、PR、提交 SHA、Package 工作流和原始运行编号。用下面三种变化就能检查授权有没有被悄悄放大。
+
+| 确认之后发生的事 | 执行器该怎么做 |
+| --- | --- |
+| 提交变了、换了运行或确认过期 | 写入前再核对一次，拒绝沿用旧确认。 |
+| 同一个请求来了两遍，或第一次调用超时 | 先登记占用，结果未知时查原运行，不能再批一次碰运气。 |
+| 审批接口返回 201 | 记下审批成功，另查该提交的 CI 结果。合并仍由独立规则决定。 |
+
+这套边界通过了 7 项离线测试。专用 GitHub App、持久审批账本和真实写入仍需另验。前面两份 PR 有人工放行记录，#115 有合并记录，都不能用来证明机器人已经替人批过一次。若将来把它移到 Agent Engineering Suite，第一道验收题就用开头那杯水的时间差。
 
 ## 合并后补一题，不是多开十张卡
 

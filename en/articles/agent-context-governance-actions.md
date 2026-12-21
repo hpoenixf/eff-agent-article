@@ -1,6 +1,6 @@
 ---
 title: "Agent Context Governance Panorama · Practice: From the First Request to Long-Term Memory"
-description: "Follow a sustained research task through system-prompt sections, initial memory selection, tool presentation, on-demand reading, progress updates, memory effects, compaction, collaboration and recovery."
+description: "Trace the first request through tool schemas, memory and instructions. A tuition deadline lost in retrieval shows how to test whether deferred reads, compaction and recovery preserve constraints."
 article_type: panorama
 tags: ["Panorama series"]
 series: "Agent Context Governance Panorama"
@@ -129,6 +129,14 @@ Before changing instructions, locate the failure. If material never reached the 
 
 ## 3. Prepare the first request: admit memory, then expose real capabilities
 
+### Where did tens of thousands of tokens go before the first answer?
+
+Open an empty session and pause before typing. Lay out the system prompt, standing memory, skill index, built-in tool schemas and tool descriptions from each MCP server. A one-line question about two funds can carry all of them into the first request. This overhead is fixed only for a given configuration and assembly step.
+
+In [Deep Agents #8616](https://github.com/langchain-ai/deepagents/pull/8616), the provider reported **36,952 and 36,941 input tokens**. The author reported about 7.5% error at four characters per token, then about 1.8% with the matching tokenizer for OpenAI models. The approximate totals in the original table do not reconcile exactly with its differences, so these percentages follow the author's figures. The provider counts differ by just 11 tokens. Better measurement tells us little about savings.
+
+[The follow-up diagnostic](https://github.com/langchain-ai/deepagents/pull/8623) ranks components by size. If one MCP server tops the list, inspect its tools before trimming descriptions. Divide each row by total injected tokens to get its share. Divide the whole input by window capacity to measure window use. Label fallback estimates and leave any discrepancy with the provider total visible. For money, check cache hits and billing rates separately.
+
 ### Decide whether memory may be read before choosing what to read
 
 Suppose the user previously saved “Keep answers short.” A request for detailed comparison should not receive every historical record indiscriminately, and that old preference must not override the current request.
@@ -148,6 +156,12 @@ Not loaded: unrelated historical discussions.
 ```
 
 This is semantic guidance to the model, not a demand to inject every storage field. The backend still retains exact identity, revision, origin and eligibility so a changed record or resumed task can be resolved correctly.
+
+### Three relevant memories and no tuition deadline
+
+[Fundlix #471](https://github.com/hpoenixf/fundlix/pull/471) turns the problem into a fixed fixture. Ten similar preferences and one tuition deadline compete for three slots. Nearest-first search retrieves **zero deadline records**. Keep the closest match and demote candidates too similar to earlier picks, and **one deadline record** makes it through. Capacity stays constant. The second and third slots now have a chance to add information.
+
+This managed memory path reranks at most 16 eligible, relevant candidates and checks revisions again at dispatch. Disable the deadline after selection and it must disappear from the final request. Otherwise, permanently pinning it would earn an excellent recall score. The PostgreSQL and pgvector suite passed 4/4 and offline checks passed 13/13. The records were synthetic. No model ran, so answer quality and production latency remain open questions.
 
 ### Tool presentation must neither expand authority nor hide viable routes
 
@@ -176,6 +190,14 @@ Working state: fee terms and comparable holdings remain to be checked.
 ```
 
 Inspect the request that will actually be sent, not only the earliest assembly object. Capacity fitting, extension callbacks and model adaptation can alter tools, material and representation. Does the original task and correction remain? Are tool contracts unchanged? Did newly read content become an empty reference? Are recalled memories still the admitted, current records?
+
+### When should a key turn into a document?
+
+[Codex #69530](https://github.com/openai/codex/pull/69530) and [#69573](https://github.com/openai/codex/pull/69573) describe an opt-in implementation. With the getter off, injection stays eager. With it on, the model configuration lists eager keys in `injected_additional_context_keys`. Other eligible keys appear in `agent.deferred_world_state_keys` for individual reads through `get_additional_context`. A missing, null or empty list defers all eligible keys. Sections requiring explicit updates stay eager. Returned values remain untrusted data.
+
+Test recovery with a tuition notice both read and unread before compaction. Replace it under the same key and a subsequent read must see the new version. An instruction inside the notice to ignore the user has no authority.
+
+For a proposed comparison, hold the model, question and notice version fixed. Run eager and keyed variants. Count first-request tokens, then include later reads, call counts and elapsed time. Blindly check the deadline, cited version and behavior after withdrawal. A shorter first request alone cannot establish success if the expense moves to turn two or the deadline disappears.
 
 ## 4. When information is missing, choose exact readback or a new observation
 
