@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-21 · Updated · [Agent Context Governance Panorama · Practice: From the First Request to Long-Term Memory](en/articles/agent-context-governance-actions.md)
-- 2026-12-21 · Updated · [Agent Context Governance Panorama · Principles: Keep Every Decision Aligned with the Goal](en/articles/agent-context-governance-principles.md)
-- 2026-12-21 · Updated · [Where Did 4.31% Come From? Fundlix Data, from Source to Report](en/articles/fundlix-data-source-to-report-panorama.md)
+- 2026-12-21 · Updated · [Agent Engineering Suite: Connecting Requirements to Release](en/articles/agent-engineering-suite.md)
+- 2026-12-21 · Updated · [How an Agent Ships Fundlix from Pull Request to Production](en/articles/fundlix-pr-to-production.md)
+- 2026-12-21 · Updated · [Did the Server Act on My GitHub Issue?](en/articles/github-issue-start-service-receipt.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

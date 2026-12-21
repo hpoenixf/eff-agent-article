@@ -1,11 +1,11 @@
 ---
-description: "How can the next agent continue engineering work without reviving discarded decisions or overstating tests? A background-report example connects specifications, review, history, maturity and roadmaps, explaining optional adoption, shared packaging and the limits of automated checks."
+description: "Follow a background report from requirements to operations with Spec, History and Ops. A real npm download failure during the Suite 0.3.0 release shows which check to retry."
 readingBrief:
   takeaways:
     - "A handoff needs goals, revision, artifacts, unresolved issues, and the next action, not just a claim that work is done."
     - "Spec records behavior, History explains decisions, assessment finds gaps, and Roadmap orders work. A higher score does not complete a task."
     - "Acceptance should check that users can obtain the result, plus critical recovery, cancellation, and access paths."
-    - "Adopt modules where work breaks down; every task need not use the whole suite. Keep existing Git, CI, and release processes."
+    - "Ops checks saved receipts offline. An authorized operator or tool decides whether to submit the proposed issue title."
     - "Passing a structural check validates record format, not functional correctness or permission to publish."
   appliesTo:
     - "Development projects that need requirements, evidence, and handoffs to survive across agents or conversations."
@@ -14,7 +14,7 @@ readingBrief:
 ---
 # Agent Engineering Suite: Connecting Requirements to Release
 
-> This article describes a [fixed public revision of Agent Engineering Suite](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0). Background report generation is a synthetic teaching example of the workflow; the installation statements below describe actual controlled verification.
+> The background report is a teaching example. The [original nine modules and plugin experiment](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0) retain their original revision. Section 6 uses [Suite 0.3.0](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.3.0) for the tenth module, Ops, and the actual npm release.
 
 An Agent quickly implements a background-task endpoint. The tests pass and the README is updated. In the next conversation, however, another Agent cannot tell whether cancellation should stop computation or merely hide the result. It finds an old proposal and restores a design that was deliberately abandoned. Eventually the project receives a higher maturity score, while the roadmap item for restart recovery still lacks real acceptance.
 
@@ -279,20 +279,20 @@ This is a manual exercise. The [Suite roadmap](https://github.com/hpoenixf/agent
 
 *Figure 6: Four installation choices share the core. Platform adapters and distribution packaging remain separate; fixes should not need repeating across four hand-maintained copies.*
 
-The repository maintains one core source and generates standalone Skills and Codex plugins through build scripts. The current modules are Spec Flow, History, Grilling, Architecture, Code Review, Docs Maintenance, Maturity, Roadmap and an optional Workflow entry. Together they cover the stages in our example. Acceptance and release templates belong to Workflow; they are not an additional runtime platform.
+The repository maintains one core source and generates standalone Skills and Codex plugins through build scripts. The nine modules in Figure 1 are Spec Flow, History, Grilling, Architecture, Code Review, Docs Maintenance, Maturity, Roadmap and an optional Workflow entry. Together they cover the stages in our example. Acceptance and release templates belong to Workflow; they are not an additional runtime platform.
 
 The old Spec and History repositories’ origins, commit histories and release metadata are preserved in the [migration records](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/docs/legacy), and existing Chinese and English articles use the unified entry points. Preserved old versions support historical inspection and recovery; they are not another current implementation to maintain.
 
 - **Standalone Skills** suit people who already have a workflow and want to add one capability, such as architecture review or History.
 - **Codex plugins** package a module's entry points, instructions and associated resources for the host, reducing manual organization.
 
-Each module has its own package, and a full-suite package is generated from the same source. Installing everything makes selection convenient; it does not require every task to run every module. Fixing a spelling mistake does not need a design interview and maturity assessment.
+The build produces individual plugins and a full-suite plugin from the same source. Installing everything makes selection convenient; it does not require every task to run every module. Fixing a spelling mistake does not need a design interview and maturity assessment.
 
 The consolidation does not simply concatenate existing plugin directories. Some original components depend on platform-specific tools; others contain ETF project paths, criteria and publication habits. The portable version separates project configuration from working methods. The core explains how to identify evidence, hand off work and check boundaries; project configuration supplies directories, commands, domain criteria and authorization. Documentation maintenance, for example, uses a local adapter and a precise cleanup plan. It does not claim to port the original ChatGPT-specific GitHub integration or automatically delete files permanently.
 
 Installing Roadmap alone does not require adopting an ETF scorecard. Choosing a standalone Skill does not silently install every plugin. The installer presents a plan first and makes no changes by default. It does not directly overwrite an existing same-name Skill; updates and removal check the installation receipt and file contents. It also checks overlapping installations within known scopes, but cannot guarantee discovery of conflicts in another remote host or an unknown cache.
 
-On Linux with Codex CLI 0.163.0, the fixed public commit above was fetched through a real Git marketplace. The History-only plugin and full suite were separately installed, listed, compared byte for byte across all installed files, and removed. This establishes that installation path, not model-task quality, compatibility with other platforms or public plugin-store approval.
+On Linux with Codex CLI 0.163.0, the original nine-module revision was fetched through a real Git marketplace. The History-only plugin and full suite were separately installed, listed, compared byte for byte across all installed files, and removed. This establishes that installation path, not model-task quality, compatibility with other platforms or public plugin-store approval.
 
 To start with History, use the verified fixed revision:
 
@@ -304,6 +304,40 @@ codex plugin add agent-engineering-suite-history@agent-engineering-suite
 For the complete suite, use `codex plugin add agent-engineering-suite@agent-engineering-suite` instead; do not overlap it with installed individual modules. See the [installation guide](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/docs/installation.md) for standalone Skill plan previews, updates and removal. Skills and plugins use the same core through different installation mechanisms. The [repository homepage](https://github.com/hpoenixf/agent-engineering-suite) is the ongoing maintenance entry.
 
 The [module boundary table](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/docs/module-parity.md) identifies retained, adapted and unimplemented capabilities. Read the [Workflow templates](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-workflow/references/handoff.md) for the handoff materials rather than assuming a hidden automatic acceptance service.
+
+### What do I need to inspect one operation?
+
+Suppose the report feature has shipped and the next operator wants to inspect last night's preflight. A deployment tool with cloud credentials would give them too much authority. A green screenshot would tell them too little about whether the host ever claimed the request. [Ops](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.3.0/skills/aes-ops) reads saved events. Each project keeps control of repository access, host software and credentials.
+
+Try this in an empty npm project with Node.js 22.x, 24.x or 26.11.1 through 26.x. Stop after line three if you only want to preview the request.
+
+```sh
+npm install --save-dev --save-exact --ignore-scripts @fundlix/suite@0.3.0
+cli=./node_modules/.bin/agent-engineering-suite
+"$cli" ops plan preflight stage release/1.2.3
+"$cli" init custom ops
+"$cli" init custom ops --apply
+"$cli" doctor --require ops --json
+```
+
+The third line prints `/preflight stage release/1.2.3` and `submitted: false`. You have a title. The next line previews the files to install, and `--apply` writes Ops into the project. The last command checks that installation. To inspect a host claim, run `"$cli" ops doctor job.log` on the exported job log. [Try an offline replay](/en/articles/github-issue-start-service-receipt).
+
+### Why did Actions fail after npm accepted the package?
+
+The [Suite 0.3.0 run](https://github.com/hpoenixf/agent-engineering-suite/actions/runs/50750988407) failed in two different places. First, `verify` passed and `publish` returned `ENEEDAUTH`. We signed in to npm on a different computer and used the package's [Trusted Publisher settings](https://docs.npmjs.com/trusted-publishers/) to authorize `publish.yml` in `hpoenixf/agent-engineering-suite` under the `npm-production` environment. Signing in let the maintainer edit the setting. Saving it allowed the workflow to publish using its own short-lived identity.
+
+Only the upload job in the [workflow](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.3.0/.github/workflows/publish.yml) can request an identity token. It retrieves the tested archive by artifact ID and checks its digest again before uploading. We retried on the original `npm-v0.3.0` tag and saw `+ @fundlix/suite@0.3.0` in the log. The workflow still went red.
+
+This time `consumer` could read the version and provenance metadata, but fetching the tarball returned `404`. **Which step did we actually want to repeat?** We had an upload receipt and lacked a successful download. Once the public archive became available, we [reran only the failed job](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/re-running-workflows-and-jobs). A clean install succeeded and Ops read the bundled example. The public archive matched the verified SHA-256, abbreviated `9c68fb7a…2caad625`.
+
+Run two more checks in the same project.
+
+```sh
+npm view @fundlix/suite@0.3.0 dist.integrity dist.attestations
+npm audit signatures
+```
+
+The first command reads integrity and attestation metadata for the pinned version. The second verifies registry signatures and attestations for installed dependencies. Both checks passed for the single installed package. In a larger project the audit also covers other dependencies. To see whether the report ran on time, follow its own job history.
 
 ### Why Four Entry Points Instead of One Archive?
 

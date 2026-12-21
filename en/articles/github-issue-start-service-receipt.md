@@ -1,6 +1,6 @@
 ---
 title: "Did the Server Act on My GitHub Issue?"
-description: "Use a healthy but stale receipt to test a pull-based start request. Separate a queued action from a service that started, was already running, or remains unconfirmed."
+description: "Trace a host check from queue to receipt, then replay a timeout with Suite 0.3.0. Learn what a claim proves and how to verify which service actually started."
 readingBrief:
   takeaways:
     - "A login page that worked before you sent the request can hide a stopped worker."
@@ -43,7 +43,7 @@ Keep the input small enough to review at a glance. Handle only newly opened issu
 
 [GitHub's guidance on script injection](https://docs.github.com/en/actions/concepts/security/script-injections) specifically calls out issue titles. Read the title from the event JSON and map it to a fixed value. By the time a shell script checks a title interpolated directly into its `run` block, the shell may have parsed it as code.
 
-The host uses read-only credentials to fetch a small file from a protected branch. Limit its size, fields and lifetime. Restrict writes too. Anyone able to bypass review and write requests directly can effectively trigger the operation. The host looks up the approved installation for the environment locally. The request carries no installation path, download URL, service name or script. Version changes go through the [release process](/en/articles/agent-app-fixed-preview-release).
+The host uses read-only credentials to fetch a small file from a protected branch. Limit its size, fields and lifetime. Restrict writes too. Anyone able to bypass review and write requests directly can effectively trigger the operation. The host looks up the approved installation for the environment locally. The request carries no installation path, download URL, service name or script. Version changes go through the [release process](/en/articles/agent-app-fixed-preview-release). See [the Fundlix rollout](/en/articles/fundlix-pr-to-production) for an actual handoff.
 
 ## A failure before the first network call
 
@@ -76,6 +76,47 @@ I give each new request a fresh challenge. Generate 32 bytes with a secure rando
 Two details matter. **The challenge only associates a receipt with a request.** Anyone who can read the request can calculate the digest. Fetch receipts through an authenticated channel, such as a result endpoint written by the controlled host. Verify service identity, restrict reads and writes, and disable caching. Probe the public login page separately.
 
 Also, reading a valid receipt twice within the window can produce two matches. To prevent duplicate execution, the host records request IDs and progress durably under a write lock. Return the original outcome for a completed request. If execution stopped halfway, inspect the actual state first. A system with one outstanding request can keep the highest processed issue number per environment and reject late arrivals below it. For concurrent requests, keep separate records. A higher number could otherwise displace a legitimate earlier request.
+
+## Did the host claim the request before the window closed?
+
+One staging preflight left us with a registration and no result in GitHub. The window closed. When we traced the original record in the host journal, we found delivery 59 seconds after registration. The service handling that file rejected the input a second later. Its old error line omitted the issue number, so the link came from the same file and the single invocation that followed. **Calling the timeout an unclaimed request would have sent us looking for a network fault instead of checking the input.**
+
+The host now records acceptance and the start of execution separately. The final receipt retains both times. Actions fills in any stages it missed between polls, even for short operations. These sanitized observations came from a different, read-only staging check on December 21, 2026. All times are UTC+8.
+
+| Time | Event | Observation |
+| --- | --- | --- |
+| 14:59:17 | `QUEUED` | Actions confirmed registration and started waiting |
+| 14:59:29 | `CLAIMED` | The host accepted the request. Later checks could still block it |
+| 14:59:29 | `RUNNING` | The host started the check |
+| 14:59:36 | `SUCCEEDED` | Actions verified the final receipt for this check |
+
+Both roles were running, one scheduler lease was held and the restart list was empty. To learn which role a start request brought up, read that operation's own result. The host and the runner also have separate clocks. Differences between adjacent rows are poor measurements of network latency.
+
+## Replay a timeout locally
+
+Install [Suite 0.3.0](https://www.npmjs.com/package/@fundlix/suite/v/0.3.0) in an empty npm project. The package ships a fictional preflight for issue 17, separate from both the live check and the Python start receipt. After installation these commands work offline.
+
+```sh
+npm install --ignore-scripts --no-audit --no-fund @fundlix/suite@0.3.0
+cli=./node_modules/.bin/agent-engineering-suite
+sample=node_modules/@fundlix/suite/skills/aes-ops/example.json
+"$cli" ops status "$sample" --issue 17
+"$cli" ops doctor "$sample"
+```
+
+With all four events, `doctor` exits with 0. Keep the first three, replace the outcome with a timeout and save a separate file.
+
+```sh
+node -e 'const e = require("./" + process.argv[1])
+e[3].status = "UNKNOWN"
+e[3].code = "TIMEOUT"
+console.log(JSON.stringify(e))' "$sample" > interrupted.json
+"$cli" ops doctor interrupted.json
+```
+
+The exit code is now 1. The claim remains `confirmed`, `lastConfirmed` is `RUNNING` and `retryAuthorized` is `false`. Follow the original request to find the outcome. A queue record alone leaves the claim `unobserved`. Only the issuer can establish that a request expired unclaimed. This host supplies no such proof for `EXPIRED`.
+
+For your own request, find the Actions job for the original issue, even if the job failed. Save the log containing `Ops event ` lines locally and substitute your issue number in `"$cli" ops status job.log --issue 17`. Check the environment and operation, then read each group by `requestId`. A missing file or an invalid event sequence makes `doctor` exit with 2. The [parser](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.3.0/skills/aes-ops/scripts/ops.mjs) checks saved observations. Verify their origin and freshness against the original job.
 
 ## Change one value
 

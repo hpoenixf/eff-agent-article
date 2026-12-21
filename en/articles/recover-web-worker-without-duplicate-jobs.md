@@ -71,6 +71,17 @@ if (result.rowCount === 1)
 
 Within one scope, a daily schedule can insert just one occurrence for a business date. Only the successful inserter receives the work. The key also sets a limit on this design. Change the brief to run every morning and evening, and day-level deduplication will suppress the evening edition. Give each scheduled slot a stable identity and define the time zone and catch-up rules.
 
+### Two different claims
+
+“The host claimed it. Should I rerun today's brief?” My first question would be where the operator saw the word “claimed.”
+
+| Record | Who claimed what? | What to inspect next |
+| --- | --- | --- |
+| `CLAIMED` in the [operations receipt](/en/articles/github-issue-start-service-receipt) | The host accepted a check or start request | Follow the same `requestId` to its outcome and the role invocation IDs |
+| `claimed` in the daily task table | The worker obtained this occurrence of the brief | Look up the original run by workspace, schedule and due time |
+
+Both can be true. The original worker may already have claimed the brief when the host restores the web app. Even if [Suite Ops](/en/articles/agent-engineering-suite) reports a successful start, the brief still needs its own history check. Leave both identifiers for the next operator so they know which one leads to the model's answer.
+
 ## The easiest second to misread
 
 I came across this line in the [task history mapper](https://github.com/hpoenixf/fundlix/blob/v2.0.3/src/gui-host/daily-watch.mts#L132-L143).

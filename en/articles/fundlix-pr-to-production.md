@@ -6,7 +6,7 @@ readingBrief:
   takeaways:
     - "Feature merges create a candidate. A separate release PR identifies the exact archive to publish."
     - "A private repository records intent. The host checks local approval, hands over the services and verifies the worker lease."
-    - "On a timeout, inspect the original request and job history before authorizing another execution."
+    - "A deployment has separate check and handoff requests. Trace each receipt before deciding whether to retry or roll back."
   appliesTo:
     - "Teams automating releases of a hosted agent that also ships as an open-source package."
   notFor:
@@ -74,7 +74,7 @@ That choice has a cost. A successful registration can precede a refusal on the h
 
 ## 03 Send the candidate to staging
 
-We submitted `/candidate release/2.0.3`, `/preflight stage release/2.0.3` and `/stage release/2.0.3` in sequence, waiting for the outcome of each step. A maintainer or authorized agent opens an empty issue in the private repository using one of a few fixed titles.
+We submitted `/candidate release/2.0.3`, `/preflight stage release/2.0.3` and `/stage release/2.0.3` in sequence, waiting for the outcome of each step. A maintainer or authorized agent opens an empty issue in the private repository using one of a few fixed titles. The table describes the v2.0.3 rollout.
 
 | Request | Effect | Remaining work |
 |---|---|---|
@@ -224,7 +224,20 @@ Production started with separate account and runtime databases. We preserved the
 
 ### Prepare the candidate automatically
 
-A fixed host program could download, verify and install the archive alongside the current one, then list missing settings for approval. Remove two required settings together and check that the first report identifies both while the old service keeps running.
+In a later staging exercise with the `release/2.0.4` candidate, the private workflow checked the build and the host used the official installer to put it alongside the existing version before switching. We read back a login, a Data answer in the original account and one scheduled job with email off. Replaying the target preserved both invocation IDs. Formal acceptance still requires the official archive and evidence that it matches the staged build. A branch exercise alone leaves `stageAccepted` false.
+
+One production preflight failed even though both roles were running and one worker held the lease. Staging had changed processes. The old acceptance record referred to different invocation IDs. Restarting production would have done nothing to resolve the mismatch.
+
+#### What if both the schema and the credentials changed?
+
+Start with a read-only check such as `/ops check stage` in staging. The account and runtime databases each report their revision. The host compares the credentials loaded by each process with that environment's OpenBao values. The operator can then select the approved maintenance actions. Keep SQL and secrets out of issues.
+
+| Difference | Action | What to verify |
+| --- | --- | --- |
+| A database is behind | An approved `/ops migrate stage` backs up each database, restores to an empty one and rehearses the migration before committing per database | Check the revision and migration digest for each database. One may have committed while the other is still pending |
+| A process has old credentials | Use `/ops refresh stage` after updating the staging secret to refresh affected roles | Check what each process loaded and which roles restarted. Verify a provider request before retiring the old key |
+
+Both environments completed encrypted backups, restore rehearsals and baseline registration. Credentials already matched, so the refresh restarted no roles. Recovery from a failed rotation was tested in isolation only.
 
 ### Find a safe handoff point
 
@@ -232,18 +245,24 @@ Start with a known job in progress in staging. Track its claim, external calls a
 
 ### Return the outcome to GitHub
 
-The deployment path still depends on host receipts and sanitized operator records. A separate reporting channel needs a request ID, environment, expected and actual packages, phase, observation time and failure reason. Distinguish pending, rejected, running, verified and expired outcomes.
+Open the Actions job for the deployment issue. Look for `release-check`, then `handoff`. They share an issue number but have separate request IDs. A successful check establishes readiness. If the second request is missing, find out whether the handoff was even registered. Once its receipt arrives, compare the requested and active archive digests, both roles, the lease and ingress.
+
+The job saves progress in `Ops event` lines. When [reading receipts with Suite](/en/articles/github-issue-start-service-receipt), ask how many requests the operation should have produced. Export just the check and every request in that file can succeed while the handoff remains unaccounted for. Candidate registration alone verifies and caches a build in GitHub, so it has no host claim.
 
 ### Decide what rollback can restore
 
-Two installation directories do not reverse database writes or external calls. Check whether the old version can read current data. Rehearse a new web process starting while the worker fails to acquire the lease. Controlled tests leave real production rollback and zero downtime unproven.
+We asked each environment which version it could restore. Staging reported v2.0.3. Production had just completed its first activation and returned `NO_PREVIOUS_RELEASE`. A list of older downloads cannot tell you which release previously ran on a particular host.
+
+Use `/rollback-check stage` or `/rollback-check production` to inspect that environment. Check the source and previous versions, migration history and active jobs. A separate, explicitly authorized request names the previous version. It briefly closes ingress and keeps current databases and credentials. Both exercises stopped at inspection.
+
+A failed handoff has different rules. If the new web app starts but the worker fails, confirm the worker has exited with no pending jobs, lease or work in progress before stopping the new web app and restoring the original pair. Keep ingress isolated if the evidence is incomplete. This path passed isolated tests. A live production failure remains untested. After a completed upgrade, an individual crash goes through ordinary service recovery.
 
 ## The instruction I want to give next time
 
 > Merge the batch in dependency order. Stage the resulting build. Once live checks pass, submit the release PR for that archive. Promote after production approval and merge back into main. If you need me, identify the version and the exact operation.
 
-Each verb now has an implementation. The next improvement is to let the host prepare the second installation and check configuration automatically. The operator can then review a specific package and decide whether it should take over.
+For the next production upgrade, I want two observations of the same in-flight job, one on each side of the handoff. Can the user still open the original answer? Did the scheduler claim that occurrence again?
 
 ### Scope and references
 
-See [the deployment proposal](https://github.com/hpoenixf/fundlix/issues/653) and [application roadmap](https://github.com/hpoenixf/fundlix/blob/4be1720d128296f9d986f9cf0c65022f9b60ad0c/docs/plan/application-integration-roadmap.md) for design goals. Hosted observations come from sanitized operator records for Fundlix Agent v2.0.3 on Linux. This retrospective did not rerun deployments or paid queries. Separate Data and Eval releases and later versions are outside its scope.
+See [the deployment proposal](https://github.com/hpoenixf/fundlix/issues/653) and [application roadmap](https://github.com/hpoenixf/fundlix/blob/4be1720d128296f9d986f9cf0c65022f9b60ad0c/docs/plan/application-integration-roadmap.md) for design goals. Hosted observations come from sanitized operator records for Fundlix Agent v2.0.3 on Linux. This retrospective did not rerun deployments or paid queries. Section 09 draws separately on a later staging candidate and read-only checks that day. They establish neither an official v2.0.4 release nor a production upgrade. Data and Eval have independent releases.
