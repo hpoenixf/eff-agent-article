@@ -1,6 +1,6 @@
 ---
 title: "Did the Server Act on My GitHub Issue?"
-description: "Trace a host check from queue to receipt, then replay a timeout with Suite 0.3.0. Learn what a claim proves and how to verify which service actually started."
+description: "Trace a host check from queue to receipt, then replay a timeout with Suite 0.4.0. Learn what a claim proves and how to verify which service actually started."
 readingBrief:
   takeaways:
     - "A login page that worked before you sent the request can hide a stopped worker."
@@ -94,10 +94,10 @@ Both roles were running, one scheduler lease was held and the restart list was e
 
 ## Replay a timeout locally
 
-Install [Suite 0.3.0](https://www.npmjs.com/package/@fundlix/suite/v/0.3.0) in an empty npm project. The package ships a fictional preflight for issue 17, separate from both the live check and the Python start receipt. After installation these commands work offline.
+Install [Suite 0.4.0](https://www.npmjs.com/package/@fundlix/suite/v/0.4.0) in an empty npm project. The package ships a fictional preflight for issue 17, separate from both the live check and the Python start receipt. After installation these commands work offline.
 
 ```sh
-npm install --ignore-scripts --no-audit --no-fund @fundlix/suite@0.3.0
+npm install --ignore-scripts --no-audit --no-fund @fundlix/suite@0.4.0
 cli=./node_modules/.bin/agent-engineering-suite
 sample=node_modules/@fundlix/suite/skills/aes-ops/example.json
 "$cli" ops status "$sample" --issue 17
@@ -116,7 +116,24 @@ console.log(JSON.stringify(e))' "$sample" > interrupted.json
 
 The exit code is now 1. The claim remains `confirmed`, `lastConfirmed` is `RUNNING` and `retryAuthorized` is `false`. Follow the original request to find the outcome. A queue record alone leaves the claim `unobserved`. Only the issuer can establish that a request expired unclaimed. This host supplies no such proof for `EXPIRED`.
 
-For your own request, find the Actions job for the original issue, even if the job failed. Save the log containing `Ops event ` lines locally and substitute your issue number in `"$cli" ops status job.log --issue 17`. Check the environment and operation, then read each group by `requestId`. A missing file or an invalid event sequence makes `doctor` exit with 2. The [parser](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.3.0/skills/aes-ops/scripts/ops.mjs) checks saved observations. Verify their origin and freshness against the original job.
+For your own request, find the Actions job for the original issue, even if the job failed. Save the log containing `Ops event ` lines locally and substitute your issue number in `"$cli" ops status job.log --issue 17`. Check the environment and operation, then read each group by `requestId`. A missing file or an invalid event sequence makes `doctor` exit with 2. The [parser](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.4.0/skills/aes-ops/scripts/ops.mjs) checks saved observations. Verify their origin and freshness against the original job.
+
+## What if every line is green but the handoff is missing?
+
+Use the same shell and the synthetic production log for Issue 42. Run it once intact, then remove just the handoff events.
+
+```sh
+file=node_modules/@fundlix/suite/skills/aes-ops/production.json
+"$cli" ops production "$file" --issue 42
+node -e 'const rows = require("./" + process.argv[1])
+console.log(JSON.stringify(rows.filter(r => r.operation !== "handoff")))' "$file" > checks-only.json
+"$cli" ops doctor checks-only.json
+"$cli" ops production checks-only.json --issue 42
+```
+
+The full sample returns `complete: true`. With only the two checks, `doctor` exits 0 because every saved request succeeded. The final command exits 1 with `firstUnconfirmed: "handoff"`. Find the original job before deciding what happened. A missing export and a missing handoff look identical in this file.
+
+For the single-Issue workflow, the three requests must share an Issue and follow the order `release-check`, `preflight`, `handoff`. Use `ops status` for older workflows with separate Issues. Even the complete sample reports `liveVerified: false`. Check the host receipt for both roles, the archive digest, one lease and open ingress.
 
 ## Change one value
 

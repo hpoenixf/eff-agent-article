@@ -111,6 +111,12 @@ else:
 
 Keep all three rows and the replay reaches `completed run-7`. Remove the last row and it ends at `unconfirmed`. These are three snapshots of one record. In a real check, pin the workspace, schedule ID and a `scheduledAt` with a date and time zone. Once you have a Run ID, keep checking it too. Bound the wait. If the deadline passes without a result, preserve the original record for investigation. Creating another schedule would change `watch_id` and neatly sidestep the constraint we just relied on.
 
+## A lost response during an upgrade
+
+Suppose a production Issue shows a successful preflight, then the connection drops. A working login page could still belong to the old web process. Open the original job and look for the handoff under that same Issue. Check the digest on each role, the single worker lease and open ingress. For a scheduled task, compare its occurrence and claim before and after the switch.
+
+An authorized `/production vX.Y.Z` already starts the checks and handoff. Another Issue could request another operation. Keep the outcome unknown until the original receipt arrives. [Try a missing handoff offline](/en/articles/github-issue-start-service-receipt) before practicing on a live service.
+
 ## The drill I would run
 
 The [Fundlix application roadmap](https://github.com/hpoenixf/fundlix/blob/4be1720d128296f9d986f9cf0c65022f9b60ad0c/docs/plan/application-integration-roadmap.md) separates queue, provider and delivery status. To test the first of these, create one schedule in isolated staging with both individual and digest email disabled. Record both invocation IDs. After the claim, cause only the web process to fail. Check that the original worker survived, that the scheduled slot has one history entry, and that the same Run completed with a readable result. Submit the [same start request](/en/articles/github-issue-start-service-receipt) again. Neither invocation ID nor the execution record should change.

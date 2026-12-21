@@ -14,7 +14,7 @@ readingBrief:
 ---
 # Agent Engineering Suite：让 Agent 从需求一路接到发布
 
-> 后台报告是教学案例。[原版九个模块和插件安装实验](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0)保留当时的版本。第 6 节用 [Suite 0.3.0](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.3.0) 演示新增的第十个模块 Ops，并复盘这次真实的 npm 发布。
+> 后台报告是教学案例。[原版九个模块和插件安装实验](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0)保留当时的版本。第 6 节用 [Suite 0.4.0](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.4.0) 演示第十个模块 Ops，保留了 0.3.0 的 npm 发布故障复盘。
 
 一个 Agent 很快写出了后台任务接口，测试通过，README 也补好了。换一个会话继续开发时，新的 Agent 却不知道取消操作应该终止计算，还是只隐藏结果；它找到一份旧提案，把已经放弃的设计重新实现；最后，项目评分提高了，路线图里的恢复任务却仍然没有真实验收。
 
@@ -307,12 +307,12 @@ codex plugin add agent-engineering-suite-history@agent-engineering-suite
 
 ### 只想查一条运维记录，要装什么？
 
-假设报告功能上线了，下一位同事只想查昨晚的预检。给他一个带云密钥的部署工具，权限给多了。只给他一张绿色截图，他连主机是否领过这次请求都看不出来。我们把可以公开复用的部分放进 [Ops](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.3.0/skills/aes-ops)，让它读保存下来的事件。仓库授权、主机程序和凭证仍由各项目管理。
+假设报告功能上线了，下一位同事只想查昨晚的预检。给他一个带云密钥的部署工具，权限给多了。只给他一张绿色截图，他连主机是否领过这次请求都看不出来。我们把可以公开复用的部分放进 [Ops](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.4.0/skills/aes-ops)，让它读保存下来的事件。仓库授权、主机程序和凭证仍由各项目管理。
 
 用 Node.js 22.x、24.x 或 26.11.1 至 26.x，在空的 npm 项目里试一遍。想看命令会生成什么，执行到第三行就够了。
 
 ```sh
-npm install --save-dev --save-exact --ignore-scripts @fundlix/suite@0.3.0
+npm install --save-dev --save-exact --ignore-scripts @fundlix/suite@0.4.0
 cli=./node_modules/.bin/agent-engineering-suite
 "$cli" ops plan preflight stage release/1.2.3
 "$cli" init custom ops
@@ -321,6 +321,17 @@ cli=./node_modules/.bin/agent-engineering-suite
 ```
 
 第三行给出 `/preflight stage release/1.2.3` 和 `submitted: false`。它只拟好了标题。下一行预览要写入的文件，加上 `--apply` 才会把 Ops 放进项目。最后一行检查模块是否装好。要查主机有没有领取，用的是另一个命令 `"$cli" ops doctor job.log`，输入是原作业导出的日志。[这里有一份能离线重放的例子](/articles/github-issue-start-service-receipt)。
+
+### 一条生产 Issue，为什么要查三组回执？
+
+同事问“怎么发版”和“昨晚发成了吗”，用的命令不同。第一条只拟标题。第二条读取 [Suite 0.4.0](https://www.npmjs.com/package/@fundlix/suite/v/0.4.0) 自带的虚构记录。两条都可以断网运行。
+
+```sh
+"$cli" ops plan deploy production v1.2.3
+"$cli" ops production node_modules/@fundlix/suite/skills/aes-ops/production.json --issue 42
+```
+
+第一条返回 `/production v1.2.3` 和 `submitted: false`。在支持这套流程的仓库里，所有者只提交一次，Actions 会自动检查发布条件、预检生产环境并交接。第二条按顺序查这三组事件。要知道用户此刻访问的是哪个版本，还要打开原作业里的主机交接回执。
 
 ### npm 已经收下包，为什么 Actions 还是红的？
 

@@ -111,6 +111,12 @@ else:
 
 保留三行会走到 `completed run-7`。删掉最后一行再跑，结果是 `unconfirmed`。这三行代表同一条记录的三次快照。实际检查要固定工作区、计划 ID 和带日期及时区的 `scheduledAt`，取得 Run ID 后继续核对它，并设置等待上限。到期仍没有结果，就保留这次记录排查。重新建一条计划会换掉 `watch_id`，恰好绕开刚才那道去重约束。
 
+## 换版时断线，先找哪条记录？
+
+假设生产 Issue 显示预检成功，随后连接断了。此时登录页能打开，接请求的也可能仍是旧 Web。回到原作业，找同一编号的交接回执，分别核对 Web、Worker 的实际包摘要，再看租约是否唯一、入口是否开放。碰到定时任务，继续比对换版前后同一次计划执行的领取记录。
+
+一条获授权的 `/production vX.Y.Z` 已经会自动预检和交接。再开一条 Issue，就多了一次操作请求。原回执没找到，结果先记为未知。可以先[离线删掉一组交接事件](/articles/github-issue-start-service-receipt)，看看工具还能确认什么。
+
 ## 我会怎样演练
 
 [Fundlix 应用路线图](https://github.com/hpoenixf/fundlix/blob/4be1720d128296f9d986f9cf0c65022f9b60ad0c/docs/plan/application-integration-roadmap.zh-CN.md)把队列、模型供应商和投递渠道分开观察。为了单独检查队列，我会在隔离的预发环境里只建一条计划，关闭单条邮件和汇总邮件。记录两个角色的启动标识。等计划被领取后，只让 Web 异常退出。恢复后，核对原 Worker 没换、原计划在对应时刻只有一条历史、同一 Run 已完成且结果可以读回。再提交一次[相同的启动请求](/articles/github-issue-start-service-receipt)，两个启动标识和执行记录都应保持不变。

@@ -6,7 +6,7 @@ readingBrief:
   takeaways:
     - "合并功能 PR 后构建候选，发布 PR 指定预发用过的那份归档，最后把发布历史合回主线。"
     - "私仓登记部署请求，主机依据本地批准和在途任务决定何时切换 Web 与 Worker。"
-    - "一次部署有检查和交接两条请求。先分清哪一步有回执，再决定能否重试或回滚。"
+    - "现在一条生产 Issue 对应发布检查、生产预检和交接三组回执。按顺序查清最后完成的一步。"
   appliesTo:
     - "既要发行开源安装包，又要让 Agent 参与托管服务部署的团队。"
   notFor:
@@ -26,6 +26,16 @@ readingBrief:
 为此，我们把一次发布拆成几个明确的动作。Agent 通过 GitHub 合并获准的 PR、提交发布声明、发起部署请求。GitHub Actions 负责检查、打包和发行。握有运行权限的目标主机主动拉取请求，决定何时切换服务。
 
 **v2.0.3 走通了这条路径。** 其中仍有几步由维护者在主机侧完成，包括新包安装、配置绑定、独立批准和部分现场验收。下面按这次实际发布的顺序，看看哪些动作已经能交给 Agent，哪些还得有人接手。
+
+## 到了 v2.0.5，哪些步骤变了？
+
+预发 Web 查 2025 年 1 月 3 日的 SOFR，原答写的是 `4.31 percent`。验收器只认百分号，就把这条回答判成了“没取到数据”。再问一次，拿到的会是另一个 Run，校验器的错误还在。我们修正单位识别，按原来的日期、数值、工具调用和 Run 复核原答。那条关闭邮件的 Watch 仍然只执行了一次，随后暂停。
+
+CLI 十题另算。我们先冻结三道基础题、三道固定种子抽取题和四道变更题。每收到一份原答，立刻按同一个 Run ID 交给评测器。**发出 10，原答 10，合格 10，未知 0。** 如果仅有一题因回答质量失分，九题合格也能过。缺答仍计入十题，运行时故障要修复。每版最多 200 次，低分不能刷，发出后结果不明也不能重发。
+
+[发布 PR #710](https://github.com/hpoenixf/fundlix/pull/710) 交付了 [v2.0.5](https://github.com/hpoenixf/fundlix/releases/tag/v2.0.5)。Linux 包的 SHA-256 与预发一致，缩写为 `21aaa2df…51404d6`。生产 Web 和 Worker 都换到了这份包，入口重新开放，只有一个 Worker 持有租约。[#712](https://github.com/hpoenixf/fundlix/pull/712) 把正式标签保留在 main 的提交历史里。
+
+**这次换版仍经过单独放行。** 随后我们把操作合成了一条 Issue。正式同包通过预发验收后，所有者把版本号填进 `/production vX.Y.Z`，保持正文和标签为空。Actions 在同一编号下自动完成发布检查、生产预检和交接。单独的 `/preflight production vX.Y.Z` 留给排查，只读状态，不切换。下图回顾的仍是 v2.0.3 当时的路径。
 
 ## 01　三类 PR，分别决定这次发什么、发哪份包、如何合回主干
 
@@ -305,7 +315,7 @@ Fundlix 可以下载到自己电脑上运行。我们也维护着一套在线服
 
 ### 三、只看 GitHub，能不能知道最后停在哪一步？
 
-现在打开部署 Issue 对应的 Actions 作业，先找 `release-check`，再找 `handoff`。两次请求共用一个 Issue 编号，各有自己的 `requestId`。前一个成功，只说明部署前的检查通过。找不到后一个，连交接有没有登记都还要查。拿到交接回执后，继续比目标包和实际包的摘要、两个角色、唯一租约和入口。
+现在打开生产 Issue 对应的 Actions 作业，依次找 `release-check`、`preflight` 和 `handoff`。预发部署仍查 `release-check` 和 `handoff`。同一 Issue 里的每个阶段都有各自的 `requestId`。前一个成功，只说明部署前的检查通过。找不到后一个，连交接有没有登记都还要查。拿到交接回执后，继续比目标包和实际包的摘要、两个角色、唯一租约和入口。
 
 日志里的 `Ops event` 保留了每一步的进度。[用 Suite 读回执](/articles/github-issue-start-service-receipt)时，即使文件里唯一一次检查显示成功，也要问一句“这里应该有几条请求？”只导出检查那一段，工具就只看得见检查。候选登记本身只在 GitHub 验包、缓存，不会产生主机领取事件。
 
@@ -321,7 +331,7 @@ Fundlix 可以下载到自己电脑上运行。我们也维护着一套在线服
 
 下一次发版，我希望交给 Agent 的指令可以短到这样。
 
-> 按依赖顺序合并本批 PR，用合并后的构建部署预发。真测通过后，提交发布 PR，沿用预发安装过的包。生产批准到位再推广，最后合回 main。任何一步需要我处理，都告诉我具体卡在哪个版本、哪一项操作。
+> 按依赖顺序合并本批 PR，用合并后的构建部署预发。真测通过后，提交发布 PR，沿用预发安装过的包。正式同包通过预发后，提交一条生产 Issue，核对两个角色，再合回 main。任何一步需要我处理，都告诉我具体卡在哪个版本、哪一项操作。
 
 这段话里的每个动词，现在都能在 Fundlix 找到对应的工程动作。合并有 PR，打包有 Quickstart，发版有发布声明，部署有固定请求，交接有主机执行程序。Agent 能把它们串起来，维护者可以在安装、授权和异常处理这些环节接手。
 
@@ -333,4 +343,4 @@ Fundlix 可以下载到自己电脑上运行。我们也维护着一套在线服
 
 公开部分可从 [应用路线图](https://github.com/hpoenixf/fundlix/blob/4be1720d128296f9d986f9cf0c65022f9b60ad0c/docs/plan/application-integration-roadmap.zh-CN.md)、 [部署设计 #653](https://github.com/hpoenixf/fundlix/issues/653)、[Quickstart 定义](https://github.com/hpoenixf/fundlix/blob/v2.0.3/.github/workflows/quickstart.yml)、[发布声明](https://github.com/hpoenixf/fundlix/blob/v2.0.3/.github/release.json)、[发布工作流](https://github.com/hpoenixf/fundlix/blob/v2.0.3/.github/workflows/release.yml) 和 [官方发行页](https://github.com/hpoenixf/fundlix/releases/tag/v2.0.3) 交叉核对。需求单包含尚待验证的目标，不能单独作为完成证明。
 
-托管部分依据维护者的预发、生产、重放和恢复记录整理，文中只呈现脱敏观察。示例问法经过重述。正文回顾 Fundlix Agent v2.0.3 的 Linux 发布与托管路径。第 09 节另引同日预发候选和只读检查记录，未据此认定 v2.0.4 正式发布或生产换版。本文未重新执行部署或付费调用。独立 Data、Eval 包的发行另行核验。
+托管部分依据维护者的预发、生产、重放和恢复记录整理，文中只呈现脱敏观察。示例问法经过重述。原案例回顾 v2.0.3 的 Linux 发布与托管路径，开篇补记 v2.0.5 的实测结果和此后上线的单条 Issue 流程。第 09 节另引同日预发候选和只读检查记录，未据此认定 v2.0.4 正式发布或生产换版。本文未重新执行部署或付费调用。独立 Data、Eval 包的发行另行核验。
