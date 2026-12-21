@@ -332,6 +332,7 @@ export const collections = [
             "agent-app-fixed-preview-release",
             "固定预发与正式发版：怎样证明正在运行的是刚刚验证过的版本"
           ],
+          ["fundlix-pr-to-production", "从合并 PR 到生产上线，我们怎样让 Agent 发布 Fundlix"],
           ["github-issue-start-service-receipt", "用 GitHub Issue 启动服务，怎么知道服务器真的执行了？"],
           ["recover-web-worker-without-duplicate-jobs", "Web 挂了，为什么要让 Worker 继续跑？"],
           ["agent-postgres-locks-and-async-boundaries", "一个数据库锁，为什么能卡住整个 Agent？"],

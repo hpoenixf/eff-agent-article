@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** 
 
 ## Recent updates
 
+- 2026-12-21 · New · [How an Agent Ships Fundlix from Pull Request to Production](en/articles/fundlix-pr-to-production.md)
 - 2026-12-21 · New · [Did the Server Act on My GitHub Issue?](en/articles/github-issue-start-service-receipt.md)
 - 2026-12-21 · New · [When the Web App Fails, Why Keep the Worker Running?](en/articles/recover-web-worker-without-duplicate-jobs.md)
-- 2026-12-20 · New · [The CLI wrote JSON. Why can't my automation read it?](en/articles/cli-json-errors-beyond-stderr.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
 

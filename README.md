@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2026-12-21 · 新增 · [从合并 PR 到生产上线，我们怎样让 Agent 发布 Fundlix](articles/fundlix-pr-to-production.md)
 - 2026-12-21 · 新增 · [用 GitHub Issue 启动服务，怎么知道服务器真的执行了？](articles/github-issue-start-service-receipt.md)
 - 2026-12-21 · 新增 · [Web 挂了，为什么要让 Worker 继续跑？](articles/recover-web-worker-without-duplicate-jobs.md)
-- 2026-12-20 · 新增 · [CLI 返回了 JSON，为什么自动化还是读不懂？](articles/cli-json-errors-beyond-stderr.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
 
