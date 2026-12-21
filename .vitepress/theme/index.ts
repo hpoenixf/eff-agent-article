@@ -1,3 +1,4 @@
+import EnglishEdition from './EnglishEdition.vue'
 import HomeCatalogAction from './HomeCatalogAction.vue'
 import GettingStartedTopic from './GettingStartedTopic.vue'
 import ArchitectureGallery from './ArchitectureGallery.vue'
@@ -39,7 +40,7 @@ export default {
     'home-hero-info-after': () => h(HomeCatalogAction),
     'nav-bar-content-after': () => [h(DirectoryMenu), h(LanguagePreference), h(StarLink, { class: 'nav-star-link' })],
     'nav-screen-content-before': () => h(ReadingDirectory),
-    'doc-before': () => [h(ArticleProvenance), h(ArticleContext)],
+    'doc-before': () => [h(EnglishEdition), h(ArticleProvenance), h(ArticleContext)],
     'doc-footer-before': () => [h(ArticleStar), h(WeChatFollow, { articleOnly: true })],
     'layout-bottom': () => [h(ReadingTracker), h(SiteAnalytics), h(DiagramZoom)]
   }),
