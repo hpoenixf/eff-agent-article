@@ -1,6 +1,6 @@
 ---
 title: "用 GitHub Issue 启动服务，怎么知道服务器真的执行了？"
-description: "GitHub 上只看到请求入队，主机到底领没领？对照两条预发记录，用 Suite 0.3.0 重放一次超时，再检查服务实际启动了哪些角色。"
+description: "GitHub 上只看到请求入队，主机到底领没领？对照两条预发记录，用 Suite 0.4.0 重放一次超时，再检查服务实际启动了哪些角色。"
 readingBrief:
   takeaways:
     - "登录页在提交请求前就可能正常，拿它验收后台进程会漏掉故障。"
@@ -94,10 +94,10 @@ python3 -I -B queue.py
 
 ## 在自己电脑上重放一次超时
 
-在一个空的 npm 项目里安装 [Suite 0.3.0](https://www.npmjs.com/package/@fundlix/suite/v/0.3.0)。下面用的是包内虚构的第 17 号预检，和前面的现场记录、Python 启动回执各自独立。安装后可以断网运行。
+在一个空的 npm 项目里安装 [Suite 0.4.0](https://www.npmjs.com/package/@fundlix/suite/v/0.4.0)。下面用的是包内虚构的第 17 号预检，和前面的现场记录、Python 启动回执各自独立。安装后可以断网运行。
 
 ```sh
-npm install --ignore-scripts --no-audit --no-fund @fundlix/suite@0.3.0
+npm install --ignore-scripts --no-audit --no-fund @fundlix/suite@0.4.0
 cli=./node_modules/.bin/agent-engineering-suite
 sample=node_modules/@fundlix/suite/skills/aes-ops/example.json
 "$cli" ops status "$sample" --issue 17
@@ -116,7 +116,24 @@ console.log(JSON.stringify(e))' "$sample" > interrupted.json
 
 这次退出码是 1。输出里 `claim` 仍是 `confirmed`，`lastConfirmed` 仍是 `RUNNING`，`retryAuthorized` 为 `false`。值班的人知道主机已经动手，可以沿原请求找结果。若只有排队记录，领取状态才是 `unobserved`。只有登记方明确确认无人领取，才能写成 `EXPIRED`。这套主机没有提供这种证明。
 
-查自己的请求时，打开原 Issue 对应的 Actions 作业，包括失败作业。把含 `Ops event ` 行的日志保存到本地，运行 `"$cli" ops status job.log --issue 17`，把 17 换成自己的编号。先核对环境和操作，再按 `requestId` 看每一组。文件缺失或事件顺序不合法时，`doctor` 返回 2。[解析器](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.3.0/skills/aes-ops/scripts/ops.mjs)只检查保存下来的记录，来源和时效仍要回原作业核实。
+查自己的请求时，打开原 Issue 对应的 Actions 作业，包括失败作业。把含 `Ops event ` 行的日志保存到本地，运行 `"$cli" ops status job.log --issue 17`，把 17 换成自己的编号。先核对环境和操作，再按 `requestId` 看每一组。文件缺失或事件顺序不合法时，`doctor` 返回 2。[解析器](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.4.0/skills/aes-ops/scripts/ops.mjs)只检查保存下来的记录，来源和时效仍要回原作业核实。
+
+## 日志里全是成功，为什么还不能说换版完成？
+
+沿用上面的终端，换成包内虚构的生产 Issue 42。先读完整记录，再把交接事件全部删掉，看看最后两条命令会怎么判断。
+
+```sh
+file=node_modules/@fundlix/suite/skills/aes-ops/production.json
+"$cli" ops production "$file" --issue 42
+node -e 'const rows = require("./" + process.argv[1])
+console.log(JSON.stringify(rows.filter(r => r.operation !== "handoff")))' "$file" > checks-only.json
+"$cli" ops doctor checks-only.json
+"$cli" ops production checks-only.json --issue 42
+```
+
+完整示例返回 `complete: true`。删掉交接后，`doctor` 仍返回 0，因为文件里剩下的两项都成功了。最后一条命令却返回 1，指出 `firstUnconfirmed: "handoff"`。是导出时漏了一段，还是工作流根本没登记交接？仅靠这份文件分不出来，得回原作业查。
+
+新流程在同一条生产 Issue 下依次产生 `release-check`、`preflight` 和 `handoff`。过去分两张 Issue 操作的记录用 `ops status` 分开看。即便完整示例也会显示 `liveVerified: false`。要确认现场，还要查主机回执里的双角色、包摘要、单租约和入口。
 
 ## 试着只改一个值
 

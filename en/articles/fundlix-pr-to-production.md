@@ -6,7 +6,7 @@ readingBrief:
   takeaways:
     - "Feature merges create a candidate. A separate release PR identifies the exact archive to publish."
     - "A private repository records intent. The host checks local approval, hands over the services and verifies the worker lease."
-    - "A deployment has separate check and handoff requests. Trace each receipt before deciding whether to retry or roll back."
+    - "One production Issue now has three receipts. Check the release, preflight and handoff in order."
   appliesTo:
     - "Teams automating releases of a hosted agent that also ships as an open-source package."
   notFor:
@@ -24,6 +24,16 @@ I wanted to give a coding agent a fairly ordinary assignment. Merge these change
 We split the work. The agent can use GitHub to merge authorized changes, submit a release declaration and request a deployment. GitHub Actions checks, packages and publishes the software. A program on the target host pulls the request and decides when it can switch services.
 
 **We used this path for v2.0.3.** Operators still installed the new archive alongside the old one, bound environment settings, approved the installation and performed some live checks. Here is where those handoffs occurred.
+
+## What changed with v2.0.5?
+
+We asked the staging web app for SOFR on January 3, 2025. The answer said `4.31 percent`. Our check expected a percent sign. Asking the question again would have given us a different run and left the faulty check in place. We fixed the unit check, verified the original answer against the same date and data tools, and confirmed that the email-disabled Watch had run once and was paused.
+
+The CLI evaluation was separate. We froze three required questions, three seeded draws and four cases based on the changes. Each original answer went straight to the evaluator under its run ID. Ten were sent, ten returned, ten passed and none remained unknown. Nine passes suffice only if the remaining answer lost points on quality alone. Missing answers stay in the denominator. A runtime failure needs a fix. The 200-call budget per version does not grant retries for low scores or uncertain submissions.
+
+[Release PR #710](https://github.com/hpoenixf/fundlix/pull/710) shipped [v2.0.5](https://github.com/hpoenixf/fundlix/releases/tag/v2.0.5). The Linux archive matched the staged SHA-256 (`21aaa2df…51404d6`). Both production roles moved to that build, ingress reopened and one Worker held the lease. [PR #712](https://github.com/hpoenixf/fundlix/pull/712) preserved the tag in main.
+
+**That upgrade still used separate approval.** We changed the workflow afterwards. Once the stable archive passes staging, the owner opens one empty Issue titled `/production vX.Y.Z` with the exact version. Actions checks the release, runs a fresh production preflight and hands off the build under that same Issue. A standalone `/preflight production vX.Y.Z` is optional diagnostics. It never switches traffic. The diagram below shows the earlier v2.0.3 path.
 
 ## 01 Three kinds of pull request
 
@@ -245,7 +255,7 @@ Start with a known job in progress in staging. Track its claim, external calls a
 
 ### Return the outcome to GitHub
 
-Open the Actions job for the deployment issue. Look for `release-check`, then `handoff`. They share an issue number but have separate request IDs. A successful check establishes readiness. If the second request is missing, find out whether the handoff was even registered. Once its receipt arrives, compare the requested and active archive digests, both roles, the lease and ingress.
+For the current production workflow look for `release-check`, `preflight` and `handoff` in one job. Staging uses `release-check` and `handoff`. Each phase has its own request ID. A successful check establishes readiness. If the handoff is missing, find out whether the handoff was even registered. Once its receipt arrives, compare the requested and active archive digests, both roles, the lease and ingress.
 
 The job saves progress in `Ops event` lines. When [reading receipts with Suite](/en/articles/github-issue-start-service-receipt), ask how many requests the operation should have produced. Export just the check and every request in that file can succeed while the handoff remains unaccounted for. Candidate registration alone verifies and caches a build in GitHub, so it has no host claim.
 
@@ -259,10 +269,10 @@ A failed handoff has different rules. If the new web app starts but the worker f
 
 ## The instruction I want to give next time
 
-> Merge the batch in dependency order. Stage the resulting build. Once live checks pass, submit the release PR for that archive. Promote after production approval and merge back into main. If you need me, identify the version and the exact operation.
+> Merge the batch in dependency order. Stage the resulting build. Once live checks pass, submit the release PR for that archive. Verify the stable archive in staging, submit one production Issue, check both roles and merge back into main. If you need me, identify the version and the exact operation.
 
 For the next production upgrade, I want two observations of the same in-flight job, one on each side of the handoff. Can the user still open the original answer? Did the scheduler claim that occurrence again?
 
 ### Scope and references
 
-See [the deployment proposal](https://github.com/hpoenixf/fundlix/issues/653) and [application roadmap](https://github.com/hpoenixf/fundlix/blob/4be1720d128296f9d986f9cf0c65022f9b60ad0c/docs/plan/application-integration-roadmap.md) for design goals. Hosted observations come from sanitized operator records for Fundlix Agent v2.0.3 on Linux. This retrospective did not rerun deployments or paid queries. Section 09 draws separately on a later staging candidate and read-only checks that day. They establish neither an official v2.0.4 release nor a production upgrade. Data and Eval have independent releases.
+See [the deployment proposal](https://github.com/hpoenixf/fundlix/issues/653) and [application roadmap](https://github.com/hpoenixf/fundlix/blob/4be1720d128296f9d986f9cf0c65022f9b60ad0c/docs/plan/application-integration-roadmap.md) for design goals. The original walkthrough uses sanitized Linux observations for v2.0.3. The update distinguishes the v2.0.5 upgrade from the subsequent single-Issue workflow. This retrospective did not rerun deployments or paid queries. Section 09 draws separately on a later staging candidate and read-only checks that day. They establish neither an official v2.0.4 release nor a production upgrade. Data and Eval have independent releases.

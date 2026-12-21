@@ -14,7 +14,7 @@ readingBrief:
 ---
 # Agent Engineering Suite: Connecting Requirements to Release
 
-> The background report is a teaching example. The [original nine modules and plugin experiment](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0) retain their original revision. Section 6 uses [Suite 0.3.0](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.3.0) for the tenth module, Ops, and the actual npm release.
+> The background report is a teaching example. The [original nine modules and plugin experiment](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0) retain their original revision. Section 6 uses [Suite 0.4.0](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.4.0) for Ops and retains the 0.3.0 publishing incident.
 
 An Agent quickly implements a background-task endpoint. The tests pass and the README is updated. In the next conversation, however, another Agent cannot tell whether cancellation should stop computation or merely hide the result. It finds an old proposal and restores a design that was deliberately abandoned. Eventually the project receives a higher maturity score, while the roadmap item for restart recovery still lacks real acceptance.
 
@@ -307,12 +307,12 @@ The [module boundary table](https://github.com/hpoenixf/agent-engineering-suite/
 
 ### What do I need to inspect one operation?
 
-Suppose the report feature has shipped and the next operator wants to inspect last night's preflight. A deployment tool with cloud credentials would give them too much authority. A green screenshot would tell them too little about whether the host ever claimed the request. [Ops](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.3.0/skills/aes-ops) reads saved events. Each project keeps control of repository access, host software and credentials.
+Suppose the report feature has shipped and the next operator wants to inspect last night's preflight. A deployment tool with cloud credentials would give them too much authority. A green screenshot would tell them too little about whether the host ever claimed the request. [Ops](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.4.0/skills/aes-ops) reads saved events. Each project keeps control of repository access, host software and credentials.
 
 Try this in an empty npm project with Node.js 22.x, 24.x or 26.11.1 through 26.x. Stop after line three if you only want to preview the request.
 
 ```sh
-npm install --save-dev --save-exact --ignore-scripts @fundlix/suite@0.3.0
+npm install --save-dev --save-exact --ignore-scripts @fundlix/suite@0.4.0
 cli=./node_modules/.bin/agent-engineering-suite
 "$cli" ops plan preflight stage release/1.2.3
 "$cli" init custom ops
@@ -321,6 +321,17 @@ cli=./node_modules/.bin/agent-engineering-suite
 ```
 
 The third line prints `/preflight stage release/1.2.3` and `submitted: false`. You have a title. The next line previews the files to install, and `--apply` writes Ops into the project. The last command checks that installation. To inspect a host claim, run `"$cli" ops doctor job.log` on the exported job log. [Try an offline replay](/en/articles/github-issue-start-service-receipt).
+
+### One Issue, three requests
+
+The operator needs to answer two different questions. What should I ask GitHub to do? What did the host acknowledge? The first command drafts a title. The second reads a synthetic log shipped with [Suite 0.4.0](https://www.npmjs.com/package/@fundlix/suite/v/0.4.0). Neither sends a request.
+
+```sh
+"$cli" ops plan deploy production v1.2.3
+"$cli" ops production node_modules/@fundlix/suite/skills/aes-ops/production.json --issue 42
+```
+
+The plan returns `/production v1.2.3` and `submitted: false`. In a compatible repository the owner submits the Issue once. Actions checks the release, runs production preflight and hands the build to the host. The saved log can show all three phases in order. To see which version is actually serving users, open the original handoff receipt.
 
 ### Why did Actions fail after npm accepted the package?
 
