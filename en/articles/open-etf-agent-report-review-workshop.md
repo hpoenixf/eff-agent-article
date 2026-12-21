@@ -23,7 +23,7 @@ Your agent has written its first report, and you can reopen it after closing the
 
 Typing “check it more carefully” can help. But as reports grow, sources change, or someone else takes over, we need more precise answers. Which draft was checked? Which original passages were available? After a problem was identified, was the original report silently changed?
 
-[The first workshop](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-research-project-workshop) brought in your own sources and retained a research project and report. This installment takes the next step: supplement the material with selected Web pages, use a specialist method for a bounded check, and independently review the saved report.
+[The first workshop](https://hpoenixf.com/fundlix-article/en/articles/open-etf-agent-research-project-workshop) brought in your own sources and retained a research project and report. This installment takes the next step: supplement the material with selected Web pages, use a specialist method for a bounded check, and independently review the saved report.
 
 The first five sections use **released Fundlix v0.28.0**, commit `b34750d1515982dbaaaf4c1aa4da4c380173d753`. Three modules handle source acquisition, research delegation, and review of a finished report. The service terms in this example are teaching material, not actual product prices. Real research requires your own model service and explicit authorization for data and cost. To check the numbers directly, skip to the v1.0.13 offline recalculation exercise near the end.
 

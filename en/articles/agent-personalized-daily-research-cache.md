@@ -153,7 +153,7 @@ Continuing research also does not silently append another execution to the old r
 
 This behavior is deliberately simple. The user knows what they will discuss and can add conditions. The old card supplies a lead, not a permanent cross-task access pass.
 
-Calendar semantics, cancellation, and execution binding are covered in the [scheduled-research article](https://hpoenixf.com/eff-agent-article/en/articles/agent-autonomous-scheduled-research). The daily homepage consumes those established facts without taking ownership of them.
+Calendar semantics, cancellation, and execution binding are covered in the [scheduled-research article](https://hpoenixf.com/fundlix-article/en/articles/agent-autonomous-scheduled-research). The daily homepage consumes those established facts without taking ownership of them.
 
 ## 8. Evaluate personalization without counting cards
 

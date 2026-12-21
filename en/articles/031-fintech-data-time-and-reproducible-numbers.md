@@ -207,4 +207,4 @@ That is why computation and research should have different responsibilities. One
 - [A trustworthy financial evidence chain (Chinese original)](/articles/financial-agent-trustworthy-evidence-chain)
 - [Python as a computational research workbench](/en/articles/agent-python-compute-workbench-evolution)
 
-Browse the [independent ETF Agent reading site](https://hpoenixf.com/eff-agent-article/) or [GitHub article repository](https://github.com/hpoenixf/fundlix-article). Counterexamples about definitions and numbers are welcome.
+Browse the [independent ETF Agent reading site](https://hpoenixf.com/fundlix-article/) or [GitHub article repository](https://github.com/hpoenixf/fundlix-article). Counterexamples about definitions and numbers are welcome.

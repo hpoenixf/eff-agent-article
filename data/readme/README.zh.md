@@ -4,7 +4,7 @@
 
 中文 · [English](https://github.com/hpoenixf/fundlix-article/blob/main/README.en.md)
 
-**[开始阅读 →](https://hpoenixf.com/eff-agent-article/) · [全部文章](https://hpoenixf.com/eff-agent-article/catalog) · [全景系列](https://hpoenixf.com/eff-agent-article/panorama) · [运行开源示例](https://github.com/hpoenixf/open-etf-agent)**
+**[开始阅读 →](https://hpoenixf.com/fundlix-article/) · [全部文章](https://hpoenixf.com/fundlix-article/catalog) · [全景系列](https://hpoenixf.com/fundlix-article/panorama) · [运行开源示例](https://github.com/hpoenixf/open-etf-agent)**
 
 这里是 ETF Agent 的双语工程文集、图解与阅读站源码。面向想上手 Agent 的开发者、梳理系统边界的架构师，以及使用 AI 辅助研发的工程师：从真实用户场景出发，讲清机制如何协作、为什么这样设计，以及实现和验证还到哪里为止。
 
@@ -36,15 +36,15 @@
 
 {{TOPICS}}
 
-专题与标签是同一批文章的不同入口，不是额外分类或重复正文。[目录筛选](https://hpoenixf.com/eff-agent-article/catalog)支持组合标签、日期排序和完整索引。
+专题与标签是同一批文章的不同入口，不是额外分类或重复正文。[目录筛选](https://hpoenixf.com/fundlix-article/catalog)支持组合标签、日期排序和完整索引。
 
-**[架构图册](https://hpoenixf.com/eff-agent-article/gallery)**把各项能力与交接关系连起来；**[原则速查](https://hpoenixf.com/eff-agent-article/principles)**用于设计与审查；**[选题路线图](https://hpoenixf.com/eff-agent-article/roadmap)**区分已有文章深化与计划中的内容。
+**[架构图册](https://hpoenixf.com/fundlix-article/gallery)**把各项能力与交接关系连起来；**[原则速查](https://hpoenixf.com/fundlix-article/principles)**用于设计与审查；**[选题路线图](https://hpoenixf.com/fundlix-article/roadmap)**区分已有文章深化与计划中的内容。
 
 ## 最近更新
 
 {{RECENT}}
 
-仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
+仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
 ## 读完之后，运行一个实现
 
@@ -55,7 +55,7 @@
 
 {{VERSIONS}}
 
-这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
+这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/fundlix-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
 ### 最近三个模块阅读
 

@@ -72,7 +72,7 @@ Trackmind 的 [《Harness Engineering: How to Fix Your Agent Without Changing th
 
 原始记录能确认两条被拒绝的句柄此前确实进入过模型消费的搜索结果，但不能区分每一条究竟由于过期还是容量问题失效。那轮运行还存在发布引用不匹配的问题，不能把未完成交付全部归因于句柄。
 
-这几次诊断带来的改变，是先修正错误归属与跨层约束，再讨论模型应该怎样工作。相关细节见[预算与约束治理复盘](https://hpoenixf.com/eff-agent-article/articles/agent-runtime-constraint-governance-v2)。这些是不同版本的开发观察，不是同条件的成功率比较。
+这几次诊断带来的改变，是先修正错误归属与跨层约束，再讨论模型应该怎样工作。相关细节见[预算与约束治理复盘](https://hpoenixf.com/fundlix-article/articles/agent-runtime-constraint-governance-v2)。这些是不同版本的开发观察，不是同条件的成功率比较。
 
 放回开头的研究任务：如果资料确实不存在，Agent 应该保留未知；如果资料存在但访问受限，它应说明范围；如果系统发出的合法入口失效，应当修复入口机制。把它们压成同一个“没有查到”，会让模型与开发者都丢失判断依据。
 
@@ -96,7 +96,7 @@ Trackmind 的 [《Harness Engineering: How to Fix Your Agent Without Changing th
 
 在答案发布与恢复的开发中，我们处理过“正文已经提交，但运行日志还没有同步完成”的故障窗口。若恢复只相信运行日志，已经保存的答案就可能消失在用户视野里。另一个问题是，在同版本比较时，临时预览可能遮蔽已提交回执携带的来源状态。
 
-解决这类问题，需要让正式发布记录承担正文和版本的事实，客户端区分临时预览与正式结果，恢复时读回已保存内容。后续步骤失败，不应自动抹掉已经提交的有效成果。附件失败可以局部呈现；如果结论依赖那份尚未取得的附件，就应说明缺口，不能假装报告已经完整。这是对交付完整性的判断，不是新增一道删除正文的关卡。机制详见[答案发布系统](https://hpoenixf.com/eff-agent-article/articles/019-agent-answer-publication)。
+解决这类问题，需要让正式发布记录承担正文和版本的事实，客户端区分临时预览与正式结果，恢复时读回已保存内容。后续步骤失败，不应自动抹掉已经提交的有效成果。附件失败可以局部呈现；如果结论依赖那份尚未取得的附件，就应说明缺口，不能假装报告已经完整。这是对交付完整性的判断，不是新增一道删除正文的关卡。机制详见[答案发布系统](https://hpoenixf.com/fundlix-article/articles/019-agent-answer-publication)。
 
 公开的 [Fundlix 发布测试](https://github.com/hpoenixf/open-etf-agent/blob/6a0c2b008f07a6d67d1a8029b997dd477b7f7a04/test/publication.test.mjs)提供了一个较小的对照：准备内容不产生已提交版本，事务失败要回滚，后续运行失败仍保留此前的提交回执。它覆盖单正文与 SQLite 的受限实现，不能代表完整系统的全部预览和恢复路径。
 
@@ -135,7 +135,7 @@ Trackmind 的 [《Harness Engineering: How to Fix Your Agent Without Changing th
 
 我们曾要求模型按一套较重的结构描述动作、缺口和完成状态。运行时自己已经掌握执行记录，模型还要再维护一份对执行过程的描述。一旦两者不一致，就需要解释究竟谁代表事实，也会把模型的注意力引向协议维护。
 
-后来转向原生工具调用循环：模型提出下一步动作，工具与运行时返回实际执行结果；模型据此继续判断。研究中的工作笔记可以辅助思考，但不能替代权限、预算、工具回执或正式发布记录。这次减负的具体取舍见[模型与运行协议的边界](https://hpoenixf.com/eff-agent-article/articles/runtime-model-protocol-boundary-agent-article-v2)。
+后来转向原生工具调用循环：模型提出下一步动作，工具与运行时返回实际执行结果；模型据此继续判断。研究中的工作笔记可以辅助思考，但不能替代权限、预算、工具回执或正式发布记录。这次减负的具体取舍见[模型与运行协议的边界](https://hpoenixf.com/fundlix-article/articles/runtime-model-protocol-boundary-agent-article-v2)。
 
 这里减少的是重复描述执行状态的负担，保留的是实际执行所需的保护。不能从协议变小推断模型更聪明，也不能以模型能力提升为理由取消权限检查。
 

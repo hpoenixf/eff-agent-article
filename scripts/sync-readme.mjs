@@ -11,7 +11,7 @@ import legacyAnchors from '../data/readme/legacy-anchors.json' with { type: 'jso
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const items = collections.flatMap(c => c.chapters.flatMap(ch => ch.items))
-const site = language => `https://hpoenixf.com/eff-agent-article/${language === 'en' ? 'en/' : ''}`
+const site = language => `https://hpoenixf.com/fundlix-article/${language === 'en' ? 'en/' : ''}`
 const markdownLink = (title, path) => `[${title.replaceAll('|', '\\|')}](${path})`
 export function readmeRecent(history, limit = 3) {
   // One source edition per identity; use the site's visibility and stable sorting owner.

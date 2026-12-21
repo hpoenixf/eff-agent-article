@@ -35,7 +35,7 @@ test('diagram names are content addressed and independent of surrounding prose',
   const b = diagramId(' graph TD\nA-->B ')
   assert.equal(a, b)
   assert.notEqual(a, diagramId('graph TD\nA-->C'))
-  assert.match(IMAGE_ROOT + a + '.svg', /^\/eff-agent-article\/generated\/mermaid\/[a-f0-9]{24}\.svg$/)
+  assert.match(IMAGE_ROOT + a + '.svg', /^\/fundlix-article\/generated\/mermaid\/[a-f0-9]{24}\.svg$/)
 })
 test('missing or unfinished fences fail loudly and text attributes are escaped', () => {
   assert.throws(() => findMermaidBlocks('```mermaid\ngraph TD\nA-->B'), /Unclosed/)

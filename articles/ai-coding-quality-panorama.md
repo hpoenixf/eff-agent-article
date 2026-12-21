@@ -237,7 +237,7 @@ Suite 的[证据工具](https://github.com/hpoenixf/agent-engineering-suite/blob
 
 [Agent Engineering Suite](https://github.com/hpoenixf/agent-engineering-suite) 提供本文涉及的任务组织、审查与证据维护方法；[Fundlix](https://github.com/hpoenixf/open-etf-agent) 提供对应的公开设计、实现与检查。两者分别承载研发方法与可运行案例。
 
-希望动手的读者，可以下载配套的<a href="/eff-agent-article/downloads/ai-coding-quality-panorama/practice-guide.zh.md" download>实验说明</a>与<a href="/eff-agent-article/downloads/ai-coding-quality-panorama/readback-result-consumption.mjs" download>读回脚本</a>，运行合成数据案例、查看实际报告与 CSV，再检查历史任务记录。正文中的行业方案按各节的一手链接继续阅读即可，无需一次采用全部工具。
+希望动手的读者，可以下载配套的<a href="/fundlix-article/downloads/ai-coding-quality-panorama/practice-guide.zh.md" download>实验说明</a>与<a href="/fundlix-article/downloads/ai-coding-quality-panorama/readback-result-consumption.mjs" download>读回脚本</a>，运行合成数据案例、查看实际报告与 CSV，再检查历史任务记录。正文中的行业方案按各节的一手链接继续阅读即可，无需一次采用全部工具。
 
 
 相关专题：[文档、代码与测试共同演进](docs-code-tests-evolve-together.md) · [判断什么值得验证](ai-coding-judgment-and-verification.md)。如果这些方法与教学实现对你有帮助，欢迎为上面的开源项目点一个 Star。

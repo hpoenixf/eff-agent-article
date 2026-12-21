@@ -76,7 +76,7 @@ Commit --> Receipt["返回保存回执"]
 
 这里采用的是本地文件存储的具体实现，并不是一个跨数据库与对象存储的全局事务。如果以后换成对象存储，元数据和字节分开写，就需要重新设计提交点、失败观测与补偿。不能把本地的一次提交直接宣传成任意存储组合下的原子性保证。
 
-我们此前在 [HTML 交付复盘](https://hpoenixf.com/eff-agent-article/articles/agent-html-evolution-challenges)中已经遇到过“文件保存了，用户仍然拿不到”的问题。把对象可靠地保存下来，解决的是交付链的一段；它不代替后续访问控制和真实读取。
+我们此前在 [HTML 交付复盘](https://hpoenixf.com/fundlix-article/articles/agent-html-evolution-challenges)中已经遇到过“文件保存了，用户仍然拿不到”的问题。把对象可靠地保存下来，解决的是交付链的一段；它不代替后续访问控制和真实读取。
 
 ## 三、超时之后，为什么不能马上再生成一份？
 

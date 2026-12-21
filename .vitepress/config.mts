@@ -63,7 +63,7 @@ export default defineConfig({
   title: 'Fundlix · 工程手记',
   description: '从真实工程问题出发，沿模块机制、架构判断和 AI 研发实践连续阅读，并以金融专题串联领域案例。',
   lang: READER_LANGUAGES.zh,
-  base: '/eff-agent-article/',
+  base: '/fundlix-article/',
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {
@@ -136,7 +136,7 @@ export default defineConfig({
   head: [
     ['meta', { name: 'theme-color', content: '#f8f8f4' }],
     ['meta', { name: 'referrer', content: 'strict-origin-when-cross-origin' }],
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/eff-agent-article/brand.svg' }]
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/fundlix-article/brand.svg' }]
   ],
   markdown: {
     lineNumbers: true,

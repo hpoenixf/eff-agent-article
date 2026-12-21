@@ -47,15 +47,15 @@ readingBrief:
 
 **下面的大图是技术索引，不是阅读前置考试。** 第一次阅读可以先跳过 47 个模块名，只顺着这六个问题往下看；需要排查某一步时再点开对应模块。六层也不是每次请求都必须走完的固定审批流程。
 
-<PanoramaViewer src="/eff-agent-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg" :canvas-width="2960" :canvas-height="1824" label="ETF Agent 六层全景：47 个可点击的 Owner 模块">
+<PanoramaViewer src="/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg" :canvas-width="2960" :canvas-height="1824" label="ETF Agent 六层全景：47 个可点击的 Owner 模块">
 <div class="v3-owner-map-scroll">
-  <object class="v3-owner-map" style="height: 924px" type="image/svg+xml" data="/eff-agent-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg" role="img" aria-label="ETF Agent 六层全景：47 个可点击的 Owner 模块">
-    <a href="https://hpoenixf.com/eff-agent-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg">打开 SVG 模块导航图</a>
+  <object class="v3-owner-map" style="height: 924px" type="image/svg+xml" data="/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg" role="img" aria-label="ETF Agent 六层全景：47 个可点击的 Owner 模块">
+    <a href="https://hpoenixf.com/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg">打开 SVG 模块导航图</a>
   </object>
 </div>
 </PanoramaViewer>
 
-**交互导航：** 点击主图中任意实线 Owner 标签，可直达其专文；尚无独立专文的模块会打开对应 [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html)。虚线流程说明不是独立模块。点击图上方的“全屏展开”，可适应屏幕、缩放或按原始尺寸滚动查看，按 Esc 或“退出全屏”返回正文；[正文模块索引](#capability-owner-links)也提供相同入口。
+**交互导航：** 点击主图中任意实线 Owner 标签，可直达其专文；尚无独立专文的模块会打开对应 [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html)。虚线流程说明不是独立模块。点击图上方的“全屏展开”，可适应屏幕、缩放或按原始尺寸滚动查看，按 Esc 或“退出全屏”返回正文；[正文模块索引](#capability-owner-links)也提供相同入口。
 
 [打开可放大的 SVG 全景图](../visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg)：9 个能力分组、47 个独立模块标签；研究工具与金融工具、身份与授权分别合列。
 
@@ -96,11 +96,11 @@ readingBrief:
 
 ## 三、L2 身份、会话与上下文：核对触发后准备任务
 
-**[账户身份](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A01)**先核验触发归属的真实主体、会话范围和可信变更来源；定时执行使用已确认的 Task/账户身份与原始授权记录，不能绕过认证。**[对话接纳与任务接续](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A02)**再建立或复用消息与 Run，分开 Conversation 与单次执行身份。显式 Continue、普通追问、同消息重发以及已在运行的后台任务，不共享一种“继续”语义。
+**[账户身份](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A01)**先核验触发归属的真实主体、会话范围和可信变更来源；定时执行使用已确认的 Task/账户身份与原始授权记录，不能绕过认证。**[对话接纳与任务接续](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A02)**再建立或复用消息与 Run，分开 Conversation 与单次执行身份。显式 Continue、普通追问、同消息重发以及已在运行的后台任务，不共享一种“继续”语义。
 
 **[Run 授权与能力准入](/articles/011-model-understands-code-authorizes)**把来源、工具和能力范围绑定到原 Run。账户身份回答“是谁的任务”，Run 授权回答“这个 Run 具体可以做什么”，二者都在 L2 有自己的 Owner，任何一种入口都不得绕过。恢复后的同 Run 使用原获准事实，不让某次重新装配的上下文变成新的授权。
 
-每次模型调用还需要准备材料。**[上下文投影与拟合](/articles/tool-results-outside-model-context)**组装本轮历史、已获准工具结果、来源身份与容量限制；**[长期记忆](/articles/026-agent-memory-forget-durable-effects)**提供受控的偏好或回忆；**[Main 上下文压缩](/articles/agent-main-run-context-compaction)**决定哪些已结算历史可生成摘要、采纳并恢复；**[行动提醒协调](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A15)**把资源或上下文压力转成不具有授权效果的建议。四者会相遇，但负责的事实不同。
+每次模型调用还需要准备材料。**[上下文投影与拟合](/articles/tool-results-outside-model-context)**组装本轮历史、已获准工具结果、来源身份与容量限制；**[长期记忆](/articles/026-agent-memory-forget-durable-effects)**提供受控的偏好或回忆；**[Main 上下文压缩](/articles/agent-main-run-context-compaction)**决定哪些已结算历史可生成摘要、采纳并恢复；**[行动提醒协调](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A15)**把资源或上下文压力转成不具有授权效果的建议。四者会相遇，但负责的事实不同。
 
 **跨 Run 会话历史压缩**为新 Run 提供有来源的有损问答材料，保留用户原文；摘要必须对得回原问答，不能创造新的证据或权限。它与同 Run 的 Main 压缩不同，详见[跨 Run 会话历史压缩机制文](/articles/agent-conversation-history-compaction-source-boundaries)。
 
@@ -122,7 +122,7 @@ L2 不只发生一次。进入 Research 的下一次 ModelTurn，仍可能重新
 
 ### 4.1 Direct：调用模型，但跳过研究工具
 
-“行业集中度是什么意思？”可以直接形成短回答。它仍要走**[模型目录与路由配置](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A32)**、**[模型调用与请求配置（Gateway）](/articles/agent-provider-architecture-and-admission)**和必要的 **[Provider 容量准入](/articles/agent-provider-admission-capacity-lease)**，但可以不执行 Web、PDF、Python 或金融工具。已有生产契约明确：Direct 内容也进入既有 Publication Owner，而非绕开正式发布机制。
+“行业集中度是什么意思？”可以直接形成短回答。它仍要走**[模型目录与路由配置](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A32)**、**[模型调用与请求配置（Gateway）](/articles/agent-provider-architecture-and-admission)**和必要的 **[Provider 容量准入](/articles/agent-provider-admission-capacity-lease)**，但可以不执行 Web、PDF、Python 或金融工具。已有生产契约明确：Direct 内容也进入既有 Publication Owner，而非绕开正式发布机制。
 
 模型选择需要看四个不同事实：客户端只能提出已配置的模型 ID；模型目录决定哪些路由与能力声明有效；本次 Gateway 绑定并发送实际配置；容量与 Run Budget 分别负责本次 Provider 资源和原 Run 的消耗。**Deep 由 Run 资源管理批准，不等于切换模型；思考强度属于具体模型请求配置，也不自动证明供应商实际采用了更深思考。**
 
@@ -176,11 +176,11 @@ Coord 消耗短交互资格；它可以独立回答问题，也可能请求调�
 
 模型提出一次工具动作，并不说明外部执行已经发生。**[模型能力呈现与工具表面](/articles/agent-model-capability-presentation-tool-surface)**确认模型真正看到的可用工具与 Host 当次获准执行面一致；**[受控工具调用](/articles/agent-tool-lifecycle-and-model-input)**核对参数、执行、结算并留存回执；**[MCP 服务接入](/articles/mcp-host-from-discovery-to-consumption)**负责远端连接、目录与协议通信。它们的权限、发送与结果职责不能互相替代。
 
-读研究资料时，可复用 **[Web 研究读取](/articles/021-agent-web-research-from-search-to-deep-reading)、[PDF 文档读取](/articles/024-agent-pdf-from-text-to-evidence)、[知识检索](/articles/agent-knowledge-retrieval-end-to-end)、[研究资料资产](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A17)、[隔离分析](/articles/agent-python-compute-workbench-evolution)**。基金相关的数据与计算则通过“金融工具”族提供：市场证据采集、投资事实读取、确定性投资计算、投资账本与确认、原子报告生产。财务或时间敏感任务还会使用时间语义与市场 Session 解释，必要时使用精确数值运算。
+读研究资料时，可复用 **[Web 研究读取](/articles/021-agent-web-research-from-search-to-deep-reading)、[PDF 文档读取](/articles/024-agent-pdf-from-text-to-evidence)、[知识检索](/articles/agent-knowledge-retrieval-end-to-end)、[研究资料资产](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A17)、[隔离分析](/articles/agent-python-compute-workbench-evolution)**。基金相关的数据与计算则通过“金融工具”族提供：市场证据采集、投资事实读取、确定性投资计算、投资账本与确认、原子报告生产。财务或时间敏感任务还会使用时间语义与市场 Session 解释，必要时使用精确数值运算。
 
 因此，不应把“证据与计算”当作每次请求的必经关卡。它们是**L4 里可选、可组合的研究与领域工具能力**。普通 Direct 完全可以跳过；复杂投研可以反复取数、重读和计算。
 
-但有两条责任不能隐藏：第一，**[研究结果与引用管理](/articles/tool-results-outside-model-context)**保留 ResultRef、版本和来源/派生谱系，不能因为模型改写摘要就把新断言变成原始事实；第二，**[投资账本与确认](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B04)**的真实写入仍由业务 Owner 和用户确认要求控制，不能把模型建议当成已获批准的交易效果。
+但有两条责任不能隐藏：第一，**[研究结果与引用管理](/articles/tool-results-outside-model-context)**保留 ResultRef、版本和来源/派生谱系，不能因为模型改写摘要就把新断言变成原始事实；第二，**[投资账本与确认](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B04)**的真实写入仍由业务 Owner 和用户确认要求控制，不能把模型建议当成已获批准的交易效果。
 
 ### 5.1 四个容易混淆的交接
 
@@ -218,7 +218,7 @@ Coord 消耗短交互资格；它可以独立回答问题，也可能请求调�
 
 ## 七、L6 用户界面：交付对象必须能对回原 Run
 
-**[客户端交互与阅读](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A25)**负责输入、消息时间线、Markdown 和引用卡片、研究面板、SSE 消费、历史重放，以及中途插话后的多个 Run 展示。
+**[客户端交互与阅读](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A25)**负责输入、消息时间线、Markdown 和引用卡片、研究面板、SSE 消费、历史重放，以及中途插话后的多个 Run 展示。
 
 它不应该靠数组最后一条消息或一个全局 `busy` 决定所有消息归属。后台 Research A 尚未完成时，用户可以发起 Direct B；B 可以先完成，而 A 的阶段性结果和 Final 仍显示在 A 的研究视图下。History 快照也必须按照 Run 与 Publication revision 做有序还原，不把旧内容覆盖为新结果。
 
@@ -268,14 +268,14 @@ Coord 消耗短交互资格；它可以独立回答问题，也可能请求调�
 
 ## 附录：能力 Owner 与六层的主归属索引 {#capability-owner-links}
 
-> 正文与主图使用模块名称；编号便于定位 [模块详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html)。下表的“主层”不表示只在该层运行。
+> 正文与主图使用模块名称；编号便于定位 [模块详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html)。下表的“主层”不表示只在该层运行。
 
 
 ### L1 · 任务输入与触发
 
 | 编号 | 模块名称 | 跨层参与 |
 | --- | --- | --- |
-| A09 | [定时任务](/articles/agent-autonomous-scheduled-research) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A09) | L2、L3、L5 |
+| A09 | [定时任务](/articles/agent-autonomous-scheduled-research) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A09) | L2、L3、L5 |
 | A27 | [每日个性研究](/articles/agent-personalized-daily-research-cache) | L2、L3、L5 |
 
 ### L2 · 身份、会话与上下文
@@ -284,17 +284,17 @@ Coord 消耗短交互资格；它可以独立回答问题，也可能请求调�
 | --- | --- | --- |
 | A01 | [账户身份](/articles/agent-account-identity-private-scope) · [相关文章](/articles/011-model-understands-code-authorizes) | L1、L4 |
 | A02 | [对话接纳与任务接续](/articles/agent-conversation-admission-task-continuation) · [相关文章](/articles/agent-veto-authority-and-run-termination) | L1、L5、L6 |
-| A04 | [Run 授权与能力准入](/articles/011-model-understands-code-authorizes) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A04) | L1、L3、L4、L5 |
-| A08 | [持久控制事件](/articles/agent-control-events-durable-owner-adoption) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A08) | L1、L3、L5 |
+| A04 | [Run 授权与能力准入](/articles/011-model-understands-code-authorizes) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A04) | L1、L3、L4、L5 |
+| A08 | [持久控制事件](/articles/agent-control-events-durable-owner-adoption) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A08) | L1、L3、L5 |
 | A12 | [Skill 方法与资源](/articles/agent-skill-from-markdown-to-callable-research) · [相关文章](/articles/agent-model-runtime-mcp-skill-boundaries) | L3、L4 |
-| A13 | [插件准入与生命周期](/articles/020-agent-extension-host-smartphone) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A13) | L3、L4 |
-| A14 | [上下文投影与拟合](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A14) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A14) | L3 |
+| A13 | [插件准入与生命周期](/articles/020-agent-extension-host-smartphone) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A13) | L3、L4 |
+| A14 | [上下文投影与拟合](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A14) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A14) | L3 |
 | A15 | [行动提醒协调](/articles/agent-action-reminder-coordination) · [专题文章](/articles/agent-action-reminder-coordination) | L3 |
-| A26 | [长期记忆](/articles/026-agent-memory-forget-durable-effects) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A26) | L3、L4 |
-| A28 | [Main 上下文压缩](/articles/agent-main-run-context-compaction) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A28) | L3 |
-| A41 | [跨 Run 会话历史压缩](/articles/agent-conversation-history-compaction-source-boundaries) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A41) | L3 |
-| A35 | [内容安全策略与信任](/articles/agent-content-trust-prompt-injection) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A35) | L3、L4 |
-| A37 | [持久人机交互（HIO）](/articles/agent-durable-human-interaction-response-adoption) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A37) | L1、L3、L5、L6 |
+| A26 | [长期记忆](/articles/026-agent-memory-forget-durable-effects) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A26) | L3、L4 |
+| A28 | [Main 上下文压缩](/articles/agent-main-run-context-compaction) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A28) | L3 |
+| A41 | [跨 Run 会话历史压缩](/articles/agent-conversation-history-compaction-source-boundaries) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A41) | L3 |
+| A35 | [内容安全策略与信任](/articles/agent-content-trust-prompt-injection) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A35) | L3、L4 |
+| A37 | [持久人机交互（HIO）](/articles/agent-durable-human-interaction-response-adoption) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A37) | L1、L3、L5、L6 |
 | A39 | [用户专家配置与组合](/articles/agent-custom-expert-from-prompt-to-recovery) | L1、L3、L4 |
 | A38 | [个人 Credits 账户与用量归属](/articles/agent-personal-credits-shadow-accounting) | L3、L6 |
 
@@ -302,45 +302,45 @@ Coord 消耗短交互资格；它可以独立回答问题，也可能请求调�
 
 | 编号 | 模块名称 | 跨层参与 |
 | --- | --- | --- |
-| A03 | [研究决策与综合](/articles/agent-research-decisions-evidence-synthesis) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A03) | L2、L4、L5 |
-| A05 | [Run 资源管理（含 Deep）](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A05) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A05) | L2、L4、L5 |
-| A06 | [Run 继续与终结](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A06) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A06) | L2、L5 |
-| A07 | [Child 执行生命周期](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A07) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A07) | L2、L4 |
-| A10 | [模型调用与请求配置](/articles/agent-provider-architecture-and-admission) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A10) | L2 |
-| A29 | [生命周期事件与 Hook 执行](/articles/agent-multi-ecosystem-hook-execution) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A29) | L2、L4 |
-| A30 | [Provider 容量准入](/articles/agent-provider-admission-capacity-lease) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A30) | L2 |
-| A32 | [模型目录与路由配置](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A32) · [相关文章](/articles/agent-provider-architecture-and-admission) | L1、L2 |
-| A34 | [模型能力呈现与工具表面](/articles/agent-model-capability-presentation-tool-surface) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A34) | L2、L4 |
+| A03 | [研究决策与综合](/articles/agent-research-decisions-evidence-synthesis) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A03) | L2、L4、L5 |
+| A05 | [Run 资源管理（含 Deep）](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A05) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A05) | L2、L4、L5 |
+| A06 | [Run 继续与终结](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A06) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A06) | L2、L5 |
+| A07 | [Child 执行生命周期](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A07) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A07) | L2、L4 |
+| A10 | [模型调用与请求配置](/articles/agent-provider-architecture-and-admission) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A10) | L2 |
+| A29 | [生命周期事件与 Hook 执行](/articles/agent-multi-ecosystem-hook-execution) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A29) | L2、L4 |
+| A30 | [Provider 容量准入](/articles/agent-provider-admission-capacity-lease) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A30) | L2 |
+| A32 | [模型目录与路由配置](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A32) · [相关文章](/articles/agent-provider-architecture-and-admission) | L1、L2 |
+| A34 | [模型能力呈现与工具表面](/articles/agent-model-capability-presentation-tool-surface) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A34) | L2、L4 |
 | E04 | [研究调用证据留存与回读](/articles/agent-research-evidence-store-lifecycle) · [相关文章](/articles/agent-tool-lifecycle-and-model-input) | L4、L5 |
 
 ### L4 · 工具与领域能力
 
 | 编号 | 模块名称 | 跨层参与 |
 | --- | --- | --- |
-| A11 | [受控工具调用](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A11) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A11) | L2、L3 |
-| A16 | [研究结果与引用管理](/articles/tool-results-outside-model-context) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A16) | L3、L5 |
+| A11 | [受控工具调用](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A11) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A11) | L2、L3 |
+| A16 | [研究结果与引用管理](/articles/tool-results-outside-model-context) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A16) | L3、L5 |
 | A17 | [研究资料资产](/articles/agent-research-assets-identity-version-lifecycle) · [相关文章](/articles/024-agent-pdf-from-text-to-evidence) | L2 |
-| A18 | [Web 研究读取](/articles/021-agent-web-research-from-search-to-deep-reading) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A18) | L3 |
-| A19 | [PDF 文档读取](/articles/024-agent-pdf-from-text-to-evidence) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A19) | L3 |
+| A18 | [Web 研究读取](/articles/021-agent-web-research-from-search-to-deep-reading) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A18) | L3 |
+| A19 | [PDF 文档读取](/articles/024-agent-pdf-from-text-to-evidence) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A19) | L3 |
 | A20 | [知识检索](/articles/agent-knowledge-retrieval-end-to-end) · [相关文章](/articles/027-rag-revocation-publish-replay) | L2、L3 |
-| A21 | [隔离分析](/articles/agent-python-compute-workbench-evolution) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A21) | L3、L5 |
-| A31 | [MCP 服务接入](/articles/mcp-host-from-discovery-to-consumption) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A31) | L2、L3 |
+| A21 | [隔离分析](/articles/agent-python-compute-workbench-evolution) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A21) | L3、L5 |
+| A31 | [MCP 服务接入](/articles/mcp-host-from-discovery-to-consumption) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A31) | L2、L3 |
 | A33 | [精确数值运算](/articles/agent-numeric-kernel-exact-units-rounding) · [相关文章](/articles/031-fintech-data-time-and-reproducible-numbers) | L3 |
-| A36 | [时间语义与市场 Session 解释](/articles/agent-temporal-semantics-market-calendar) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A36) | L2、L3 |
-| B01 | [市场证据采集](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B01) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B01) | L2、L3 |
-| B02 | [投资事实读取](/articles/portfolio-mcp-readonly-investment-data) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B02) | L3 |
-| B03 | [确定性投资计算](/articles/agent-deterministic-fund-allocation) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B03) · [相关文章](/articles/031-fintech-data-time-and-reproducible-numbers) | L3 |
-| B04 | [投资账本与确认](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B04) · [相关文章](/articles/030-fintech-from-research-to-investment-advice) | L6 |
+| A36 | [时间语义与市场 Session 解释](/articles/agent-temporal-semantics-market-calendar) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A36) | L2、L3 |
+| B01 | [市场证据采集](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B01) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B01) | L2、L3 |
+| B02 | [投资事实读取](/articles/portfolio-mcp-readonly-investment-data) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B02) | L3 |
+| B03 | [确定性投资计算](/articles/agent-deterministic-fund-allocation) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B03) · [相关文章](/articles/031-fintech-data-time-and-reproducible-numbers) | L3 |
+| B04 | [投资账本与确认](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B04) · [相关文章](/articles/030-fintech-from-research-to-investment-advice) | L6 |
 | B05 | [原子报告生产](/articles/agent-atomic-portfolio-report-production) · [相关文章](/articles/portfolio-mcp-readonly-investment-data) | L3、L5 |
 
 ### L5 · 结果发布与交付
 
 | 编号 | 模块名称 | 跨层参与 |
 | --- | --- | --- |
-| A22 | [私有产物保存、访问与分享](/articles/agent-artifact-version-access-sharing) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A22) | L4、L6 |
-| A23 | [正文发布与内容准备](/articles/019-agent-answer-publication) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A23) | L3、L4、L6 |
-| A24 | [会话事件与历史交付](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A24) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A24) | L2、L6 |
-| A40 | [用户回答反馈事实](/articles/agent-feedback-facts-not-automatic-learning) · [Owner 详情](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A40) | L2、L6 |
+| A22 | [私有产物保存、访问与分享](/articles/agent-artifact-version-access-sharing) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A22) | L4、L6 |
+| A23 | [正文发布与内容准备](/articles/019-agent-answer-publication) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A23) | L3、L4、L6 |
+| A24 | [会话事件与历史交付](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A24) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A24) | L2、L6 |
+| A40 | [用户回答反馈事实](/articles/agent-feedback-facts-not-automatic-learning) · [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A40) | L2、L6 |
 
 ### L6 · 用户界面
 
@@ -352,7 +352,7 @@ Coord 消耗短交互资格；它可以独立回答问题，也可能请求调�
 
 **贯穿全景的两条判断：** [模型负责语义、系统负责执行事实](/principles#principle-1)用来区分模型的研究提议与 Host 的授权和回执；[用户实际收到的结果才是任务终点](/principles#principle-8)要求把模型生成、正文提交和浏览器可见交付分别核验。六层是读懂交接的地图，而不是任何一层的自我成功声明。
 
-[Owner 图册](https://hpoenixf.com/eff-agent-article/gallery) · [技术文章仓库（欢迎 Star）](https://github.com/hpoenixf/fundlix-article)
+[Owner 图册](https://hpoenixf.com/fundlix-article/gallery) · [技术文章仓库（欢迎 Star）](https://github.com/hpoenixf/fundlix-article)
 
 
 <!-- introductory-series-links:start -->

@@ -25,7 +25,7 @@ test('only authored description is admitted; missing text fails rather than synt
   for (const description of [undefined, null, '', '   ', 17, {}, []]) assert.throws(() => authoredArticleDescription({ description }), /Missing authored/)
   assert.throws(() => authoredArticleDescription({ title: 'Title', readingBrief: { takeaways: ['A conclusion'] } }), /Missing authored/)
   for (const description of ['<b>Rich text</b>', '[A link](/target)']) assert.throws(() => authoredArticleDescription({ description }), /plain text/)
-  for (const path of ['/articles/a', '/articles/a.html', 'articles/a.md', '/eff-agent-article/articles/a']) assert.equal(descriptionSourcePath(path), 'articles/a.md')
+  for (const path of ['/articles/a', '/articles/a.html', 'articles/a.md', '/fundlix-article/articles/a']) assert.equal(descriptionSourcePath(path), 'articles/a.md')
   assert.throws(() => descriptionSourcePath('/catalog'), /Invalid article/)
 })
 
@@ -82,7 +82,7 @@ test('actual recent-articles SFC renders full bilingual descriptions and keeps m
   const bundled = await build({ stdin: { contents: compiled, loader: 'ts', resolveDir: theme }, bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'recent-description-fixtures', setup(builder) {
     builder.onResolve({ filter: /^(vitepress|\.\/article-descriptions\.data|\.\/recent-articles\.data)$/ }, args => ({ path: args.path, namespace: 'recent-description-fixture' }))
     builder.onLoad({ filter: /.*/, namespace: 'recent-description-fixture' }, args => ({ contents: args.path === 'vitepress'
-      ? 'export const useData = () => globalThis.__recentDescriptionFixture.data; export const withBase = p => "/eff-agent-article" + p;'
+      ? 'export const useData = () => globalThis.__recentDescriptionFixture.data; export const withBase = p => "/fundlix-article" + p;'
       : 'export const data = globalThis.__recentDescriptionFixture.' + (args.path.includes('descriptions') ? 'descriptions' : 'recent') + ';' }))
   } }] })
   const cache = resolve('.vitepress/cache'); mkdirSync(cache, { recursive: true })
@@ -94,7 +94,7 @@ test('actual recent-articles SFC renders full bilingual descriptions and keeps m
     assert.equal((html.match(/class="article-list-description"/g) || []).length, 5)
     assert.equal((html.match(/<time /g) || []).length, 5)
     for (const entry of recent[language]) {
-      assert.ok(html.includes('href="/eff-agent-article' + entry.href + '"'))
+      assert.ok(html.includes('href="/fundlix-article' + entry.href + '"'))
       assert.ok(html.includes('aria-describedby="recent-description-' + entry.slug + '"'))
       assert.ok(html.includes(descriptions[entry.href.slice(1) + '.md']))
     }

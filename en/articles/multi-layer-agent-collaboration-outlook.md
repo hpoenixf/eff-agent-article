@@ -9,7 +9,7 @@ head:
       content: noindex, follow
   - - link
     - rel: canonical
-      href: https://hpoenixf.com/eff-agent-article/en/articles/agent-subagent-context-specialization
+      href: https://hpoenixf.com/fundlix-article/en/articles/agent-subagent-context-specialization
 readingBrief:
   takeaways:
     - "Identify the missing source, calculation or test first. If the lead researcher can answer well, another expert and extra approval stages are unnecessary."

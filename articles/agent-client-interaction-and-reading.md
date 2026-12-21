@@ -4,7 +4,7 @@ articleMetadata:
   author:
     name: "hpoenixf"
     url: "https://hpoenixf.com/about"
-  image: "https://hpoenixf.com/eff-agent-article/visuals/a25-client/m-boundaries.svg"
+  image: "https://hpoenixf.com/fundlix-article/visuals/a25-client/m-boundaries.svg"
 description: "从消息归属、回答修订与引用阅读，到模型进度、Host 状态和 History/SSE 竞态，解释客户端如何把进行中的研究如实呈现；并区分 Progress 的独立能力语义与既有 Owner 的执行权威。"
 readingBrief:
   takeaways:

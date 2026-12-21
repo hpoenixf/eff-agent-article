@@ -75,7 +75,7 @@ Every step can still fail. The receipt belongs after the formal commit, not afte
 
 This is a particular local-filesystem implementation, not a global transaction spanning a database and object store. Moving to object storage with separate metadata and byte writes would require reconsidering the commit point, failure observations, and compensation. A local commit cannot be advertised as an atomicity guarantee for arbitrary storage combinations.
 
-The earlier [HTML delivery retrospective](https://hpoenixf.com/eff-agent-article/en/articles/agent-html-evolution-challenges) already described a file being saved while the user still could not obtain it. Reliable storage fixes one segment of delivery; it does not replace access control or an actual subsequent read.
+The earlier [HTML delivery retrospective](https://hpoenixf.com/fundlix-article/en/articles/agent-html-evolution-challenges) already described a file being saved while the user still could not obtain it. Reliable storage fixes one segment of delivery; it does not replace access control or an actual subsequent read.
 
 ## 3. Why not regenerate immediately after a timeout?
 

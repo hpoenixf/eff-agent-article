@@ -98,11 +98,11 @@ v0.19 的下一步是[让既有模块通过显式输入组合](./open-etf-agent-
 
 [v0.11 PDF 固定资格快照](https://github.com/hpoenixf/open-etf-agent/tree/1de10d40b69db9a83ff990c32e8e272121052814)保留对应的[固定执行证据](https://github.com/hpoenixf/open-etf-agent/tree/e1b8e4edde724548fab16d8ca4b205379bfa7f30)，不是随 main 浮动的 HEAD。具体可运行范围与排除项见[既有 PDF 文章](./024-agent-pdf-from-text-to-evidence.md)。这里的稳定仅指有边界的无模型 Runtime 与交付验证，不等于正式 Release、云部署、模型质量保证或完整 PDF Reader；OCR、页图、布局、多模态与活跃解析恢复均不在本版范围内。
 
-公开实现已经从文件回读，走到不可变附件、SQLite 检查点恢复和持久正文。Publication 保留原正文块、投递位置与修订回执，提交后的正文不会被后续 Run 失败抹掉；机制仍见既有[正文发布文章](https://hpoenixf.com/eff-agent-article/articles/019-agent-answer-publication)。v0.9 增加的 **单 Run Worker** 让提交进程先退出，再由另一进程按原身份、额度和截止时间驱动同一个 Runtime；它不是一套新队列，也没有顺带实现整套定时研究。
+公开实现已经从文件回读，走到不可变附件、SQLite 检查点恢复和持久正文。Publication 保留原正文块、投递位置与修订回执，提交后的正文不会被后续 Run 失败抹掉；机制仍见既有[正文发布文章](https://hpoenixf.com/fundlix-article/articles/019-agent-answer-publication)。v0.9 增加的 **单 Run Worker** 让提交进程先退出，再由另一进程按原身份、额度和截止时间驱动同一个 Runtime；它不是一套新队列，也没有顺带实现整套定时研究。
 
 选定上述快照并按 README 安装构建后，依次执行 `node dist/src/session-cli.mjs submit --session runs/article-v09 --run original-example --case durable-publication`、`node dist/src/session-cli.mjs work --session runs/article-v09 --run original-example`，再以 `node dist/src/session-cli.mjs publication --session runs/article-v09 --run original-example` 读取原正文与回执。示例的 30 秒截止时间从提交开始；[对应的进程用例](https://github.com/hpoenixf/open-etf-agent/blob/dad9c6e64f32c3d7579aea96613776b40917ec6d/test/worker-process.test.mjs)还检查了停止、竞争与提交后退出的边界。资料和模型动作仍是合成脚本，SQLite 提交与进程间回读则真实发生；下文的真实模型观察仍只属于它原来的版本。
 
-Worker 停止不等于用户取消，未知请求也不能靠换一个进程自动重试。这层最小机制已补进既有[定时研究文章](https://hpoenixf.com/eff-agent-article/articles/agent-autonomous-scheduled-research)，而日历、条件触发与通知不在本版范围内。旧 0.10 只读适配因没有独立消费者而取消，不改名为 Web。已完成的 **Result / Reference 消费模块**按顺序编号为[v0.10 固定公开代码](https://github.com/hpoenixf/open-etf-agent/tree/ff5b9273ef0d239e804f61792702cd2e94174be7)：从明确的原始选区计算，让下一请求、报告与 CSV 使用同一结果；示例和边界补进[结果消费文章](https://hpoenixf.com/eff-agent-article/articles/financial-agent-python-result-consumption)。原计划 1.1 的这项最小增量已纳入 v0.10，不再排第二遍；1.0 仍是尚未宣布完成的稳定里程碑。升级前须阅读 [`tool-host@2` 恢复兼容说明](https://github.com/hpoenixf/open-etf-agent/blob/ff5b9273ef0d239e804f61792702cd2e94174be7/openspec/changes/result-reference-consumption/design.md)。
+Worker 停止不等于用户取消，未知请求也不能靠换一个进程自动重试。这层最小机制已补进既有[定时研究文章](https://hpoenixf.com/fundlix-article/articles/agent-autonomous-scheduled-research)，而日历、条件触发与通知不在本版范围内。旧 0.10 只读适配因没有独立消费者而取消，不改名为 Web。已完成的 **Result / Reference 消费模块**按顺序编号为[v0.10 固定公开代码](https://github.com/hpoenixf/open-etf-agent/tree/ff5b9273ef0d239e804f61792702cd2e94174be7)：从明确的原始选区计算，让下一请求、报告与 CSV 使用同一结果；示例和边界补进[结果消费文章](https://hpoenixf.com/fundlix-article/articles/financial-agent-python-result-consumption)。原计划 1.1 的这项最小增量已纳入 v0.10，不再排第二遍；1.0 仍是尚未宣布完成的稳定里程碑。升级前须阅读 [`tool-host@2` 恢复兼容说明](https://github.com/hpoenixf/open-etf-agent/blob/ff5b9273ef0d239e804f61792702cd2e94174be7/openspec/changes/result-reference-consumption/design.md)。
 
 ## 先选一个能核对的问题
 
@@ -235,7 +235,7 @@ npm run demo -- --case document-compare --output runs/article-v01
 
 v0.1 单独成篇，是为了给整个系列一个能开始动手的入口。它回答的是：最少保留哪些职责，才能把资料、一次执行和一份可回读报告连起来。
 
-后续不必每个版本再写一篇同义架构总论。方法与工具接入回到 [MCP 文章](https://hpoenixf.com/eff-agent-article/articles/mcp-host-from-discovery-to-consumption)，原文外置回到[结果与上下文文章](https://hpoenixf.com/eff-agent-article/articles/tool-results-outside-model-context)，摘要和长期偏好分别回到 [Main 压缩](https://hpoenixf.com/eff-agent-article/articles/agent-main-run-context-compaction)与 [Memory](https://hpoenixf.com/eff-agent-article/articles/026-agent-memory-forget-durable-effects)。
+后续不必每个版本再写一篇同义架构总论。方法与工具接入回到 [MCP 文章](https://hpoenixf.com/fundlix-article/articles/mcp-host-from-discovery-to-consumption)，原文外置回到[结果与上下文文章](https://hpoenixf.com/fundlix-article/articles/tool-results-outside-model-context)，摘要和长期偏好分别回到 [Main 压缩](https://hpoenixf.com/fundlix-article/articles/agent-main-run-context-compaction)与 [Memory](https://hpoenixf.com/fundlix-article/articles/026-agent-memory-forget-durable-effects)。
 
 这些文章会保留自己的问题和历史，再补对应版本的最小可运行实现。高级机制尚未进入公开代码时，就继续明确它的范围，不用一个相似的函数名充当完整覆盖。
 

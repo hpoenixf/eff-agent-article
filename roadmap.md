@@ -10,7 +10,7 @@ head:
       content: noindex, follow
   - - meta
     - http-equiv: refresh
-      content: "0;url=https://hpoenixf.com/eff-agent-article/catalog"
+      content: "0;url=https://hpoenixf.com/fundlix-article/catalog"
 ---
 
 [查看全部文章](/catalog)

@@ -9,7 +9,7 @@ head:
       content: noindex, follow
   - - link
     - rel: canonical
-      href: https://hpoenixf.com/eff-agent-article/articles/agent-subagent-context-specialization
+      href: https://hpoenixf.com/fundlix-article/articles/agent-subagent-context-specialization
 readingBrief:
   takeaways:
     - "先明确缺的是资料、计算还是检验角度。主研究者已经能答好，就不必再请专家，更不必层层审批。"

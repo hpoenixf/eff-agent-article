@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { englishArticleSlugs } from '../book.en.mjs'
 import { pathToFileURL } from 'node:url'
 
-const site = 'https://hpoenixf.com/eff-agent-article/'
+const site = 'https://hpoenixf.com/fundlix-article/'
 const root = 'visuals/017-prompt-to-answer-six-layer-panorama/diagrams/'
 const articles = JSON.parse(readFileSync('visuals/owner-architecture/owner-articles.json', 'utf8'))
 const english = new Set(englishArticleSlugs)
@@ -130,7 +130,7 @@ export function checkPanoramaOwnerLinks() {
     assert.equal(matches.length, 47, 'SVG chips count ' + lang)
     assert.equal(discovered.size, owners.length, 'SVG owner coverage ' + lang)
     assert(doc.includes('<object class="v3-owner-map"'), 'SVG must be interactive object in ' + markdownPath)
-    assert(doc.includes('data="/eff-agent-article/' + svgPath + '"'), 'incorrect SVG object source')
+    assert(doc.includes('data="/fundlix-article/' + svgPath + '"'), 'incorrect SVG object source')
     assert(doc.includes('{#capability-owner-links}'), 'owner index anchor missing')
 
     const rows = [...doc.matchAll(/^\| ([ABE]\d{2}) \| (.+) \| (.+) \|$/gm)]

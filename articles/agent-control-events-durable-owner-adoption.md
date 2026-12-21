@@ -148,7 +148,7 @@ node --test --test-concurrency=1 --test-name-pattern="after result commit|cancel
 
 取消也不应抹掉已经发生的效果。[公开验证记录](https://github.com/hpoenixf/open-etf-agent/blob/5f70dc0b4760ad70ef211f4823828ab2fee5c525/docs/verification/v07-observations.md)保留了“取消后丢失已保存报告回执”的受控反例；[修复后的用例](https://github.com/hpoenixf/open-etf-agent/blob/5f70dc0b4760ad70ef211f4823828ab2fee5c525/test/durable-review.test.mjs)保留 cancelled 终态，同时读回原报告回执，没有再次调用模型。**不再继续运行，不等于先前什么都没发生。**
 
-这条公开路径的控制权只覆盖选定的本地 Session 与受支持的合成配置。CLI 不会把真实模型绑定替换成 fixture 来冒充恢复，也没有提供原文完整的 HIO、定时控制、多租户或任意外部副作用对账。对本地开发者，它已经足够回答一个具体问题：进程换了以后，哪些动作可以继续，哪些事实只能读回，哪些未知结果必须诚实停下。如果关心扩展包怎样先完整发布贡献、再沿原 Runtime 执行和释放资源，可接着读 [Extension Host](https://hpoenixf.com/eff-agent-article/articles/020-agent-extension-host-smartphone)；包的生命周期与 Run 的取消、恢复仍各有归属。
+这条公开路径的控制权只覆盖选定的本地 Session 与受支持的合成配置。CLI 不会把真实模型绑定替换成 fixture 来冒充恢复，也没有提供原文完整的 HIO、定时控制、多租户或任意外部副作用对账。对本地开发者，它已经足够回答一个具体问题：进程换了以后，哪些动作可以继续，哪些事实只能读回，哪些未知结果必须诚实停下。如果关心扩展包怎样先完整发布贡献、再沿原 Runtime 执行和释放资源，可接着读 [Extension Host](https://hpoenixf.com/fundlix-article/articles/020-agent-extension-host-smartphone)；包的生命周期与 Run 的取消、恢复仍各有归属。
 
 ---
 
@@ -170,6 +170,6 @@ node --test --test-concurrency=1 --test-name-pattern='^7\.3 cancel during pendin
 
 ## 延伸阅读
 
-[持久 HIL：用户回复如何接回研究](https://hpoenixf.com/eff-agent-article/articles/agent-durable-human-interaction-response-adoption)讨论持久人机交互的准入，[定时研究](https://hpoenixf.com/eff-agent-article/articles/agent-autonomous-scheduled-research)解释定时任务的长期承诺；[异步交付](https://hpoenixf.com/eff-agent-article/articles/agent-asynchronous-research-time-bound-delivery)解释会话事件与历史交付中的通知与 History。
+[持久 HIL：用户回复如何接回研究](https://hpoenixf.com/fundlix-article/articles/agent-durable-human-interaction-response-adoption)讨论持久人机交互的准入，[定时研究](https://hpoenixf.com/fundlix-article/articles/agent-autonomous-scheduled-research)解释定时任务的长期承诺；[异步交付](https://hpoenixf.com/fundlix-article/articles/agent-asynchronous-research-time-bound-delivery)解释会话事件与历史交付中的通知与 History。
 
 [公开工程文集](https://github.com/hpoenixf/fundlix-article)收录更多基于实际系统演化的文章。欢迎 Star 关注后续更新。

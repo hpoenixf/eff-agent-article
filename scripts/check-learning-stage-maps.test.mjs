@@ -32,7 +32,7 @@ test('three six-layer maps have bilingual source parity and no unrelated Owner d
     assert.doesNotMatch(texts[1], /[\u3400-\u9fff]/, stage + ': English SVG includes Chinese')
     for (const [lang, prefix] of [['zh', ''], ['en', 'en/']]) {
       const article = read(prefix + 'articles/' + spec.slug + '.md')
-      const asset = '/eff-agent-article/' + map(stage, lang)
+      const asset = '/fundlix-article/' + map(stage, lang)
       assert.ok(article.includes('<PanoramaViewer src="' + asset + '"'))
       assert.ok(article.includes(':canvas-width="' + spec.width + '" :canvas-height="' + spec.height + '"'), stage + ': viewer must fit SVG geometry')
       assert.ok(article.includes('<object class="v3-owner-map" type="image/svg+xml" data="' + asset + '"'))

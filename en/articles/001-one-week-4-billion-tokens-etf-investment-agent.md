@@ -10,10 +10,10 @@ head:
       content: noindex, follow
   - - link
     - rel: canonical
-      href: https://hpoenixf.com/eff-agent-article/en/articles/etf-assistant-engineering-origins
+      href: https://hpoenixf.com/fundlix-article/en/articles/etf-assistant-engineering-origins
   - - meta
     - http-equiv: refresh
-      content: "0;url=https://hpoenixf.com/eff-agent-article/en/articles/etf-assistant-engineering-origins"
+      content: "0;url=https://hpoenixf.com/fundlix-article/en/articles/etf-assistant-engineering-origins"
 ---
 
 # Article moved

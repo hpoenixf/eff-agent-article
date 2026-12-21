@@ -189,9 +189,9 @@ test('one bilingual directory shares canonical order, collapsed groups and retir
     for (const path of ['fintech', 'panorama', 'open-etf-agent', 'gallery']) assert.ok(flatten(sidebar).includes('/' + locale + path))
     assert.ok(!flatten(sidebar).some(path => /\/(roadmap|principles|architecture)$/.test(path)))
     const retired = text(locale + 'roadmap.md')
-    assert.ok(retired.includes('0;url=https://hpoenixf.com/eff-agent-article/' + locale + 'catalog'))
+    assert.ok(retired.includes('0;url=https://hpoenixf.com/fundlix-article/' + locale + 'catalog'))
     assert.ok(retired.includes('search: false'))
-    assert.equal(canonicalUrl(locale + 'roadmap.md'), 'https://hpoenixf.com/eff-agent-article/' + locale + 'catalog')
+    assert.equal(canonicalUrl(locale + 'roadmap.md'), 'https://hpoenixf.com/fundlix-article/' + locale + 'catalog')
   }
   assert.equal(filterSitemapItems([{ url: 'roadmap' }, { url: 'en/roadmap' }, { url: 'catalog' }]).length, 1)
   assert.ok(text('.vitepress/theme/ChapterCatalog.vue').includes('withBase(categoryFor(collection.id))'))
@@ -282,7 +282,7 @@ test('every panorama card server-renders with authored bilingual copy and canoni
     plugins: [{ name: 'panorama-language-fixture', setup(builder) {
       builder.onResolve({ filter: /^vitepress$/ }, args => ({ path: args.path, namespace: 'panorama-test' }))
       builder.onLoad({ filter: /.*/, namespace: 'panorama-test' }, () => ({
-        contents: 'export const useData = () => ({ lang: { value: globalThis.__panoramaTestLanguage } }); export const withBase = p => "/eff-agent-article" + p;'
+        contents: 'export const useData = () => ({ lang: { value: globalThis.__panoramaTestLanguage } }); export const withBase = p => "/fundlix-article" + p;'
       }))
     } }]
   })
@@ -297,7 +297,7 @@ test('every panorama card server-renders with authored bilingual copy and canoni
       assert.equal((html.match(/class="panorama-series-card"/g) || []).length, panoramaSeriesSlugs.length)
       for (const slug of panoramaSeriesSlugs) {
         const href = english ? englishArticlePath(slug) : '/articles/' + slug
-        assert.ok(html.includes('href="/eff-agent-article' + href + '"'), slug)
+        assert.ok(html.includes('href="/fundlix-article' + href + '"'), slug)
       }
       assert.doesNotMatch(html, /undefined|null|<p><\/p>|<h2><a[^>]*><\/a><\/h2>/)
       assert.match(html, english ? /SYSTEM RUNTIME/ : /系统运行全景/)

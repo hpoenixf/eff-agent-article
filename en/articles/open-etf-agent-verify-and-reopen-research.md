@@ -16,7 +16,7 @@ readingBrief:
 
 You ask, “Why might an ETF trade at a premium or a discount?” After you get an answer, three questions matter. What passage did the agent actually read? Which parts are its own interpretation? If you refresh the page, will you see the same answer? Length tells you nothing about any of these, but they determine whether you can build on the work.
 
-[The previous article](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-research-workbench) covered conversations, follow-ups, daily comparisons, and isolated accounts. This one follows a shorter path through v0.44.0 to v0.47.0: ask once, check what the answer rests on, and find the original again.
+[The previous article](https://hpoenixf.com/fundlix-article/en/articles/open-etf-agent-research-workbench) covered conversations, follow-ups, daily comparisons, and isolated accounts. This one follows a shorter path through v0.44.0 to v0.47.0: ask once, check what the answer rests on, and find the original again.
 
 ## Try it locally: refreshing does not rerun the research
 
@@ -61,7 +61,7 @@ Once an answer appears, reopen the original conversation from History. Check the
 
 v0.47.0 separates **whether the answer was confirmed saved** from **whether the task finished normally**. If cancellation or a later failure interrupts the task after the answer has been saved, the answer stays readable, but the task must not be marked complete on that account. Conversely, seeing text in progress is not proof it was saved. When the task specifically requires a report, a readable answer is no substitute. The server can read one saved answer directly without relying on other History entries being readable. That does not add a recovery button to the current interface.
 
-Keep the stable release, staging and production separate, too. The commands above use a fixed stable release from GitHub. Staging is for advance verification; production should be checked on its own after rollout. To put your workspace on a server, see the [deployment guide](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-staged-deployment) for authentication and network setup. Do not expose the local port directly. After upgrading, open the original conversation, answer, and report first. A new paid question is not a substitute for that check.
+Keep the stable release, staging and production separate, too. The commands above use a fixed stable release from GitHub. Staging is for advance verification; production should be checked on its own after rollout. To put your workspace on a server, see the [deployment guide](https://hpoenixf.com/fundlix-article/en/articles/open-etf-agent-staged-deployment) for authentication and network setup. Do not expose the local port directly. After upgrading, open the original conversation, answer, and report first. A new paid question is not a substitute for that check.
 
 ## Take a published report with you
 

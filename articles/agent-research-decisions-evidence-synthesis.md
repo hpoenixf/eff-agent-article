@@ -183,4 +183,4 @@ Reviewer 可以指出遗漏和矛盾，但其评价仍是一项供主研究者�
 
 **该继续时，知道还缺哪项关键依据；该回答时，知道自己能说到哪一步。** 这才是研究决策与综合需要提供的能力。
 
-相关机制可继续阅读[从 Model、Harness 到研究 Loop](https://hpoenixf.com/eff-agent-article/articles/etf-agent-model-harness-research-loop)与[金融数字的时点、口径和复算](https://hpoenixf.com/eff-agent-article/articles/031-fintech-data-time-and-reproducible-numbers)。前者解释执行组织，后者展开数值依据；本文把重点放在两者之间的研究取舍。
+相关机制可继续阅读[从 Model、Harness 到研究 Loop](https://hpoenixf.com/fundlix-article/articles/etf-agent-model-harness-research-loop)与[金融数字的时点、口径和复算](https://hpoenixf.com/fundlix-article/articles/031-fintech-data-time-and-reproducible-numbers)。前者解释执行组织，后者展开数值依据；本文把重点放在两者之间的研究取舍。

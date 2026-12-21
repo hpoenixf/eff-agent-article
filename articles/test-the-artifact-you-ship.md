@@ -54,7 +54,7 @@ sha256sum -c SHA256SUMS
 
 [1.9.0 的正式发布记录](https://github.com/hpoenixf/fundlix/releases/tag/v1.9.0)记载：预发发出十题，读回十份对应运行的原答，公开 Eval 按当次冻结的规则判定十份合格。固定题、按种子抽取的题、与本版改动相关的题分别占三、三、四。它说明这个候选在这十项检查里做出了什么；它没有给金融问题整体准确率定一个百分比，也没有说明某家机构的生产服务已经升级。
 
-这个版本还交付了一个可选的本地演练：拿合成答案走一遍冻结题和评分流程。它适合在花模型预算前发现题或规则接错；跑多少次都不会变成真实模型的一份原答。[演练的实现与边界](https://github.com/hpoenixf/fundlix/pull/558)明确写着它不是额外的发版门禁。如果只想了解为什么要找回同一次执行的原答，可以另读[评测证据链](https://hpoenixf.com/eff-agent-article/articles/fundlix-eval-release-evidence-panorama)；这里关注的是怎样不把这次实测交给另一个包。
+这个版本还交付了一个可选的本地演练：拿合成答案走一遍冻结题和评分流程。它适合在花模型预算前发现题或规则接错；跑多少次都不会变成真实模型的一份原答。[演练的实现与边界](https://github.com/hpoenixf/fundlix/pull/558)明确写着它不是额外的发版门禁。如果只想了解为什么要找回同一次执行的原答，可以另读[评测证据链](https://hpoenixf.com/fundlix-article/articles/fundlix-eval-release-evidence-panorama)；这里关注的是怎样不把这次实测交给另一个包。
 
 ## 把最后一步留给一个没克隆仓库的人
 

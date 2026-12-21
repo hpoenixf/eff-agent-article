@@ -5,7 +5,7 @@
 
 中文 · [English](https://github.com/hpoenixf/fundlix-article/blob/main/README.en.md)
 
-**[开始阅读 →](https://hpoenixf.com/eff-agent-article/) · [全部文章](https://hpoenixf.com/eff-agent-article/catalog) · [全景系列](https://hpoenixf.com/eff-agent-article/panorama) · [运行开源示例](https://github.com/hpoenixf/open-etf-agent)**
+**[开始阅读 →](https://hpoenixf.com/fundlix-article/) · [全部文章](https://hpoenixf.com/fundlix-article/catalog) · [全景系列](https://hpoenixf.com/fundlix-article/panorama) · [运行开源示例](https://github.com/hpoenixf/open-etf-agent)**
 
 这里是 ETF Agent 的双语工程文集、图解与阅读站源码。面向想上手 Agent 的开发者、梳理系统边界的架构师，以及使用 AI 辅助研发的工程师：从真实用户场景出发，讲清机制如何协作、为什么这样设计，以及实现和验证还到哪里为止。
 
@@ -31,24 +31,24 @@
 <a id="三条主线"></a>
 ### 四条主线
 
-- **[模块维度](https://hpoenixf.com/eff-agent-article/modules)** — 沿六层请求链阅读模块的对象、接口、生命周期与边界；跨模块专题另列关联阅读。
-- **[架构设计与系统思考](https://hpoenixf.com/eff-agent-article/thinking)** — 跨模块看 Owner、边界、可靠性、演化与真实用户价值。
-- **[AI Agent 研发工程实践](https://hpoenixf.com/eff-agent-article/engineering)** — 从 Coding Agent 辅助开发到 Agent Runtime 的真实验证，围绕规范、测试、协议、故障复盘与任务收敛持续改进系统。
-- **[部署运维](https://hpoenixf.com/eff-agent-article/application)** — 从个人 Agent 到可长期运行的应用：部署、后端、持久化、外部服务与多模态交付。
+- **[模块维度](https://hpoenixf.com/fundlix-article/modules)** — 沿六层请求链阅读模块的对象、接口、生命周期与边界；跨模块专题另列关联阅读。
+- **[架构设计与系统思考](https://hpoenixf.com/fundlix-article/thinking)** — 跨模块看 Owner、边界、可靠性、演化与真实用户价值。
+- **[AI Agent 研发工程实践](https://hpoenixf.com/fundlix-article/engineering)** — 从 Coding Agent 辅助开发到 Agent Runtime 的真实验证，围绕规范、测试、协议、故障复盘与任务收敛持续改进系统。
+- **[部署运维](https://hpoenixf.com/fundlix-article/application)** — 从个人 Agent 到可长期运行的应用：部署、后端、持久化、外部服务与多模态交付。
 
 ### 跨分类专题
 
-- [入门](https://hpoenixf.com/eff-agent-article/catalog?tags=intro) · [专题导读](https://hpoenixf.com/eff-agent-article/getting-started)
-- [架构进阶](https://hpoenixf.com/eff-agent-article/catalog?tags=architecture) · [专题导读](https://hpoenixf.com/eff-agent-article/thinking)
-- [研发实践](https://hpoenixf.com/eff-agent-article/catalog?tags=engineering) · [专题导读](https://hpoenixf.com/eff-agent-article/engineering)
-- [部署运维](https://hpoenixf.com/eff-agent-article/catalog?tags=application) · [专题导读](https://hpoenixf.com/eff-agent-article/application)
-- [金融](https://hpoenixf.com/eff-agent-article/catalog?tags=finance) · [专题导读](https://hpoenixf.com/eff-agent-article/fintech)
-- [全景](https://hpoenixf.com/eff-agent-article/catalog?tags=panorama) · [专题导读](https://hpoenixf.com/eff-agent-article/panorama)
-- [开源](https://hpoenixf.com/eff-agent-article/catalog?tags=open-source) · [专题导读](https://hpoenixf.com/eff-agent-article/open-etf-agent)
+- [入门](https://hpoenixf.com/fundlix-article/catalog?tags=intro) · [专题导读](https://hpoenixf.com/fundlix-article/getting-started)
+- [架构进阶](https://hpoenixf.com/fundlix-article/catalog?tags=architecture) · [专题导读](https://hpoenixf.com/fundlix-article/thinking)
+- [研发实践](https://hpoenixf.com/fundlix-article/catalog?tags=engineering) · [专题导读](https://hpoenixf.com/fundlix-article/engineering)
+- [部署运维](https://hpoenixf.com/fundlix-article/catalog?tags=application) · [专题导读](https://hpoenixf.com/fundlix-article/application)
+- [金融](https://hpoenixf.com/fundlix-article/catalog?tags=finance) · [专题导读](https://hpoenixf.com/fundlix-article/fintech)
+- [全景](https://hpoenixf.com/fundlix-article/catalog?tags=panorama) · [专题导读](https://hpoenixf.com/fundlix-article/panorama)
+- [开源](https://hpoenixf.com/fundlix-article/catalog?tags=open-source) · [专题导读](https://hpoenixf.com/fundlix-article/open-etf-agent)
 
-专题与标签是同一批文章的不同入口，不是额外分类或重复正文。[目录筛选](https://hpoenixf.com/eff-agent-article/catalog)支持组合标签、日期排序和完整索引。
+专题与标签是同一批文章的不同入口，不是额外分类或重复正文。[目录筛选](https://hpoenixf.com/fundlix-article/catalog)支持组合标签、日期排序和完整索引。
 
-**[架构图册](https://hpoenixf.com/eff-agent-article/gallery)**把各项能力与交接关系连起来；**[原则速查](https://hpoenixf.com/eff-agent-article/principles)**用于设计与审查；**[选题路线图](https://hpoenixf.com/eff-agent-article/roadmap)**区分已有文章深化与计划中的内容。
+**[架构图册](https://hpoenixf.com/fundlix-article/gallery)**把各项能力与交接关系连起来；**[原则速查](https://hpoenixf.com/fundlix-article/principles)**用于设计与审查；**[选题路线图](https://hpoenixf.com/fundlix-article/roadmap)**区分已有文章深化与计划中的内容。
 
 ## 最近更新
 
@@ -56,7 +56,7 @@
 - 2026-12-21 · 更新 · [Agent 上下文治理全景·原则篇：让每一步判断围绕目标展开](articles/agent-context-governance-principles.md)
 - 2026-12-21 · 更新 · [4.31% 的来路：Fundlix Data 从数据源到研究报告](articles/fundlix-data-source-to-report-panorama.md)
 
-仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/eff-agent-article/catalog)**
+仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
 ## 读完之后，运行一个实现
 
@@ -69,7 +69,7 @@
 - [v1.3.14 · 可选官方来源与离线核验](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.14)
 - [v1.3.13 · 工作台恢复、工具权限与请求用量](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.13)
 
-这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/eff-agent-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
+这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/fundlix-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
 ### 最近三个模块阅读
 

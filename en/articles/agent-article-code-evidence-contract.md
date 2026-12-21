@@ -41,7 +41,7 @@ A repository link says where the code lives. It cannot speak for every statement
 
 ## 2. A small, runnable Agent Memory example
 
-The [ETF Agent Memory article](https://hpoenixf.com/eff-agent-article/en/articles/026-agent-memory-forget-durable-effects) explains the lifecycle of application-level memory: writing, recall, and governance. One central design point is that **forgetting is not merely a chat message saying "I've forgotten." It must change whether an old memory is eligible for future model input.**
+The [ETF Agent Memory article](https://hpoenixf.com/fundlix-article/en/articles/026-agent-memory-forget-durable-effects) explains the lifecycle of application-level memory: writing, recall, and governance. One central design point is that **forgetting is not merely a chat message saying "I've forgotten." It must change whether an old memory is eligible for future model input.**
 
 To make this understandable, we do not need to build a complete account system, vector database, or automatic learning platform. Start with a clearly labeled **synthetic example**:
 
@@ -180,7 +180,7 @@ So we need to distinguish:
 
 Recent article maintenance has involved old blog links, English reading routes, and diagram compatibility. Those changes added no Runtime capability, but they directly affected whether readers could reach the right content.
 
-The current arrangement uses [eff-agent-article](https://github.com/hpoenixf/fundlix-article) as the single article source, then pins a specific commit through the existing blog publishing workflow for the bilingual pages under `hpoenixf.com/eff-agent-article/`. This lets us distinguish "source committed," "build and deployment finished," and "the live page actually changed."
+The current arrangement uses [fundlix-article](https://github.com/hpoenixf/fundlix-article) as the single article source, then pins a specific commit through the existing blog publishing workflow for the bilingual pages under `hpoenixf.com/fundlix-article/`. This lets us distinguish "source committed," "build and deployment finished," and "the live page actually changed."
 
 Not every personal blog needs a multi-repository publication system. Explicit source identity becomes worthwhile when the number of articles, versions, and publishing destinations makes manual copying easy to get wrong.
 

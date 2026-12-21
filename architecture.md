@@ -10,7 +10,7 @@ head:
       content: noindex, follow
   - - meta
     - http-equiv: refresh
-      content: "0;url=https://hpoenixf.com/eff-agent-article/articles/017-prompt-to-answer-six-layer-panorama-v3"
+      content: "0;url=https://hpoenixf.com/fundlix-article/articles/017-prompt-to-answer-six-layer-panorama-v3"
 ---
 
 [阅读系统全景](/articles/017-prompt-to-answer-six-layer-panorama-v3)

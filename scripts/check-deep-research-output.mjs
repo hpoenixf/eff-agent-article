@@ -9,7 +9,7 @@ const root = resolve('.vitepress/dist'), output = resolve('test-output/deep-rese
 mkdirSync(output, { recursive: true })
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2' }
 const server = createServer((request, response) => {
-  const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname).replace(/^\/eff-agent-article\//, '')
+  const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname).replace(/^\/fundlix-article\//, '')
   let file = resolve(root, path || 'index.html')
   if (!file.startsWith(root + '/') && file !== root) { response.writeHead(403).end(); return }
   if (file.endsWith('/')) file += 'index.html'
@@ -19,7 +19,7 @@ const server = createServer((request, response) => {
   response.end(readFileSync(file))
 })
 await new Promise(done => server.listen(0, '127.0.0.1', done))
-const base = `http://127.0.0.1:${server.address().port}/eff-agent-article/`
+const base = `http://127.0.0.1:${server.address().port}/fundlix-article/`
 const chrome = process.env.MERMAID_CHROME_PATH || ['/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync)
 const observations = []
 let browser
@@ -32,7 +32,7 @@ try {
     await page.goto(base + (lang === 'en' ? 'en/' : '') + 'articles/agent-deep-research-resource-and-delivery', { waitUntil: 'networkidle0' })
     const figures = await page.$$('.deep-research-figure')
     assert.equal(figures.length, 7)
-    assert.equal(await page.$eval('link[rel="canonical"]', n => n.href), 'https://hpoenixf.com/eff-agent-article/' + (lang === 'en' ? 'en/' : '') + 'articles/agent-deep-research-resource-and-delivery')
+    assert.equal(await page.$eval('link[rel="canonical"]', n => n.href), 'https://hpoenixf.com/fundlix-article/' + (lang === 'en' ? 'en/' : '') + 'articles/agent-deep-research-resource-and-delivery')
     assert.ok((await page.$eval('.vp-doc', n => n.innerText)).includes(lang === 'zh' ? '完整冻结题面与逐项规则未随工程报告公开' : 'The complete frozen questions'))
     for (let i = 0; i < figures.length; i++) {
       await figures[i].evaluate(n => n.scrollIntoView({ block: 'center' }))

@@ -4,7 +4,7 @@ articleMetadata:
   author:
     name: "hpoenixf"
     url: "https://hpoenixf.com/about"
-  image: "https://hpoenixf.com/eff-agent-article/visuals/a25-client/p-journey.svg"
+  image: "https://hpoenixf.com/fundlix-article/visuals/a25-client/p-journey.svg"
 description: "沿一项基金比较的完整使用过程，讨论 Agent 客户端怎样接住输入、减少等待、支持干预、呈现可核查结果，并让用户离开后能够回来继续研究。"
 readingBrief:
   takeaways:
@@ -260,16 +260,16 @@ ETF Agent 的既有并发实践采用了相近的分工：独立短问单独回�
 
 ## 参考与延伸阅读
 
-[1] ETF Agent，[Agent 的渐进式回答：怎样保持研究过程连贯](https://hpoenixf.com/eff-agent-article/articles/agent-progressive-answer-coherence)。
+[1] ETF Agent，[Agent 的渐进式回答：怎样保持研究过程连贯](https://hpoenixf.com/fundlix-article/articles/agent-progressive-answer-coherence)。
 
-[2] ETF Agent，[异步后台研究与前台并发交互实践](https://hpoenixf.com/eff-agent-article/articles/agent-background-research-collaborative-experience)。
+[2] ETF Agent，[异步后台研究与前台并发交互实践](https://hpoenixf.com/fundlix-article/articles/agent-background-research-collaborative-experience)。
 
-[3] ETF Agent，[Agent 引用系统设计：从来源签发、版本绑定到独立复核](https://hpoenixf.com/eff-agent-article/articles/ai-citations-do-not-prove-reliability)。
+[3] ETF Agent，[Agent 引用系统设计：从来源签发、版本绑定到独立复核](https://hpoenixf.com/fundlix-article/articles/ai-citations-do-not-prove-reliability)。
 
 [4] W3C WAI-ARIA APG，[Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)。
 
 [5] W3C WAI-ARIA APG，[Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)。
 
-[6] ETF Agent，[研究还没结束，用户已经离开了：Agent 怎样按时交付真实成果？](https://hpoenixf.com/eff-agent-article/articles/agent-asynchronous-research-time-bound-delivery)。
+[6] ETF Agent，[研究还没结束，用户已经离开了：Agent 怎样按时交付真实成果？](https://hpoenixf.com/fundlix-article/articles/agent-asynchronous-research-time-bound-delivery)。
 
 机制深挖见配套文章[《Agent 客户端不只是展示 SSE：如何呈现可信的研究过程》](./agent-client-interaction-and-reading.md)。取材日期：2026 年 11 月 2 日。

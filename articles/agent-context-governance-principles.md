@@ -231,17 +231,17 @@ ETF Agent 的研究便签 `researchNeeds` 负责保存一部分可修订的工�
 
 [1] Anthropic（2025-09-29），[Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)。提供上下文工程的概念参考；本文的目标导向组织是对工程实践的归纳。
 
-[2] [工具查到的数据，为什么不一定要给大模型看？](https://hpoenixf.com/eff-agent-article/articles/tool-results-outside-model-context)。结果外置、实际输入覆盖与精确回读，包含文中的 50→20 受控案例。
+[2] [工具查到的数据，为什么不一定要给大模型看？](https://hpoenixf.com/fundlix-article/articles/tool-results-outside-model-context)。结果外置、实际输入覆盖与精确回读，包含文中的 50→20 受控案例。
 
-[3] [Agent 有这个工具，模型为什么还是看不到？](https://hpoenixf.com/eff-agent-article/articles/agent-model-capability-presentation-tool-surface)。能力用途、准入与最终模型可见性。
+[3] [Agent 有这个工具，模型为什么还是看不到？](https://hpoenixf.com/fundlix-article/articles/agent-model-capability-presentation-tool-surface)。能力用途、准入与最终模型可见性。
 
-[4] [Agent Memory 的完整生命周期：从记住偏好到安全遗忘](https://hpoenixf.com/eff-agent-article/articles/026-agent-memory-forget-durable-effects)。应用层记忆的写入、召回与生命周期；不同于模型参数知识。
+[4] [Agent Memory 的完整生命周期：从记住偏好到安全遗忘](https://hpoenixf.com/fundlix-article/articles/026-agent-memory-forget-durable-effects)。应用层记忆的写入、召回与生命周期；不同于模型参数知识。
 
-[5] [为什么 AI Agent 也需要《思考，快与慢》？](https://hpoenixf.com/eff-agent-article/articles/agent-thinking-fast-slow-research-needs)。任务路由与可修订的研究问题。
+[5] [为什么 AI Agent 也需要《思考，快与慢》？](https://hpoenixf.com/fundlix-article/articles/agent-thinking-fast-slow-research-needs)。任务路由与可修订的研究问题。
 
-[6] [同 Run 上下文压缩](https://hpoenixf.com/eff-agent-article/articles/agent-main-run-context-compaction)与[跨 Run 会话历史压缩](https://hpoenixf.com/eff-agent-article/articles/agent-conversation-history-compaction-source-boundaries)。不同尺度的历史减负与来源边界。
+[6] [同 Run 上下文压缩](https://hpoenixf.com/fundlix-article/articles/agent-main-run-context-compaction)与[跨 Run 会话历史压缩](https://hpoenixf.com/fundlix-article/articles/agent-conversation-history-compaction-source-boundaries)。不同尺度的历史减负与来源边界。
 
-[7] [Subagent：上下文隔离与专业化](https://hpoenixf.com/eff-agent-article/articles/agent-subagent-context-specialization)。局部任务、探索与证据交接。
+[7] [Subagent：上下文隔离与专业化](https://hpoenixf.com/fundlix-article/articles/agent-subagent-context-specialization)。局部任务、探索与证据交接。
 
 
 ---

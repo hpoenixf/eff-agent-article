@@ -309,7 +309,7 @@ Before adding a Provider, ask which real data gap it fills. When an operation fa
 <!-- agent-article-sync:guidance:start -->
 ## Further Reading and Discussion
 
-Read adjacent essays and diagrams at the [article collection](https://hpoenixf.com/eff-agent-article/).
+Read adjacent essays and diagrams at the [article collection](https://hpoenixf.com/fundlix-article/).
 
 The [GitHub repository](https://github.com/hpoenixf/fundlix-article) hosts these materials; Stars and issue discussions are welcome.
 <!-- agent-article-sync:guidance:end -->

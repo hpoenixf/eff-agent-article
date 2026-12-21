@@ -171,4 +171,4 @@ Divide engineering verification along the same chain: targeted checks for calcul
 - [A trustworthy evidence chain for financial agents (Chinese original)](/articles/financial-agent-trustworthy-evidence-chain)
 - [Python as a computational research workbench](agent-python-compute-workbench-evolution.md)
 
-Browse the [ETF Agent engineering library](https://hpoenixf.com/eff-agent-article/) and its [GitHub repository](https://github.com/hpoenixf/fundlix-article). Counterexamples and stars are welcome.
+Browse the [ETF Agent engineering library](https://hpoenixf.com/fundlix-article/) and its [GitHub repository](https://github.com/hpoenixf/fundlix-article). Counterexamples and stars are welcome.

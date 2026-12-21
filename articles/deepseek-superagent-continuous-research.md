@@ -4,7 +4,7 @@ articleMetadata:
   author:
     name: "hpoenixf"
     url: "https://hpoenixf.com/about"
-  image: "https://hpoenixf.com/eff-agent-article/visuals/deepseek-superagent-continuous-research/lifetimes.png"
+  image: "https://hpoenixf.com/fundlix-article/visuals/deepseek-superagent-continuous-research/lifetimes.png"
 readingBrief:
   takeaways:
     - "长期任务与某次执行要分开：一次请求结束或被替换，原任务及已完成结果仍可保留。"
@@ -170,6 +170,6 @@ Chat 产品若要增加邮件、消息通知等异步交付，需要补上这层
 
 ---
 
-[在线阅读](https://hpoenixf.com/eff-agent-article/articles/deepseek-superagent-continuous-research) · [完整文章目录](https://hpoenixf.com/eff-agent-article/catalog)
+[在线阅读](https://hpoenixf.com/fundlix-article/articles/deepseek-superagent-continuous-research) · [完整文章目录](https://hpoenixf.com/fundlix-article/catalog)
 
 如果这些工程实践对你有帮助，欢迎为[文章仓库](https://github.com/hpoenixf/fundlix-article)点一个 Star。

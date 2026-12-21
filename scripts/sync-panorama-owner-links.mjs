@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { englishArticleSlugs } from '../book.en.mjs'
-const site = 'https://hpoenixf.com/eff-agent-article/'
+const site = 'https://hpoenixf.com/fundlix-article/'
 const registry = JSON.parse(readFileSync(new URL('../visuals/owner-architecture/owner-articles.json', import.meta.url), 'utf8'))
 export function ownerTarget(id, language, absolute = false) {
   const primary = registry.owners[id]?.primary

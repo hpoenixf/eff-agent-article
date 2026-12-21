@@ -4,7 +4,7 @@
 
 [中文](README.md) · English
 
-**[Start reading →](https://hpoenixf.com/eff-agent-article/en/) · [All articles](https://hpoenixf.com/eff-agent-article/en/catalog) · [Panorama series](https://hpoenixf.com/eff-agent-article/en/panorama) · [Run the open-source examples](https://github.com/hpoenixf/open-etf-agent)**
+**[Start reading →](https://hpoenixf.com/fundlix-article/en/) · [All articles](https://hpoenixf.com/fundlix-article/en/catalog) · [Panorama series](https://hpoenixf.com/fundlix-article/en/panorama) · [Run the open-source examples](https://github.com/hpoenixf/open-etf-agent)**
 
 This repository contains bilingual engineering essays, diagrams, and the ETF Agent reading site. It is for developers getting started with Agents, architects working through system boundaries, and engineers building with AI. Real user scenarios connect the mechanisms, their design rationale, and the limits of what has actually been implemented and verified.
 
@@ -36,15 +36,15 @@ The introductory series is a connected path, not a glossary: follow each article
 
 {{TOPICS}}
 
-Topics and tags are different entry points into the same articles, not extra categories or duplicate essays. The [catalogue](https://hpoenixf.com/eff-agent-article/en/catalog) supports combined tags, date ordering, and the full index.
+Topics and tags are different entry points into the same articles, not extra categories or duplicate essays. The [catalogue](https://hpoenixf.com/fundlix-article/en/catalog) supports combined tags, date ordering, and the full index.
 
-The **[architecture atlas](https://hpoenixf.com/eff-agent-article/en/gallery)** connects capabilities and handoffs; **[principles](https://hpoenixf.com/eff-agent-article/en/principles)** support design and review; the **[editorial roadmap](https://hpoenixf.com/eff-agent-article/en/roadmap)** distinguishes revisions of existing essays from planned work.
+The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** connects capabilities and handoffs; **[principles](https://hpoenixf.com/fundlix-article/en/principles)** support design and review; the **[editorial roadmap](https://hpoenixf.com/fundlix-article/en/roadmap)** distinguishes revisions of existing essays from planned work.
 
 ## Recent updates
 
 {{RECENT}}
 
-Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/eff-agent-article/en/catalog)**
+Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
 ## Read it, then run an implementation
 
@@ -55,7 +55,7 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 
 {{VERSIONS}}
 
-These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/fundlix/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/eff-agent-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
+These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/fundlix/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/fundlix-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
 ### Three recent module readings
 

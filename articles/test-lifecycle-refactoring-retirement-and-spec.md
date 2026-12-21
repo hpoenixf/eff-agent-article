@@ -10,7 +10,7 @@ head:
       content: noindex, follow
   - - link
     - rel: canonical
-      href: https://hpoenixf.com/eff-agent-article/articles/docs-code-tests-evolve-together
+      href: https://hpoenixf.com/fundlix-article/articles/docs-code-tests-evolve-together
 ---
 
 # 测试也会过期：把重构、退役和删除前移到 Spec

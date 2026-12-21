@@ -62,7 +62,7 @@ readingBrief:
 
 假设把这项工作分成三期：第一期交付带原文出处、能够打开的单次比较报告；第二期再处理更长的研究和必要的恢复；第三期再考虑多种资料格式或持续更新。每期的完成条件分别写清，例如第一期要验证报告能否保存、打开和回到对应原文。某一期完成只说明它自己的承诺成立，不等于后续功能已经实现，也不免除原本需要的授权和来源保护。这是沿本案例作的分期示意，不是 Lab 已交付这三期的声明。
 
-这种排序来自我们对[周报大 Spec 分期交付的复盘](https://hpoenixf.com/eff-agent-article/articles/agent-weekly-review-staged-delivery)：当外围能力与首份交付混在一起时，项目可能一直在推进，却迟迟没有用户能取得的结果。报告案例借用的是“先定义第一份结果，再安排必要依赖”的判断，而不是把周报的开发经历移植成这份报告实际发生过的事。
+这种排序来自我们对[周报大 Spec 分期交付的复盘](https://hpoenixf.com/fundlix-article/articles/agent-weekly-review-staged-delivery)：当外围能力与首份交付混在一起时，项目可能一直在推进，却迟迟没有用户能取得的结果。报告案例借用的是“先定义第一份结果，再安排必要依赖”的判断，而不是把周报的开发经历移植成这份报告实际发生过的事。
 
 这也是之后讨论架构时的参照：每增加一个能力，都要能指出它改变了用户任务的哪一部分，或保护了哪一项真实边界。组件多、目录整齐、运行次数增加，都不能自行说明这份报告变得更有用。
 
@@ -109,7 +109,7 @@ readingBrief:
 
 因此，沿一份报告检查架构时，先找事实的来源和交接，再讨论目录怎么分。真正封装的是变化原因、知识和决定权，而不是把几行代码搬进一个新文件。
 
-可以用四个角度把这次设计讨论收拢：**事实**是原页、来源身份和保存回执分别在哪里；**权力**是谁能允许读取、拒绝下载或决定正文如何发布；**故障**是一页缺失后哪些部分仍可继续；**价值**是同事能否读到并核对比较结果。四问不要求形成新的运行时步骤，只帮助团队找到责任和遗漏。遇到拒绝时还要追问：它是否重新解释了其他 Owner 已经记录的授权或执行事实，形成重复裁决？关于局部拒绝怎样变成整轮终结的工程背景，见[终结权与局部否决复盘](https://hpoenixf.com/eff-agent-article/articles/agent-veto-authority-and-run-termination)。
+可以用四个角度把这次设计讨论收拢：**事实**是原页、来源身份和保存回执分别在哪里；**权力**是谁能允许读取、拒绝下载或决定正文如何发布；**故障**是一页缺失后哪些部分仍可继续；**价值**是同事能否读到并核对比较结果。四问不要求形成新的运行时步骤，只帮助团队找到责任和遗漏。遇到拒绝时还要追问：它是否重新解释了其他 Owner 已经记录的授权或执行事实，形成重复裁决？关于局部拒绝怎样变成整轮终结的工程背景，见[终结权与局部否决复盘](https://hpoenixf.com/fundlix-article/articles/agent-veto-authority-and-run-termination)。
 
 ## 四、准备保存，不等于报告已经存在
 
@@ -181,7 +181,7 @@ readingBrief:
 
 回读路径很重要。如果摘要说“第 3 页关于离线功能的条件需要再看”，模型或用户应有办法找到对应文档的准确版本和原文窗口。若原文已经不可用，系统应该把这个缺口留出来，而不是根据旧摘要补造原句。检索也一样：候选片段帮助定位材料，是否需要阅读前后文，取决于问题和材料；搜索结果的排名本身不证明结论成立。
 
-把报告结论追溯到原文，与数据来源领域讨论的问题相近。[W3C PROV-DM](https://www.w3.org/TR/prov-dm/)用实体、活动和参与者描述一份产物怎样形成；这里的文档、读取和报告可以借此理解来路，但有了来路仍不自动证明模型的解释正确，也不能据此声称本项目实现了该标准。我们自己的[可信证据链文章](https://hpoenixf.com/eff-agent-article/articles/financial-agent-trustworthy-evidence-chain)进一步讨论资料经过检索、计算、上下文和交付时应保留什么；本例聚焦一份文档比较，不把其中的金融业务结论搬过来。
+把报告结论追溯到原文，与数据来源领域讨论的问题相近。[W3C PROV-DM](https://www.w3.org/TR/prov-dm/)用实体、活动和参与者描述一份产物怎样形成；这里的文档、读取和报告可以借此理解来路，但有了来路仍不自动证明模型的解释正确，也不能据此声称本项目实现了该标准。我们自己的[可信证据链文章](https://hpoenixf.com/fundlix-article/articles/financial-agent-trustworthy-evidence-chain)进一步讨论资料经过检索、计算、上下文和交付时应保留什么；本例聚焦一份文档比较，不把其中的金融业务结论搬过来。
 
 沿第 3 页走一遍，就能看到不同关系：原始记录保存文档身份和内容；本轮投影决定模型实际看见哪一段；工具的执行输入记录实际读取了哪个版本和页码；如果正文依赖私人材料，相应的内容身份与授权也是展示时的安全依赖；某句比较所指向的来源，则需要保留它与实际读取结果的精确关系。这些关系不能因为经过摘要、引用或格式转换而相互替代：原文存在不等于已送入模型，引用身份匹配也不等于它支持模型的解释。
 
@@ -229,7 +229,7 @@ readingBrief:
 
 最小充分并不是“代码越少越好”。可靠保存可能需要幂等身份，私有资料读取需要访问边界，长期任务可能需要持久状态。它要求我们说清楚这些复杂度保护了什么，以及为什么不能由已有责任方更简单地承担。必要的复杂度应放在知道问题的地方，不应为了表面简洁消失，也不应扩散到所有调用方。
 
-把这次“增加审核 Agent”的提议再用五个反向问题过一遍：是否只是因为能做就新增？它的状态和特殊判断是否扩散到其他模块？它能否否决独立合法的正文？未调用时是否仍让普通任务承担工具描述、上下文或检查成本？以后不用时能否退出，同时保留已发生的结果？这就是我们在[代码与架构演化复盘](https://hpoenixf.com/eff-agent-article/articles/code-cheaper-systems-harder-to-evolve)中归纳的“五不”，用于讨论取舍，不是五个新门禁。
+把这次“增加审核 Agent”的提议再用五个反向问题过一遍：是否只是因为能做就新增？它的状态和特殊判断是否扩散到其他模块？它能否否决独立合法的正文？未调用时是否仍让普通任务承担工具描述、上下文或检查成本？以后不用时能否退出，同时保留已发生的结果？这就是我们在[代码与架构演化复盘](https://hpoenixf.com/fundlix-article/articles/code-cheaper-systems-harder-to-evolve)中归纳的“五不”，用于讨论取舍，不是五个新门禁。
 
 [Anthropic 对 Agent 构建的建议](https://www.anthropic.com/engineering/building-effective-agents)同样主张从简单、可组合的方案出发，再按需要增加复杂度。它提供的是一般设计方向；本例还要具体核对已授权正文、实际来源和正常路径的代价，不能把“简单”解释成去掉必要保护，也不能仅凭引用证明新增审核无效。
 
@@ -252,7 +252,7 @@ readingBrief:
 | **持续演进的行为** | 模型如何比较、何时补读，以及报告如何组织可以继续改进 | 针对真实任务和材料检查回答，而非把当前措辞冻结成规则 |
 | **可替换适配器** | PDF 或网页读取器可以改变内部格式、解析和传输方式 | 消费者所需的来源、状态和失败信息是否仍被正确交接 |
 
-这四项按**具体接口和效果**区分，并不把整个模块永久归入某一类，也不另造一位上级 Owner；同一个责任方可以同时持有受保护效果和持续演进的行为。来源见[差异化演进契约](https://hpoenixf.com/eff-agent-article/articles/agent-differentiated-evolution-contracts)。表中是本案例的设计判断，具体项目仍要按实际消费者和风险选择验证，不机械追加四套测试。
+这四项按**具体接口和效果**区分，并不把整个模块永久归入某一类，也不另造一位上级 Owner；同一个责任方可以同时持有受保护效果和持续演进的行为。来源见[差异化演进契约](https://hpoenixf.com/fundlix-article/articles/agent-differentiated-evolution-contracts)。表中是本案例的设计判断，具体项目仍要按实际消费者和风险选择验证，不机械追加四套测试。
 
 假设旧读取器同步返回一页文本，新读取器需要异步等待。若整个接口只允许立即返回，开发者可能错误地先返回空字符串，等异步完成后再填值。调用方收到空内容，却可能误认为“文档这一页没有文字”。这里最危险的不是替换失败，而是失败被伪装成成功的空结果。接口需要表达实际完成时机与失败状态，而不是用漂亮的类型名遮住限制。
 
@@ -262,7 +262,7 @@ readingBrief:
 
 我们想删除的是不再需要的机制和依赖，不是抹掉用户已经取得的报告、原始材料身份或真实发生过的效果。能力容易撤退，和历史可以随意删除，是两回事。
 
-旧读取器退出时，还要查看它的调用接线、现行 Spec、Prompt、Skill 和测试：它们是否仍要求先走旧路径？如果代码已经切换，而一份仍被使用的说明继续要求旧行为，下一次修改可能又把它接回来。应更新拥有当前约定的地方，保留仍需读取的旧结果；历史记录则保留当时的事实，不改写成新方案一直存在。[工程 Context 与 History 的知识退役讨论](https://hpoenixf.com/eff-agent-article/articles/027-agent-context-document-history)解释了为什么代码之外的前提也需要退出。类似地，Martin Fowler 的 [Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html)讨论渐进替换旧系统；它是迁移策略的近邻，不代表报告读取器已经采用了该模式。
+旧读取器退出时，还要查看它的调用接线、现行 Spec、Prompt、Skill 和测试：它们是否仍要求先走旧路径？如果代码已经切换，而一份仍被使用的说明继续要求旧行为，下一次修改可能又把它接回来。应更新拥有当前约定的地方，保留仍需读取的旧结果；历史记录则保留当时的事实，不改写成新方案一直存在。[工程 Context 与 History 的知识退役讨论](https://hpoenixf.com/fundlix-article/articles/027-agent-context-document-history)解释了为什么代码之外的前提也需要退出。类似地，Martin Fowler 的 [Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html)讨论渐进替换旧系统；它是迁移策略的近邻，不代表报告读取器已经采用了该模式。
 
 这个判断同样适用于换模型、执行引擎或投递渠道。新渠道应交付同一份报告；新模型不该重新决定历史归谁、日报几点触发。[《当模型、Agent 框架和服务都在变化，业务如何持续演进？》](/articles/agent-independent-evolution-panorama)进一步解释了这几类变化该归到哪里。
 
@@ -314,7 +314,7 @@ const multiple = newLimit / oldLimit; // 5 倍
 
 这不意味着每次改一行代码都要运行昂贵的模型对照。修正页码序列化或文件名编码，可以先用针对性的工程检查；如果声称新的研究方法提升了答案质量，则需要与主张相称的真实任务观察。没有可比基线，就说“当前样本发现了什么”，不要给一个漂亮但无依据的提升百分比。
 
-这也是[测试与评测：绿灯究竟证明什么](https://hpoenixf.com/eff-agent-article/articles/honest-agent-evaluation)的核心区分：固定替身适合检查约定的执行路径；模型是否理解条件、完整任务是否真的完成，需要相应的实际输入、输出和评审。先定位未取得材料、错误投影还是理解失误，再选择验证方式；这些证据回答不同问题，不必把所有变更都升级成付费 A/B。
+这也是[测试与评测：绿灯究竟证明什么](https://hpoenixf.com/fundlix-article/articles/honest-agent-evaluation)的核心区分：固定替身适合检查约定的执行路径；模型是否理解条件、完整任务是否真的完成，需要相应的实际输入、输出和评审。先定位未取得材料、错误投影还是理解失误，再选择验证方式；这些证据回答不同问题，不必把所有变更都升级成付费 A/B。
 
 还要看到取舍：更多候选可能改善某些遗漏，却增加成本；更早结束可能缩短等待，却让研究不完整；额外评审可能抓住条件错误，也可能带来延迟和新的误判。我们可以选择最适合当前任务的平衡，但不能用牺牲真实权限或隐私换取一项漂亮的质量指标。
 
@@ -352,26 +352,26 @@ const multiple = newLimit / oldLimit; // 5 倍
 
 | 原则 | 对应文章 |
 | --- | --- |
-| 1. 模型负责语义，系统负责客观事实 | [别让模型维护运行状态机](https://hpoenixf.com/eff-agent-article/articles/runtime-model-protocol-boundary-agent-article-v2) |
-| 2. 复杂度归属正确的 Owner | [Model、Runtime、MCP、Skill 的职责](https://hpoenixf.com/eff-agent-article/articles/agent-model-runtime-mcp-skill-boundaries) |
-| 3. 提议、批准、执行、生效是不同事实 | [为什么回答需要独立发布系统](https://hpoenixf.com/eff-agent-article/articles/019-agent-answer-publication) |
-| 4. 局部失败不能取得全局否决权 | [Agent 的否决权与 Run 终结权](https://hpoenixf.com/eff-agent-article/articles/agent-veto-authority-and-run-termination) |
-| 5. Context 是工作台，不是事实数据库 | [工具结果外置：模型到底读到了多少](https://hpoenixf.com/eff-agent-article/articles/tool-results-outside-model-context) |
-| 6. 坚持最小充分机制 | [Entry：为什么入口越来越简单](https://hpoenixf.com/eff-agent-article/articles/022-agent-entry-from-intent-to-direct-research) |
+| 1. 模型负责语义，系统负责客观事实 | [别让模型维护运行状态机](https://hpoenixf.com/fundlix-article/articles/runtime-model-protocol-boundary-agent-article-v2) |
+| 2. 复杂度归属正确的 Owner | [Model、Runtime、MCP、Skill 的职责](https://hpoenixf.com/fundlix-article/articles/agent-model-runtime-mcp-skill-boundaries) |
+| 3. 提议、批准、执行、生效是不同事实 | [为什么回答需要独立发布系统](https://hpoenixf.com/fundlix-article/articles/019-agent-answer-publication) |
+| 4. 局部失败不能取得全局否决权 | [Agent 的否决权与 Run 终结权](https://hpoenixf.com/fundlix-article/articles/agent-veto-authority-and-run-termination) |
+| 5. Context 是工作台，不是事实数据库 | [工具结果外置：模型到底读到了多少](https://hpoenixf.com/fundlix-article/articles/tool-results-outside-model-context) |
+| 6. 坚持最小充分机制 | [Entry：为什么入口越来越简单](https://hpoenixf.com/fundlix-article/articles/022-agent-entry-from-intent-to-direct-research) |
 | 7. 按变化原因划分边界，让能力独立演进、安全退出 | [《当模型、Agent 框架和服务都在变化，业务如何持续演进？》](/articles/agent-independent-evolution-panorama) · [代码与架构演化](/articles/code-cheaper-systems-harder-to-evolve) |
-| 8. 系统内部成功不等于用户任务成功 | [修了很多 Bug，为什么真实研究还是没完成](https://hpoenixf.com/eff-agent-article/articles/032-ai-development-from-bug-loop-to-task-convergence) |
+| 8. 系统内部成功不等于用户任务成功 | [修了很多 Bug，为什么真实研究还是没完成](https://hpoenixf.com/fundlix-article/articles/032-ai-development-from-bug-loop-to-task-convergence) |
 | 9. 用对照测评归因，用真实任务验收整体收益 | [《当模型、Agent 框架和服务都在变化，业务如何持续演进？》](/articles/agent-independent-evolution-panorama) · [局部改善与整体进步](/articles/local-improvement-is-not-system-progress) |
 
 ### 七组外围系统方法
 
 | 要解决的问题 | 对应文章 |
 | --- | --- |
-| 新增能力值不值得做：五不与正常路径成本 | [五不与架构演化](https://hpoenixf.com/eff-agent-article/articles/code-cheaper-systems-harder-to-evolve) |
-| 设计职责怎样划分：事实、权力、故障与价值 | [Model、Runtime、MCP、Skill 的职责](https://hpoenixf.com/eff-agent-article/articles/agent-model-runtime-mcp-skill-boundaries) · [否决权与 Run 终结权](https://hpoenixf.com/eff-agent-article/articles/agent-veto-authority-and-run-termination) |
-| 一项能力的稳定边界在哪里 | [差异化演进契约：稳定什么，改变什么](https://hpoenixf.com/eff-agent-article/articles/agent-differentiated-evolution-contracts) |
-| 结果经过多次传递还能相信什么 | [金融 Agent 的可信证据链](https://hpoenixf.com/eff-agent-article/articles/financial-agent-trustworthy-evidence-chain) |
-| 复杂需求应该如何分期 | [周报大 Spec 为什么拆成三期](https://hpoenixf.com/eff-agent-article/articles/agent-weekly-review-staged-delivery) |
-| 如何选择验证并定位失败 | [测试全绿、模型有返回，就算 Agent 成功了吗](https://hpoenixf.com/eff-agent-article/articles/honest-agent-evaluation) · [别把每个失败都算给模型](https://hpoenixf.com/eff-agent-article/articles/agent-failure-is-a-boundary-problem) |
-| 如何让旧方案真正退出 | [工程 Context 与 History：知识如何退役](https://hpoenixf.com/eff-agent-article/articles/027-agent-context-document-history) |
+| 新增能力值不值得做：五不与正常路径成本 | [五不与架构演化](https://hpoenixf.com/fundlix-article/articles/code-cheaper-systems-harder-to-evolve) |
+| 设计职责怎样划分：事实、权力、故障与价值 | [Model、Runtime、MCP、Skill 的职责](https://hpoenixf.com/fundlix-article/articles/agent-model-runtime-mcp-skill-boundaries) · [否决权与 Run 终结权](https://hpoenixf.com/fundlix-article/articles/agent-veto-authority-and-run-termination) |
+| 一项能力的稳定边界在哪里 | [差异化演进契约：稳定什么，改变什么](https://hpoenixf.com/fundlix-article/articles/agent-differentiated-evolution-contracts) |
+| 结果经过多次传递还能相信什么 | [金融 Agent 的可信证据链](https://hpoenixf.com/fundlix-article/articles/financial-agent-trustworthy-evidence-chain) |
+| 复杂需求应该如何分期 | [周报大 Spec 为什么拆成三期](https://hpoenixf.com/fundlix-article/articles/agent-weekly-review-staged-delivery) |
+| 如何选择验证并定位失败 | [测试全绿、模型有返回，就算 Agent 成功了吗](https://hpoenixf.com/fundlix-article/articles/honest-agent-evaluation) · [别把每个失败都算给模型](https://hpoenixf.com/fundlix-article/articles/agent-failure-is-a-boundary-problem) |
+| 如何让旧方案真正退出 | [工程 Context 与 History：知识如何退役](https://hpoenixf.com/fundlix-article/articles/027-agent-context-document-history) |
 
-也可以回到[架构原则与系统方法](https://hpoenixf.com/eff-agent-article/principles)，按问题查阅完整速查表。
+也可以回到[架构原则与系统方法](https://hpoenixf.com/fundlix-article/principles)，按问题查阅完整速查表。

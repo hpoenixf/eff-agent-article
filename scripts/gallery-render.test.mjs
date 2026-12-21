@@ -18,7 +18,7 @@ const compiled = compileScript(descriptor, { id: 'gallery-test', inlineTemplate:
 const bundle = await build({ stdin: { contents: compiled, loader: 'ts', resolveDir: theme }, bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'gallery-fixtures', setup(builder) {
   builder.onResolve({ filter: /^(vitepress|\.\/PanoramaViewer\.vue)$/ }, args => ({ path: args.path, namespace: 'gallery-test' }))
   builder.onLoad({ filter: /.*/, namespace: 'gallery-test' }, args => ({ contents: args.path === 'vitepress'
-    ? 'export const useData = () => ({ lang: { value: globalThis.__galleryLanguage } }); export const withBase = p => "/eff-agent-article" + p;'
+    ? 'export const useData = () => ({ lang: { value: globalThis.__galleryLanguage } }); export const withBase = p => "/fundlix-article" + p;'
     : 'import { h } from "vue"; export default { setup(props, { slots }) { return () => h("figure", { class: "viewer-fixture" }, slots.default?.()) } };' }))
 } }] })
 mkdirSync(resolve('.vitepress/cache'), { recursive: true })
@@ -64,7 +64,7 @@ test('SSR exposes five real reading links, default panorama and original Owner i
     globalThis.__galleryLanguage = english ? 'en-US' : 'zh-CN'
     const html = await renderToString(createSSRApp(Component))
     assert.ok(!html.includes('role="tab"'), 'Before enhancement these remain ordinary links')
-    for (const stage of learningPathStages(english)) assert.ok(html.includes('href="/eff-agent-article' + stage.href + '"'))
+    for (const stage of learningPathStages(english)) assert.ok(html.includes('href="/fundlix-article' + stage.href + '"'))
     assert.equal((html.match(/<object\b/g) || []).length, 1)
     assert.ok(html.includes('v3-owner-map-' + (english ? 'en' : 'zh') + '.svg'))
     assert.match(html, /<details id="owner-inventory"/)
@@ -114,7 +114,7 @@ test('real Vue gallery events support keyboard selection, modifier links, hash r
     assert.equal(await key('ArrowRight'), true); assert.equal(selected()?.props.id, 'gallery-tab-workshop')
     assert.ok(find(n => n.tag === 'picture'))
     assert.ok(find(n => n.tag === 'source').props.srcset.endsWith('/six-layers-en-mobile.svg'))
-    assert.equal(find(n => n.tag === 'img').props.src, '/eff-agent-article/diagrams/open-workshop/six-layers-en.svg')
+    assert.equal(find(n => n.tag === 'img').props.src, '/fundlix-article/diagrams/open-workshop/six-layers-en.svg')
     assert.equal(await key('ArrowRight'), true); assert.equal(selected()?.props.id, 'gallery-tab-panorama')
     assert.equal(await key('ArrowRight'), true); assert.equal(selected()?.props.id, 'gallery-tab-intro')
     assert.equal(await key('ArrowLeft'), true); assert.equal(selected()?.props.id, 'gallery-tab-panorama')
@@ -145,7 +145,7 @@ test('the installed VitePress capture router leaves enhanced stage links to the 
   const target = new Element()
   let raw = true
   const link = { closest: selector => selector === '.vp-raw' && raw ? {} : null,
-    hasAttribute: () => false, getAttribute: () => '/eff-agent-article/articles/agent-in-15-minutes', baseURI: 'https://example.test/eff-agent-article/gallery' }
+    hasAttribute: () => false, getAttribute: () => '/fundlix-article/articles/agent-in-15-minutes', baseURI: 'https://example.test/fundlix-article/gallery' }
   target.closest = selector => selector === 'a' ? link : null
   const listen = new Function('Element', 'location', 'treatAsHtml', 'go', 'return (' + handler[1] + '})')(
     Element, { href: link.baseURI }, () => true, () => { navigations++ })

@@ -260,12 +260,12 @@ Agent 也一样。Direct/Research 的二分，不只是计算成本优化，更�
 
 **我们的已有实践**
 
-7. [为什么我们把 Agent 的 Entry 越做越简单？](https://hpoenixf.com/eff-agent-article/articles/022-agent-entry-from-intent-to-direct-research)
-8. [投研 Agent 的关键不是多调用工具：Model、Harness 与 Loop](https://hpoenixf.com/eff-agent-article/articles/etf-agent-model-harness-research-loop)
+7. [为什么我们把 Agent 的 Entry 越做越简单？](https://hpoenixf.com/fundlix-article/articles/022-agent-entry-from-intent-to-direct-research)
+8. [投研 Agent 的关键不是多调用工具：Model、Harness 与 Loop](https://hpoenixf.com/fundlix-article/articles/etf-agent-model-harness-research-loop)
 
 *实现边界：本文依据 2026 年 10 月可核对的代码、工程文章和局部验证记录。案例与成本数字如已注明均为示例；Research Needs 的维护能力、Reviewer 的存在与 provider-free 工程检查，不构成真实投资研究质量或生产效果的完成认证。*
 
 
-[阅读完整英文版](https://hpoenixf.com/eff-agent-article/en/articles/agent-thinking-fast-slow-research-needs) · [ETF Agent 工程文章集](https://github.com/hpoenixf/fundlix-article)
+[阅读完整英文版](https://hpoenixf.com/fundlix-article/en/articles/agent-thinking-fast-slow-research-needs) · [ETF Agent 工程文章集](https://github.com/hpoenixf/fundlix-article)
 
 如果这篇文章帮助你重新理解 Agent 的快与慢，欢迎在 GitHub Star，继续交流研究系统的设计与实践。

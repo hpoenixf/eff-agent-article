@@ -4,7 +4,7 @@ articleMetadata:
   author:
     name: "hpoenixf"
     url: "https://hpoenixf.com/about"
-  image: "https://hpoenixf.com/eff-agent-article/visuals/en/a25-client/m-boundaries.svg"
+  image: "https://hpoenixf.com/fundlix-article/visuals/en/a25-client/m-boundaries.svg"
 description: "From message ownership, answer revisions and citation reading to model progress, Host observations and History/SSE races, this article explains how a client presents in-flight research truthfully—and why Progress can be a distinct capability without becoming a new execution authority."
 readingBrief:
   takeaways:

@@ -16,7 +16,7 @@ readingBrief:
 
 On Monday you ask an agent, “How well did this ETF track its benchmark? What should I look for in the prospectus?” On Tuesday you add, “What changed since yesterday?” That sounds like one more chat message, but now the system needs to know which report actually finished yesterday, what it cited, and whether today’s question is still the same one. Once someone else uses the workspace, the system also needs to know whose history this is.
 
-Moving Fundlix from the command line to a browser was more than moving buttons to a web page. The [introductory Wind article](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-wind-fund-workshop) explains how to get fund data on the correct measurement basis. This article asks what happens after you get a result: how to reopen it, follow up on the original sources, ask the same question again tomorrow, and give another person a workspace of their own. We’ll use one tracking question throughout. The first exercise uses the bundled examples and needs neither an API key nor real fund data.
+Moving Fundlix from the command line to a browser was more than moving buttons to a web page. The [introductory Wind article](https://hpoenixf.com/fundlix-article/en/articles/open-etf-agent-wind-fund-workshop) explains how to get fund data on the correct measurement basis. This article asks what happens after you get a result: how to reopen it, follow up on the original sources, ask the same question again tomorrow, and give another person a workspace of their own. We’ll use one tracking question throughout. The first exercise uses the bundled examples and needs neither an API key nor real fund data.
 
 ## First: see whether you can find yesterday’s report
 

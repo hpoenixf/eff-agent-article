@@ -231,17 +231,17 @@ Shorter requests, more memory and richer tools describe local changes. The real 
 
 [1] Anthropic, September 29, 2025, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). A conceptual reference for context engineering; this article's goal-oriented organization synthesizes engineering practice.
 
-[2] [Why tool results do not always belong in model context](https://hpoenixf.com/eff-agent-article/en/articles/tool-results-outside-model-context). External results, actual input coverage and exact readback, including the controlled 50-to-20 example.
+[2] [Why tool results do not always belong in model context](https://hpoenixf.com/fundlix-article/en/articles/tool-results-outside-model-context). External results, actual input coverage and exact readback, including the controlled 50-to-20 example.
 
-[3] [The agent has the tool—why can the model not see it?](https://hpoenixf.com/eff-agent-article/en/articles/agent-model-capability-presentation-tool-surface). Tool purpose, admission and final model-visible capabilities.
+[3] [The agent has the tool—why can the model not see it?](https://hpoenixf.com/fundlix-article/en/articles/agent-model-capability-presentation-tool-surface). Tool purpose, admission and final model-visible capabilities.
 
-[4] [The full Agent Memory lifecycle](https://hpoenixf.com/eff-agent-article/en/articles/026-agent-memory-forget-durable-effects). Application memory writing, recall and lifecycle; not knowledge in model parameters.
+[4] [The full Agent Memory lifecycle](https://hpoenixf.com/fundlix-article/en/articles/026-agent-memory-forget-durable-effects). Application memory writing, recall and lifecycle; not knowledge in model parameters.
 
-[5] [Why AI agents also need Thinking, Fast and Slow](https://hpoenixf.com/eff-agent-article/en/articles/agent-thinking-fast-slow-research-needs). Task routing and revisable research questions.
+[5] [Why AI agents also need Thinking, Fast and Slow](https://hpoenixf.com/fundlix-article/en/articles/agent-thinking-fast-slow-research-needs). Task routing and revisable research questions.
 
-[6] [Within-Run context compaction](https://hpoenixf.com/eff-agent-article/en/articles/agent-main-run-context-compaction) and [cross-Run conversation-history compaction](https://hpoenixf.com/eff-agent-article/en/articles/agent-conversation-history-compaction-source-boundaries). Historical reduction at different scales and the boundaries of source authority.
+[6] [Within-Run context compaction](https://hpoenixf.com/fundlix-article/en/articles/agent-main-run-context-compaction) and [cross-Run conversation-history compaction](https://hpoenixf.com/fundlix-article/en/articles/agent-conversation-history-compaction-source-boundaries). Historical reduction at different scales and the boundaries of source authority.
 
-[7] [Subagents: context isolation and specialization](https://hpoenixf.com/eff-agent-article/en/articles/agent-subagent-context-specialization). Local tasks, exploration and evidence handoff.
+[7] [Subagents: context isolation and specialization](https://hpoenixf.com/fundlix-article/en/articles/agent-subagent-context-specialization). Local tasks, exploration and evidence handoff.
 
 ---
 

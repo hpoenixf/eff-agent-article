@@ -10,7 +10,7 @@ head:
       content: noindex, follow
   - - link
     - rel: canonical
-      href: https://hpoenixf.com/eff-agent-article/articles/025-agent-langfuse-from-trace-to-trustworthy-observability
+      href: https://hpoenixf.com/fundlix-article/articles/025-agent-langfuse-from-trace-to-trustworthy-observability
 ---
 
 # Trace 显示 Complete，为什么 Agent 还是无法完整复盘？

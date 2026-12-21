@@ -79,7 +79,7 @@ snapshot; the authoritative live list is `book.en.mjs`, not this count.
 
 ## 唯一正式发布链 / One canonical publication path
 
-公开正文只由 `hpoenixf/myblog-v2` 发布到 **[https://hpoenixf.com/eff-agent-article/](https://hpoenixf.com/eff-agent-article/)**。
+公开正文只由 `hpoenixf/myblog-v2` 发布到 **[https://hpoenixf.com/fundlix-article/](https://hpoenixf.com/fundlix-article/)**。
 本仓库是唯一文章源；每次发布由博客仓库的 `reader-source.json` 锁定已审核 source commit
 及本次中英正文 SHA-256。文章源提交通过检查以后，仍须更新并提交博客发布锁，等待其
 Pages 部署并读回新域名的 `reader-release.json` 和实际正文，才算发布完成。
@@ -99,7 +99,7 @@ must agree on the canonical domain. Legacy GitHub Pages serves redirects only.
 - After a qualified public-code update, update the existing `.github/open-etf-code-source.json` only after the selected code commit is published and independently read back, then run `node scripts/sync-open-etf-topic.mjs --sync`. This copies `docs/verification/article-coverage.json`, `.en.json`, `article-coverage-receipts.json` and root `versions.json` byte-for-byte from that fixed public commit, after cross-checks. `node scripts/sync-open-etf-topic.mjs --check` runs in CI and rejects any snapshot that differs from its published source. No separate source-pin owner is introduced. The snapshot source commit identifies qualification, not necessarily current repository HEAD.
 - Review presentation-only version captions and current stable/WIP text separately: one version, one distinct delivery focus; do not promote WIP, historical test totals, or execution receipts into release/model/investment-quality claims. Preserve `semanticStatus: unreviewed` and per-article scope. Newly cataloged articles remain unassessed unless the authoritative coverage contract says otherwise.
 - Run `npm run check:topic`, `npm run check:catalog`, and `npm run docs:build`; inspect English/Chinese pages at desktop/mobile widths, keyboard focus, language switching with a saved opposite preference, and Back/Forward. Tests of this page do not replace complete deployment CI.
-- Publication remains article source → canonical blog lock/build at `hpoenixf/myblog-v2` → `https://hpoenixf.com/eff-agent-article/`. No parallel website. Verify exact source/lock/CI and public HTML body, routes, links and snapshot counts after deployment.
+- Publication remains article source → canonical blog lock/build at `hpoenixf/myblog-v2` → `https://hpoenixf.com/fundlix-article/`. No parallel website. Verify exact source/lock/CI and public HTML body, routes, links and snapshot counts after deployment.
 
 
 ## 自动最近更新 / Automatic recent updates

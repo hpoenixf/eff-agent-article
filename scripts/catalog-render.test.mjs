@@ -52,7 +52,7 @@ const bundleCatalogue = contents => build({ stdin: { contents, loader: 'ts', res
   builder.onLoad({ filter: /.*/, namespace: 'catalog-cards' }, () => ({ contents: cardsCompiled, loader: 'ts', resolveDir: theme }))
   builder.onResolve({ filter: /^(vitepress|\.\/article-tags\.data|\.\/article-chronology\.data|\.\/article-descriptions\.data)$/ }, args => ({ path: args.path, namespace: 'catalog-test' }))
   builder.onLoad({ filter: /.*/, namespace: 'catalog-test' }, args => ({ contents: args.path === 'vitepress'
-    ? 'export const useData = () => globalThis.__catalogTestState.data; export const withBase = p => "/eff-agent-article" + p;'
+    ? 'export const useData = () => globalThis.__catalogTestState.data; export const withBase = p => "/fundlix-article" + p;'
     : 'export const data = globalThis.' + (args.path.includes('chronology') ? '__catalogChronology' : args.path.includes('descriptions') ? '__catalogDescriptions' : '__catalogTags') + ';' }))
 } }] })
 const bundled = await bundleCatalogue(compiled)
@@ -82,7 +82,7 @@ test('bilingual intro uses shared catalogue cards, learning order, and the linke
       assert.match(html, /datetime="2026-01-03T00:00:00Z"/)
       assert.match(html, english ? /Unknown/ : /未知/)
       for (const slug of slugs) {
-        assert.ok(html.includes('href="/eff-agent-article' + pathFor(slug) + '"'))
+        assert.ok(html.includes('href="/fundlix-article' + pathFor(slug) + '"'))
         assert.ok(html.includes(globalThis.__catalogDescriptions.articles[pathFor(slug).slice(1) + '.md']))
         assert.ok(html.includes('aria-describedby="intro-description-' + slug + '"'))
       }
@@ -96,7 +96,7 @@ const languageDescriptor = parse(readFileSync(resolve(theme, 'LanguagePreference
 const languageBundle = await build({ stdin: { contents: compileScript(languageDescriptor, { id: 'catalog-language-test', inlineTemplate: true }).content, loader: 'ts', resolveDir: theme },
   bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'language-test-router', setup(builder) {
     builder.onResolve({ filter: /^vitepress$/ }, () => ({ path: 'vitepress', namespace: 'language-test' }))
-    builder.onLoad({ filter: /.*/, namespace: 'language-test' }, () => ({ contents: 'export const useRoute = () => ({ path: "/catalog" }); export const withBase = p => "/eff-agent-article" + p;' }))
+    builder.onLoad({ filter: /.*/, namespace: 'language-test' }, () => ({ contents: 'export const useRoute = () => ({ path: "/catalog" }); export const withBase = p => "/fundlix-article" + p;' }))
   } }] })
 const languageModulePath = resolve(cache, 'catalog-language-fixture.mjs'); writeFileSync(languageModulePath, languageBundle.outputFiles[0].text)
 const LanguageComponent = (await import(pathToFileURL(languageModulePath))).default
@@ -269,7 +269,7 @@ function historyWindow(initial) {
 test('mounted catalogue restores URL, history and language routes without writes on popstate or duplicate edits', async () => {
   const originalWindow = globalThis.window
   await render()
-  const browser = historyWindow('/eff-agent-article/catalog?keep=a%20b#catalog-results')
+  const browser = historyWindow('/fundlix-article/catalog?keep=a%20b#catalog-results')
   globalThis.window = browser
   const host = catalogHost(), { root, renderer, find, text, all } = host
   let app = renderer.createApp(Component); app.mount(root); await nextTick()
@@ -301,13 +301,13 @@ test('mounted catalogue restores URL, history and language routes without writes
     browser.back(); await nextTick(); assert.equal(current(), '2'); assert.equal(select().props.value, 'created-desc')
     browser.forward(); await nextTick(); assert.equal(current(), '1'); assert.equal(select().props.value, 'updated-desc')
     assert.equal(browser.location.searchParams.get('keep'), 'a b'); assert.equal(browser.location.hash, '#catalog-results')
-    browser.visit('/eff-agent-article/catalog?sort=category&page=999&tags=finance,unknown#keep')
+    browser.visit('/fundlix-article/catalog?sort=category&page=999&tags=finance,unknown#keep')
     await nextTick()
     assert.equal(select().props.value, 'category')
     assert.equal(all(root).filter(n => n.props['data-article']).length, untranslated ? 3 : 2)
-    assert.equal(location(), '/eff-agent-article/catalog?sort=category&tags=finance#keep')
+    assert.equal(location(), '/fundlix-article/catalog?sort=category&tags=finance#keep')
     const beforeLeaving = browser.counts()
-    browser.visit('/eff-agent-article/articles/example?sort=category&page=3')
+    browser.visit('/fundlix-article/articles/example?sort=category&page=3')
     await nextTick()
     assert.equal(browser.counts().replaces, beforeLeaving.replaces, 'Old catalogue does not normalize an article URL')
     app.unmount(); assert.equal(browser.counts().listeners, 0)
@@ -317,13 +317,13 @@ test('mounted catalogue restores URL, history and language routes without writes
     app = renderer.createApp(Component); app.mount(root); await nextTick()
     assert.equal(current(), '2'); assert.equal(select().props.value, 'created-desc')
     // Reused component changes to the English route: URL, not old ref state, wins.
-    browser.visit('/eff-agent-article/en/catalog?sort=created-asc&tags=open&page=99')
+    browser.visit('/fundlix-article/en/catalog?sort=created-asc&tags=open&page=99')
     globalThis.__catalogTestState.data.lang.value = 'en-US'
     globalThis.__catalogTestState.data.page.value = { relativePath: 'en/catalog.md' }
     await nextTick()
     assert.equal(select().props.value, 'created-asc')
     assert.deepEqual(all(root).filter(n => n.props['data-article']).map(n => n.props['data-article']), [b, a])
-    assert.equal(location(), '/eff-agent-article/en/catalog?sort=created-asc&tags=open')
+    assert.equal(location(), '/fundlix-article/en/catalog?sort=created-asc&tags=open')
     assert.equal(host.focused(), null)
   } finally { app.unmount(); assert.equal(browser.counts().listeners, 0); if (originalWindow === undefined) delete globalThis.window; else globalThis.window = originalWindow }
 })
@@ -331,10 +331,10 @@ test('mounted catalogue restores URL, history and language routes without writes
 test('actual language switch and preference redirect preserve catalogue query/hash without a lang redirect loop', async () => {
   const originalWindow = globalThis.window
   const cases = [
-    { url: '/eff-agent-article/catalog?sort=updated-asc&page=2&tags=finance&campaign=x#catalog-results', saved: 'en', expected: '/eff-agent-article/en/catalog?sort=updated-asc&page=2&tags=finance&campaign=x#catalog-results', operation: 'replace' },
-    { url: '/eff-agent-article/catalog?lang=zh&sort=category&page=2&tags=panorama#keep', saved: 'en', expected: '/eff-agent-article/catalog?sort=category&page=2&tags=panorama#keep', operation: 'history' },
-    { url: '/eff-agent-article/en/catalog?lang=zh&sort=category&page=2&tags=panorama#keep', saved: 'en', expected: '/eff-agent-article/catalog?sort=category&page=2&tags=panorama#keep', operation: 'replace' },
-    { url: '/eff-agent-article/catalog?sort=category&page=2&tags=finance#keep', saved: 'zh', choose: 'EN', expected: '/eff-agent-article/en/catalog?sort=category&page=2&tags=finance#keep', operation: 'assign' }
+    { url: '/fundlix-article/catalog?sort=updated-asc&page=2&tags=finance&campaign=x#catalog-results', saved: 'en', expected: '/fundlix-article/en/catalog?sort=updated-asc&page=2&tags=finance&campaign=x#catalog-results', operation: 'replace' },
+    { url: '/fundlix-article/catalog?lang=zh&sort=category&page=2&tags=panorama#keep', saved: 'en', expected: '/fundlix-article/catalog?sort=category&page=2&tags=panorama#keep', operation: 'history' },
+    { url: '/fundlix-article/en/catalog?lang=zh&sort=category&page=2&tags=panorama#keep', saved: 'en', expected: '/fundlix-article/catalog?sort=category&page=2&tags=panorama#keep', operation: 'replace' },
+    { url: '/fundlix-article/catalog?sort=category&page=2&tags=finance#keep', saved: 'zh', choose: 'EN', expected: '/fundlix-article/en/catalog?sort=category&page=2&tags=finance#keep', operation: 'assign' }
   ]
   try {
     for (const item of cases) {

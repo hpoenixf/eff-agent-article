@@ -432,17 +432,17 @@ This is how system prompts, memory, retrieval, references, working notes, compac
 
 [1] Anthropic, September 29, 2025, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). A reference for system prompts, representative examples and context engineering. The template here is an educational example, not a quotation.
 
-[2] [Why tool results do not always belong in model context](https://hpoenixf.com/eff-agent-article/en/articles/tool-results-outside-model-context). Versioned results, coverage, readback and the two input observations discussed here.
+[2] [Why tool results do not always belong in model context](https://hpoenixf.com/fundlix-article/en/articles/tool-results-outside-model-context). Versioned results, coverage, readback and the two input observations discussed here.
 
-[3] [Model-facing tool presentation](https://hpoenixf.com/eff-agent-article/en/articles/agent-model-capability-presentation-tool-surface) and [Model, Runtime, MCP and Skill boundaries](https://hpoenixf.com/eff-agent-article/en/articles/agent-model-runtime-mcp-skill-boundaries). Responsibilities for methods, tools and final requests.
+[3] [Model-facing tool presentation](https://hpoenixf.com/fundlix-article/en/articles/agent-model-capability-presentation-tool-surface) and [Model, Runtime, MCP and Skill boundaries](https://hpoenixf.com/fundlix-article/en/articles/agent-model-runtime-mcp-skill-boundaries). Responsibilities for methods, tools and final requests.
 
-[4] [The full Agent Memory lifecycle](https://hpoenixf.com/eff-agent-article/en/articles/026-agent-memory-forget-durable-effects). Explicit effects, optional learning, current revisions, dispatched consumption and forgetting.
+[4] [The full Agent Memory lifecycle](https://hpoenixf.com/fundlix-article/en/articles/026-agent-memory-forget-durable-effects). Explicit effects, optional learning, current revisions, dispatched consumption and forgetting.
 
-[5] [Why AI agents also need Thinking, Fast and Slow](https://hpoenixf.com/eff-agent-article/en/articles/agent-thinking-fast-slow-research-needs). Revisable research notes and task routing.
+[5] [Why AI agents also need Thinking, Fast and Slow](https://hpoenixf.com/fundlix-article/en/articles/agent-thinking-fast-slow-research-needs). Revisable research notes and task routing.
 
-[6] [Within-Run compaction](https://hpoenixf.com/eff-agent-article/en/articles/agent-main-run-context-compaction) and [cross-Run history compaction](https://hpoenixf.com/eff-agent-article/en/articles/agent-conversation-history-compaction-source-boundaries). Different inputs and responsibilities for two kinds of historical processing.
+[6] [Within-Run compaction](https://hpoenixf.com/fundlix-article/en/articles/agent-main-run-context-compaction) and [cross-Run history compaction](https://hpoenixf.com/fundlix-article/en/articles/agent-conversation-history-compaction-source-boundaries). Different inputs and responsibilities for two kinds of historical processing.
 
-[7] [Subagents: context isolation and specialization](https://hpoenixf.com/eff-agent-article/en/articles/agent-subagent-context-specialization). Local views and research handoffs.
+[7] [Subagents: context isolation and specialization](https://hpoenixf.com/fundlix-article/en/articles/agent-subagent-context-specialization). Local views and research handoffs.
 
 ---
 

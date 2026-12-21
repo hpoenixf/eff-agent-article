@@ -511,4 +511,4 @@ node bin/spec-evidence.mjs verify --root examples --changes-dir changes --change
 
 **Spec 不只是告诉 Agent 怎样施工，还要让团队持续知道：为什么值得这样改，哪些原则必须保持，哪些假设可以被推翻，依据什么接受结果，以及下一次怎样少走同样的弯路。** 它不能保证每个判断都正确，却可以让判断有落点、偏离有信号、修订有依据，最终让“坚持设计哲学”从一句口号变成可维护的工程实践。
 
-继续深入验证机制，可读[证据链与可信验收](/articles/026-agent-spec-evidence-workflow)；从整体工程责任回看这些机制，可读[AI Coding 质量全景](/articles/ai-coding-quality-panorama)。本文保留[原阅读地址](https://hpoenixf.com/eff-agent-article/articles/agent-spec-driven-development-panorama)和[完整英文版](https://hpoenixf.com/eff-agent-article/en/articles/agent-spec-driven-development-panorama)。源稿与讨论在 [GitHub 技术文集](https://github.com/hpoenixf/fundlix-article)，欢迎 Star 支持。
+继续深入验证机制，可读[证据链与可信验收](/articles/026-agent-spec-evidence-workflow)；从整体工程责任回看这些机制，可读[AI Coding 质量全景](/articles/ai-coding-quality-panorama)。本文保留[原阅读地址](https://hpoenixf.com/fundlix-article/articles/agent-spec-driven-development-panorama)和[完整英文版](https://hpoenixf.com/fundlix-article/en/articles/agent-spec-driven-development-panorama)。源稿与讨论在 [GitHub 技术文集](https://github.com/hpoenixf/fundlix-article)，欢迎 Star 支持。

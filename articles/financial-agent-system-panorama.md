@@ -345,4 +345,4 @@ OWASP 对[间接提示注入](https://genai.owasp.org/llmrisk/llm01-prompt-injec
 
 本文沿一项研究串起系统关系。需要查看实现细节，可继续阅读[六层调用全景](017-prompt-to-answer-six-layer-panorama-v3.md)、[金融证据链](financial-agent-trustworthy-evidence-chain.md)和[跨期研究](agent-weekly-thesis-history-continuous-research.md)。原有[详细系统图](../visuals/financial-agent-system-panorama/system-map.svg)、[双生命周期图](../visuals/financial-agent-system-panorama/lifecycle.svg)与[证据关系图](../visuals/financial-agent-system-panorama/evidence-map.svg)保留为技术参考；橙色虚线表示机构目标，不是已上线交易能力。[原技术版](https://github.com/hpoenixf/fundlix-article/blob/9d46273da85bddaa6c5c432581c916496edd9cc1/articles/financial-agent-system-panorama.md)保留接口示例与详细讨论。
 
-[金融科技专题](https://hpoenixf.com/eff-agent-article/fintech) · [English edition](https://hpoenixf.com/eff-agent-article/en/articles/financial-agent-system-panorama) · [GitHub](https://github.com/hpoenixf/fundlix-article)
+[金融科技专题](https://hpoenixf.com/fundlix-article/fintech) · [English edition](https://hpoenixf.com/fundlix-article/en/articles/financial-agent-system-panorama) · [GitHub](https://github.com/hpoenixf/fundlix-article)

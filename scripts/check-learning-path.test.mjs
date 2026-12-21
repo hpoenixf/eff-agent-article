@@ -168,7 +168,7 @@ test('homepage disclosure floats below its trigger without moving the hero layou
   const compiled = compileScript(descriptor, { id: 'home-menu-test', inlineTemplate: true }).content
   const bundle = await build({ stdin: { contents: compiled, loader: 'ts', resolveDir: theme }, bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'home-menu-test-data', setup(builder) {
     builder.onResolve({ filter: /^vitepress$/ }, () => ({ path: 'vitepress', namespace: 'home-menu-test' }))
-    builder.onLoad({ filter: /.*/, namespace: 'home-menu-test' }, () => ({ contents: 'import { ref } from \"vue\"; export const useData = () => ({ lang: ref(globalThis.__homeMenuData.lang.value), frontmatter: ref(globalThis.__homeMenuData.frontmatter.value) }); export const useRoute = () => ({ path: "/" }); export const withBase = p => /^https?:/.test(p) ? p : "/eff-agent-article" + p;' }))
+    builder.onLoad({ filter: /.*/, namespace: 'home-menu-test' }, () => ({ contents: 'import { ref } from \"vue\"; export const useData = () => ({ lang: ref(globalThis.__homeMenuData.lang.value), frontmatter: ref(globalThis.__homeMenuData.frontmatter.value) }); export const useRoute = () => ({ path: "/" }); export const withBase = p => /^https?:/.test(p) ? p : "/fundlix-article" + p;' }))
   } }] })
   mkdirSync(resolve('.vitepress/cache'), { recursive: true })
   const fixture = resolve('.vitepress/cache/home-menu-render-fixture.mjs'); writeFileSync(fixture, bundle.outputFiles[0].text)
@@ -183,12 +183,12 @@ test('homepage disclosure floats below its trigger without moving the hero layou
     assert.match(html, /<svg class="home-reading-menu__chevron"[^>]*aria-hidden="true"[^>]*focusable="false"/)
     assert.ok(!html.includes('⌄'))
     assert.match(html, /class="home-reading-actions__secondary"/)
-    for (const slug of learningPathSlugs.slice(1)) assert.ok(html.includes('href="/eff-agent-article/' + prefix + 'articles/' + slug + '"'))
-    const menuPositions = learningPathSlugs.slice(1).map(slug => html.indexOf('href="/eff-agent-article/' + prefix + 'articles/' + slug + '"'))
+    for (const slug of learningPathSlugs.slice(1)) assert.ok(html.includes('href="/fundlix-article/' + prefix + 'articles/' + slug + '"'))
+    const menuPositions = learningPathSlugs.slice(1).map(slug => html.indexOf('href="/fundlix-article/' + prefix + 'articles/' + slug + '"'))
     assert.deepEqual(menuPositions, [...menuPositions].sort((a,b) => a-b))
     assert.ok(html.includes(prefix ? 'Workshop' : '练手'))
     assert.ok(!html.includes('/articles/' + learningPathSlugs[0]), 'The original hero remains the single primary CTA owner')
-    assert.ok(html.includes('href="/eff-agent-article/' + prefix + 'catalog"'))
+    assert.ok(html.includes('href="/fundlix-article/' + prefix + 'catalog"'))
     assert.ok(html.includes('href="https://github.com/hpoenixf/open-etf-agent" target="_blank" rel="noreferrer"'))
   }
   const css = read('.vitepress/theme/home-layout.css')
@@ -276,7 +276,7 @@ test('all stops SSR-render bilingual navigation with one current page and links 
   const compiled = compileScript(descriptor, { id: 'learning-path-ssr-test', inlineTemplate: true }).content
   const bundle = await build({ stdin: { contents: compiled, loader: 'ts', resolveDir: resolve('.vitepress/theme') }, bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'learning-path-test-data', setup(builder) {
     builder.onResolve({ filter: /^vitepress$/ }, () => ({ path: 'vitepress', namespace: 'learning-path-test' }))
-    builder.onLoad({ filter: /.*/, namespace: 'learning-path-test' }, () => ({ contents: 'import { ref } from "vue"; export const useData = () => ({ page: ref({ relativePath: globalThis.__learningPathSSRPath }) }); export const withBase = p => "/eff-agent-article" + p;' }))
+    builder.onLoad({ filter: /.*/, namespace: 'learning-path-test' }, () => ({ contents: 'import { ref } from "vue"; export const useData = () => ({ page: ref({ relativePath: globalThis.__learningPathSSRPath }) }); export const withBase = p => "/fundlix-article" + p;' }))
   } }] })
   mkdirSync(resolve('.vitepress/cache'), { recursive: true })
   const fixture = resolve('.vitepress/cache/learning-path-render-fixture.mjs')
@@ -293,9 +293,9 @@ test('all stops SSR-render bilingual navigation with one current page and links 
       const nav = learningPathNavigation(globalThis.__learningPathSSRPath)
       for (const step of nav.steps) {
         assert.ok(html.includes(step.label))
-        if (!step.current) assert.ok(html.includes('href="/eff-agent-article/' + prefix + 'articles/' + step.slug + '"'))
+        if (!step.current) assert.ok(html.includes('href="/fundlix-article/' + prefix + 'articles/' + step.slug + '"'))
       }
-      assert.ok(!html.includes('href="/eff-agent-article/' + prefix + 'articles/' + slug + '"'))
+      assert.ok(!html.includes('href="/fundlix-article/' + prefix + 'articles/' + slug + '"'))
       if (index < learningPathSlugs.length - 1) assert.ok(html.includes(prefix ? 'Recommended next:' : '建议下一站：'))
       else assert.ok(html.includes(prefix ? 'All reading steps remain available above.' : '已到全景，可从上方返回任意一站。'))
     }

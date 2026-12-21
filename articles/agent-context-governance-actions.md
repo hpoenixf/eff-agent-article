@@ -417,17 +417,17 @@ ETF Agent 的同 Run Main 压缩选择有原始依据的已结算旧工作组，
 
 [1] Anthropic（2025-09-29），[Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)。系统提示词、代表性示例及上下文工程的参考；本文中的模板是教学示例，不是原文摘录。
 
-[2] [工具查到的数据，为什么不一定要给大模型看？](https://hpoenixf.com/eff-agent-article/articles/tool-results-outside-model-context)。版本化结果、覆盖、回读及本文引用的两类输入观察。
+[2] [工具查到的数据，为什么不一定要给大模型看？](https://hpoenixf.com/fundlix-article/articles/tool-results-outside-model-context)。版本化结果、覆盖、回读及本文引用的两类输入观察。
 
-[3] [Agent 有这个工具，模型为什么还是看不到？](https://hpoenixf.com/eff-agent-article/articles/agent-model-capability-presentation-tool-surface)与[Model、Runtime、MCP、Skill 的责任边界](https://hpoenixf.com/eff-agent-article/articles/agent-model-runtime-mcp-skill-boundaries)。方法、工具与最终请求的职责关系。
+[3] [Agent 有这个工具，模型为什么还是看不到？](https://hpoenixf.com/fundlix-article/articles/agent-model-capability-presentation-tool-surface)与[Model、Runtime、MCP、Skill 的责任边界](https://hpoenixf.com/fundlix-article/articles/agent-model-runtime-mcp-skill-boundaries)。方法、工具与最终请求的职责关系。
 
-[4] [Agent Memory 的完整生命周期：从记住偏好到安全遗忘](https://hpoenixf.com/eff-agent-article/articles/026-agent-memory-forget-durable-effects)。显式操作、可选学习、当前修订、派发消费与遗忘边界。
+[4] [Agent Memory 的完整生命周期：从记住偏好到安全遗忘](https://hpoenixf.com/fundlix-article/articles/026-agent-memory-forget-durable-effects)。显式操作、可选学习、当前修订、派发消费与遗忘边界。
 
-[5] [为什么 AI Agent 也需要《思考，快与慢》？](https://hpoenixf.com/eff-agent-article/articles/agent-thinking-fast-slow-research-needs)。可修订的研究便签与任务路由。
+[5] [为什么 AI Agent 也需要《思考，快与慢》？](https://hpoenixf.com/fundlix-article/articles/agent-thinking-fast-slow-research-needs)。可修订的研究便签与任务路由。
 
-[6] [同 Run 上下文压缩](https://hpoenixf.com/eff-agent-article/articles/agent-main-run-context-compaction)与[跨 Run 会话历史压缩](https://hpoenixf.com/eff-agent-article/articles/agent-conversation-history-compaction-source-boundaries)。两种历史处理的不同输入和职责。
+[6] [同 Run 上下文压缩](https://hpoenixf.com/fundlix-article/articles/agent-main-run-context-compaction)与[跨 Run 会话历史压缩](https://hpoenixf.com/fundlix-article/articles/agent-conversation-history-compaction-source-boundaries)。两种历史处理的不同输入和职责。
 
-[7] [Subagent：上下文隔离与专业化](https://hpoenixf.com/eff-agent-article/articles/agent-subagent-context-specialization)。局部视图与研究交接。
+[7] [Subagent：上下文隔离与专业化](https://hpoenixf.com/fundlix-article/articles/agent-subagent-context-specialization)。局部视图与研究交接。
 
 
 

@@ -80,7 +80,7 @@ test('actual finance component renders every tagged article in both languages an
  }}]});
  mkdirSync(resolve('test-output'),{recursive:true});const path=resolve('test-output/finance-render-fixture.mjs');writeFileSync(path,bundled.outputFiles[0].text);
  const Component=(await import(pathToFileURL(path))).default;
- for(const base of ['/','/eff-agent-article/']) for(const english of [false,true]){
+ for(const base of ['/','/fundlix-article/']) for(const english of [false,true]){
   globalThis.__financeBase=base;globalThis.__financeState={lang:ref(english?'en-US':'zh-CN')};
   const source = readFileSync(new URL('../'+(english?'en/':'')+'fintech.md',import.meta.url),'utf8');
   let page = markdown.render(source, {});
@@ -118,10 +118,10 @@ test('actual finance component renders every tagged article in both languages an
  const newSlug = slugs.find(slug=>!members.includes(slug));
  globalThis.__financeTags.articles[newSlug]=[{id:'finance'}];
  const PendingComponent=(await import(pathToFileURL(path).href+'?pending')).default;
- globalThis.__financeState={lang:ref('zh-CN')};globalThis.__financeBase='/eff-agent-article/';
+ globalThis.__financeState={lang:ref('zh-CN')};globalThis.__financeBase='/fundlix-article/';
  const pendingHtml=await renderToString(createSSRApp(PendingComponent,{category:'pending'}));
  assert.match(pendingHtml,/待分类的金融新文章/);
- assert.ok(pendingHtml.includes('/eff-agent-article/articles/'+newSlug));
+ assert.ok(pendingHtml.includes('/fundlix-article/articles/'+newSlug));
  assert.equal((pendingHtml.match(/<li>/g)||[]).length,1);
  delete globalThis.__financeTags;delete globalThis.__financeDescriptions;delete globalThis.__financeState;delete globalThis.__financeBase;
 })

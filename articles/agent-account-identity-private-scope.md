@@ -168,4 +168,4 @@ Confirm -- 否 --> Unknown["显示退出未确认<br/>不恢复旧私有视图"]
 
 **真正值得检查的不是“请求里有没有 userId”，而是这个身份从哪里来、在哪个边界被使用，以及直到最后一份内容呈现时，它是否仍然属于正确的人。**
 
-关于任务与对话身份的区别，可接着阅读[对话接纳与任务接续](https://hpoenixf.com/eff-agent-article/articles/agent-conversation-admission-task-continuation)；关于一次研究的授权范围，可阅读[模型会理解，代码才授权](https://hpoenixf.com/eff-agent-article/articles/011-model-understands-code-authorizes)。
+关于任务与对话身份的区别，可接着阅读[对话接纳与任务接续](https://hpoenixf.com/fundlix-article/articles/agent-conversation-admission-task-continuation)；关于一次研究的授权范围，可阅读[模型会理解，代码才授权](https://hpoenixf.com/fundlix-article/articles/011-model-understands-code-authorizes)。

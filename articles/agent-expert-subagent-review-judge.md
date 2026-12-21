@@ -99,7 +99,7 @@ Anthropic 在 [Building effective agents](https://www.anthropic.com/research/bui
 
 同一个模型可以做 Review，也可以做 Judge。差别在于合同：前者帮助处理这份报告，后者按既定标准产生可比较的评价。评分可以服务一次选择，也可以汇总多个样本，但不能代替原始资料。
 
-裁判同样会犯错。[MT-Bench 与 Chatbot Arena 的原始论文](https://arxiv.org/abs/2306.05685)讨论了位置偏差、偏好冗长和自我偏好等问题。应用到工程评测中，就不能把答案更长、调用更多或平均分更高直接当作改进；应固定题目、来源、模型条件和资源口径，检查顺序影响，并抽查判断理由。具体评测流水线可继续阅读[测评全景](https://hpoenixf.com/eff-agent-article/articles/honest-agent-evaluation)，这里不把私有测评系统当作公开版自带功能。
+裁判同样会犯错。[MT-Bench 与 Chatbot Arena 的原始论文](https://arxiv.org/abs/2306.05685)讨论了位置偏差、偏好冗长和自我偏好等问题。应用到工程评测中，就不能把答案更长、调用更多或平均分更高直接当作改进；应固定题目、来源、模型条件和资源口径，检查顺序影响，并抽查判断理由。具体评测流水线可继续阅读[测评全景](https://hpoenixf.com/fundlix-article/articles/honest-agent-evaluation)，这里不把私有测评系统当作公开版自带功能。
 
 ## 六、别先凑齐角色，先找缺口
 

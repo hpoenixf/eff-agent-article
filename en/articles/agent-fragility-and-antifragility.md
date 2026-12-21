@@ -60,7 +60,7 @@ Scattered interception did not appear without a reason. When a path is short and
 
 ETF Agent's `Research Needs` provides one example. It is an optional list of research questions that helps the model organize what still needs checking. The old implementation checked whether this list had changed after a model request was prepared. A change could prevent the entire request from being dispatched.
 
-The observation that the list changed could be entirely correct without justifying the rejection that followed. A working note is neither user authorization nor proof of available tool resources. The real identity, permission, and resource conditions still need checking, but a change in auxiliary work state does not by itself invalidate an already prepared request. The [termination-authority article](https://hpoenixf.com/eff-agent-article/en/articles/agent-veto-authority-and-run-termination) explains the mechanism in more detail.
+The observation that the list changed could be entirely correct without justifying the rejection that followed. A working note is neither user authorization nor proof of available tool resources. The real identity, permission, and resource conditions still need checking, but a change in auxiliary work state does not by itself invalidate an already prepared request. The [termination-authority article](https://hpoenixf.com/fundlix-article/en/articles/agent-veto-authority-and-run-termination) explains the mechanism in more detail.
 
 An earlier finalization repair addressed a different conflict. Once part of the response body had been published, old logic restricted subsequent publication, preventing additional explanations of limitations and conflicts from reaching the user. Having already published something was treated as evidence that no further publication was needed. That assumption no longer held for progressive research. This repair preceded the centralization of termination authority; it must not be rewritten as a single achievement of the later module.
 
@@ -113,7 +113,7 @@ The same distinction helps answer whether another overarching manager is needed.
 
 A better boundary is: **each decision has clear responsibility, and those responsibilities cooperate through the facts they each hold**. Tools still own actual invocations, resource components still own allowances, publication still owns body-commitment facts, and the lifecycle owns the direction of the overall run. A particular authority is centralized; the cooperating responsibilities remain distinct.
 
-There is also a condition for not extracting anything. If a small task already has its termination rules in one execution entry point, with no second interpretation or burden of coordinating phases, there is no need to create a separate named module for conceptual completeness. An abstraction deserves to remain when it actually absorbs knowledge that was scattered before. The maintenance cost explored in [Why Systems Become Harder to Evolve](https://hpoenixf.com/eff-agent-article/en/articles/code-cheaper-systems-harder-to-evolve) meets runtime fragility here: duplicated knowledge can produce conflicting decisions and amplify the next modification.
+There is also a condition for not extracting anything. If a small task already has its termination rules in one execution entry point, with no second interpretation or burden of coordinating phases, there is no need to create a separate named module for conceptual completeness. An abstraction deserves to remain when it actually absorbs knowledge that was scattered before. The maintenance cost explored in [Why Systems Become Harder to Evolve](https://hpoenixf.com/fundlix-article/en/articles/code-cheaper-systems-harder-to-evolve) meets runtime fragility here: duplicated knowledge can produce conflicting decisions and amplify the next modification.
 
 ## 5. How Far Is Fault Tolerance from Antifragility?
 
@@ -174,7 +174,7 @@ A new termination responsibility takes over phase decisions, but the main loop r
 
 Learning from failure therefore needs another action: preserve valid protection while removing requirements that no longer hold.
 
-Suppose an old test asserted that a request must not be dispatched after the notes change. Once responsibility has been clarified, restoring an incorrect global rejection merely to keep that test green would reverse the improvement. Update the superseded behavioral expectation while retaining the constraints that still hold: invalid identity must not authorize execution, insufficient resources must prevent dispatch, and unknown effects must not be repeated blindly. [Documents, Code, and Tests Evolve Together](https://hpoenixf.com/eff-agent-article/en/articles/docs-code-tests-evolve-together) explains this distinction.
+Suppose an old test asserted that a request must not be dispatched after the notes change. Once responsibility has been clarified, restoring an incorrect global rejection merely to keep that test green would reverse the improvement. Update the superseded behavioral expectation while retaining the constraints that still hold: invalid identity must not authorize execution, insufficient resources must prevent dispatch, and unknown effects must not be repeated blindly. [Documents, Code, and Tests Evolve Together](https://hpoenixf.com/fundlix-article/en/articles/docs-code-tests-evolve-together) explains this distinction.
 
 **An invalidated premise should leave the current constraints; the history explaining where it came from can remain.** Traceable history does not require the old mechanism to keep participating in execution.
 
@@ -204,7 +204,7 @@ The [Principles of Chaos Engineering](https://principlesofchaos.org/) emphasize 
 
 The scale of an experiment should fit the question. An identified false rejection caused by a working note can first be checked through a local behavioral test. Suspected problems between storage and process handoff call for the corresponding integration environment.
 
-To make a stronger claim of long-term benefit from this development approach, observe comparable tasks and changes: whether similar responsibility errors recur less often, normal paths acquire extra burden, independent results survive faults more readily, and the benefits justify repair and maintenance costs. If measurement rules change, restore comparability first. Becoming better at recording errors must not be reported as making fewer errors. [Local Improvements Are Not System Progress](https://hpoenixf.com/eff-agent-article/en/articles/local-improvement-is-not-system-progress) provides a necessary constraint here.
+To make a stronger claim of long-term benefit from this development approach, observe comparable tasks and changes: whether similar responsibility errors recur less often, normal paths acquire extra burden, independent results survive faults more readily, and the benefits justify repair and maintenance costs. If measurement rules change, restore comparability first. Becoming better at recording errors must not be reported as making fewer errors. [Local Improvements Are Not System Progress](https://hpoenixf.com/fundlix-article/en/articles/local-improvement-is-not-system-progress) provides a necessary constraint here.
 
 ## 9. Decide What the Next Failure Should Leave Behind
 
@@ -220,11 +220,11 @@ Before adding one more safeguard, follow the actual failure path: which premise 
 ## Further Reading and Discussion
 
 - [How Agent Development Differs from Backend Development](/en/articles/agent-vs-backend-development-panorama): why runtime paths vary and how their constraints remain enforced.
-- [Run Termination, Stage Budgets, and Safe Recovery](https://hpoenixf.com/eff-agent-article/en/articles/agent-veto-authority-and-run-termination): how local rejection and whole-run termination divide responsibility.
-- [Code Is Cheaper; Why Are Systems Harder to Evolve?](https://hpoenixf.com/eff-agent-article/en/articles/code-cheaper-systems-harder-to-evolve): duplicated knowledge, overhead on normal tasks, and retiring mechanisms.
-- [Documents, Code, and Tests Move Forward Together](https://hpoenixf.com/eff-agent-article/en/articles/docs-code-tests-evolve-together): preserve valid protection while superseded requirements leave the system.
+- [Run Termination, Stage Budgets, and Safe Recovery](https://hpoenixf.com/fundlix-article/en/articles/agent-veto-authority-and-run-termination): how local rejection and whole-run termination divide responsibility.
+- [Code Is Cheaper; Why Are Systems Harder to Evolve?](https://hpoenixf.com/fundlix-article/en/articles/code-cheaper-systems-harder-to-evolve): duplicated knowledge, overhead on normal tasks, and retiring mechanisms.
+- [Documents, Code, and Tests Move Forward Together](https://hpoenixf.com/fundlix-article/en/articles/docs-code-tests-evolve-together): preserve valid protection while superseded requirements leave the system.
 
-[Chinese edition](/articles/agent-fragility-and-antifragility) · [Architecture Principles and Engineering Methods](https://hpoenixf.com/eff-agent-article/en/principles)
+[Chinese edition](/articles/agent-fragility-and-antifragility) · [Architecture Principles and Engineering Methods](https://hpoenixf.com/fundlix-article/en/principles)
 
-More articles are available at the [ETF Agent reading site](https://hpoenixf.com/eff-agent-article/en/). Consider starring the [GitHub collection](https://github.com/hpoenixf/fundlix-article), or contributing engineering counterexamples from a different setting.
+More articles are available at the [ETF Agent reading site](https://hpoenixf.com/fundlix-article/en/). Consider starring the [GitHub collection](https://github.com/hpoenixf/fundlix-article), or contributing engineering counterexamples from a different setting.
 <!-- agent-article-sync:guidance:end -->

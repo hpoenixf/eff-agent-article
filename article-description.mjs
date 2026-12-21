@@ -18,7 +18,7 @@ export function canonicalDescriptionPaths() {
 }
 
 export function descriptionSourcePath(value) {
-  const path = String(value).replace(/^\/eff-agent-article\//, '').replace(/^\//, '').replace(/\.(?:md|html)$/, '')
+  const path = String(value).replace(/^\/fundlix-article\//, '').replace(/^\//, '').replace(/\.(?:md|html)$/, '')
   if (!/^(?:en\/)?articles\/[a-z0-9-]+$/.test(path)) throw new Error('Invalid article description path: ' + value)
   return path + '.md'
 }

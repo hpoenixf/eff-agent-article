@@ -10,7 +10,7 @@ head:
       content: noindex, follow
   - - link
     - rel: canonical
-      href: https://hpoenixf.com/eff-agent-article/en/articles/docs-code-tests-evolve-together
+      href: https://hpoenixf.com/fundlix-article/en/articles/docs-code-tests-evolve-together
 ---
 
 # Tests Expire Too: Move Refactoring, Retirement, and Deletion into the Spec

@@ -37,7 +37,7 @@ test('consolidated notices preserve old section fragments and link to actual rec
 })
 
 test('contributor documentation is excluded without hiding reader pages', () => {
-  for (const route of ['README.md', 'MAINTENANCE', '/eff-agent-article/MAINTENANCE.html', SITE_URL + 'en/README', 'HOME-READING-ROUTES.md', '/eff-agent-article/HOME-READING-ROUTES.html', SITE_URL + 'OPEN-MODULE-MAP-MAINTENANCE', 'OPEN-MODULE-MAP-MAINTENANCE/']) {
+  for (const route of ['README.md', 'MAINTENANCE', '/fundlix-article/MAINTENANCE.html', SITE_URL + 'en/README', 'HOME-READING-ROUTES.md', '/fundlix-article/HOME-READING-ROUTES.html', SITE_URL + 'OPEN-MODULE-MAP-MAINTENANCE', 'OPEN-MODULE-MAP-MAINTENANCE/']) {
     assert.equal(isNonReaderRoute(route), true)
     assert.deepEqual(filterSitemapItems([{ url: route }]), [])
   }
@@ -56,7 +56,7 @@ test('merged and historical article URLs stay canonicalized but never enter site
       for (const route of [
         path + '.md',
         '/' + path,
-        '/eff-agent-article/' + path,
+        '/fundlix-article/' + path,
         SITE_URL + path,
         SITE_URL + path + '.html',
         SITE_URL + path + '/'
@@ -85,7 +85,7 @@ test('current articles and regular site pages remain eligible for search', () =>
 
 test('sitemap hook filters only compatibility and historical entries, preserving other metadata', () => {
   const entries = [
-    { url: '/eff-agent-article/articles/010-agent-first-brakes', lastmod: '2026-10-22' },
+    { url: '/fundlix-article/articles/010-agent-first-brakes', lastmod: '2026-10-22' },
     { url: SITE_URL + 'en/articles/green-tests-can-lie.html' },
     { url: SITE_URL + 'articles/017-prompt-to-answer-six-layer-panorama-v1' },
     { url: SITE_URL + 'articles/011-model-understands-code-authorizes', priority: 0.8 },

@@ -4,7 +4,7 @@ articleMetadata:
   author:
     name: "hpoenixf"
     url: "https://hpoenixf.com/about"
-  image: "https://hpoenixf.com/eff-agent-article/visuals/agent-background-research-collaborative-experience/interaction-flow.png"
+  image: "https://hpoenixf.com/fundlix-article/visuals/agent-background-research-collaborative-experience/interaction-flow.png"
 readingBrief:
   takeaways:
     - "长研究独立运行，短问单独回答；补充要求和停止操作都要指向具体研究。"
@@ -168,5 +168,5 @@ readingBrief:
 <!-- agent-article-sync:guidance:start -->
 ## 延伸阅读与交流
 
-本文也收录于 [ETF Agent 工程手记](https://hpoenixf.com/eff-agent-article/articles/agent-background-research-collaborative-experience)，另有[完整英文版](https://hpoenixf.com/eff-agent-article/en/articles/agent-background-research-collaborative-experience)。如果这些工程记录对你有帮助，欢迎在 [GitHub 文集](https://github.com/hpoenixf/fundlix-article) 点个 Star，方便后续阅读。
+本文也收录于 [ETF Agent 工程手记](https://hpoenixf.com/fundlix-article/articles/agent-background-research-collaborative-experience)，另有[完整英文版](https://hpoenixf.com/fundlix-article/en/articles/agent-background-research-collaborative-experience)。如果这些工程记录对你有帮助，欢迎在 [GitHub 文集](https://github.com/hpoenixf/fundlix-article) 点个 Star，方便后续阅读。
 <!-- agent-article-sync:guidance:end -->

@@ -28,7 +28,7 @@ readingBrief:
     <div class="flagship-hero__actions">
       <a href="#native-agent-loop">Explore the research loop ↓</a>
       <a href="#six-layer-map">Jump to a layer ↓</a>
-      <a href="/eff-agent-article/en/principles">Explore architecture principles ↗</a>
+      <a href="/fundlix-article/en/principles">Explore architecture principles ↗</a>
     </div>
   </div>
   <div class="flagship-hero__metrics" aria-label="How to read the architecture">
@@ -708,7 +708,7 @@ The first six-layer story still explains admission, methods, execution, evidence
 
 ### Historical edition
 
-[V1 (October 20, 2026): the original complete Chinese architecture story](https://hpoenixf.com/eff-agent-article/articles/017-prompt-to-answer-six-layer-panorama-v1)
+[V1 (October 20, 2026): the original complete Chinese architecture story](https://hpoenixf.com/fundlix-article/articles/017-prompt-to-answer-six-layer-panorama-v1)
 
 
 ## Evolution: From V2 to V3 (October 25, 2026)

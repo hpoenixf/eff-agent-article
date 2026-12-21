@@ -11,7 +11,7 @@ mkdirSync(output, { recursive: true })
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2' }
 const server = createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost')
-  const relative = decodeURIComponent(url.pathname).replace(/^\/eff-agent-article\//, '')
+  const relative = decodeURIComponent(url.pathname).replace(/^\/fundlix-article\//, '')
   let file = resolve(root, relative || 'index.html')
   if (!file.startsWith(root + '/') && file !== root) { response.writeHead(403).end(); return }
   if (file.endsWith('/')) file += 'index.html'
@@ -21,7 +21,7 @@ const server = createServer((request, response) => {
   response.end(readFileSync(file))
 })
 await new Promise(done => server.listen(0, '127.0.0.1', done))
-const base = `http://127.0.0.1:${server.address().port}/eff-agent-article/`
+const base = `http://127.0.0.1:${server.address().port}/fundlix-article/`
 const chrome = process.env.MERMAID_CHROME_PATH || ['/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync)
 let browser
 const observations = []
@@ -62,7 +62,7 @@ try {
     assert.ok(geometry.layers.every((layer, index) => !index || layer.top > geometry.layers[index - 1].top))
     assert.deepEqual(geometry.overflow, [], 'Actual SVG text must fit the canvas')
     await svgPage.close()
-    const target = '/eff-agent-article/' + prefix + 'catalog'
+    const target = '/fundlix-article/' + prefix + 'catalog'
     if (width > 959) {
       assert.equal(await page.$eval('.VPNavBarMenu a', node => node.getAttribute('href')), target)
       assert.ok(await page.$eval('.VPNavBarMenu', node => node.getBoundingClientRect().width > 0))
@@ -74,7 +74,7 @@ try {
     for (let attempt = 0; attempt < 2; attempt++) {
       await page.click('.panorama-toolbar button[aria-haspopup="dialog"]')
       await page.waitForSelector('dialog[open]')
-      assert.equal(await page.$eval('dialog[open] object', node => node.getAttribute('data')), '/eff-agent-article/diagrams/open-workshop/six-layers-' + language + '.svg')
+      assert.equal(await page.$eval('dialog[open] object', node => node.getAttribute('data')), '/fundlix-article/diagrams/open-workshop/six-layers-' + language + '.svg')
       await page.keyboard.press('Escape')
       await page.waitForFunction(() => !document.querySelector('dialog[open]'))
       assert.notEqual(await page.evaluate(() => document.documentElement.style.overflow), 'hidden')

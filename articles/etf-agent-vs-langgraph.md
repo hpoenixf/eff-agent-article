@@ -190,7 +190,7 @@ ETF Agent 把相关状态分散到明确的职责中：活动研究状态供当�
 
 例如，模型工作区里出现一句“已经读取基金 A 的最新持仓”，实际可能对应三种情况：只见过搜索摘要；工具已经读取原文，但结果尚未进入当前模型输入；模型已消费原文，但持仓截止日其实属于上一季度。
 
-这三种状态会改变可做的推断。来源是否真实取得、模型是否实际消费、资料是否适合回答当前问题，需要沿不同记录判断。一个 `hasEvidence: true` 无法独自表达这些含义。[研究循环中的来源与消费](https://hpoenixf.com/eff-agent-article/articles/etf-agent-model-harness-research-loop)
+这三种状态会改变可做的推断。来源是否真实取得、模型是否实际消费、资料是否适合回答当前问题，需要沿不同记录判断。一个 `hasEvidence: true` 无法独自表达这些含义。[研究循环中的来源与消费](https://hpoenixf.com/fundlix-article/articles/etf-agent-model-harness-research-loop)
 
 同样，模型可以提出“研究已足够”，但它不能靠修改某个状态字段证明文件已经保存，或扩大账户访问范围。执行记录也不能反过来认证投资判断正确。
 
@@ -231,7 +231,7 @@ ETF Agent 主工程后来进一步区分了三条路径：
 
 旧交互模式下，未获准后台或定时执行的前台 Run 在断线时仍取消；新的并发会话模式默认关闭，需按其合同接纳。交付与并发模式
 
-用户显式继续中断研究时，会开启重新准入的新 Run，复用仍然合法的旧材料。我们接受部分未提交进度丢失，以减少重建全部历史执行关系的承诺。[当前恢复合同](https://hpoenixf.com/eff-agent-article/articles/agent-disconnect-is-not-crash-recovery-contract)
+用户显式继续中断研究时，会开启重新准入的新 Run，复用仍然合法的旧材料。我们接受部分未提交进度丢失，以减少重建全部历史执行关系的承诺。[当前恢复合同](https://hpoenixf.com/fundlix-article/articles/agent-disconnect-is-not-crash-recovery-contract)
 
 因此，不能把我们的 Recovery 直接标成 LangGraph Checkpointer 的等价替代。两者都保存执行事实，但当前提供的产品承诺不同。需要跨重启持续推进复杂流程的系统，应认真评估 LangGraph 一类持久运行机制；允许研究中断后显式继续的产品，可以选择较窄的恢复范围。
 

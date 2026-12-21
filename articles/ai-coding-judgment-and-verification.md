@@ -319,8 +319,8 @@ AI 负责写代码，人类负责验证。
 
 ### 延伸阅读
 
-- [代码越来越便宜，为什么系统却越来越难升级？](https://hpoenixf.com/eff-agent-article/articles/code-cheaper-systems-harder-to-evolve)：讨论创造、维护与架构演化的长期成本。
-- [为什么 AI 明明有很多引用，回答还是不够可靠？](https://hpoenixf.com/eff-agent-article/articles/ai-citations-do-not-prove-reliability)：进一步讨论资料、引用和结论之间的关系。
-- [金融 AI 最危险的“专业感”](https://hpoenixf.com/eff-agent-article/articles/031-fintech-data-time-and-reproducible-numbers)：金融数值、方法口径和可复算性的工程实践。
+- [代码越来越便宜，为什么系统却越来越难升级？](https://hpoenixf.com/fundlix-article/articles/code-cheaper-systems-harder-to-evolve)：讨论创造、维护与架构演化的长期成本。
+- [为什么 AI 明明有很多引用，回答还是不够可靠？](https://hpoenixf.com/fundlix-article/articles/ai-citations-do-not-prove-reliability)：进一步讨论资料、引用和结论之间的关系。
+- [金融 AI 最危险的“专业感”](https://hpoenixf.com/fundlix-article/articles/031-fintech-data-time-and-reproducible-numbers)：金融数值、方法口径和可复算性的工程实践。
 
 更多工程实践见 [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article)。欢迎 Star 或分享能够挑战这些判断的工程反例。

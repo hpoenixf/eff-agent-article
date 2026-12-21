@@ -525,7 +525,7 @@ We borrow established lineage ideas such as [W3C PROV](https://www.w3.org/TR/pro
 <!-- agent-article-sync:guidance:start -->
 ## Further Reading and Discussion
 
-For continuous reading with the architecture maps and adjacent articles, visit the [independent reading site](https://hpoenixf.com/eff-agent-article/).
+For continuous reading with the architecture maps and adjacent articles, visit the [independent reading site](https://hpoenixf.com/fundlix-article/).
 
 The complete series and diagrams are collected in the [GitHub repository](https://github.com/hpoenixf/fundlix-article). If this article helped, consider giving it a **Star**, or use Issues to discuss questions and counterexamples.
 <!-- agent-article-sync:guidance:end -->

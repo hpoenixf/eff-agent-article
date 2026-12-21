@@ -154,7 +154,7 @@ Window --> Links["返回对应核查入口"]
 
 这个行为看起来朴素，却有一个好处：用户知道自己接下来讨论什么，也有机会补上新条件。原卡片提供一个研究线索，不是一张跨任务永久通行证。
 
-定时触发的日历、取消与执行绑定，可以在[定时研究专题](https://hpoenixf.com/eff-agent-article/articles/agent-autonomous-scheduled-research)中继续展开；每日首页只需消费其已经形成的事实，不必接管这些职责。
+定时触发的日历、取消与执行绑定，可以在[定时研究专题](https://hpoenixf.com/fundlix-article/articles/agent-autonomous-scheduled-research)中继续展开；每日首页只需消费其已经形成的事实，不必接管这些职责。
 
 ## 八、怎样评估“个性化”，不被卡片数量误导？
 

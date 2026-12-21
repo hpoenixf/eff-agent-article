@@ -16,8 +16,8 @@ test('missing summaries are topic-specific, not a site-wide duplicate', () => {
 })
 
 test('all social links use the public canonical host', () => {
-  const meta = socialHead({ title: 'Example', description: 'Text', canonical: 'https://hpoenixf.com/eff-agent-article/articles/example', image: 'https://hpoenixf.com/static/images/twitter-card.png', article: true })
-  assert.equal(meta.find(([tag, props]) => props.property === 'og:url')[1].content, 'https://hpoenixf.com/eff-agent-article/articles/example')
+  const meta = socialHead({ title: 'Example', description: 'Text', canonical: 'https://hpoenixf.com/fundlix-article/articles/example', image: 'https://hpoenixf.com/static/images/twitter-card.png', article: true })
+  assert.equal(meta.find(([tag, props]) => props.property === 'og:url')[1].content, 'https://hpoenixf.com/fundlix-article/articles/example')
   assert.equal(meta.find(([tag, props]) => props.property === 'og:type')[1].content, 'article')
   assert.ok(meta.some(([tag, props]) => props.name === 'twitter:card'))
 })
@@ -76,7 +76,7 @@ test('landing head generation is idempotent and preserves unrelated authored sch
 })
 
 test('article schema describes the canonical page without invented provenance', () => {
-  const canonical = 'https://hpoenixf.com/eff-agent-article/en/articles/example'
+  const canonical = 'https://hpoenixf.com/fundlix-article/en/articles/example'
   const data = articleStructuredData({ title: 'Example', description: 'Evidence boundaries.', canonical, english: true })
   assert.equal(data['@type'], 'Article')
   assert.equal(data.url, canonical)
@@ -95,11 +95,11 @@ test('JSON-LD cannot break out of its script element', () => {
 })
 
 test('verified editorial facts are opt-in and cannot override canonical identity', () => {
-  const canonical = 'https://hpoenixf.com/eff-agent-article/articles/example'
+  const canonical = 'https://hpoenixf.com/fundlix-article/articles/example'
   const metadata = {
     author: { name: 'hpoenixf', url: 'https://hpoenixf.com/about' },
     datePublished: '2026-10-31', dateModified: '2026-11-01',
-    image: 'https://hpoenixf.com/eff-agent-article/visuals/example/diagram.png',
+    image: 'https://hpoenixf.com/fundlix-article/visuals/example/diagram.png',
     url: 'https://example.com/wrong', aggregateRating: { ratingValue: 5 }
   }
   const data = articleStructuredData({ title: 'Example', canonical, metadata })

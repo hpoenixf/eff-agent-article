@@ -103,7 +103,7 @@ readingBrief:
 
 因此，一份回答可以读起来十分完整，却仍然没有建立核心判断。
 
-我们在 ETF Agent 私有项目中看到过这种差距：脚本已经被多次调用，报告里的某些精确风险描述仍缺乏相应输入和计算支持。工具调用记录说明系统做过动作，却不能单独说明动作支持了最后那句话。[Python 结果消费实践](https://hpoenixf.com/eff-agent-article/articles/financial-agent-python-result-consumption)
+我们在 ETF Agent 私有项目中看到过这种差距：脚本已经被多次调用，报告里的某些精确风险描述仍缺乏相应输入和计算支持。工具调用记录说明系统做过动作，却不能单独说明动作支持了最后那句话。[Python 结果消费实践](https://hpoenixf.com/fundlix-article/articles/financial-agent-python-result-consumption)
 
 外部研究也提供了相近观察。2025 年发布的 FinSearchComp 将金融任务放到实际搜索与推理过程中评测，归纳的失败包括证据过时、时间错位、单位或币种聚合错误，以及报告期间没有对齐。这些问题发生在取得和使用事实的过程中，单纯展示金融知识很难暴露它们。[FinSearchComp 原论文](https://arxiv.org/html/2509.13160v1)
 
@@ -142,7 +142,7 @@ readingBrief:
 
 它的价值不在于列出“搜索—计算—写报告”三个待办，而在于让模型保留判断的依赖。比如，已经读到 A 的持仓，仍可能没有解决全组合集中度的问题；发现不同披露期不能直接比较后，先前认为解决的问题又需要打开。
 
-我们现有的 needs 允许这样的修订，也会在新的知识结果进入模型输入时，提醒模型区分直接支持、部分支持、仅主题相关和冲突。但这些记录不认证判断正确，不要求全部标成已解决才能交付，也不取代原始用户问题。[needs 与研究问题的实践](https://hpoenixf.com/eff-agent-article/articles/agent-thinking-fast-slow-research-needs)
+我们现有的 needs 允许这样的修订，也会在新的知识结果进入模型输入时，提醒模型区分直接支持、部分支持、仅主题相关和冲突。但这些记录不认证判断正确，不要求全部标成已解决才能交付，也不取代原始用户问题。[needs 与研究问题的实践](https://hpoenixf.com/fundlix-article/articles/agent-thinking-fast-slow-research-needs)
 
 这样的设计保留了研究应有的可变性：目标保持清楚，通向目标的路线可以被事实改变。
 
@@ -156,13 +156,13 @@ readingBrief:
 
 这是一个很重要的区别：**拿到的信息是否完整，要相对于正在作出的判断来评价。**
 
-网页可以全文读完，里面却只有部分持仓；一张表可以被完整解析，却没有覆盖整个组合。我们在私有项目的受控合成链路中保留过这样的部分覆盖状态。在实际报告的事后审查中，也曾通过与已知披露相容的假设补全，说明“已披露范围内最大”不足以支持“全组合最大”。[研究结论边界的实践](https://hpoenixf.com/eff-agent-article/articles/financial-agent-research-claim-boundaries)
+网页可以全文读完，里面却只有部分持仓；一张表可以被完整解析，却没有覆盖整个组合。我们在私有项目的受控合成链路中保留过这样的部分覆盖状态。在实际报告的事后审查中，也曾通过与已知披露相容的假设补全，说明“已披露范围内最大”不足以支持“全组合最大”。[研究结论边界的实践](https://hpoenixf.com/fundlix-article/articles/financial-agent-research-claim-boundaries)
 
 时间承担的是同一类责任：确定这个事实能否进入本次判断。
 
 private 的一条历史记录中，风险指标描述的是 9 月 30 日，消费方却借用了另一项净值的日期，使它错误通过 9 月 29 日的截止条件。数字和日期分别存在，错误发生在它们的对应关系上。
 
-因此，给模型一个“现在几点”的提示仍然不够。任务参照哪一天、用户限定哪段时间、每条数据描述哪一天、资料何时公开，都需要按各自含义处理。今天取得旧披露，不会让旧持仓变成今天的持仓。我们已经将部分时间事实分开处理，市场日历接入普通研究请求的真实端到端验收仍未完成。[时间语义实践](https://hpoenixf.com/eff-agent-article/articles/agent-temporal-semantics-market-calendar)
+因此，给模型一个“现在几点”的提示仍然不够。任务参照哪一天、用户限定哪段时间、每条数据描述哪一天、资料何时公开，都需要按各自含义处理。今天取得旧披露，不会让旧持仓变成今天的持仓。我们已经将部分时间事实分开处理，市场日历接入普通研究请求的真实端到端验收仍未完成。[时间语义实践](https://hpoenixf.com/fundlix-article/articles/agent-temporal-semantics-market-calendar)
 
 这些看似细节的要求，服务于同一个目标：让参与分析的数据确实在回答同一问题。
 
@@ -203,9 +203,9 @@ private 的一条历史记录中，风险指标描述的是 9 月 30 日，消�
 
 Python 可以精确执行所选比较。它无法仅凭一个输入数字，决定我们应该比较原组合、现金方案，还是卖出另一只基金后的组合。模型需要理解用户目的，选择适用方法，再解释计算结果。
 
-在 private 的研究方法和结果消费实践中，我们把对象、窗口、单位、方法前提和缺失项随结果保留下来，目的就是让模型拿到一个有含义的研究结果。稳定的方法可以复用，临时整理和探索可以交给隔离 Python 工作台。结果最后是否进入主 Agent 的分析，又需要在实际交接中确认。[Python 工作台实践](https://hpoenixf.com/eff-agent-article/articles/agent-python-compute-workbench-evolution)
+在 private 的研究方法和结果消费实践中，我们把对象、窗口、单位、方法前提和缺失项随结果保留下来，目的就是让模型拿到一个有含义的研究结果。稳定的方法可以复用，临时整理和探索可以交给隔离 Python 工作台。结果最后是否进入主 Agent 的分析，又需要在实际交接中确认。[Python 工作台实践](https://hpoenixf.com/fundlix-article/articles/agent-python-compute-workbench-evolution)
 
-Skill 则适合沉淀这种“什么时候用什么方法、需要哪些输入、应该交付什么产物”的经验。它指导模型执行专业工序；仅有一段专家身份提示，不会自动完成这些工作。[Skill 的实现与职责](https://hpoenixf.com/eff-agent-article/articles/agent-skill-from-markdown-to-callable-research)
+Skill 则适合沉淀这种“什么时候用什么方法、需要哪些输入、应该交付什么产物”的经验。它指导模型执行专业工序；仅有一段专家身份提示，不会自动完成这些工作。[Skill 的实现与职责](https://hpoenixf.com/fundlix-article/articles/agent-skill-from-markdown-to-callable-research)
 
 一个可比较的外部事件，是 Anthropic 在 2025 年 10 月扩展金融服务能力时，同时推进数据连接器、Excel 与金融 Skills，其中现金流折现方法被落实为预测、情景切换和敏感性表等产物。产品发布本身不证明研究准确率，但它呈现了一条值得参考的方向：让知识进入可以实施和检查的研究工序。[Anthropic 金融服务发布](https://www.anthropic.com/news/advancing-claude-for-financial-services)
 

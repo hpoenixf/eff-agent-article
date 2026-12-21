@@ -45,10 +45,10 @@ If the second report cannot be read, the assistant may explain the verified part
 
 **The large diagram below is a reference, not an entrance exam.** You can skip its 47 module names at first and follow these six questions through the article. Open the detailed map only when you need to inspect a particular handoff. The six stages are not a mandatory approval pipeline for every question.
 
-<PanoramaViewer src="/eff-agent-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-en.svg" :canvas-width="2960" :canvas-height="1824" label="ETF Agent six-layer map: 47 clickable capability owners">
+<PanoramaViewer src="/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-en.svg" :canvas-width="2960" :canvas-height="1824" label="ETF Agent six-layer map: 47 clickable capability owners">
 <div class="v3-owner-map-scroll">
-  <object class="v3-owner-map" style="height: 924px" type="image/svg+xml" data="/eff-agent-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-en.svg" role="img" aria-label="ETF Agent six-layer map: 47 clickable capability owners">
-    <a href="https://hpoenixf.com/eff-agent-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-en.svg">Open the interactive SVG owner map</a>
+  <object class="v3-owner-map" style="height: 924px" type="image/svg+xml" data="/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-en.svg" role="img" aria-label="ETF Agent six-layer map: 47 clickable capability owners">
+    <a href="https://hpoenixf.com/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-en.svg">Open the interactive SVG owner map</a>
   </object>
 </div>
 </PanoramaViewer>
@@ -94,11 +94,11 @@ All inputs converge on the original Task/Conversation, Run, grant, budget, Main/
 
 ## 3. L2 Identity, Conversation and Context — validate the trigger and prepare the Run
 
-**[Account Identity](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A01)** validates the actual subject, scope and trustworthy origin of the accepted trigger; a scheduled occurrence retains its confirmed task/account binding rather than bypassing authorization. **[Conversation Admission and Continuation](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A02)** then creates or reuses a message and Run. Ordinary follow-up, same-message replay, explicit Continue and an existing background task are four distinct relationships. Conversation identity is not the same thing as one execution's identity.
+**[Account Identity](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A01)** validates the actual subject, scope and trustworthy origin of the accepted trigger; a scheduled occurrence retains its confirmed task/account binding rather than bypassing authorization. **[Conversation Admission and Continuation](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A02)** then creates or reuses a message and Run. Ordinary follow-up, same-message replay, explicit Continue and an existing background task are four distinct relationships. Conversation identity is not the same thing as one execution's identity.
 
 **[Run Authorization and Capability Admission](/en/articles/011-model-understands-code-authorizes)** binds the originally permitted sources and tools. Account Identity answers *whose task this is*; Run Authorization answers *what this Run may use*. Both have independent Owners in L2, and no input path bypasses them. Same-Run recovery preserves the established grant, rather than asking a newly generated summary to reauthorize facts.
 
-**[Context Projection and Fitting](/en/articles/tool-results-outside-model-context)** assembles the actual model request from admitted history, tool results, provenance and token limits. **[Long-Term Memory](/en/articles/026-agent-memory-forget-durable-effects)** supplies separately governed records and preferences. **[Main Context Compaction](/en/articles/agent-main-run-context-compaction)** selects, summarizes and commits eligible settled historical turns; its summary does not become a new tool receipt. **[Action Reminder Coordination](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A15)** offers advice about resource or context pressure, never an extra budget or permission.
+**[Context Projection and Fitting](/en/articles/tool-results-outside-model-context)** assembles the actual model request from admitted history, tool results, provenance and token limits. **[Long-Term Memory](/en/articles/026-agent-memory-forget-durable-effects)** supplies separately governed records and preferences. **[Main Context Compaction](/en/articles/agent-main-run-context-compaction)** selects, summarizes and commits eligible settled historical turns; its summary does not become a new tool receipt. **[Action Reminder Coordination](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A15)** offers advice about resource or context pressure, never an extra budget or permission.
 
 **Cross-Run conversation compaction** supplies source-bound, lossy question–answer history for a new Run while preserving original user text. A summary must still map to its original messages; it creates neither new evidence nor permission. This differs from same-Run Main compaction; see the [cross-Run conversation compaction essay](/en/articles/agent-conversation-history-compaction-source-boundaries).
 
@@ -120,7 +120,7 @@ The model participates in interpretation here. **[Research Decision and Synthesi
 
 ### 4.1 Direct — still uses a model Gateway, but can skip L4
 
-“What does industry concentration mean?” can be answered directly. **[Model Catalog and Routing Configuration](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A32)** identifies valid models, provider mappings and declared capabilities; **[Model Invocation and Request Configuration](/en/articles/agent-provider-architecture-and-admission)** binds and actually sends the model request through its Gateway; **[Provider Capacity Admission](/en/articles/agent-provider-admission-capacity-lease)** handles shared supply limits. **[Run Resource Management](/en/articles/agent-runtime-constraint-governance-v2)** accounts for the separate Run budget.
+“What does industry concentration mean?” can be answered directly. **[Model Catalog and Routing Configuration](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A32)** identifies valid models, provider mappings and declared capabilities; **[Model Invocation and Request Configuration](/en/articles/agent-provider-architecture-and-admission)** binds and actually sends the model request through its Gateway; **[Provider Capacity Admission](/en/articles/agent-provider-admission-capacity-lease)** handles shared supply limits. **[Run Resource Management](/en/articles/agent-runtime-constraint-governance-v2)** accounts for the separate Run budget.
 
 A model selected in the UI does not determine the provider URL or grant an extra tool. Deep approval is a Run resource effect, not a model switch. Requested reasoning effort belongs to an individual model invocation; it does not prove how the provider internally reasoned. Direct can skip Web/PDF/Python or investment tools, **but still uses the proper Publication owner**.
 
@@ -174,11 +174,11 @@ Coord consumes a short-interaction allowance and may also publish an independent
 
 A model's “I'll look that up” is only a proposal. **[Model Capability Presentation and Tool Surface](/en/articles/agent-model-capability-presentation-tool-surface)** checks what tools the model actually sees against the admitted execution surface. **[Controlled Tool Invocation](/en/articles/agent-tool-lifecycle-and-model-input)** validates arguments, dispatches the action and settles an observed receipt. **[MCP Service Connectivity](/en/articles/mcp-host-from-discovery-to-consumption)** owns discovery, connection and protocol transport. Neither protocol discovery nor tool visibility grants new permission.
 
-**[Web Research Reading](/en/articles/021-agent-web-research-from-search-to-deep-reading)**, **[PDF Reading](/en/articles/024-agent-pdf-from-text-to-evidence)**, **[Knowledge Retrieval](/en/articles/agent-knowledge-retrieval-end-to-end)**, **[Research Material Assets](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A17)** and **[Isolated Analysis](/en/articles/agent-python-compute-workbench-evolution)** can be assembled as needed. The five B-class financial capabilities are folded into one **Financial Tools** family for the diagram: market evidence, authorized investment facts, deterministic calculation, ledger/confirmation and atomic reporting. **[Temporal Semantics and Market Sessions](/en/articles/agent-temporal-semantics-market-calendar)** and **[Exact Numeric Operations](/en/articles/agent-numeric-kernel-exact-units-rounding)** are other opt-in tools.
+**[Web Research Reading](/en/articles/021-agent-web-research-from-search-to-deep-reading)**, **[PDF Reading](/en/articles/024-agent-pdf-from-text-to-evidence)**, **[Knowledge Retrieval](/en/articles/agent-knowledge-retrieval-end-to-end)**, **[Research Material Assets](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A17)** and **[Isolated Analysis](/en/articles/agent-python-compute-workbench-evolution)** can be assembled as needed. The five B-class financial capabilities are folded into one **Financial Tools** family for the diagram: market evidence, authorized investment facts, deterministic calculation, ledger/confirmation and atomic reporting. **[Temporal Semantics and Market Sessions](/en/articles/agent-temporal-semantics-market-calendar)** and **[Exact Numeric Operations](/en/articles/agent-numeric-kernel-exact-units-rounding)** are other opt-in tools.
 
 Evidence and computation are not a universal fourth stage through which every answer must pass. These are optional capabilities of L4. Research can call them repeatedly; a simple Direct answer can omit them entirely.
 
-Two facts must remain distinct even in the simplified diagram. **[Research Results and References](/en/articles/tool-results-outside-model-context)** preserves ResultRef identity, derivation and source lineage across model turns and publication. **[Investment Ledger and Confirmation](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B04)** protects real financial changes: model advice cannot replace applicable user confirmation and business authorization.
+Two facts must remain distinct even in the simplified diagram. **[Research Results and References](/en/articles/tool-results-outside-model-context)** preserves ResultRef identity, derivation and source lineage across model turns and publication. **[Investment Ledger and Confirmation](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B04)** protects real financial changes: model advice cannot replace applicable user confirmation and business authorization.
 
 ### 5.1 Four handoffs that are easy to confuse
 
@@ -216,7 +216,7 @@ This is also why **Run termination, committed text, notification and browser ren
 
 ## 7. L6 User Interface — show the right Run and the right revision
 
-**[Client Interaction and Reading](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A25)** owns the composer, timeline, citations, cards, background research panel and ordered event/History consumption. A single global busy boolean or the last message in an array cannot explain concurrent Runs.
+**[Client Interaction and Reading](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A25)** owns the composer, timeline, citations, cards, background research panel and ordered event/History consumption. A single global busy boolean or the last message in an array cannot explain concurrent Runs.
 
 Research A may remain active while Direct B completes first. B's answer must not overwrite A's publications, and History refresh must reconcile per Run and Publication revision. A displayed answer-preview is not yet a durable commit; server-sent content does not itself prove browser rendering or user reading. L5 owns the legitimate publication; L6 owns client presentation.
 
@@ -268,7 +268,7 @@ The original capability Owner registry is authoritative for effects and facts. T
 
 | ID | Capability owner | Other stages |
 | --- | --- | --- |
-| A09 | [Scheduled Tasks](/en/articles/agent-autonomous-scheduled-research) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A09) | L2, L3, L5 |
+| A09 | [Scheduled Tasks](/en/articles/agent-autonomous-scheduled-research) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A09) | L2, L3, L5 |
 | A27 | [Daily Personalized Research](/en/articles/agent-personalized-daily-research-cache) | L2, L3, L5 |
 
 ### L2 · Identity, Conversation and Context
@@ -277,17 +277,17 @@ The original capability Owner registry is authoritative for effects and facts. T
 | --- | --- | --- |
 | A01 | [Account Identity](/en/articles/agent-account-identity-private-scope) · [Related reading](/en/articles/011-model-understands-code-authorizes) | L1, L4 |
 | A02 | [Conversation Admission and Continuation](/en/articles/agent-conversation-admission-task-continuation) · [Related reading](/en/articles/agent-veto-authority-and-run-termination) | L1, L5, L6 |
-| A04 | [Run Authorization and Capability Admission](/en/articles/011-model-understands-code-authorizes) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A04) | L1, L3, L4, L5 |
-| A08 | [Durable Control Events](/en/articles/agent-control-events-durable-owner-adoption) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A08) | L1, L3, L5 |
+| A04 | [Run Authorization and Capability Admission](/en/articles/011-model-understands-code-authorizes) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A04) | L1, L3, L4, L5 |
+| A08 | [Durable Control Events](/en/articles/agent-control-events-durable-owner-adoption) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A08) | L1, L3, L5 |
 | A12 | [Skill Methods and Resources](/en/articles/agent-skill-from-markdown-to-callable-research) · [Related reading](/en/articles/agent-model-runtime-mcp-skill-boundaries) | L3, L4 |
-| A13 | [Plugin Admission and Lifecycle](/en/articles/020-agent-extension-host-smartphone) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A13) | L3, L4 |
-| A14 | [Context Projection and Fitting](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A14) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A14) | L3 |
+| A13 | [Plugin Admission and Lifecycle](/en/articles/020-agent-extension-host-smartphone) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A13) | L3, L4 |
+| A14 | [Context Projection and Fitting](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A14) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A14) | L3 |
 | A15 | [Action Reminder Coordination](/en/articles/agent-action-reminder-coordination) · [Deep dive](/en/articles/agent-action-reminder-coordination) | L3 |
-| A26 | [Long-Term Memory](/en/articles/026-agent-memory-forget-durable-effects) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A26) | L3, L4 |
-| A28 | [Main Context Compaction](/en/articles/agent-main-run-context-compaction) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A28) | L3 |
-| A41 | [Cross-Run Conversation History Compaction](/en/articles/agent-conversation-history-compaction-source-boundaries) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A41) | L3 |
-| A35 | [Content Trust and Security Policy](/en/articles/agent-content-trust-prompt-injection) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A35) | L3, L4 |
-| A37 | [Durable Human Interaction (HIO)](/en/articles/agent-durable-human-interaction-response-adoption) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A37) | L1, L3, L5, L6 |
+| A26 | [Long-Term Memory](/en/articles/026-agent-memory-forget-durable-effects) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A26) | L3, L4 |
+| A28 | [Main Context Compaction](/en/articles/agent-main-run-context-compaction) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A28) | L3 |
+| A41 | [Cross-Run Conversation History Compaction](/en/articles/agent-conversation-history-compaction-source-boundaries) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A41) | L3 |
+| A35 | [Content Trust and Security Policy](/en/articles/agent-content-trust-prompt-injection) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A35) | L3, L4 |
+| A37 | [Durable Human Interaction (HIO)](/en/articles/agent-durable-human-interaction-response-adoption) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A37) | L1, L3, L5, L6 |
 | A39 | [User Expert Profiles and Presets](/en/articles/agent-custom-expert-from-prompt-to-recovery) | L1, L3, L4 |
 | A38 | [Personal Credits Account and Usage Attribution](/en/articles/agent-personal-credits-shadow-accounting) | L3, L6 |
 
@@ -295,45 +295,45 @@ The original capability Owner registry is authoritative for effects and facts. T
 
 | ID | Capability owner | Other stages |
 | --- | --- | --- |
-| A03 | [Research Decision and Synthesis](/en/articles/agent-research-decisions-evidence-synthesis) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A03) | L2, L4, L5 |
-| A05 | [Run Resource Management (Deep)](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A05) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A05) | L2, L4, L5 |
-| A06 | [Run Continuation and Termination](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A06) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A06) | L2, L5 |
-| A07 | [Child Execution Lifecycle](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A07) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A07) | L2, L4 |
-| A10 | [Model Invocation and Request Configuration](/en/articles/agent-provider-architecture-and-admission) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A10) | L2 |
-| A29 | [Lifecycle Events and Hook Execution](/en/articles/agent-multi-ecosystem-hook-execution) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A29) | L2, L4 |
-| A30 | [Provider Capacity Admission](/en/articles/agent-provider-admission-capacity-lease) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A30) | L2 |
-| A32 | [Model Catalog and Routing Configuration](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A32) · [Related reading](/en/articles/agent-provider-architecture-and-admission) | L1, L2 |
-| A34 | [Model Capability Presentation and Tool Surface](/en/articles/agent-model-capability-presentation-tool-surface) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A34) | L2, L4 |
+| A03 | [Research Decision and Synthesis](/en/articles/agent-research-decisions-evidence-synthesis) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A03) | L2, L4, L5 |
+| A05 | [Run Resource Management (Deep)](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A05) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A05) | L2, L4, L5 |
+| A06 | [Run Continuation and Termination](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A06) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A06) | L2, L5 |
+| A07 | [Child Execution Lifecycle](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A07) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A07) | L2, L4 |
+| A10 | [Model Invocation and Request Configuration](/en/articles/agent-provider-architecture-and-admission) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A10) | L2 |
+| A29 | [Lifecycle Events and Hook Execution](/en/articles/agent-multi-ecosystem-hook-execution) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A29) | L2, L4 |
+| A30 | [Provider Capacity Admission](/en/articles/agent-provider-admission-capacity-lease) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A30) | L2 |
+| A32 | [Model Catalog and Routing Configuration](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A32) · [Related reading](/en/articles/agent-provider-architecture-and-admission) | L1, L2 |
+| A34 | [Model Capability Presentation and Tool Surface](/en/articles/agent-model-capability-presentation-tool-surface) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A34) | L2, L4 |
 | E04 | [Research Exchange Evidence Capture and Readback](/en/articles/agent-research-evidence-store-lifecycle) · [Related reading](/en/articles/agent-tool-lifecycle-and-model-input) | L4, L5 |
 
 ### L4 · Tools and Domain Capabilities
 
 | ID | Capability owner | Other stages |
 | --- | --- | --- |
-| A11 | [Controlled Tool Invocation](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A11) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A11) | L2, L3 |
-| A16 | [Research Results and References](/en/articles/tool-results-outside-model-context) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A16) | L3, L5 |
+| A11 | [Controlled Tool Invocation](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A11) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A11) | L2, L3 |
+| A16 | [Research Results and References](/en/articles/tool-results-outside-model-context) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A16) | L3, L5 |
 | A17 | [Research Material Assets](/en/articles/agent-research-assets-identity-version-lifecycle) · [Related reading](/en/articles/024-agent-pdf-from-text-to-evidence) | L2 |
-| A18 | [Web Research Reading](/en/articles/021-agent-web-research-from-search-to-deep-reading) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A18) | L3 |
-| A19 | [PDF Reading](/en/articles/024-agent-pdf-from-text-to-evidence) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A19) | L3 |
+| A18 | [Web Research Reading](/en/articles/021-agent-web-research-from-search-to-deep-reading) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A18) | L3 |
+| A19 | [PDF Reading](/en/articles/024-agent-pdf-from-text-to-evidence) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A19) | L3 |
 | A20 | [Knowledge Retrieval](/en/articles/agent-knowledge-retrieval-end-to-end) · [Related reading](/en/articles/027-rag-revocation-publish-replay) | L2, L3 |
-| A21 | [Isolated Analysis](/en/articles/agent-python-compute-workbench-evolution) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A21) | L3, L5 |
-| A31 | [MCP Service Connectivity](/en/articles/mcp-host-from-discovery-to-consumption) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A31) | L2, L3 |
+| A21 | [Isolated Analysis](/en/articles/agent-python-compute-workbench-evolution) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A21) | L3, L5 |
+| A31 | [MCP Service Connectivity](/en/articles/mcp-host-from-discovery-to-consumption) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A31) | L2, L3 |
 | A33 | [Exact Numeric Operations](/en/articles/agent-numeric-kernel-exact-units-rounding) · [Related reading](/en/articles/031-fintech-data-time-and-reproducible-numbers) | L3 |
-| A36 | [Temporal Semantics and Market Sessions](/en/articles/agent-temporal-semantics-market-calendar) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A36) | L2, L3 |
-| B01 | [Market Evidence Collection](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B01) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B01) | L2, L3 |
-| B02 | [Investment Fact Reading](/en/articles/portfolio-mcp-readonly-investment-data) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B02) | L3 |
-| B03 | [Deterministic Investment Calculations](/en/articles/agent-deterministic-fund-allocation) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B03) · [Related reading](/en/articles/031-fintech-data-time-and-reproducible-numbers) | L3 |
-| B04 | [Investment Ledger and Confirmation](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=B04) · [Related reading](/en/articles/030-fintech-from-research-to-investment-advice) | L6 |
+| A36 | [Temporal Semantics and Market Sessions](/en/articles/agent-temporal-semantics-market-calendar) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A36) | L2, L3 |
+| B01 | [Market Evidence Collection](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B01) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B01) | L2, L3 |
+| B02 | [Investment Fact Reading](/en/articles/portfolio-mcp-readonly-investment-data) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B02) | L3 |
+| B03 | [Deterministic Investment Calculations](/en/articles/agent-deterministic-fund-allocation) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B03) · [Related reading](/en/articles/031-fintech-data-time-and-reproducible-numbers) | L3 |
+| B04 | [Investment Ledger and Confirmation](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=B04) · [Related reading](/en/articles/030-fintech-from-research-to-investment-advice) | L6 |
 | B05 | [Atomic Report Production](/en/articles/agent-atomic-portfolio-report-production) · [Related reading](/en/articles/portfolio-mcp-readonly-investment-data) | L3, L5 |
 
 ### L5 · Publication and Delivery
 
 | ID | Capability owner | Other stages |
 | --- | --- | --- |
-| A22 | [Private Artifact Storage and Sharing](/en/articles/agent-artifact-version-access-sharing) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A22) | L4, L6 |
-| A23 | [Answer Publication and Preparation](/en/articles/019-agent-answer-publication) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A23) | L3, L4, L6 |
-| A24 | [Conversation Events and Historical Delivery](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A24) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A24) | L2, L6 |
-| A40 | [User Answer Feedback Records](/en/articles/agent-feedback-facts-not-automatic-learning) · [Owner details](https://hpoenixf.com/eff-agent-article/visuals/owner-architecture/index.html#owner=A40) | L2, L6 |
+| A22 | [Private Artifact Storage and Sharing](/en/articles/agent-artifact-version-access-sharing) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A22) | L4, L6 |
+| A23 | [Answer Publication and Preparation](/en/articles/019-agent-answer-publication) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A23) | L3, L4, L6 |
+| A24 | [Conversation Events and Historical Delivery](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A24) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A24) | L2, L6 |
+| A40 | [User Answer Feedback Records](/en/articles/agent-feedback-facts-not-automatic-learning) · [Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html#owner=A40) | L2, L6 |
 
 ### L6 · User Interface
 

@@ -10,7 +10,7 @@ head:
       content: noindex, follow
   - - link
     - rel: canonical
-      href: https://hpoenixf.com/eff-agent-article/en/articles/agent-veto-authority-and-run-termination
+      href: https://hpoenixf.com/fundlix-article/en/articles/agent-veto-authority-and-run-termination
 ---
 
 # Why Can Adding Reliability Mechanisms Stop an Agent from Delivering?

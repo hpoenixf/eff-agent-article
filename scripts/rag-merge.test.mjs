@@ -170,10 +170,10 @@ for (const [language, prefix] of [['zh', ''], ['en', 'en/']]) {
     for (const hash of ['', '#'+expected[language].panorama[1], '#'+encodeURIComponent(expected[language].panorama[5])]) {
       const destinations = []
       runInNewContext(script, {
-        onMounted: fn => fn(), withBase: path => '/eff-agent-article' + path,
+        onMounted: fn => fn(), withBase: path => '/fundlix-article' + path,
         window: { location: { hash, replace: value => destinations.push(value) } }
       })
-      assert.deepEqual(destinations, ['/eff-agent-article/' + prefix + 'articles/' + target + hash])
+      assert.deepEqual(destinations, ['/fundlix-article/' + prefix + 'articles/' + target + hash])
     }
     for (const id of expected[language].panorama) {
       assert.ok(source.includes('id="' + id + '"'), 'Fallback fragment: ' + id)
@@ -193,15 +193,15 @@ for (const [language, prefix] of [['zh', ''], ['en', 'en/']]) {
     for (const id of expected[language].all) assert.ok(html.includes('id="' + id + '"'), id)
     assert.ok(legacy.includes('noindex,follow'))
     assert.ok(legacy.includes(canonicalUrl(prefix + 'articles/' + target + '.md')))
-    const entry = [...legacy.matchAll(/href="\/eff-agent-article\/assets\/([^"]*rag-end-to-end-system-panorama[^"]*\.lean\.js)"/g)].map(match => match[1])[0]
+    const entry = [...legacy.matchAll(/href="\/fundlix-article\/assets\/([^"]*rag-end-to-end-system-panorama[^"]*\.lean\.js)"/g)].map(match => match[1])[0]
     assert.ok(entry, 'Legacy component bundle is linked from actual HTML')
     const bundle = read('.vitepress/dist/assets/' + entry)
     assert.ok(bundle.includes('window.location.replace') && bundle.includes('window.location.hash') && bundle.includes(target), 'Compiled compatibility handler preserves the fragment')
     for (const name of ['ingest-flow', 'query-flow']) {
       const path = 'diagrams/rag-lifecycle/' + language + '/' + name
-      assert.ok(html.includes('srcset="/eff-agent-article/' + path + '-mobile.svg"'))
-      assert.ok(html.includes('src="/eff-agent-article/' + path + '.svg"'))
-      assert.ok(html.includes('href="/eff-agent-article/' + path + '.svg"'))
+      assert.ok(html.includes('srcset="/fundlix-article/' + path + '-mobile.svg"'))
+      assert.ok(html.includes('src="/fundlix-article/' + path + '.svg"'))
+      assert.ok(html.includes('href="/fundlix-article/' + path + '.svg"'))
       for (const suffix of ['', '-mobile']) {
         assert.equal(read('.vitepress/dist/' + path + suffix + '.svg'), read('public/' + path + suffix + '.svg'))
       }

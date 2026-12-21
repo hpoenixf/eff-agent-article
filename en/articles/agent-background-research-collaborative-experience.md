@@ -4,7 +4,7 @@ articleMetadata:
   author:
     name: "hpoenixf"
     url: "https://hpoenixf.com/about"
-  image: "https://hpoenixf.com/eff-agent-article/visuals/en/agent-background-research-collaborative-experience/interaction-flow.png"
+  image: "https://hpoenixf.com/fundlix-article/visuals/en/agent-background-research-collaborative-experience/interaction-flow.png"
 readingBrief:
   takeaways:
     - "Let long research run independently and answer short questions separately. Target additions and stop actions at a specific study."
@@ -164,5 +164,5 @@ Further reading: [Asynchronous research timing and offline delivery](agent-async
 <!-- agent-article-sync:guidance:start -->
 ## Further reading and discussion
 
-Read the published [English article](https://hpoenixf.com/eff-agent-article/en/articles/agent-background-research-collaborative-experience) and [Chinese original](https://hpoenixf.com/eff-agent-article/articles/agent-background-research-collaborative-experience). For more engineering examples, see the [ETF Agent article collection](https://github.com/hpoenixf/fundlix-article); GitHub Stars are welcome.
+Read the published [English article](https://hpoenixf.com/fundlix-article/en/articles/agent-background-research-collaborative-experience) and [Chinese original](https://hpoenixf.com/fundlix-article/articles/agent-background-research-collaborative-experience). For more engineering examples, see the [ETF Agent article collection](https://github.com/hpoenixf/fundlix-article); GitHub Stars are welcome.
 <!-- agent-article-sync:guidance:end -->

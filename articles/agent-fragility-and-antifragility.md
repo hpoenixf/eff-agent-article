@@ -60,7 +60,7 @@ import { withBase } from 'vitepress'
 
 ETF Agent 的 `Research Needs` 就是一例。它是一份可选的研究问题列表，帮助模型整理还有什么需要核实。旧实现会在模型请求准备完成后，再看这份列表是否变化；变化可能使整次请求无法派发。
 
-“列表变了”这个判断可以完全正确，随后作出的拒绝却未必有充分依据。便签不是用户授权，也不是工具资源的凭证。真正的身份、权限和资源条件需要继续检查，但不能因为一项辅助工作状态变化，就自动撤销已经准备好的请求。这个反例在[终结权专文](https://hpoenixf.com/eff-agent-article/articles/agent-veto-authority-and-run-termination)中有更细的机制说明。
+“列表变了”这个判断可以完全正确，随后作出的拒绝却未必有充分依据。便签不是用户授权，也不是工具资源的凭证。真正的身份、权限和资源条件需要继续检查，但不能因为一项辅助工作状态变化，就自动撤销已经准备好的请求。这个反例在[终结权专文](https://hpoenixf.com/fundlix-article/articles/agent-veto-authority-and-run-termination)中有更细的机制说明。
 
 更早的收尾修复还处理过另一种冲突：任务已经发表一部分正文，旧逻辑便限制后续发表，结果需要补充的局限和冲突说明也无法送出。这里，“曾经发表过”被当成了“之后不再需要发表”。这个假设在渐进研究中不再成立。该修复发生在终结权集中之前，不能把它倒写成后来某个模块的一次性成果。
 
@@ -113,7 +113,7 @@ ETF Agent 的 `Research Needs` 就是一例。它是一份可选的研究问题�
 
 更合适的边界是：**一项决定有明确责任，各项决定依靠各自掌握的事实协作。** 工具仍负责实际调用，资源模块仍负责额度，发布模块仍负责正文的提交事实，生命周期负责整次运行的走向。集中的是某项权力，协作的职责仍然分开。
 
-这也有一个“不做”的条件：如果一个小任务的终结规则本来就在单一执行入口里，没有第二份判断，也没有跨阶段协调负担，就不必为了概念完整再拆出一个同名模块。只有它真正吸收了原来分散的知识，抽象才值得留下。[系统为何越来越难升级](https://hpoenixf.com/eff-agent-article/articles/code-cheaper-systems-harder-to-evolve)讨论的维护成本，在这里与运行时的脆弱性接上了：重复知识既容易制造不同判断，也会放大下一次修改。
+这也有一个“不做”的条件：如果一个小任务的终结规则本来就在单一执行入口里，没有第二份判断，也没有跨阶段协调负担，就不必为了概念完整再拆出一个同名模块。只有它真正吸收了原来分散的知识，抽象才值得留下。[系统为何越来越难升级](https://hpoenixf.com/fundlix-article/articles/code-cheaper-systems-harder-to-evolve)讨论的维护成本，在这里与运行时的脆弱性接上了：重复知识既容易制造不同判断，也会放大下一次修改。
 
 ## 五、能够扛住故障，离反脆弱还有多远
 
@@ -174,7 +174,7 @@ Spec 与 History 因而承担不同作用。**现行 Spec 说明今天必须满�
 
 这使得“从失败中学习”需要包含第二种动作：在保留有效保护的同时，删除不再成立的要求。
 
-假如旧测试仍断言“便签变化后不得派发”，当职责澄清之后，不能为了保住这个绿灯，把错误的全局拒绝重新放回去。应当调整已被替代的行为预期，同时保留身份无效不得执行、资源不足不得派发、未知效果不得盲目重做等仍然成立的约束。[文档、代码与测试共同演进](https://hpoenixf.com/eff-agent-article/articles/docs-code-tests-evolve-together)解释的正是这类差别。
+假如旧测试仍断言“便签变化后不得派发”，当职责澄清之后，不能为了保住这个绿灯，把错误的全局拒绝重新放回去。应当调整已被替代的行为预期，同时保留身份无效不得执行、资源不足不得派发、未知效果不得盲目重做等仍然成立的约束。[文档、代码与测试共同演进](https://hpoenixf.com/fundlix-article/articles/docs-code-tests-evolve-together)解释的正是这类差别。
 
 **被证明无效的前提应退出现行约束；解释它来历的历史可以留下。** 历史可追溯，与旧机制持续参与执行，没有必然绑定关系。
 
@@ -204,7 +204,7 @@ Spec 与 History 因而承担不同作用。**现行 Spec 说明今天必须满�
 
 实验的尺度也应与问题相称。一个明确的便签误拦，可以先用局部行为验证；怀疑存储与进程交接存在问题，再进入对应的集成环境。
 
-如果要进一步主张这套研发方式长期有益，应在可比较的任务与改动中观察：同类责任错误是否减少，正常路径是否新增负担，故障后的独立成果是否更容易保留，以及收益是否值得修复和维护成本。测量规则变了，要先恢复可比口径；不能把更会记录错误，误写成系统更少出错。[局部改善与整体进步](https://hpoenixf.com/eff-agent-article/articles/local-improvement-is-not-system-progress)在这里提供了必要的约束。
+如果要进一步主张这套研发方式长期有益，应在可比较的任务与改动中观察：同类责任错误是否减少，正常路径是否新增负担，故障后的独立成果是否更容易保留，以及收益是否值得修复和维护成本。测量规则变了，要先恢复可比口径；不能把更会记录错误，误写成系统更少出错。[局部改善与整体进步](https://hpoenixf.com/fundlix-article/articles/local-improvement-is-not-system-progress)在这里提供了必要的约束。
 
 ## 九、下一次出错，先决定这次经验应该留下什么
 
@@ -220,11 +220,11 @@ Spec 与 History 因而承担不同作用。**现行 Spec 说明今天必须满�
 ## 延伸阅读与交流
 
 - [Agent 开发与后台开发有什么不同](/articles/agent-vs-backend-development-panorama)：运行时的路径为什么会变化，以及约束如何保持。
-- [终结权、阶段预算与安全恢复](https://hpoenixf.com/eff-agent-article/articles/agent-veto-authority-and-run-termination)：局部拒绝怎样与整次运行的终结分工。
-- [代码越来越便宜，为什么系统却越来越难升级](https://hpoenixf.com/eff-agent-article/articles/code-cheaper-systems-harder-to-evolve)：重复知识、正常任务的额外成本与机制退出。
-- [文档、代码和测试一起向前](https://hpoenixf.com/eff-agent-article/articles/docs-code-tests-evolve-together)：保留有效保护，让已经被替代的要求退出。
+- [终结权、阶段预算与安全恢复](https://hpoenixf.com/fundlix-article/articles/agent-veto-authority-and-run-termination)：局部拒绝怎样与整次运行的终结分工。
+- [代码越来越便宜，为什么系统却越来越难升级](https://hpoenixf.com/fundlix-article/articles/code-cheaper-systems-harder-to-evolve)：重复知识、正常任务的额外成本与机制退出。
+- [文档、代码和测试一起向前](https://hpoenixf.com/fundlix-article/articles/docs-code-tests-evolve-together)：保留有效保护，让已经被替代的要求退出。
 
-[English edition](/en/articles/agent-fragility-and-antifragility) · [架构原则与工程方法](https://hpoenixf.com/eff-agent-article/principles)
+[English edition](/en/articles/agent-fragility-and-antifragility) · [架构原则与工程方法](https://hpoenixf.com/fundlix-article/principles)
 
-更多文章见 [ETF Agent 阅读站](https://hpoenixf.com/eff-agent-article/)；欢迎在 [GitHub 文集](https://github.com/hpoenixf/fundlix-article) Star 或提供不同的工程反例。
+更多文章见 [ETF Agent 阅读站](https://hpoenixf.com/fundlix-article/)；欢迎在 [GitHub 文集](https://github.com/hpoenixf/fundlix-article) Star 或提供不同的工程反例。
 <!-- agent-article-sync:guidance:end -->

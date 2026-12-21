@@ -25,7 +25,7 @@ export function financeArticleMembers({ slugs, pages = [], existing = existingFi
     members.add(slug)
   }
   for (const page of pages) {
-    const match = /^(?:\/eff-agent-article)?\/?(?:en\/)?articles\/([a-z0-9-]+)(?:\.(?:md|html))?$/.exec(page.url)
+    const match = /^(?:\/fundlix-article)?\/?(?:en\/)?articles\/([a-z0-9-]+)(?:\.(?:md|html))?$/.exec(page.url)
     if (!match || !canonical.has(match[1])) continue
     const tags = page.frontmatter?.tags ?? []
     if (!Array.isArray(tags) || tags.some(tag => typeof tag !== 'string')) throw new Error('Invalid article tags: ' + page.url)

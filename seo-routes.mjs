@@ -5,7 +5,7 @@ import { availableEnglishPages } from './language-routing.mjs'
 // English editions target the language, not a US-only regional audience.
 export const READER_LANGUAGES = Object.freeze({ zh: 'zh-CN', en: 'en' })
 
-export const SITE_URL = 'https://hpoenixf.com/eff-agent-article/'
+export const SITE_URL = 'https://hpoenixf.com/fundlix-article/'
 
 // These routes are preserved for existing inbound links, but only their targets
 // should appear in search results. The reading tree in book.mjs remains canonical.
@@ -17,7 +17,7 @@ const legacySlugs = new Set([
 function routePath(value) {
   const pathname = new URL(value, SITE_URL).pathname
   return pathname
-    .replace(/^\/eff-agent-article\//, '/')
+    .replace(/^\/fundlix-article\//, '/')
     .replace(/^\/+/, '')
     .replace(/\.(?:html|md)$/, '')
     .replace(/\/$/, '')

@@ -3,7 +3,7 @@ import { readdir, mkdir, writeFile } from 'node:fs/promises'
 import { dirname, resolve, relative, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const baseUrl = 'https://hpoenixf.com/eff-agent-article/'
+const baseUrl = 'https://hpoenixf.com/fundlix-article/'
 
 export function redirectPage(path) {
   assert.ok(!path.startsWith('/') && !path.split('/').includes('..'), 'Unsafe legacy route')
@@ -16,7 +16,7 @@ export function redirectPage(path) {
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
   const scriptTarget = JSON.stringify(target).replaceAll('<', '\\u003c')
-  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Reader moved to hpoenixf.com</title><link rel="canonical" href="${safeTarget}"><meta http-equiv="refresh" content="0;url=${safeTarget}"><script>location.replace(${scriptTarget}+location.search+location.hash)</script></head><body><p>This reading page has moved to <a href="${safeTarget}">hpoenixf.com</a>.</p></body></html>\n`
+  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Reader moved to hpoenixf.com</title><link rel="canonical" href="${safeTarget}"><script>location.replace(${scriptTarget}+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=${safeTarget}"></noscript></head><body><p>This reading page has moved to <a href="${safeTarget}">hpoenixf.com</a>.</p></body></html>\n`
 }
 
 export async function buildRedirects(source, output) {

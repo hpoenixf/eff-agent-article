@@ -251,4 +251,4 @@ node bin/spec-evidence.mjs status --root examples --changes-dir changes --change
 
 工程中不可能让每个判断都完全确定。证据体系更实际的价值，是让不确定性在交接、总结和关闭时仍然可见，不被悄悄写成确定的事实。它既帮助我们知道什么时候还不能说做完，也帮助我们在证据已经足够时，放心结束当前工作。
 
-本文保留[原中文阅读链接](https://hpoenixf.com/eff-agent-article/articles/026-agent-spec-evidence-workflow)与[完整英文版](https://hpoenixf.com/eff-agent-article/en/articles/026-agent-spec-evidence-workflow)。源文和工程讨论见 [GitHub 技术文集](https://github.com/hpoenixf/fundlix-article)；欢迎 Star 支持。
+本文保留[原中文阅读链接](https://hpoenixf.com/fundlix-article/articles/026-agent-spec-evidence-workflow)与[完整英文版](https://hpoenixf.com/fundlix-article/en/articles/026-agent-spec-evidence-workflow)。源文和工程讨论见 [GitHub 技术文集](https://github.com/hpoenixf/fundlix-article)；欢迎 Star 支持。

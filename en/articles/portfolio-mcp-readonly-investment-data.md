@@ -184,14 +184,14 @@ The read layer incurs the maintenance cost of report validation, view definition
 
 ## Further Reading
 
-- [From Connecting MCP to Actually Using Tools: Building the Agent Integration Path](https://hpoenixf.com/eff-agent-article/en/articles/mcp-host-from-discovery-to-consumption)
-- [Why a Financial Data MCP Grew into a Research Decision System](https://hpoenixf.com/eff-agent-article/en/articles/mcp-market-responsibility-retrospective)
+- [From Connecting MCP to Actually Using Tools: Building the Agent Integration Path](https://hpoenixf.com/fundlix-article/en/articles/mcp-host-from-discovery-to-consumption)
+- [Why a Financial Data MCP Grew into a Research Decision System](https://hpoenixf.com/fundlix-article/en/articles/mcp-market-responsibility-retrospective)
 
 
 <!-- agent-article-sync:guidance:start -->
 ## More Reading and Discussion
 
-Visit the [independent reading site](https://hpoenixf.com/eff-agent-article/en/) to read the series with its catalog, architecture diagrams, and adjacent articles.
+Visit the [independent reading site](https://hpoenixf.com/fundlix-article/en/) to read the series with its catalog, architecture diagrams, and adjacent articles.
 
 The series and illustrated materials are collected in the [GitHub repository](https://github.com/hpoenixf/fundlix-article). If this article helped you, a **Star** is welcome, as are questions and discussion through Issues.
 <!-- agent-article-sync:guidance:end -->

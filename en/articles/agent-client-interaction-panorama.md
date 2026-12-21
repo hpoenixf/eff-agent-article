@@ -4,7 +4,7 @@ articleMetadata:
   author:
     name: "hpoenixf"
     url: "https://hpoenixf.com/about"
-  image: "https://hpoenixf.com/eff-agent-article/visuals/en/a25-client/p-journey.svg"
+  image: "https://hpoenixf.com/fundlix-article/visuals/en/a25-client/p-journey.svg"
 description: "Follow a complete fund-comparison journey to examine how an Agent client receives requests, reduces unproductive waiting, supports intervention, presents inspectable results and lets users return to continue their research."
 readingBrief:
   takeaways:
@@ -260,16 +260,16 @@ Return to the original scenario. The user delegates a comparison, asks about a t
 
 ## References and further reading
 
-[1] ETF Agent, [Keeping Progressive Research Answers Coherent](https://hpoenixf.com/eff-agent-article/en/articles/agent-progressive-answer-coherence).
+[1] ETF Agent, [Keeping Progressive Research Answers Coherent](https://hpoenixf.com/fundlix-article/en/articles/agent-progressive-answer-coherence).
 
-[2] ETF Agent, [Background Research and Concurrent Foreground Interaction](https://hpoenixf.com/eff-agent-article/en/articles/agent-background-research-collaborative-experience).
+[2] ETF Agent, [Background Research and Concurrent Foreground Interaction](https://hpoenixf.com/fundlix-article/en/articles/agent-background-research-collaborative-experience).
 
-[3] ETF Agent, [Agent Citation System Design: Source Issuance, Version Binding and Independent Review](https://hpoenixf.com/eff-agent-article/en/articles/ai-citations-do-not-prove-reliability).
+[3] ETF Agent, [Agent Citation System Design: Source Issuance, Version Binding and Independent Review](https://hpoenixf.com/fundlix-article/en/articles/ai-citations-do-not-prove-reliability).
 
 [4] W3C WAI-ARIA APG, [Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
 
 [5] W3C WAI-ARIA APG, [Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
 
-[6] ETF Agent, [Research Is Still Running, but the User Has Left: Delivering Real Results on Time](https://hpoenixf.com/eff-agent-article/en/articles/agent-asynchronous-research-time-bound-delivery).
+[6] ETF Agent, [Research Is Still Running, but the User Has Left: Delivering Real Results on Time](https://hpoenixf.com/fundlix-article/en/articles/agent-asynchronous-research-time-bound-delivery).
 
 For implementation boundaries, see the companion article, [An Agent Client Is More Than an SSE Renderer: Presenting Research Progress Truthfully](./agent-client-interaction-and-reading.md). Sources consulted on November 2, 2026.

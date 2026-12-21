@@ -16,7 +16,7 @@ const bundled = await build({
   bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'],
   plugins: [{ name: 'project-listings-base', setup(builder) {
     builder.onResolve({ filter: /^vitepress$/ }, () => ({ path: 'vitepress', namespace: 'project-listings-test' }))
-    builder.onLoad({ filter: /.*/, namespace: 'project-listings-test' }, () => ({ contents: 'export const withBase = p => "/eff-agent-article" + p;' }))
+    builder.onLoad({ filter: /.*/, namespace: 'project-listings-test' }, () => ({ contents: 'export const withBase = p => "/fundlix-article" + p;' }))
   } }]
 })
 const cache = resolve('.vitepress/cache'); mkdirSync(cache, { recursive: true })

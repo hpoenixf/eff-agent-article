@@ -154,6 +154,6 @@ Chat 产品若要增加邮件、消息通知等异步交付，需要补上这层
 
 ---
 
-[在线阅读](https://hpoenixf.com/eff-agent-article/articles/deepseek-superagent-continuous-research) · [完整文章目录](https://hpoenixf.com/eff-agent-article/catalog)
+[在线阅读](https://hpoenixf.com/fundlix-article/articles/deepseek-superagent-continuous-research) · [完整文章目录](https://hpoenixf.com/fundlix-article/catalog)
 
 如果这些工程实践对你有帮助，欢迎为[文章仓库](https://github.com/hpoenixf/fundlix-article)点一个 Star。

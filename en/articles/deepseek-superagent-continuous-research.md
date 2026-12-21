@@ -4,7 +4,7 @@ articleMetadata:
   author:
     name: "hpoenixf"
     url: "https://hpoenixf.com/about"
-  image: "https://hpoenixf.com/eff-agent-article/visuals/en/deepseek-superagent-continuous-research/lifetimes.png"
+  image: "https://hpoenixf.com/fundlix-article/visuals/en/deepseek-superagent-continuous-research/lifetimes.png"
 readingBrief:
   takeaways:
     - "Separate a long-lived task from one execution: a request can end or be replaced while the task and completed work remain."
@@ -170,6 +170,6 @@ These three approaches are not a maturity ranking. It is reasonable to keep ligh
 
 ---
 
-[Read online](https://hpoenixf.com/eff-agent-article/en/articles/deepseek-superagent-continuous-research) · [All articles](https://hpoenixf.com/eff-agent-article/en/catalog)
+[Read online](https://hpoenixf.com/fundlix-article/en/articles/deepseek-superagent-continuous-research) · [All articles](https://hpoenixf.com/fundlix-article/en/catalog)
 
 If these engineering lessons help, consider starring the [article repository](https://github.com/hpoenixf/fundlix-article).

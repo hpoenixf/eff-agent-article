@@ -167,4 +167,4 @@ With those relationships explicit, login, logout, sharing, and cancellation no l
 
 **The question is not whether a request contains `userId`. It is where the identity came from, which boundary uses it, and whether the final content still belongs to the right person.**
 
-For task versus conversation identity, continue with [conversation admission and task continuation](https://hpoenixf.com/eff-agent-article/en/articles/agent-conversation-admission-task-continuation). For the grant attached to one research execution, see [the model understands; code authorizes](https://hpoenixf.com/eff-agent-article/en/articles/011-model-understands-code-authorizes).
+For task versus conversation identity, continue with [conversation admission and task continuation](https://hpoenixf.com/fundlix-article/en/articles/agent-conversation-admission-task-continuation). For the grant attached to one research execution, see [the model understands; code authorizes](https://hpoenixf.com/fundlix-article/en/articles/011-model-understands-code-authorizes).

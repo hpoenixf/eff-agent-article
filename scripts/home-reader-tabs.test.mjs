@@ -43,7 +43,7 @@ test('tabs render six accessible controls, ordered links, locale base paths and 
   const source=readFileSync('.vitepress/theme/HomeReaderTabs.vue','utf8')
   const {descriptor}=parse(source)
   const compiled=compileScript(descriptor,{id:'reader-tabs',inlineTemplate:true}).content
-  const bundle=await build({stdin:{contents:compiled,loader:'ts',resolveDir:resolve('.vitepress/theme')},bundle:true,write:false,platform:'node',format:'esm',external:['vue'],plugins:[{name:'tabs-data',setup(b){b.onResolve({filter:/^\.\/article-tags\.data$/},()=>({path:'tags',namespace:'tagmock'}));b.onLoad({filter:/.*/,namespace:'tagmock'},()=>({contents:'export const data=globalThis.__homeTagData'}));b.onResolve({filter:/^vitepress$/},()=>({path:'vp',namespace:'mock'}));b.onLoad({filter:/.*/,namespace:'mock'},()=>({contents:'import { ref } from "vue"; export const useData=()=>({lang:ref(globalThis.__tabLang)});export const withBase=p=>"/eff-agent-article"+p;'}))}}]})
+  const bundle=await build({stdin:{contents:compiled,loader:'ts',resolveDir:resolve('.vitepress/theme')},bundle:true,write:false,platform:'node',format:'esm',external:['vue'],plugins:[{name:'tabs-data',setup(b){b.onResolve({filter:/^\.\/article-tags\.data$/},()=>({path:'tags',namespace:'tagmock'}));b.onLoad({filter:/.*/,namespace:'tagmock'},()=>({contents:'export const data=globalThis.__homeTagData'}));b.onResolve({filter:/^vitepress$/},()=>({path:'vp',namespace:'mock'}));b.onLoad({filter:/.*/,namespace:'mock'},()=>({contents:'import { ref } from "vue"; export const useData=()=>({lang:ref(globalThis.__tabLang)});export const withBase=p=>"/fundlix-article"+p;'}))}}]})
   mkdirSync('.vitepress/cache',{recursive:true});const fixture=resolve('.vitepress/cache/tabs-fixture.mjs');writeFileSync(fixture,bundle.outputFiles[0].text)
   const Component=(await import(pathToFileURL(fixture))).default
   for(const locale of ['zh','en']){
@@ -55,7 +55,7 @@ test('tabs render six accessible controls, ordered links, locale base paths and 
     assert.equal((html.match(/role="tabpanel"/g)||[]).length,6)
     assert.equal((html.match(/aria-selected="true"/g)||[]).length,1)
     assert.ok(html.includes('id="reader-tab-catalog"'))
-    for(const route of readingRoutes(locale,tagData)) for(const article of route.articles) assert.ok(html.includes('href="/eff-agent-article'+article.href+'"'))
+    for(const route of readingRoutes(locale,tagData)) for(const article of route.articles) assert.ok(html.includes('href="/fundlix-article'+article.href+'"'))
   }
   for(const key of ['ArrowLeft','ArrowRight','Home','End']) assert.ok(source.includes(key))
   assert.ok(source.includes('overflow-x:auto'))
@@ -68,11 +68,11 @@ test('standalone topic map links keep a single site base in both languages', asy
   for (const [page, asset] of [['open-etf-agent.md','module-map.fundlix.zh-CN.svg'],['en/open-etf-agent.md','module-map.fundlix.svg']]) {
     const source = readFileSync(page,'utf8')
     const link = source.split('\n').find(line => line.includes('interactive SVG directly') || line.includes('在独立页面打开图'))
-    const expected = 'https://hpoenixf.com/eff-agent-article/visuals/open-etf-agent/'+asset
+    const expected = 'https://hpoenixf.com/fundlix-article/visuals/open-etf-agent/'+asset
     assert.ok(link.includes(']('+expected+')'))
     const html = md.render(link)
     assert.ok(html.includes('href="'+expected+'"'))
-    assert.ok(!html.includes('/eff-agent-article/eff-agent-article/'))
+    assert.ok(!html.includes('/fundlix-article/fundlix-article/'))
   }
 })
 

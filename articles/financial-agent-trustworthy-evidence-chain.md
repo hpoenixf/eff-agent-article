@@ -525,7 +525,7 @@ flowchart TD
 <!-- agent-article-sync:guidance:start -->
 ## 延伸阅读与交流
 
-欢迎到[独立阅读站](https://hpoenixf.com/eff-agent-article/)，结合目录、架构图和前后篇连续阅读。
+欢迎到[独立阅读站](https://hpoenixf.com/fundlix-article/)，结合目录、架构图和前后篇连续阅读。
 
 系列文章与图文资料整理在 [GitHub 仓库](https://github.com/hpoenixf/fundlix-article)。如果这篇文章对你有帮助，欢迎点个 **Star** 支持，也欢迎通过 Issues 交流问题。
 <!-- agent-article-sync:guidance:end -->

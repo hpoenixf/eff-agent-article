@@ -10,7 +10,7 @@ head:
       content: noindex, follow
   - - link
     - rel: canonical
-      href: https://hpoenixf.com/eff-agent-article/en/articles/025-agent-langfuse-from-trace-to-trustworthy-observability
+      href: https://hpoenixf.com/fundlix-article/en/articles/025-agent-langfuse-from-trace-to-trustworthy-observability
 ---
 
 # The Trace Says Complete. Why Can’t We Reconstruct the Agent Run?

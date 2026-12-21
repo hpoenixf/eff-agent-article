@@ -14,7 +14,7 @@ test('old Chinese, English, home and standalone visual paths resolve to the one 
     ['visuals/owner-architecture/index.html', 'visuals/owner-architecture/index.html'],
   ]) {
     const page = redirectPage(path)
-    const url = 'https://hpoenixf.com/eff-agent-article/' + target
+    const url = 'https://hpoenixf.com/fundlix-article/' + target
     assert.ok(page.includes(`rel="canonical" href="${url}"`))
     assert.ok(page.includes('noindex,follow'))
     let destination

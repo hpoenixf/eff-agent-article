@@ -13,7 +13,10 @@ function unchangedBranding(text) {
 }
 
 export function comparableArticle(source) {
-  const normalized = source.replaceAll("hpoenixf/eff-agent-article", "hpoenixf/fundlix-article").replace(/\r\n?/g, '\n')
+  const normalized = source
+    .replaceAll('[eff-agent-article](https://github.com/hpoenixf/', '[fundlix-article](https://github.com/hpoenixf/')
+    .replaceAll('/eff-agent-article/', '/fundlix-article/')
+    .replaceAll("hpoenixf/eff-agent-article", "hpoenixf/fundlix-article").replace(/\r\n?/g, '\n')
   const header = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(normalized)
   const body = header ? normalized.slice(header[0].length) : normalized
   // Keep unknown fields conservatively, including title, description, evidence,

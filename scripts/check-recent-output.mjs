@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-for (const [path, prefix] of [['index.html', '/eff-agent-article/'], ['en/index.html', '/eff-agent-article/en/']]) {
+for (const [path, prefix] of [['index.html', '/fundlix-article/'], ['en/index.html', '/fundlix-article/en/']]) {
   const html = readFileSync('.vitepress/dist/' + path, 'utf8')
   const sections = html.match(/<section\b[^>]*class="recent-articles"[\s\S]*?<\/section>/g) || []
   assert.equal(sections.length, 1, `Missing/duplicate recent section: ${path}`)

@@ -143,7 +143,7 @@ function createOwnerView(root) {
     const reading=articleIndex.owners[owner.id]||{};
     const makeArticleLink=slug=>{
       const link=document.createElement('a');
-      link.href='/eff-agent-article/articles/'+encodeURIComponent(slug);
+      link.href='/fundlix-article/articles/'+encodeURIComponent(slug);
       link.textContent=articleIndex.articles[slug];
       return link;
     };

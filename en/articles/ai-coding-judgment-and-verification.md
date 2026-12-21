@@ -235,8 +235,8 @@ That is the direction in which I believe software engineering capability needs t
 
 ### Further Reading
 
-- [Code Is Cheaper; Why Are Systems Harder to Evolve?](https://hpoenixf.com/eff-agent-article/en/articles/code-cheaper-systems-harder-to-evolve): the long-term cost of creation, maintenance, and architectural evolution.
-- [Why More Citations Do Not Prove Reliability](https://hpoenixf.com/eff-agent-article/en/articles/ai-citations-do-not-prove-reliability): the relationship between material, attribution, and conclusions.
-- [Financial Data: Time, Definitions and Reproducibility](https://hpoenixf.com/eff-agent-article/en/articles/031-fintech-data-time-and-reproducible-numbers): financial calculation, methodology, and reproducibility.
+- [Code Is Cheaper; Why Are Systems Harder to Evolve?](https://hpoenixf.com/fundlix-article/en/articles/code-cheaper-systems-harder-to-evolve): the long-term cost of creation, maintenance, and architectural evolution.
+- [Why More Citations Do Not Prove Reliability](https://hpoenixf.com/fundlix-article/en/articles/ai-citations-do-not-prove-reliability): the relationship between material, attribution, and conclusions.
+- [Financial Data: Time, Definitions and Reproducibility](https://hpoenixf.com/fundlix-article/en/articles/031-fintech-data-time-and-reproducible-numbers): financial calculation, methodology, and reproducibility.
 
 More engineering case studies are available in [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). Stars and counterexamples that challenge these judgments are welcome.

@@ -215,6 +215,6 @@ In the next review, we want three things: retrieve the original conclusion and i
 
 ---
 
-Related reading: [Why the Weekly Review Spec Was Split into Three Phases](https://hpoenixf.com/eff-agent-article/en/articles/agent-weekly-review-staged-delivery) explains the engineering delivery sequence. [A Trustworthy Evidence Chain for Financial Agents](https://hpoenixf.com/eff-agent-article/articles/financial-agent-trustworthy-evidence-chain) (Chinese original) covers provenance and eligibility across research tools. This article addresses historical portfolio observations, original theses, and later corrections; it is not investment advice.
+Related reading: [Why the Weekly Review Spec Was Split into Three Phases](https://hpoenixf.com/fundlix-article/en/articles/agent-weekly-review-staged-delivery) explains the engineering delivery sequence. [A Trustworthy Evidence Chain for Financial Agents](https://hpoenixf.com/fundlix-article/articles/financial-agent-trustworthy-evidence-chain) (Chinese original) covers provenance and eligibility across research tools. This article addresses historical portfolio observations, original theses, and later corrections; it is not investment advice.
 
 More engineering notes are available in the [ETF Agent collection](https://github.com/hpoenixf/fundlix-article). If these case studies are useful, please consider giving the repository a **Star**.
