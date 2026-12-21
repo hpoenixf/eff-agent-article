@@ -68,7 +68,7 @@ RAG 通常有两条主线。
 
 这些对应关系来自各自官方说明：[LlamaIndex 入库](https://developers.llamaindex.ai/python/framework/module_guides/loading/ingestion_pipeline/)、[查询](https://developers.llamaindex.ai/python/framework/understanding/rag/querying/)与[回答合成](https://developers.llamaindex.ai/python/framework/module_guides/querying/response_synthesizers/)，[LangChain 生态的检索说明](https://docs.langchain.com/oss/python/deepagents/retrieval)，以及 Haystack 的[预处理](https://docs.haystack.deepset.ai/docs/documentpreprocessor)、[写入](https://docs.haystack.deepset.ai/docs/documentwriter)、[精排](https://docs.haystack.deepset.ai/docs/sentencetransformerssimilarityranker)和[提示词装配](https://docs.haystack.deepset.ai/docs/promptbuilder)。框架中的具体类名与 API 应以使用版本为准。
 
-**我们在 ETF Agent 私有系统中的落点**，已有[此前公开的知识检索文章](https://github.com/hpoenixf/eff-agent-article/blob/a629e450e9e3a505089b54d68a14eaecf3b9a2fb/articles/agent-knowledge-retrieval-end-to-end.md)作过公开说明：知识导入处理资料，PostgreSQL 保存文档和片段，pgvector 提供向量检索，词法检索与向量候选经过 RRF 合并，可选本地 TEI 做重排；Native Knowledge 工具把结果交给原来的 Agent 研究流程，Host 负责结果与引用的绑定。后面逐步展开这条此前公开文章描述的私有系统实现路径。公开教学仓库 Fundlix 提供另一套范围更小的词法检索示例；私有系统与公开教学版的能力在本文分开说明，文末给出公开版可直接检查的代码入口。
+**我们在 ETF Agent 私有系统中的落点**，已有[此前公开的知识检索文章](https://github.com/hpoenixf/fundlix-article/blob/a629e450e9e3a505089b54d68a14eaecf3b9a2fb/articles/agent-knowledge-retrieval-end-to-end.md)作过公开说明：知识导入处理资料，PostgreSQL 保存文档和片段，pgvector 提供向量检索，词法检索与向量候选经过 RRF 合并，可选本地 TEI 做重排；Native Knowledge 工具把结果交给原来的 Agent 研究流程，Host 负责结果与引用的绑定。后面逐步展开这条此前公开文章描述的私有系统实现路径。公开教学仓库 Fundlix 提供另一套范围更小的词法检索示例；私有系统与公开教学版的能力在本文分开说明，文末给出公开版可直接检查的代码入口。
 
 <span id="二、知识进入系统之前-先回答-我们究竟拥有什么"></span>
 

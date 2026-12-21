@@ -235,4 +235,4 @@ Clear answers give us grounds to use its results within the relevant scope and a
 - [The Costliest Part of AI Coding Is Deciding What Is Worth Verifying](/en/articles/ai-coding-judgment-and-verification): key assumptions and the allocation of verification effort.
 - [The Agent Evaluation Panorama](/en/articles/honest-agent-evaluation): separate checks for execution, quality, and actual delivery.
 
-If these engineering ideas are useful, consider starring [ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article) and sharing agent practices that others can examine and verify.
+If these engineering ideas are useful, consider starring [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article) and sharing agent practices that others can examine and verify.

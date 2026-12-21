@@ -164,4 +164,4 @@ readingBrief:
 
 [Subagent 从隔离到专业化协作](agent-subagent-context-specialization.md)解释执行底座；[有界多空直接对话](bounded-bull-bear-peer-dialogue.md)解释通信；[多视角 Agent 与投资假设检验](investment-perspectives-and-thesis-falsification.md)用具体数字比较方法；[自定义专家](agent-custom-expert-from-prompt-to-recovery.md)解释保存与选用个人方法。自定义专家在本篇初稿时仍是草稿，2026-10-25 才正式收录，不改变原展望的时间口径。
 
-更多文章见 [ETF Agent 文集](https://github.com/hpoenixf/eff-agent-article)，欢迎 Star 或提供可复现的反例。本文讨论工程设计，不构成投资建议。
+更多文章见 [ETF Agent 文集](https://github.com/hpoenixf/fundlix-article)，欢迎 Star 或提供可复现的反例。本文讨论工程设计，不构成投资建议。

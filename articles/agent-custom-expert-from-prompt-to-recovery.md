@@ -229,5 +229,5 @@ ETF Agent 的做法不要求每新增一种个人研究方法，就额外维护�
 <!-- agent-article-sync:guidance:start -->
 ## 延伸阅读与交流
 
-[Subagent：从上下文隔离到专业化协作](/articles/agent-subagent-context-specialization) · [模型会理解，代码才授权](/articles/011-model-understands-code-authorizes) · [ETF Agent 技术文章仓库](https://github.com/hpoenixf/eff-agent-article)（欢迎 Star）。
+[Subagent：从上下文隔离到专业化协作](/articles/agent-subagent-context-specialization) · [模型会理解，代码才授权](/articles/011-model-understands-code-authorizes) · [ETF Agent 技术文章仓库](https://github.com/hpoenixf/fundlix-article)（欢迎 Star）。
 <!-- agent-article-sync:guidance:end -->

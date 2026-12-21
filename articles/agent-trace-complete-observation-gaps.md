@@ -63,4 +63,4 @@ head:
 
 </div>
 
-[阅读合并前的完整版本](https://github.com/hpoenixf/eff-agent-article/blob/32c3a4a1b9ab3e02452af3cc2f8875953796d670/articles/agent-trace-complete-observation-gaps.md)。
+[阅读合并前的完整版本](https://github.com/hpoenixf/fundlix-article/blob/32c3a4a1b9ab3e02452af3cc2f8875953796d670/articles/agent-trace-complete-observation-gaps.md)。

@@ -70,4 +70,4 @@ These links lead to the related sections of the consolidated essays; they are no
 
 </div>
 
-[Read the complete pre-merge edition](https://github.com/hpoenixf/eff-agent-article/blob/32c3a4a1b9ab3e02452af3cc2f8875953796d670/en/articles/agent-reliability-mechanisms-without-blocking-progress.md).
+[Read the complete pre-merge edition](https://github.com/hpoenixf/fundlix-article/blob/32c3a4a1b9ab3e02452af3cc2f8875953796d670/en/articles/agent-reliability-mechanisms-without-blocking-progress.md).

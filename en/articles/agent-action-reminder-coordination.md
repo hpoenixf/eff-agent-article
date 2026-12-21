@@ -186,4 +186,4 @@ Return to the fund comparison. As capacity tightens, context grows, and revision
 
 ## Further reading
 
-[Run Budget and Constraint Governance](./agent-runtime-constraint-governance-v2.md) explains budget and finalization responsibilities; [Main Context Compaction](./agent-main-run-context-compaction.md) discusses summary adoption and the boundaries of original facts. Visit and star the [ETF Agent Engineering Library](https://github.com/hpoenixf/eff-agent-article) to join the discussion.
+[Run Budget and Constraint Governance](./agent-runtime-constraint-governance-v2.md) explains budget and finalization responsibilities; [Main Context Compaction](./agent-main-run-context-compaction.md) discusses summary adoption and the boundaries of original facts. Visit and star the [ETF Agent Engineering Library](https://github.com/hpoenixf/fundlix-article) to join the discussion.

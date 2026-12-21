@@ -259,4 +259,4 @@ For the entire suite and module relationships, see the [Agent Engineering Suite 
 
 Engineering cannot make every judgment certain. The practical value of evidence is keeping uncertainty visible through handoffs, summaries and closure, instead of quietly rewriting it as established fact. It helps us recognize both when work cannot yet be called complete and when the available evidence is enough to end the current commitment.
 
-The [original Chinese URL](https://hpoenixf.com/eff-agent-article/articles/026-agent-spec-evidence-workflow) and [complete English edition](https://hpoenixf.com/eff-agent-article/en/articles/026-agent-spec-evidence-workflow) are retained. Source and engineering discussion live in the [GitHub collection](https://github.com/hpoenixf/eff-agent-article); stars welcome.
+The [original Chinese URL](https://hpoenixf.com/eff-agent-article/articles/026-agent-spec-evidence-workflow) and [complete English edition](https://hpoenixf.com/eff-agent-article/en/articles/026-agent-spec-evidence-workflow) are retained. Source and engineering discussion live in the [GitHub collection](https://github.com/hpoenixf/fundlix-article); stars welcome.

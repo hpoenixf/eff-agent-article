@@ -275,5 +275,5 @@ The three can temporarily diverge; they can also be wrong together. The goal is 
 - [Engineering Knowledge: Context, Memory and Retirement](027-agent-context-document-history.md): distinguish knowledge that should guide current work from material kept for reference.
 - [Chinese edition](/articles/docs-code-tests-evolve-together) · [Architecture Principles and Engineering Methods](/en/principles)
 
-Join the discussion in the [GitHub collection](https://github.com/hpoenixf/eff-agent-article). If these engineering examples help your work, consider giving the repository a Star.
+Join the discussion in the [GitHub collection](https://github.com/hpoenixf/fundlix-article). If these engineering examples help your work, consider giving the repository a Star.
 <!-- agent-article-sync:guidance:end -->

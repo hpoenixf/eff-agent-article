@@ -129,4 +129,4 @@ Reviewer 的任务是检查已有研究的遗漏、冲突和薄弱假设。这�
 
 延伸阅读：[Subagent 的独立上下文与成果交接](agent-subagent-context-specialization.md) · [怎样核对专家成果是否被使用](agent-subagent-contribution-evidence.md) · [专家、Subagent、Review 与 Judge 的区别](agent-expert-subagent-review-judge.md) · [一份报告的成本怎样归属](agent-report-cost-attribution.md)
 
-更多实践见 [ETF Agent 技术文集](https://github.com/hpoenixf/eff-agent-article)。如果这篇文章对你有帮助，欢迎为文集点个 Star。
+更多实践见 [ETF Agent 技术文集](https://github.com/hpoenixf/fundlix-article)。如果这篇文章对你有帮助，欢迎为文集点个 Star。

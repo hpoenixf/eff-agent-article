@@ -193,5 +193,5 @@ The read layer incurs the maintenance cost of report validation, view definition
 
 Visit the [independent reading site](https://hpoenixf.com/eff-agent-article/en/) to read the series with its catalog, architecture diagrams, and adjacent articles.
 
-The series and illustrated materials are collected in the [GitHub repository](https://github.com/hpoenixf/eff-agent-article). If this article helped you, a **Star** is welcome, as are questions and discussion through Issues.
+The series and illustrated materials are collected in the [GitHub repository](https://github.com/hpoenixf/fundlix-article). If this article helped you, a **Star** is welcome, as are questions and discussion through Issues.
 <!-- agent-article-sync:guidance:end -->

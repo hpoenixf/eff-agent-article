@@ -375,4 +375,4 @@ node --test --test-concurrency=1 --test-name-pattern='after result commit|dispat
 - [当每个模块都能说“不”：Agent 的终结权、阶段预算与安全恢复](agent-veto-authority-and-run-termination.md)
 - [上下文快满时，为什么不能直接把历史交给模型摘要？](agent-main-run-context-compaction.md)
 
-[ETF Agent 技术文集](https://github.com/hpoenixf/eff-agent-article)，欢迎 Star 与讨论。
+[ETF Agent 技术文集](https://github.com/hpoenixf/fundlix-article)，欢迎 Star 与讨论。

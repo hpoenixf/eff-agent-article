@@ -89,4 +89,4 @@ Existing bookmarks and section links remain usable. With JavaScript enabled, thi
 
 [9. Walk the 2023 notice question through the system again](agent-knowledge-retrieval-end-to-end.md#_9-walk-the-2023-notice-question-through-the-system-again)
 
-[The fixed pre-merge edition](https://github.com/hpoenixf/eff-agent-article/blob/a629e450e9e3a505089b54d68a14eaecf3b9a2fb/en/articles/rag-end-to-end-system-panorama.md)
+[The fixed pre-merge edition](https://github.com/hpoenixf/fundlix-article/blob/a629e450e9e3a505089b54d68a14eaecf3b9a2fb/en/articles/rag-end-to-end-system-panorama.md)

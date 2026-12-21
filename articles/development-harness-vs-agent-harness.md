@@ -196,5 +196,5 @@ flowchart TD
 - [Agent Engineering Suite：让 Agent 从需求一路接到发布](./agent-engineering-suite)
 - [投研 Agent 的关键不是多调用工具：Model、Harness 与 Loop](./etf-agent-model-harness-research-loop)
 
-如果这篇文章对你有帮助，欢迎在 [GitHub 文集仓库](https://github.com/hpoenixf/eff-agent-article) 点一个 Star，继续交流 Agent 工程实践。
+如果这篇文章对你有帮助，欢迎在 [GitHub 文集仓库](https://github.com/hpoenixf/fundlix-article) 点一个 Star，继续交流 Agent 工程实践。
 <!-- agent-article-sync:guidance:end -->

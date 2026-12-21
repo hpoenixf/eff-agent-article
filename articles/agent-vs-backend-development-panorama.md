@@ -365,5 +365,5 @@ Codex 同样说明执行边界与审批策略需要分别理解：允许运行�
 
 如果进一步追问“为什么加了保护，局部失败反而更容易阻断整项任务”，可以读[脆弱与反脆弱全景](/articles/agent-fragility-and-antifragility)，沿终结权收敛和工程历史理解故障传播与后续设计的关系。
 
-[English edition](/en/articles/agent-vs-backend-development-panorama) · [全景系列](/panorama)。如果这些文章与可运行示例对你有帮助，欢迎给 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 或[工程文集](https://github.com/hpoenixf/eff-agent-article)一个 Star，也欢迎用具体场景讨论不同的工程选择。
+[English edition](/en/articles/agent-vs-backend-development-panorama) · [全景系列](/panorama)。如果这些文章与可运行示例对你有帮助，欢迎给 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 或[工程文集](https://github.com/hpoenixf/fundlix-article)一个 Star，也欢迎用具体场景讨论不同的工程选择。
 <!-- agent-article-sync:guidance:end -->

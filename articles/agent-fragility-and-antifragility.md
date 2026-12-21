@@ -226,5 +226,5 @@ Spec 与 History 因而承担不同作用。**现行 Spec 说明今天必须满�
 
 [English edition](/en/articles/agent-fragility-and-antifragility) · [架构原则与工程方法](https://hpoenixf.com/eff-agent-article/principles)
 
-更多文章见 [ETF Agent 阅读站](https://hpoenixf.com/eff-agent-article/)；欢迎在 [GitHub 文集](https://github.com/hpoenixf/eff-agent-article) Star 或提供不同的工程反例。
+更多文章见 [ETF Agent 阅读站](https://hpoenixf.com/eff-agent-article/)；欢迎在 [GitHub 文集](https://github.com/hpoenixf/fundlix-article) Star 或提供不同的工程反例。
 <!-- agent-article-sync:guidance:end -->

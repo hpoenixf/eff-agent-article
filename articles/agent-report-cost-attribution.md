@@ -151,4 +151,4 @@ NonAdditiveCostView --> PreserveDelivery
 
 延伸阅读：[请求、Token 与 Credits](agent-personal-credits-shadow-accounting.md) · [多专家贡献如何取证](agent-subagent-contribution-evidence.md) · [可观测全景中的 Trace 完整性](025-agent-langfuse-from-trace-to-trustworthy-observability.md#查询-complete-不代表采集-complete)
 
-更多工程案例见 [ETF Agent 技术文集](https://github.com/hpoenixf/eff-agent-article)。欢迎为文集点一个 Star。
+更多工程案例见 [ETF Agent 技术文集](https://github.com/hpoenixf/fundlix-article)。欢迎为文集点一个 Star。

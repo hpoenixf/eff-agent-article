@@ -155,7 +155,7 @@ const expected = {
       {
         "id": "F01",
         "code": "B3",
-        "hash": "27dcd09ea63d5010240e7a9171bfb147f439542f1363cc86efaa64cc7f0438d8",
+        "hash": "a5dd5d3a3d773ecab73eac8f90cec1f3c456bcf28d29a59e147019e92dee05f8",
         "priority": "P0"
       },
       {
@@ -250,12 +250,12 @@ const expected = {
       "三篇行业材料贡献了哪些研究线索？",
       "每项研究的完成条件"
     ],
-    "linksHash": "491ce83ac4623909996f66e265c56eb8c2ef36923c958ab77b86089390290e4d",
+    "linksHash": "8aa98898e42c50dae10fd5b697eca8b85deedf59b9a3fc9fa84871dd851ba9ac",
     "protected": [
       "[金融专题精选](/fintech)负责展示**已经有深度文章**的问题；本清单只记录**还要研究什么、缺少什么资料、有哪些不同观点**，是唯一的编辑选题索引。",
       "研究状态依次为：**待取证 → 研究中 → 形成论点 → 编辑决策 → 深化旧稿／独立新稿／暂缓**。只有实际开始攻克一个题目时才开 GitHub Issue，不给所有候选预建空任务；研究完成不必产出文章。产品功能改动才进入 ETF Agent 独立的工程 OpenSpec。",
       "**F01 → F02 → F09 → F13** 是编辑优先级，不是任务依赖，也不是四篇新文章的发表承诺。",
-      "第一项任务已建：[F01 · 怎样证明一次投资研究真正有效（Issue #12）](https://github.com/hpoenixf/eff-agent-article/issues/12)。先使用“多只 AI 行业基金是否重复集中，应维持还是调整”的完整金融问题，区分数据可靠、方法适用、反证和决策帮助。结束时产出有来源的研究笔记与编辑判断，不要求立即写新文。",
+      "第一项任务已建：[F01 · 怎样证明一次投资研究真正有效（Issue #12）](https://github.com/hpoenixf/fundlix-article/issues/12)。先使用“多只 AI 行业基金是否重复集中，应维持还是调整”的完整金融问题，区分数据可靠、方法适用、反证和决策帮助。结束时产出有来源的研究笔记与编辑判断，不要求立即写新文。",
       "- **《券商APP里那些AI功能，到底能干什么、不能干什么》：** F09、F14、F15；产品功能、投资者理解、信息与判断的关系。\n- **《AI炒股亏损潮的真相：拿到了工具，没拿到工序》：** F02、F06、F08、F12、F15；错误资产、护栏和复盘、回测与同质化。\n- **《券商AI落地的真相：喊“拥抱”的人多，想清楚的人少》：** F03、F09、F11、F13、F14；场景 ROI、专业评测、实质复核、员工端和业务准入。",
       "这些用户提供的行业文章属于**研究线索**，不是已经核验的收益统计或监管原文。机构与散户胜率对比、所谓零幻觉、备案范围及统一留痕期限等说法，发表前需核对原始数据、监管对象、时点及地域。",
       "完成一份独立可读的研究记录：明确金融问题、资料来源及日期、方法与适用条件、反例、一个贯穿案例、与已有文章的差异和未解决事项。最终明确选择**深化旧稿、独立新稿或暂缓**。新稿才进入中英文完整正文、目录及站点同步。**工程实现、局部测试、投资收益和合规认证是不同事实，不能用测试数字冒充金融论证。**",
@@ -268,7 +268,7 @@ const expected = {
       {
         "id": "F01",
         "code": "B3",
-        "hash": "6731062f76c75368e55574de72dc6cc8d51c4a6c36ae831413c7e7eb6f490f28",
+        "hash": "339d2039d2f678fd850085d9c1abf25e882ff25d9a8f4c87b6d6501df61d878c",
         "priority": "P0"
       },
       {
@@ -363,12 +363,12 @@ const expected = {
       "What We Took from Three Industry Essays",
       "Exit Criteria for Each Task"
     ],
-    "linksHash": "3b9b7c9d3e46ec77e449cb0830d60bd222b09d348919483aaf2437503420138e",
+    "linksHash": "e4249fc43a84dd16a27cf341f58e552b594f9f7188279f901b98079612a63757",
     "protected": [
       "The [curated finance topics](/en/fintech) show what is already worth reading. This backlog records **questions still needing evidence, method, cases and opposing views**. It is the only editorial topic register: open an Issue when a topic is actively researched, rather than opening fifteen empty tasks.",
       "Research states: **evidence needed → researching → thesis formed → editorial decision → deepen / publish separately / defer**. A completed study need not become an essay. Product changes, if any, belong to ETF Agent's separate engineering OpenSpec. Source dates, financial definitions, jurisdiction and uncertain findings must be preserved.",
       "**F01 → F02 → F09 → F13** is the editorial priority, not a dependency chain or a commitment to publish four essays.",
-      "The first actionable item is [F01 · When is an AI investment study genuinely useful? (Issue #12)](https://github.com/hpoenixf/eff-agent-article/issues/12). Use a worked case: whether multiple AI-sector funds cause overlapping exposure and whether the evidence supports holding, adjusting or waiting. A valid deliverable is a sourced research note with methodology, counterexamples, limits and an editorial decision—**not a new publication by default**.",
+      "The first actionable item is [F01 · When is an AI investment study genuinely useful? (Issue #12)](https://github.com/hpoenixf/fundlix-article/issues/12). Use a worked case: whether multiple AI-sector funds cause overlapping exposure and whether the evidence supports holding, adjusting or waiting. A valid deliverable is a sourced research note with methodology, counterexamples, limits and an editorial decision—**not a new publication by default**.",
       "- **“What AI Features in Brokerage Apps Can and Cannot Do”** raises F09/F14/F15: product functionality, service boundaries and investor reliance.\n- **“AI Trading Losses: Tools Without Work Processes”** raises F02/F06/F08/F12/F15: domain error sets, guards, evidence, investor reviews, strategy tests and correlated judgments.\n- **“Why AI Adoption in Brokerages Is Harder Than Saying Yes”** raises F03/F09/F11/F13/F14: business ROI, domain evaluation, substantial human review, employee workflows and approvals.",
       "These user-provided industry essays are **research starting points**, not verified original statistics or regulations. Do not repeat claimed investor or institutional win rates, universal retention periods, filing rules or guaranteed monitoring accuracy without primary-source verification.",
       "Deliver a self-contained note with the question, dated references, financial definitions, competing explanations, one worked example, verified versus unknown claims and overlap with existing essays. End with an explicit **deepen / new essay / defer** decision. If a new essay is warranted, produce and validate both complete language versions under the existing publishing workflow. Tests or tool-call counts do not replace financial reasoning.",

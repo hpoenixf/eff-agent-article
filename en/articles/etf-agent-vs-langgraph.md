@@ -343,4 +343,4 @@ It produces a local report and execution record according to the corresponding [
 
 ---
 
-[中文版](/articles/etf-agent-vs-langgraph) · [Engineering articles](https://github.com/hpoenixf/eff-agent-article) · [Fundlix](https://github.com/hpoenixf/open-etf-agent). If these examples help you reason about Agent architecture, you are welcome to Star the open-source project or discuss concrete counterexamples.
+[中文版](/articles/etf-agent-vs-langgraph) · [Engineering articles](https://github.com/hpoenixf/fundlix-article) · [Fundlix](https://github.com/hpoenixf/open-etf-agent). If these examples help you reason about Agent architecture, you are welcome to Star the open-source project or discuss concrete counterexamples.

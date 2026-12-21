@@ -89,4 +89,4 @@ onMounted(() => {
 
 [九、重新走完那份 2023 年公告研究](agent-knowledge-retrieval-end-to-end.md#九、重新走完那份-2023-年公告研究)
 
-[翻修前的固定版本](https://github.com/hpoenixf/eff-agent-article/blob/a629e450e9e3a505089b54d68a14eaecf3b9a2fb/articles/rag-end-to-end-system-panorama.md)
+[翻修前的固定版本](https://github.com/hpoenixf/fundlix-article/blob/a629e450e9e3a505089b54d68a14eaecf3b9a2fb/articles/rag-end-to-end-system-panorama.md)

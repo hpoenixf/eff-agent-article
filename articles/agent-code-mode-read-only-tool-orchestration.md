@@ -177,7 +177,7 @@ private 因此提供了 `describeTool(name)`：程序按名称查阅本轮已经
 
 ### 固定路径：回传内容可以减少，但简单问题不必绕路
 
-这部分保留[早期离线试验记录](https://github.com/hpoenixf/eff-agent-article/blob/83ecfe73859fcb531feb2e8ed391ab69c7d0d88f/articles/agent-code-mode-read-only-tool-orchestration.md#两份-pdf三条路径)中的对照数据。试验使用了两份发行人公开 PDF：VOO 的 2026 年 4 月 28 日简式招募说明书，以及 SPY 截至 2026 年 9 月 30 日的事实表。文件字节被冻结，两条路径使用同一个读取接口和真实 PDF 文本提取，关键词与读取上限相同。[VOO 原始资料入口](https://personal1.vanguard.com/pub/Pdf/sp968.pdf) · [SPY 原始资料入口](https://www.ssga.com/library-content/products/factsheets/etfs/us/factsheet-us-en-spy.pdf)
+这部分保留[早期离线试验记录](https://github.com/hpoenixf/fundlix-article/blob/83ecfe73859fcb531feb2e8ed391ab69c7d0d88f/articles/agent-code-mode-read-only-tool-orchestration.md#两份-pdf三条路径)中的对照数据。试验使用了两份发行人公开 PDF：VOO 的 2026 年 4 月 28 日简式招募说明书，以及 SPY 截至 2026 年 9 月 30 日的事实表。文件字节被冻结，两条路径使用同一个读取接口和真实 PDF 文本提取，关键词与读取上限相同。[VOO 原始资料入口](https://personal1.vanguard.com/pub/Pdf/sp968.pdf) · [SPY 原始资料入口](https://www.ssga.com/library-content/products/factsheets/etfs/us/factsheet-us-en-spy.pdf)
 
 逐步路径先读 3,500 字符，再定位、回读，三次结果都交回调用方。程序路径执行相同的三次调用，只交回最后的结果。另一个对照是直接读取：费率题使用第一次短读，收益表题则把单次上限扩大到 22,000 字符。
 

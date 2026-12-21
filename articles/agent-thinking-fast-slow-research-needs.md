@@ -266,6 +266,6 @@ Agent 也一样。Direct/Research 的二分，不只是计算成本优化，更�
 *实现边界：本文依据 2026 年 10 月可核对的代码、工程文章和局部验证记录。案例与成本数字如已注明均为示例；Research Needs 的维护能力、Reviewer 的存在与 provider-free 工程检查，不构成真实投资研究质量或生产效果的完成认证。*
 
 
-[阅读完整英文版](https://hpoenixf.com/eff-agent-article/en/articles/agent-thinking-fast-slow-research-needs) · [ETF Agent 工程文章集](https://github.com/hpoenixf/eff-agent-article)
+[阅读完整英文版](https://hpoenixf.com/eff-agent-article/en/articles/agent-thinking-fast-slow-research-needs) · [ETF Agent 工程文章集](https://github.com/hpoenixf/fundlix-article)
 
 如果这篇文章帮助你重新理解 Agent 的快与慢，欢迎在 GitHub Star，继续交流研究系统的设计与实践。

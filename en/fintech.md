@@ -37,7 +37,7 @@ Provenance, methodology, conclusions and strategy validity are separate problems
 
 <FinanceTopic category="b3" />
 
-[F01 research task](https://github.com/hpoenixf/eff-agent-article/issues/12)
+[F01 research task](https://github.com/hpoenixf/fundlix-article/issues/12)
 
 ## C · Business Accountability and Trustworthy Governance
 

@@ -403,5 +403,5 @@ Process startup, protocol exchanges, and saved artifacts are real local operatio
 
 [Read the independent article collection](https://hpoenixf.com/eff-agent-article/) with catalog and architecture diagrams.
 
-All articles and diagrams live in the [GitHub repository](https://github.com/hpoenixf/eff-agent-article). If useful, feel free to Star it or discuss a counterexample through Issues.
+All articles and diagrams live in the [GitHub repository](https://github.com/hpoenixf/fundlix-article). If useful, feel free to Star it or discuss a counterexample through Issues.
 <!-- agent-article-sync:guidance:end -->

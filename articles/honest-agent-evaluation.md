@@ -344,4 +344,4 @@ ETF Agent 的 Evaluation Evidence Loop 把结果拆成独立轴。其中执行�
 
 通用评测方案的官方资料可参考 [Langfuse Evaluation Concepts](https://langfuse.com/docs/evaluation/core-concepts)、[Ragas Metrics](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/)、[DeepEval Docs](https://deepeval.com/docs/faq) 和 [Anthropic：Demystifying Evals for AI Agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)。这些平台提供通用的实验、观测与评分能力；文中涉及 ETF Agent 的版本、真实案例和局限均来自本项目的具体工程记录，不应解释成第三方平台的缺陷或官方认证。
 
-更多文章见 [ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article)。
+更多文章见 [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article)。

@@ -342,4 +342,4 @@ Agent 阶段，模型开始根据观察参与决定执行路径；Runtime 必须
 - [GitHub Copilot：Agent mode](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode)
 - [LangGraph：Persistence](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
-如果这套实践对你有帮助，欢迎给 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 或 [Agent 工程文集](https://github.com/hpoenixf/eff-agent-article) 一个 Star，也欢迎交流具体的设计取舍。
+如果这套实践对你有帮助，欢迎给 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 或 [Agent 工程文集](https://github.com/hpoenixf/fundlix-article) 一个 Star，也欢迎交流具体的设计取舍。

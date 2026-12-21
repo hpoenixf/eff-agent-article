@@ -169,5 +169,5 @@ A real architecture upgrade is not another all-powerful generator. Each owner mu
 
 ## Further Reading and Discussion
 
-- [ETF Agent Engineering Library](https://github.com/hpoenixf/eff-agent-article) gathers further Runtime, Publication, Python and architectural evolution articles. If these notes help, consider starring the repository.
+- [ETF Agent Engineering Library](https://github.com/hpoenixf/fundlix-article) gathers further Runtime, Publication, Python and architectural evolution articles. If these notes help, consider starring the repository.
 - [Personal engineering blog](https://hpoenixf.com/) presents the articles chronologically.

@@ -54,4 +54,4 @@ For developers, turn the same sequence into a regression test. Make the first se
 
 Further reading: [The RAG Lifecycle: From Document Ingestion to Cited Answers](agent-knowledge-retrieval-end-to-end.md) · [Why Keep Tool Results Outside the Model Context?](tool-results-outside-model-context.md)
 
-If this helped you find where to look, consider starring the collection. [ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article)
+If this helped you find where to look, consider starring the collection. [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article)

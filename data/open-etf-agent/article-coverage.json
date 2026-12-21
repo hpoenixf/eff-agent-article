@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "repository": "hpoenixf/open-etf-agent",
   "articleCatalog": {
-    "repository": "hpoenixf/eff-agent-article",
+    "repository": "hpoenixf/fundlix-article",
     "commit": "178a308e5f800fbfef73b2c8c28b17ca84ce8417",
     "path": "book.mjs",
     "collection": "modules",

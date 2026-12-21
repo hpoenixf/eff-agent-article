@@ -262,5 +262,5 @@ This also explains why infrastructure scheduling can mature before the complete 
 
 ## Further Reading and Discussion
 
-[Read the original on the author's blog](https://hpoenixf.com/blog/agent-autonomous-scheduled-research) · [ETF Agent Engineering Library](https://github.com/hpoenixf/eff-agent-article) (stars welcome).
+[Read the original on the author's blog](https://hpoenixf.com/blog/agent-autonomous-scheduled-research) · [ETF Agent Engineering Library](https://github.com/hpoenixf/fundlix-article) (stars welcome).
 

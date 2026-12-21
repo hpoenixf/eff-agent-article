@@ -131,4 +131,4 @@ Completion should be equally concrete: decimal points now survive compression; t
 
 This article develops [Principle 9: Local Improvements Are Not System Progress](/en/principles#principle-9), alongside [facts in context](/en/principles#principle-5) and [user-task success](/en/principles#principle-8). For evaluation criteria, see [testing and evaluation](honest-agent-evaluation.md). For optional-capability overhead, see [code and system evolution](code-cheaper-systems-harder-to-evolve.md).
 
-Share counterexamples in the [public GitHub collection](https://github.com/hpoenixf/eff-agent-article), and consider a Star if the article helps your work.
+Share counterexamples in the [public GitHub collection](https://github.com/hpoenixf/fundlix-article), and consider a Star if the article helps your work.

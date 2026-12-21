@@ -389,4 +389,4 @@ LangGraph 和 ETF Agent 的联系，就在这些职责可以由不同组合实�
 
 ---
 
-[English edition](/en/articles/etf-agent-vs-langgraph) · [工程文集](https://github.com/hpoenixf/eff-agent-article) · [Fundlix](https://github.com/hpoenixf/open-etf-agent) · 如果本文帮助你理解 Agent 的架构取舍，欢迎 Star 并交流真实案例。
+[English edition](/en/articles/etf-agent-vs-langgraph) · [工程文集](https://github.com/hpoenixf/fundlix-article) · [Fundlix](https://github.com/hpoenixf/open-etf-agent) · 如果本文帮助你理解 Agent 的架构取舍，欢迎 Star 并交流真实案例。

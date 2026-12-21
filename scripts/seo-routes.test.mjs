@@ -22,7 +22,7 @@ test('consolidated notices preserve old section fragments and link to actual rec
     const slug = item.path.split('/').at(-1).replace(/\.md$/, '')
     assert.ok(mergedArticles[slug], 'Compatibility links do not create another canonical essay')
     assert.equal(html.split('id="' + item.titleId + '"').length - 1, 1, item.path + ': original title anchor')
-    assert.ok(source.includes('https://github.com/hpoenixf/eff-agent-article/blob/' + fixture.sourceCommit + '/' + item.path))
+    assert.ok(source.includes('https://github.com/hpoenixf/fundlix-article/blob/' + fixture.sourceCommit + '/' + item.path))
     const links = [...html.matchAll(/href="([^"]+)"/g)].map(match => decodeURIComponent(match[1]).replace(/^\.\//, '').replace(/\.html(?=#|$)/, '.md'))
     for (const section of item.sections) {
       for (const id of section.ids) assert.equal(html.split('id="' + id + '"').length - 1, 1, item.path + '#' + id)

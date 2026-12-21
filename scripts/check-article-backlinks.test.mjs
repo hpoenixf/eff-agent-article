@@ -47,7 +47,7 @@ test('backlinks: article CI rereads current working-tree edits while its code pi
  await assert.rejects(checkArticles(root, claimRead), /case block/);
 });
 test('backlinks: code CI reads its fixed article source and compares the article code-claim contract', async () => {
- const m = { ...manifest, articleCatalog: { repository: 'hpoenixf/eff-agent-article', commit: '5'.repeat(40) } };
+ const m = { ...manifest, articleCatalog: { repository: 'hpoenixf/fundlix-article', commit: '5'.repeat(40) } };
  const root = await localTree(new Map([['docs/verification/article-coverage.json', JSON.stringify(m)], ['docs/verification/article-coverage-receipts.json', JSON.stringify(receipt)], ['docs/verification/article-coverage-source.json', JSON.stringify(source)]]));
  const files = data(); files.set('.github/open-etf-code-source.json', JSON.stringify(claim)); files.set('book.en.mjs', 'export const englishArticleSlugs = ["worker-example"]');
  const remote = async (repository, commit, path) => { if (repository === claim.repository) return claimRead(repository, commit, path); assert.equal(repository, m.articleCatalog.repository); assert.equal(commit, m.articleCatalog.commit); assert.ok(files.has(path)); return files.get(path); };

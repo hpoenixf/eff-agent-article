@@ -278,4 +278,4 @@ These observations cover separate routes, not one complete natural-entry end-to-
 
 **Further reading:** [Inside an Agent’s Provider Layer: Why a Unified API Still Needs Shared Admission](agent-provider-architecture-and-admission.md).
 
-Part of [ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article). Star the repository to follow future articles on agent architecture and engineering.
+Part of [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). Star the repository to follow future articles on agent architecture and engineering.

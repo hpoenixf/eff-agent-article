@@ -180,7 +180,7 @@ So we need to distinguish:
 
 Recent article maintenance has involved old blog links, English reading routes, and diagram compatibility. Those changes added no Runtime capability, but they directly affected whether readers could reach the right content.
 
-The current arrangement uses [eff-agent-article](https://github.com/hpoenixf/eff-agent-article) as the single article source, then pins a specific commit through the existing blog publishing workflow for the bilingual pages under `hpoenixf.com/eff-agent-article/`. This lets us distinguish "source committed," "build and deployment finished," and "the live page actually changed."
+The current arrangement uses [eff-agent-article](https://github.com/hpoenixf/fundlix-article) as the single article source, then pins a specific commit through the existing blog publishing workflow for the bilingual pages under `hpoenixf.com/eff-agent-article/`. This lets us distinguish "source committed," "build and deployment finished," and "the live page actually changed."
 
 Not every personal blog needs a multi-repository publication system. Explicit source identity becomes worthwhile when the number of articles, versions, and publishing destinations makes manual copying easy to get wrong.
 

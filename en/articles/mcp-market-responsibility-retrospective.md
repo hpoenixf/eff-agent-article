@@ -311,5 +311,5 @@ Before adding a Provider, ask which real data gap it fills. When an operation fa
 
 Read adjacent essays and diagrams at the [article collection](https://hpoenixf.com/eff-agent-article/).
 
-The [GitHub repository](https://github.com/hpoenixf/eff-agent-article) hosts these materials; Stars and issue discussions are welcome.
+The [GitHub repository](https://github.com/hpoenixf/fundlix-article) hosts these materials; Stars and issue discussions are welcome.
 <!-- agent-article-sync:guidance:end -->

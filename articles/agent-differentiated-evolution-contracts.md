@@ -130,4 +130,4 @@ AffectedContracts --> AdapterChecks["适配器检查"]
 - [Memory：保存、召回与遗忘](026-agent-memory-forget-durable-effects.md)：方法变化与数据使用保护的具体案例。
 - [按接口区分稳定性与演进方式](/principles#method-7)：原则导航。
 
-本文收录于 [ETF Agent 工程手记](/catalog)。欢迎在 [GitHub 公开文集](https://github.com/hpoenixf/eff-agent-article)交流或点一个 Star。
+本文收录于 [ETF Agent 工程手记](/catalog)。欢迎在 [GitHub 公开文集](https://github.com/hpoenixf/fundlix-article)交流或点一个 Star。

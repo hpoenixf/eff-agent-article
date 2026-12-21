@@ -219,4 +219,4 @@ The engineering constraints remain essential: preserve real message receipts, pr
 
 [2] PostgreSQL, [JSON Types](https://www.postgresql.org/docs/18/datatype-json.html). Logical JSON object identity must not be confused with byte-for-byte string identity.
 
-For the foundation, see [Subagents: from context isolation to specialized collaboration](/en/articles/agent-subagent-context-specialization). Next: [Investment research, multiple perspectives, and falsifiable theses](/en/articles/investment-perspectives-and-thesis-falsification). Explore the [ETF Agent article collection](https://github.com/hpoenixf/eff-agent-article); Stars are welcome.
+For the foundation, see [Subagents: from context isolation to specialized collaboration](/en/articles/agent-subagent-context-specialization). Next: [Investment research, multiple perspectives, and falsifiable theses](/en/articles/investment-perspectives-and-thesis-falsification). Explore the [ETF Agent article collection](https://github.com/hpoenixf/fundlix-article); Stars are welcome.

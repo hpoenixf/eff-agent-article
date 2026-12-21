@@ -269,5 +269,5 @@ node src/cli.mjs --case fixture-child --output runs/article-child
 <!-- agent-article-sync:guidance:start -->
 ## 延伸阅读与交流
 
-[全景系列](/panorama) · [完整英文版](/en/articles/agent-subagent-context-specialization) · [公开工程文章文集](https://github.com/hpoenixf/eff-agent-article)（欢迎 Star）。
+[全景系列](/panorama) · [完整英文版](/en/articles/agent-subagent-context-specialization) · [公开工程文章文集](https://github.com/hpoenixf/fundlix-article)（欢迎 Star）。
 <!-- agent-article-sync:guidance:end -->

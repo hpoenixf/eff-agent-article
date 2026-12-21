@@ -27,6 +27,6 @@ description: 从最小循环到完整系统，沿阅读路线看架构。
 
 </ArchitectureGallery>
 
-[架构原则](/principles) · [图册资源](https://github.com/hpoenixf/eff-agent-article/tree/main/visuals)
+[架构原则](/principles) · [图册资源](https://github.com/hpoenixf/fundlix-article/tree/main/visuals)
 
 </div>

@@ -116,4 +116,4 @@ AcceptedControlWake["已接纳的控制唤醒"] --> ScopedCheckpointRecovery["�
 
 [异步研究：离开页面后怎样按时交付](agent-asynchronous-research-time-bound-delivery.md)讨论交付时点和用户可见通知；[当每个模块都能说“不”](agent-veto-authority-and-run-termination.md)讨论局部失败与终结权；[已保存的结果为何不等于模型下一轮已经消费](tool-results-outside-model-context.md)讨论研究证据的投影与读取。这些问题相关，但不要求共享一个万能恢复管理器。
 
-[ETF Agent 技术文集](https://github.com/hpoenixf/eff-agent-article)（欢迎 Star 与讨论）。
+[ETF Agent 技术文集](https://github.com/hpoenixf/fundlix-article)（欢迎 Star 与讨论）。

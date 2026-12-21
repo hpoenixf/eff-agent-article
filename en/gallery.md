@@ -27,6 +27,6 @@ From a minimal loop to a complete system, explore architecture along the reading
 
 </ArchitectureGallery>
 
-[Architecture principles](/en/principles) · [Diagram resources](https://github.com/hpoenixf/eff-agent-article/tree/main/visuals)
+[Architecture principles](/en/principles) · [Diagram resources](https://github.com/hpoenixf/fundlix-article/tree/main/visuals)
 
 </div>

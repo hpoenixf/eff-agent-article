@@ -111,7 +111,7 @@ Back to 7:59. When evaluating a research agent, I’d split “Why did it miss t
 
 The second question is worth asking about the model’s research skills. This time, we could answer the first without asking the model at all. The announcement ranked 13th. The collector saw it and passed on only the first 12.
 
-Further reading · [Scheduled research](./agent-autonomous-scheduled-research.md) · [A trustworthy evidence chain for financial agents](./financial-agent-trustworthy-evidence-chain.md) · [Explore and star the collection on GitHub](https://github.com/hpoenixf/eff-agent-article)
+Further reading · [Scheduled research](./agent-autonomous-scheduled-research.md) · [A trustworthy evidence chain for financial agents](./financial-agent-trustworthy-evidence-chain.md) · [Explore and star the collection on GitHub](https://github.com/hpoenixf/fundlix-article)
 
 <script setup>
 import BriefCutoffDemo from '../../.vitepress/theme/BriefCutoffDemo.vue'

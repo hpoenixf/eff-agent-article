@@ -342,4 +342,4 @@ This is an engineering panorama, not a public deployment guide to the complete i
 
 Useful primary references for general-purpose evaluation are [Langfuse Evaluation Concepts](https://langfuse.com/docs/evaluation/core-concepts), [Ragas Metrics](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/), [DeepEval documentation](https://deepeval.com/docs/faq), and [Anthropic's guide to evaluating agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Their general tools and guidance should not be misrepresented as verification of the ETF Agent-specific observations described above.
 
-More articles: [ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article).
+More articles: [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article).

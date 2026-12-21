@@ -471,4 +471,4 @@ General frameworks already absorb substantial execution complexity. Financial ca
 
 The engineering companion is [From a General Harness to Financial Research: A Four-Way Architecture Comparison of ETF Agent](./etf-agent-framework-comparison-panorama). For a broader business map, see [Financial Agents in Context](./financial-agent-system-panorama).
 
-Discuss the designs or star the [Agent engineering collection](https://github.com/hpoenixf/eff-agent-article). The separate [Fundlix](https://github.com/hpoenixf/open-etf-agent) teaching implementation does not reproduce every capability of the private research system.
+Discuss the designs or star the [Agent engineering collection](https://github.com/hpoenixf/fundlix-article). The separate [Fundlix](https://github.com/hpoenixf/open-etf-agent) teaching implementation does not reproduce every capability of the private research system.

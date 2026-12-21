@@ -131,4 +131,4 @@ PublicationReceipt --> EvidenceReconciliation
 
 本文对应[第九原则：局部改善不等于整体进步](/principles#principle-9)，也关联[上下文中的事实](/principles#principle-5)与[用户任务成功](/principles#principle-8)。关于评测口径，可继续读[测试与评测](honest-agent-evaluation.md)；关于可选能力的成本，见[代码与系统演化](code-cheaper-systems-harder-to-evolve.md)。
 
-欢迎在 [GitHub 公开文集](https://github.com/hpoenixf/eff-agent-article)交流反例；如果文章对你有帮助，也欢迎点一个 Star。
+欢迎在 [GitHub 公开文集](https://github.com/hpoenixf/fundlix-article)交流反例；如果文章对你有帮助，也欢迎点一个 Star。

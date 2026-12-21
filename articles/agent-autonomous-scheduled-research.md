@@ -250,6 +250,6 @@ node src/session-cli.mjs schedule-publication --session runs/schedule-demo --sch
 <!-- agent-article-sync:guidance:start -->
 ## 延伸阅读与交流
 
-[在个人博客阅读本篇](https://hpoenixf.com/blog/agent-autonomous-scheduled-research) · [公开工程文章文集](https://github.com/hpoenixf/eff-agent-article)（欢迎 Star）。
+[在个人博客阅读本篇](https://hpoenixf.com/blog/agent-autonomous-scheduled-research) · [公开工程文章文集](https://github.com/hpoenixf/fundlix-article)（欢迎 Star）。
 <!-- agent-article-sync:guidance:end -->
 

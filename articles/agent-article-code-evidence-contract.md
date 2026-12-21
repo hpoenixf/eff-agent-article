@@ -178,7 +178,7 @@ Fundlix 的代码、技术文集和正式站点由不同仓库承担。代码更
 
 最近公开文集的维护，就涉及旧博客链接、英文阅读入口和图表兼容。这些修订没有增加新的 Runtime 能力，却直接影响读者能否找到正确内容。
 
-目前的做法是由 [eff-agent-article](https://github.com/hpoenixf/eff-agent-article) 保存唯一正文源，再通过既有博客发布链锁定具体 Commit，在 `hpoenixf.com/eff-agent-article/` 发布可阅读的中英正文。这样可以区分“源码已提交”“发布构建完成”和“线上页面确实更新”。
+目前的做法是由 [eff-agent-article](https://github.com/hpoenixf/fundlix-article) 保存唯一正文源，再通过既有博客发布链锁定具体 Commit，在 `hpoenixf.com/eff-agent-article/` 发布可阅读的中英正文。这样可以区分“源码已提交”“发布构建完成”和“线上页面确实更新”。
 
 这不是每个个人博客都必须照搬的基础设施。只有当文章、版本和渠道逐渐增多，人工复制容易失步时，这类固定来源机制才值得投入。
 

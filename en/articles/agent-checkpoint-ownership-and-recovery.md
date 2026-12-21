@@ -375,4 +375,4 @@ Before designing the next checkpoint, answer three questions: **Who will read th
 - [When Every Module Can Say No: Run Termination, Stage Budgets and Safe Recovery](agent-veto-authority-and-run-termination.md)
 - [When Context Fills Up, Why Not Just Ask a Model to Summarize the History?](agent-main-run-context-compaction.md)
 
-[ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article). Stars and discussion are welcome.
+[ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). Stars and discussion are welcome.

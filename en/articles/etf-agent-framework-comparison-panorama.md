@@ -557,4 +557,4 @@ The next objective is not to declare victory over another framework. It is to co
 
 Read the principles companion, [After General-Purpose Agent Frameworks, Why Build Financial Domain Capabilities?](./vertical-financial-agent-principles-panorama). Related mechanisms are explained in [Financial Agents in Context](./financial-agent-system-panorama), [Numeric Kernels and Domain Calculation](./agent-numeric-kernel-exact-units-rounding), [Subagent Panorama](./agent-subagent-context-specialization) and [Answer Publication](./019-agent-answer-publication).
 
-Discuss concrete trade-offs or star the [Agent engineering collection](https://github.com/hpoenixf/eff-agent-article). Keep the evidence scope of public teaching code separate from the private research system.
+Discuss concrete trade-offs or star the [Agent engineering collection](https://github.com/hpoenixf/fundlix-article). Keep the evidence scope of public teaching code separate from the private research system.

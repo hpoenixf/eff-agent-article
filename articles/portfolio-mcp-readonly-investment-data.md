@@ -193,5 +193,5 @@ MCP 的[工具注解规范](https://modelcontextprotocol.io/specification/2025-1
 
 欢迎到[独立阅读站](https://hpoenixf.com/eff-agent-article/)，结合目录、架构图和前后篇连续阅读。
 
-系列文章与图文资料整理在 [GitHub 仓库](https://github.com/hpoenixf/eff-agent-article)。如果这篇文章对你有帮助，欢迎点个 **Star** 支持，也欢迎通过 Issues 交流问题。
+系列文章与图文资料整理在 [GitHub 仓库](https://github.com/hpoenixf/fundlix-article)。如果这篇文章对你有帮助，欢迎点个 **Star** 支持，也欢迎通过 Issues 交流问题。
 <!-- agent-article-sync:guidance:end -->

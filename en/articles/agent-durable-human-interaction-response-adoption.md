@@ -223,4 +223,4 @@ Before designing the next human interaction, answer four questions. Which author
 
 [Concurrent front-end chat and background research](https://hpoenixf.com/eff-agent-article/en/articles/agent-background-research-collaborative-experience) covers continued conversation during long research. [Time-bound asynchronous delivery](https://hpoenixf.com/eff-agent-article/en/articles/agent-asynchronous-research-time-bound-delivery) covers delivery promises and saved results. Both can cooperate with the handoff described here, but neither replaces exact response association and adoption.
 
-More case studies are published in [ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article). A Star is welcome if the material helps.
+More case studies are published in [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). A Star is welcome if the material helps.

@@ -242,6 +242,6 @@ v0.1 单独成篇，是为了给整个系列一个能开始动手的入口。它
 希望读者每次读完，都能找到一条具体路径：运行例子，读懂关键分支，再改动它观察结果。[公开工程仓库](https://github.com/hpoenixf/open-etf-agent)会保留这些固定阶段；如果这种从小问题逐步展开的方式对你有帮助，欢迎 Star 或提出可复现的问题。
 
 <!-- agent-article-sync:guidance:start -->
-完整英文版：[Start with a Report You Can Read Back](../en/articles/open-etf-agent-v01-first-readable-report.md?lang=en)。更多文章见[阅读目录](../catalog.md)与[公开文集](https://github.com/hpoenixf/eff-agent-article)，欢迎 Star 关注后续模块与代码的对照。
+完整英文版：[Start with a Report You Can Read Back](../en/articles/open-etf-agent-v01-first-readable-report.md?lang=en)。更多文章见[阅读目录](../catalog.md)与[公开文集](https://github.com/hpoenixf/fundlix-article)，欢迎 Star 关注后续模块与代码的对照。
 <!-- agent-article-sync:guidance:end -->
 

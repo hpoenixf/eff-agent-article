@@ -37,7 +37,7 @@ description: 汇总所有带金融标签的文章，覆盖金融产品、投研�
 
 <FinanceTopic category="b3" />
 
-[F01 质量研究任务](https://github.com/hpoenixf/eff-agent-article/issues/12)
+[F01 质量研究任务](https://github.com/hpoenixf/fundlix-article/issues/12)
 
 ## C · 业务责任与可信治理
 

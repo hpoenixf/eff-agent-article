@@ -110,7 +110,7 @@ Fundlix 的[备用搜索实现](https://github.com/hpoenixf/fundlix/blob/29915cc
 
 第二个问题值得拿来讨论模型的研究能力。至于第一个问题，这次连模型都不用问。那条公告排在第 13 位。采集程序读到了它，却只把前 12 条交给了下一步。
 
-延伸阅读：[Agent 不必一直在线思考](./agent-autonomous-scheduled-research.md) · [金融 Agent 的可信证据链](./financial-agent-trustworthy-evidence-chain.md) · [在 GitHub 阅读完整文集，欢迎 Star](https://github.com/hpoenixf/eff-agent-article)
+延伸阅读：[Agent 不必一直在线思考](./agent-autonomous-scheduled-research.md) · [金融 Agent 的可信证据链](./financial-agent-trustworthy-evidence-chain.md) · [在 GitHub 阅读完整文集，欢迎 Star](https://github.com/hpoenixf/fundlix-article)
 
 <script setup>
 import BriefCutoffDemo from '../.vitepress/theme/BriefCutoffDemo.vue'

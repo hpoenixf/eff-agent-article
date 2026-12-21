@@ -122,4 +122,4 @@ When designing research recovery, write down three promises separately: what bro
 
 [Async research delivery](agent-asynchronous-research-time-bound-delivery.md) concerns time-based user notifications; [Run termination authority](agent-veto-authority-and-run-termination.md) concerns local refusal and settlement; [externalized tool results](tool-results-outside-model-context.md) concerns result projection and later model consumption. They are related problems, not reasons to create a universal Recovery Manager.
 
-[ETF Agent engineering notes on GitHub](https://github.com/hpoenixf/eff-agent-article) (Stars and discussion welcome).
+[ETF Agent engineering notes on GitHub](https://github.com/hpoenixf/fundlix-article) (Stars and discussion welcome).

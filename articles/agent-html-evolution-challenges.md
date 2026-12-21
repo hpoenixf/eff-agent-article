@@ -153,5 +153,5 @@ ModelDirectHtml --> SharedArtifactDelivery["共享文件交付"]
 
 ## 延伸阅读与交流
 
-- [ETF Agent 工程文章与连续阅读目录](https://github.com/hpoenixf/eff-agent-article)：包含更多 Agent Runtime、Publication、Python 与工程演化案例。如果对这些实践感兴趣，欢迎在 GitHub 点个 **Star**。
+- [ETF Agent 工程文章与连续阅读目录](https://github.com/hpoenixf/fundlix-article)：包含更多 Agent Runtime、Publication、Python 与工程演化案例。如果对这些实践感兴趣，欢迎在 GitHub 点个 **Star**。
 - [个人技术博客](https://hpoenixf.com/)：按时间阅读技术分享与思考。

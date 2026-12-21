@@ -132,4 +132,4 @@ Only after those facts are stable can feedback become a reliable starting point 
 
 [Failure diagnostics and attribution](../../en/articles/agent-failure-is-a-boundary-problem.md) examines how to identify the last confirmed blocker; [honest evaluation](../../en/articles/honest-agent-evaluation.md) distinguishes test strength and user outcomes. This article addresses the narrower, independently owned feedback-record problem: accurately persisting and rereading a user's evaluation of a particular answer.
 
-The [ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article) repository collects further implementation stories and architectural trade-offs. Stars are welcome if this work is useful.
+The [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article) repository collects further implementation stories and architectural trade-offs. Stars are welcome if this work is useful.

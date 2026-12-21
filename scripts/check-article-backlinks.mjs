@@ -5,7 +5,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateRealTenEvidence } from './real-ten-evidence.mjs';
 export { validateRealTenEvidence } from './real-ten-evidence.mjs';
-const CODE = 'hpoenixf/open-etf-agent', ARTICLES = 'hpoenixf/eff-agent-article';
+const CODE = 'hpoenixf/open-etf-agent', ARTICLES = 'hpoenixf/fundlix-article';
 const SHA = /^[a-f0-9]{40}$/, SLUG = /^[a-z0-9-]+$/;
 const MANIFEST = 'docs/verification/article-coverage.json';
 const RECEIPT = 'docs/verification/article-coverage-receipts.json';

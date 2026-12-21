@@ -163,7 +163,7 @@ flowchart TD
 
 三种证据表示可以单独使用，也可以互补；图中没有要求每份资料全部走一遍。取得更多内容，也仍需单独判断它是否支持结论。
 
-这些机制在[《从能读取到能研究：我们如何把 PDF 阅读升级为可追溯的多模态能力》](https://github.com/hpoenixf/eff-agent-article/blob/main/articles/024-agent-pdf-from-text-to-evidence.md)中已经展开。沿整条研究链，后续结论都应当对应实际取得的那部分材料。
+这些机制在[《从能读取到能研究：我们如何把 PDF 阅读升级为可追溯的多模态能力》](https://github.com/hpoenixf/fundlix-article/blob/main/articles/024-agent-pdf-from-text-to-evidence.md)中已经展开。沿整条研究链，后续结论都应当对应实际取得的那部分材料。
 
 ### 资料的身份要跟着实际内容走
 
@@ -240,7 +240,7 @@ flowchart TD
 2. **局部执行**：Python Child 先核对样本、对象映射和方法条件，再执行计算；失败就交回失败与缺口。隔离沙箱限制执行环境，并不会消除私人资料的授权依赖。更完整的计算与工作区机制见[Python 计算工作台](agent-python-compute-workbench-evolution.md)。
 3. **最终消费**：Child 交回结果、原始依据、口径与限制，Main 实际读取并用于原问题。若费用条款与底层持仓说明了不同风险，回答要解释它们如何影响选择，而不是只在末尾附两份专家报告。来源冲突时，回到原对象、日期和覆盖复核。
 
-这就是这里保留多代理的理由：**隔离局部过程，但不隔断证据的来路，也不转移 Main 的综合责任。** Subagent 的执行、恢复与专业化细节另见[《Subagent：从上下文隔离到专业化协作》](https://github.com/hpoenixf/eff-agent-article/blob/main/articles/agent-subagent-context-specialization.md)。
+这就是这里保留多代理的理由：**隔离局部过程，但不隔断证据的来路，也不转移 Main 的综合责任。** Subagent 的执行、恢复与专业化细节另见[《Subagent：从上下文隔离到专业化协作》](https://github.com/hpoenixf/fundlix-article/blob/main/articles/agent-subagent-context-specialization.md)。
 
 ## 六、计算正确，还需要金融方法成立
 
@@ -320,7 +320,7 @@ FinRobot V2 提供了一个具体参照。在其固定版本的[权益研究现�
 
 我们也没有为此设计一个能否决所有回答的金融总开关。必要输入不足时，受影响计算可以没有值，并说明原因；可选诊断没有执行或暂不可用时，也不应让独立有效的研究内容消失。诊断帮助指出问题，原领域负责修正真实算法，正文交付继续由既有发布边界处理。
 
-对模型而言，任务还没有结束。它需要忠实使用计算结果，保留方法条件，再讨论其对用户问题的意义。我们在[《金融 AI 最危险的“专业感”：数据是真的，数字却算错了》](https://github.com/hpoenixf/eff-agent-article/blob/main/articles/031-fintech-data-time-and-reproducible-numbers.md)中已经讨论过来源、计算与最终解释的差别。本文更关心这些差别怎样一起进入后面的综合判断。
+对模型而言，任务还没有结束。它需要忠实使用计算结果，保留方法条件，再讨论其对用户问题的意义。我们在[《金融 AI 最危险的“专业感”：数据是真的，数字却算错了》](https://github.com/hpoenixf/fundlix-article/blob/main/articles/031-fintech-data-time-and-reproducible-numbers.md)中已经讨论过来源、计算与最终解释的差别。本文更关心这些差别怎样一起进入后面的综合判断。
 
 ## 七、把依据和条件一起带进最终答案
 
@@ -332,7 +332,7 @@ FinRobot V2 提供了一个具体参照。在其固定版本的[权益研究现�
 
 这一段推理中，引用帮助读者回到披露和计算，但“是否改善了分散”仍需要把目标、方法与资料联系起来。每个句子后都有标号，也无法代替这项工作。
 
-这个区别在[《为什么 AI 明明有很多引用，回答还是不够可靠？》](https://github.com/hpoenixf/eff-agent-article/blob/main/articles/ai-citations-do-not-prove-reliability.md)中有独立讨论。它在交付时体现为清楚的职责：引用绑定保留来源归属，主代理继续承担解释责任。
+这个区别在[《为什么 AI 明明有很多引用，回答还是不够可靠？》](https://github.com/hpoenixf/fundlix-article/blob/main/articles/ai-citations-do-not-prove-reliability.md)中有独立讨论。它在交付时体现为清楚的职责：引用绑定保留来源归属，主代理继续承担解释责任。
 
 ### 正文进入发布之后，有了可保存的版本
 
@@ -344,7 +344,7 @@ FinRobot V2 提供了一个具体参照。在其固定版本的[权益研究现�
 
 这对金融研究尤其有用。一份比较可能先交付已经确认的条款，随后补上计算，再修正某个条件。它们共同构成同一研究中的回答，而不必等所有局部工作结束才第一次出现。
 
-准备、修订与恢复的完整机制，可以继续读[《Agent 已经生成答案，为什么还需要一个独立的发布系统？》](https://github.com/hpoenixf/eff-agent-article/blob/main/articles/019-agent-answer-publication.md)。
+准备、修订与恢复的完整机制，可以继续读[《Agent 已经生成答案，为什么还需要一个独立的发布系统？》](https://github.com/hpoenixf/fundlix-article/blob/main/articles/019-agent-answer-publication.md)。
 
 ### 局部问题，应当有准确的局部表达
 
@@ -366,7 +366,7 @@ FinRobot V2 提供了一个具体参照。在其固定版本的[权益研究现�
 
 历史文件也有自己的时间含义。它可以保留当时生成的内容，下载时不应拿今天组合的新鲜度重新要求它成为一份“当前报告”。若需要分享，授权针对明确接收者与固定文件版本，也不能因此扩大到原账户或全部来源。
 
-在[《HTML 都保存了，为什么还是交付失败？一次 Agent 报告系统的架构反转》](https://github.com/hpoenixf/eff-agent-article/blob/main/articles/agent-html-evolution-challenges.md)中，我们已经详细讨论了这条交付链。这里的落点是：一份金融报告交出去时，用户应当拿到同一份、确实保存并获准读取的文件。文件可打开，仍需与分析内容是否正确分别判断。
+在[《HTML 都保存了，为什么还是交付失败？一次 Agent 报告系统的架构反转》](https://github.com/hpoenixf/fundlix-article/blob/main/articles/agent-html-evolution-challenges.md)中，我们已经详细讨论了这条交付链。这里的落点是：一份金融报告交出去时，用户应当拿到同一份、确实保存并获准读取的文件。文件可打开，仍需与分析内容是否正确分别判断。
 
 保存正文与保存 HTML 文件如果落在不同持久化资源，并且业务要求两者必须共同成功，就会遇到传统的 **Dual-write（跨资源双写一致性）**问题。[Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html)主要处理数据库状态与消息发布难以原子完成的场景；[Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)用于组织多个本地事务以及必要的补偿或恢复。它们提供了理解失败与恢复的参照，但本文没有证据表明当前交付路径实现了 Outbox 或 Saga，也不把“附件必须成功”强加给所有回答。
 
@@ -527,5 +527,5 @@ flowchart TD
 
 欢迎到[独立阅读站](https://hpoenixf.com/eff-agent-article/)，结合目录、架构图和前后篇连续阅读。
 
-系列文章与图文资料整理在 [GitHub 仓库](https://github.com/hpoenixf/eff-agent-article)。如果这篇文章对你有帮助，欢迎点个 **Star** 支持，也欢迎通过 Issues 交流问题。
+系列文章与图文资料整理在 [GitHub 仓库](https://github.com/hpoenixf/fundlix-article)。如果这篇文章对你有帮助，欢迎点个 **Star** 支持，也欢迎通过 Issues 交流问题。
 <!-- agent-article-sync:guidance:end -->

@@ -559,4 +559,4 @@ ETF Agent 已有的工程工作，真正有辨识度的部分，是围绕投资�
 
 本系列原则篇：[通用 Agent 框架之后，为什么还需要金融垂类能力？](./vertical-financial-agent-principles-panorama)。相关机制可继续阅读[金融 Agent 全景](./financial-agent-system-panorama)、[精确数值与领域计算](./agent-numeric-kernel-exact-units-rounding)、[子代理全景](./agent-subagent-context-specialization)和[回答发布](./019-agent-answer-publication)。
 
-欢迎到 [Agent 工程文集](https://github.com/hpoenixf/eff-agent-article) 讨论具体取舍，也可以 Star 保存阅读入口。公开教学代码与私有研究系统的证据范围请分别理解。
+欢迎到 [Agent 工程文集](https://github.com/hpoenixf/fundlix-article) 讨论具体取舍，也可以 Star 保存阅读入口。公开教学代码与私有研究系统的证据范围请分别理解。

@@ -273,5 +273,5 @@ ETF Agent 的一个真实边界可以帮助理解为什么“旧断言不成立�
 - [工程知识：按需加载、长期记忆与退役](027-agent-context-document-history.md)：哪些知识应继续指导当前研发，哪些适合留作参考。
 - [English edition](/en/articles/docs-code-tests-evolve-together) · [架构原则与工程方法](/principles)
 
-欢迎在 [GitHub 文集](https://github.com/hpoenixf/eff-agent-article)交流；如果这些工程案例对你有帮助，也欢迎点一个 Star。
+欢迎在 [GitHub 文集](https://github.com/hpoenixf/fundlix-article)交流；如果这些工程案例对你有帮助，也欢迎点一个 Star。
 <!-- agent-article-sync:guidance:end -->

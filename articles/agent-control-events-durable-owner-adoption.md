@@ -172,4 +172,4 @@ node --test --test-concurrency=1 --test-name-pattern='^7\.3 cancel during pendin
 
 [持久 HIL：用户回复如何接回研究](https://hpoenixf.com/eff-agent-article/articles/agent-durable-human-interaction-response-adoption)讨论持久人机交互的准入，[定时研究](https://hpoenixf.com/eff-agent-article/articles/agent-autonomous-scheduled-research)解释定时任务的长期承诺；[异步交付](https://hpoenixf.com/eff-agent-article/articles/agent-asynchronous-research-time-bound-delivery)解释会话事件与历史交付中的通知与 History。
 
-[公开工程文集](https://github.com/hpoenixf/eff-agent-article)收录更多基于实际系统演化的文章。欢迎 Star 关注后续更新。
+[公开工程文集](https://github.com/hpoenixf/fundlix-article)收录更多基于实际系统演化的文章。欢迎 Star 关注后续更新。

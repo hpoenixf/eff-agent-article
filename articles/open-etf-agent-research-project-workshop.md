@@ -25,7 +25,7 @@ import { withBase } from 'vitepress'
 
 **这篇要完成的，就是“自己的资料进来，一份可核对的报告和一个可继续的任务留下”。** 我们会创建项目，把问题绑定到资料快照，让真实模型选择下一步，再把资料检索与受限专家核对放进同一项新任务，最后检查怎样继续未完成的工作。不是照着预写的工具动作跑一次 Demo。
 
-[深入篇](open-etf-agent-v010-system-design.md)解释交接为何需要契约；这里固定已发布的 **v0.24.0**，跟随读者的输入和产物前进。[原 v0.20 练习全文](https://github.com/hpoenixf/eff-agent-article/blob/16547101a8a42f01a62695a7a4e32ecfcace0d05/articles/open-etf-agent-research-project-workshop.md)保留旧命令、资料和观察，旧项目不要直接套用新版步骤。
+[深入篇](open-etf-agent-v010-system-design.md)解释交接为何需要契约；这里固定已发布的 **v0.24.0**，跟随读者的输入和产物前进。[原 v0.20 练习全文](https://github.com/hpoenixf/fundlix-article/blob/16547101a8a42f01a62695a7a4e32ecfcace0d05/articles/open-etf-agent-research-project-workshop.md)保留旧命令、资料和观察，旧项目不要直接套用新版步骤。
 
 原 v0.20 的[真实运行记录](https://github.com/hpoenixf/open-etf-agent/blob/a5cef6d5cf1a4597f0f1271025cd6cc16be151e5/docs/verification/v020/case-mechanism-observations.json)支持资料、Memory、Child 与恢复的早期路径；后来的 [Knowledge 实跑](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/verification/v023-release.zh-CN.md)包含 Main 检索、Child 读原文、Main 消费交接并保存报告。后者属于固定 v0.23 执行源码，不是 v0.24 新跑的组合测评。本文按 v0.24 核对命令和离线准备步骤，没有为改稿再调用模型，也不承诺这组终端命令或新材料会得到同样答案。
 

@@ -18,7 +18,7 @@ readingBrief:
 
 前两篇已经解释了 AI 怎样决定 Loop 的下一步，以及十个模块各自负责什么。这一篇往前走一步：**资料经过多个工具、任务交给另一个进程、部分工作交给另一个助手时，怎样继续完成同一件事？**
 
-这也是 Fundlix 从 v0.10 演进到 v0.15 的一条阅读主线。原来的系统设计文章与新增专家协作内容在这里合为一篇，保留原链接；[v0.10 原稿](https://github.com/hpoenixf/eff-agent-article/blob/a377164e53e5f63b7a6114d54e2635c084dfbbcd/articles/open-etf-agent-v010-system-design.md)仍可按固定版本阅读。
+这也是 Fundlix 从 v0.10 演进到 v0.15 的一条阅读主线。原来的系统设计文章与新增专家协作内容在这里合为一篇，保留原链接；[v0.10 原稿](https://github.com/hpoenixf/fundlix-article/blob/a377164e53e5f63b7a6114d54e2635c084dfbbcd/articles/open-etf-agent-v010-system-design.md)仍可按固定版本阅读。
 
 我们看三个具体问题：资料怎样变成报告，任务怎样持续执行，专家怎样参与主任务。它们对应独立示例，共享同一套执行基础。默认公开命令使用合成资料和脚本模拟的模型动作，实际执行工具、存储与进程交接。
 
@@ -346,7 +346,7 @@ Child 返回核对说明时，也把取得的原始页面交回来。可以把�
 
 v0.20 已提供独立的本地研究项目入口：明确导入自己的资料、提交自然任务、管理获准 Memory、执行或继续原 Run，再冷读持久报告。它解决的是“读者如何使用”，不是改变前面 v0.15 的历史能力。实际步骤转到[研究项目练手篇](open-etf-agent-research-project-workshop.md)，公开能力与不支持的组合以[固定项目指南](https://github.com/hpoenixf/open-etf-agent/blob/88afb84958ed8de9108d756cdc0d63e6d2fbee24/docs/research-project.zh-CN.md)为准。
 
-真实模型与机制验证仍是分层证据，不是所有历史任务都通过，也不等于投资研究质量。此前较完整的 v0.19/v0.20 补充说明保留在[本文的固定历史版本](https://github.com/hpoenixf/eff-agent-article/blob/041f6abda2f5e93da32c7882e692761b52c6096b/articles/open-etf-agent-v010-system-design.md)，不随此次阅读分工而改写。
+真实模型与机制验证仍是分层证据，不是所有历史任务都通过，也不等于投资研究质量。此前较完整的 v0.19/v0.20 补充说明保留在[本文的固定历史版本](https://github.com/hpoenixf/fundlix-article/blob/041f6abda2f5e93da32c7882e692761b52c6096b/articles/open-etf-agent-v010-system-design.md)，不随此次阅读分工而改写。
 
 ## 六、把工程机制接回一次用户体验
 
@@ -428,7 +428,7 @@ node dist/src/session-cli.mjs publication --session runs/article-worker --run or
 
 下一站先到[**练手篇：把自己的资料交给 Agent**](./open-etf-agent-research-project-workshop.md)，导入资料、执行任务并核对报告；之后再读[**《从一次提问到答案可见：ETF Agent 六层调用全景》**](./017-prompt-to-answer-six-layer-panorama-v3.md)。建议先只顺着 L1 → L6 路线阅读，再按兴趣放大 Main/Child、工具结果和 Publication 等关键交接。**不要把图背下来；用它定位责任和验证证据。**
 
-[返回进阶](./agent-ten-modules.md) · [当前开源入口](https://github.com/hpoenixf/open-etf-agent) · [English](../en/articles/open-etf-agent-v010-system-design.md) · [工程文集（欢迎 Star）](https://github.com/hpoenixf/eff-agent-article)
+[返回进阶](./agent-ten-modules.md) · [当前开源入口](https://github.com/hpoenixf/open-etf-agent) · [English](../en/articles/open-etf-agent-v010-system-design.md) · [工程文集（欢迎 Star）](https://github.com/hpoenixf/fundlix-article)
 
 
 <!-- introductory-series-links:start -->

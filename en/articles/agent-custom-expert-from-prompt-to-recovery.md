@@ -229,5 +229,5 @@ Each method need not bring its own model, permission ledger, budget, and recover
 <!-- agent-article-sync:guidance:start -->
 ## Further Reading and Discussion
 
-[Subagents: From Context Isolation to Specialized Collaboration](/en/articles/agent-subagent-context-specialization) · [Models Understand; Code Authorizes](/en/articles/011-model-understands-code-authorizes) · [ETF Agent engineering articles on GitHub](https://github.com/hpoenixf/eff-agent-article) (Stars welcome).
+[Subagents: From Context Isolation to Specialized Collaboration](/en/articles/agent-subagent-context-specialization) · [Models Understand; Code Authorizes](/en/articles/011-model-understands-code-authorizes) · [ETF Agent engineering articles on GitHub](https://github.com/hpoenixf/fundlix-article) (Stars welcome).
 <!-- agent-article-sync:guidance:end -->

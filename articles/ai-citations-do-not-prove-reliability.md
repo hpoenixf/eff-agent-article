@@ -115,4 +115,4 @@ History 的正文、引用附件和工具面板有不同生命周期。我们遇
 
 <div><a id="延伸阅读"></a></div>
 
-延伸：[金融 Agent 可信证据链](financial-agent-trustworthy-evidence-chain.md)讨论金额、时点、计算与研究交接的领域级复算；[测评全景](honest-agent-evaluation.md)讨论怎样评价引用是否支持结论。更多文章见 [ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article)。
+延伸：[金融 Agent 可信证据链](financial-agent-trustworthy-evidence-chain.md)讨论金额、时点、计算与研究交接的领域级复算；[测评全景](honest-agent-evaluation.md)讨论怎样评价引用是否支持结论。更多文章见 [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article)。

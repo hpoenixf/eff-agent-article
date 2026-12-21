@@ -196,5 +196,5 @@ If the object is a software change, connect requirements, implementation, and ve
 - [Agent Engineering Suite: Connecting Requirements to Release](./agent-engineering-suite)
 - [From Model and Harness to a Research Loop That Revises Its Judgments](./etf-agent-model-harness-research-loop)
 
-If this article is useful, consider starring the [GitHub article collection](https://github.com/hpoenixf/eff-agent-article) and joining the discussion on agent engineering.
+If this article is useful, consider starring the [GitHub article collection](https://github.com/hpoenixf/fundlix-article) and joining the discussion on agent engineering.
 <!-- agent-article-sync:guidance:end -->

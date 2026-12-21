@@ -223,4 +223,4 @@ npm run session -- response-status --session runs/article-reply --run RUN_ID
 
 [前台与后台研究的并行体验](https://hpoenixf.com/eff-agent-article/articles/agent-background-research-collaborative-experience)讨论用户如何在长研究期间继续聊天；[异步研究按时交付](https://hpoenixf.com/eff-agent-article/articles/agent-asynchronous-research-time-bound-delivery)讨论时间承诺与保存的结果。它们与本文的人机交接可以协作，但不替代回答的精确关联和采用。
 
-更多机制案例收录于 [ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article)。欢迎 Star 公开技术文集。
+更多机制案例收录于 [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article)。欢迎 Star 公开技术文集。

@@ -18,7 +18,7 @@ readingBrief:
 
 The first two articles explained how AI chooses the next step in a loop and what ten modules do. Now take another step: **How does the same work continue when information passes through several tools, another process takes over execution, or another assistant handles part of the task?**
 
-This is one reading path through Fundlix from v0.10 to v0.15. The original system-design article and the new specialist walkthrough are combined here at the original URL. The [original v0.10 edition](https://github.com/hpoenixf/eff-agent-article/blob/a377164e53e5f63b7a6114d54e2635c084dfbbcd/en/articles/open-etf-agent-v010-system-design.md) remains available as a fixed snapshot.
+This is one reading path through Fundlix from v0.10 to v0.15. The original system-design article and the new specialist walkthrough are combined here at the original URL. The [original v0.10 edition](https://github.com/hpoenixf/fundlix-article/blob/a377164e53e5f63b7a6114d54e2635c084dfbbcd/en/articles/open-etf-agent-v010-system-design.md) remains available as a fixed snapshot.
 
 We will examine three questions: how information becomes a report, how execution continues, and how a specialist contributes. These are independent examples sharing the same execution foundation. Default public commands use synthetic material and scripted model actions while executing actual tools, storage, and process handoffs.
 
@@ -346,7 +346,7 @@ Rather than turning this section into a second application tutorial, keep the [f
 
 v0.20 provides a separate local research-project entry: explicitly import your documents, submit a natural task, manage approved Memory, execute or continue the original Run, and reopen its persisted report. This addresses how a reader uses the system; it does not change v0.15's historical capabilities. Follow the [research-project workshop](open-etf-agent-research-project-workshop.md) for the steps, and the [fixed project guide](https://github.com/hpoenixf/open-etf-agent/blob/88afb84958ed8de9108d756cdc0d63e6d2fbee24/docs/research-project.md) for supported capabilities and excluded combinations.
 
-Real-model execution and mechanism checks remain layered evidence, not proof that every historical task passed or that financial research quality is established. The fuller v0.19/v0.20 discussion remains in this article's [fixed historical edition](https://github.com/hpoenixf/eff-agent-article/blob/041f6abda2f5e93da32c7882e692761b52c6096b/en/articles/open-etf-agent-v010-system-design.md); changing the reading sequence does not rewrite that record.
+Real-model execution and mechanism checks remain layered evidence, not proof that every historical task passed or that financial research quality is established. The fuller v0.19/v0.20 discussion remains in this article's [fixed historical edition](https://github.com/hpoenixf/fundlix-article/blob/041f6abda2f5e93da32c7882e692761b52c6096b/en/articles/open-etf-agent-v010-system-design.md); changing the reading sequence does not rewrite that record.
 
 ## 6. Return from engineering mechanisms to the user experience
 
@@ -428,7 +428,7 @@ Intermediate introduced ten capabilities. Deep Dive has asked **what they hand t
 
 Next use the [**Workshop: Bring Your Own Documents to an Agent**](./open-etf-agent-research-project-workshop.md) to import sources, run a task, and inspect the report. Then read [**The Six-Layer ETF Agent Request Lifecycle**](./017-prompt-to-answer-six-layer-panorama-v3.md). Start by following L1 → L6; then zoom into Main/Child, tool results, and Publication as needed. **The goal is not to memorize the diagram, but to locate responsibility and verification evidence.**
 
-[Back to Intermediate](./agent-ten-modules.md) · [Current source project](https://github.com/hpoenixf/open-etf-agent) · [中文](../../articles/open-etf-agent-v010-system-design.md) · [Engineering notes on GitHub (stars welcome)](https://github.com/hpoenixf/eff-agent-article)
+[Back to Intermediate](./agent-ten-modules.md) · [Current source project](https://github.com/hpoenixf/open-etf-agent) · [中文](../../articles/open-etf-agent-v010-system-design.md) · [Engineering notes on GitHub (stars welcome)](https://github.com/hpoenixf/fundlix-article)
 
 
 <!-- introductory-series-links:start -->

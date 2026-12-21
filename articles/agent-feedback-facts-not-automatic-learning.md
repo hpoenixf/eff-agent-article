@@ -132,4 +132,4 @@ flowchart TD
 
 [失败诊断与反馈归因](agent-failure-is-a-boundary-problem.md)讨论如何确认最后一个真实阻塞点， [测试与真实评测](honest-agent-evaluation.md)讨论验证强度与用户效果；本文仅处理“用户评价事实如何准确保存与重开读取”的独立问题。
 
-更多实作与设计取舍见 [ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article)；欢迎 Star 支持后续分享。
+更多实作与设计取舍见 [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article)；欢迎 Star 支持后续分享。

@@ -17,7 +17,7 @@ description: 为证券投资与财富管理 AI 长期积累专业问题、证据
 
 **F01 → F02 → F09 → F13** 是编辑优先级，不是任务依赖，也不是四篇新文章的发表承诺。
 
-第一项任务已建：[F01 · 怎样证明一次投资研究真正有效（Issue #12）](https://github.com/hpoenixf/eff-agent-article/issues/12)。先使用“多只 AI 行业基金是否重复集中，应维持还是调整”的完整金融问题，区分数据可靠、方法适用、反证和决策帮助。结束时产出有来源的研究笔记与编辑判断，不要求立即写新文。
+第一项任务已建：[F01 · 怎样证明一次投资研究真正有效（Issue #12）](https://github.com/hpoenixf/fundlix-article/issues/12)。先使用“多只 AI 行业基金是否重复集中，应维持还是调整”的完整金融问题，区分数据可靠、方法适用、反证和决策帮助。结束时产出有来源的研究笔记与编辑判断，不要求立即写新文。
 
 </section>
 
@@ -37,7 +37,7 @@ description: 为证券投资与财富管理 AI 长期积累专业问题、证据
 
 <div class="research-materials">
 
-**既有材料：** [金融研究的可信证据链](/articles/financial-agent-trustworthy-evidence-chain)、[Python 结果消费与研究方法](/articles/financial-agent-python-result-consumption)；[Issue #12 已建](https://github.com/hpoenixf/eff-agent-article/issues/12)
+**既有材料：** [金融研究的可信证据链](/articles/financial-agent-trustworthy-evidence-chain)、[Python 结果消费与研究方法](/articles/financial-agent-python-result-consumption)；[Issue #12 已建](https://github.com/hpoenixf/fundlix-article/issues/12)
 
 </div>
 </article>

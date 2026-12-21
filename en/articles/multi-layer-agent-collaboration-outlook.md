@@ -164,4 +164,4 @@ Return to the investor's original question: which part of the rationale holds, w
 
 [Subagents: from isolation to collaboration](agent-subagent-context-specialization.md) explains execution; [bounded direct Bull/Bear dialogue](bounded-bull-bear-peer-dialogue.md) explains communication; [investment perspectives testing one thesis](investment-perspectives-and-thesis-falsification.md) compares methods with concrete numbers; and [custom experts](agent-custom-expert-from-prompt-to-recovery.md) explains saving and selecting personal guidance. The custom-expert article was still a draft when this outlook was written and entered the collection on October 25, 2026; that does not change the outlook's original date.
 
-More essays are available in the [ETF Agent collection](https://github.com/hpoenixf/eff-agent-article). Stars and reproducible counterexamples are welcome. This is an engineering discussion, not investment advice.
+More essays are available in the [ETF Agent collection](https://github.com/hpoenixf/fundlix-article). Stars and reproducible counterexamples are welcome. This is an engineering discussion, not investment advice.

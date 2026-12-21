@@ -17,7 +17,7 @@ The [curated finance topics](/en/fintech) show what is already worth reading. Th
 
 **F01 → F02 → F09 → F13** is the editorial priority, not a dependency chain or a commitment to publish four essays.
 
-The first actionable item is [F01 · When is an AI investment study genuinely useful? (Issue #12)](https://github.com/hpoenixf/eff-agent-article/issues/12). Use a worked case: whether multiple AI-sector funds cause overlapping exposure and whether the evidence supports holding, adjusting or waiting. A valid deliverable is a sourced research note with methodology, counterexamples, limits and an editorial decision—**not a new publication by default**.
+The first actionable item is [F01 · When is an AI investment study genuinely useful? (Issue #12)](https://github.com/hpoenixf/fundlix-article/issues/12). Use a worked case: whether multiple AI-sector funds cause overlapping exposure and whether the evidence supports holding, adjusting or waiting. A valid deliverable is a sourced research note with methodology, counterexamples, limits and an editorial decision—**not a new publication by default**.
 
 </section>
 
@@ -37,7 +37,7 @@ Separate factual correctness, suitable methods, counterevidence and decision hel
 
 <div class="research-materials">
 
-**Existing material:** [Trustworthy financial evidence chain](/articles/financial-agent-trustworthy-evidence-chain) (**Chinese original**)、[Financial Python result consumption](/en/articles/financial-agent-python-result-consumption)；[Issue #12 opened](https://github.com/hpoenixf/eff-agent-article/issues/12)
+**Existing material:** [Trustworthy financial evidence chain](/articles/financial-agent-trustworthy-evidence-chain) (**Chinese original**)、[Financial Python result consumption](/en/articles/financial-agent-python-result-consumption)；[Issue #12 opened](https://github.com/hpoenixf/fundlix-article/issues/12)
 
 </div>
 </article>

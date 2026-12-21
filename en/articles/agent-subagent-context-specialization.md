@@ -269,5 +269,5 @@ The [same-version verification entry](https://github.com/hpoenixf/open-etf-agent
 <!-- agent-article-sync:guidance:start -->
 ## Further Reading and Discussion
 
-[Panorama series](/en/panorama) · [Chinese original](/articles/agent-subagent-context-specialization) · [Public article source](https://github.com/hpoenixf/eff-agent-article) (Stars welcome).
+[Panorama series](/en/panorama) · [Chinese original](/articles/agent-subagent-context-specialization) · [Public article source](https://github.com/hpoenixf/fundlix-article) (Stars welcome).
 <!-- agent-article-sync:guidance:end -->

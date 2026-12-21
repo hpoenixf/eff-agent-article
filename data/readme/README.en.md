@@ -76,9 +76,9 @@ npm run check:catalog
 npm run docs:build
 ```
 
-The build renders Mermaid diagrams and needs a working Chrome/Chromium. Full Git history supplies reliable article dates. Edit bilingual README sources in [data/readme](https://github.com/hpoenixf/eff-agent-article/tree/main/data/readme): [book.mjs](book.mjs) owns category and article order, [book.en.mjs](book.en.mjs) owns English labels and translation availability, and [the Open release snapshot](data/open-etf-agent/published-releases.json) records verified public release identities. Regenerate after source edits rather than maintaining a second article or release list.
+The build renders Mermaid diagrams and needs a working Chrome/Chromium. Full Git history supplies reliable article dates. Edit bilingual README sources in [data/readme](https://github.com/hpoenixf/fundlix-article/tree/main/data/readme): [book.mjs](book.mjs) owns category and article order, [book.en.mjs](book.en.mjs) owns English labels and translation availability, and [the Open release snapshot](data/open-etf-agent/published-releases.json) records verified public release identities. Regenerate after source edits rather than maintaining a second article or release list.
 
-[Maintenance and publication](MAINTENANCE.md) · [Report an issue](https://github.com/hpoenixf/eff-agent-article/issues): include the article URL, passage, and suggested improvement; do not upload credentials, private data, or raw logs. Articles and passing tests do not establish production readiness or investment outcomes. This collection is not investment or legal advice. The separate code repository’s MIT license does not automatically apply to these essays or referenced material.
+[Maintenance and publication](MAINTENANCE.md) · [Report an issue](https://github.com/hpoenixf/fundlix-article/issues): include the article URL, passage, and suggested improvement; do not upload credentials, private data, or raw logs. Articles and passing tests do not establish production readiness or investment outcomes. This collection is not investment or legal advice. The separate code repository’s MIT license does not automatically apply to these essays or referenced material.
 
 ## Author and community
 
@@ -89,7 +89,7 @@ The build renders Mermaid diagrams and needs a working Chrome/Chromium. Full Git
 
 Continue reading and discussing in WeChat. Save the QR image on your phone and scan it in WeChat.
 
-<img src="https://raw.githubusercontent.com/hpoenixf/eff-agent-article/main/public/images/wechat-public-account.jpg" alt="QR code for the 小飞的 AI 投研工坊 WeChat publication" width="180" height="180" />
+<img src="https://raw.githubusercontent.com/hpoenixf/fundlix-article/main/public/images/wechat-public-account.jpg" alt="QR code for the 小飞的 AI 投研工坊 WeChat publication" width="180" height="180" />
 
 </details>
 
@@ -97,4 +97,4 @@ Continue reading and discussing in WeChat. Save the QR image on your phone and s
 
 Original article URLs and complete historical editions remain available: [six-layer V2](en/articles/017-prompt-to-answer-six-layer-panorama.md) · [six-layer V1 (Chinese)](articles/017-prompt-to-answer-six-layer-panorama-v1.md). The current catalogue uses V3; historical editions and merge notices do not count as new current articles.
 
-[Previous README snapshot](https://github.com/hpoenixf/eff-agent-article/blob/75916debf634279af4a6521569a38eb93dfff142/README.md) preserves the earlier navigation and dated updates.
+[Previous README snapshot](https://github.com/hpoenixf/fundlix-article/blob/75916debf634279af4a6521569a38eb93dfff142/README.md) preserves the earlier navigation and dated updates.

@@ -323,4 +323,4 @@ AI 负责写代码，人类负责验证。
 - [为什么 AI 明明有很多引用，回答还是不够可靠？](https://hpoenixf.com/eff-agent-article/articles/ai-citations-do-not-prove-reliability)：进一步讨论资料、引用和结论之间的关系。
 - [金融 AI 最危险的“专业感”](https://hpoenixf.com/eff-agent-article/articles/031-fintech-data-time-and-reproducible-numbers)：金融数值、方法口径和可复算性的工程实践。
 
-更多工程实践见 [ETF Agent Engineering Notes](https://github.com/hpoenixf/eff-agent-article)。欢迎 Star 或分享能够挑战这些判断的工程反例。
+更多工程实践见 [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article)。欢迎 Star 或分享能够挑战这些判断的工程反例。

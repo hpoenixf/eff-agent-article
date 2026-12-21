@@ -5,7 +5,7 @@ import StarLink from './StarLink.vue'
 
 const { page, lang } = useData()
 const isArticle = computed(() => /^(?:en\/)?articles\//.test(page.value.relativePath))
-const feedbackUrl = computed(() => 'https://github.com/hpoenixf/eff-agent-article/issues/new?title=' +
+const feedbackUrl = computed(() => 'https://github.com/hpoenixf/fundlix-article/issues/new?title=' +
   encodeURIComponent('Reader feedback: ' + page.value.relativePath) + '&body=' +
   encodeURIComponent('Page: https://hpoenixf.com/eff-agent-article/' + page.value.relativePath.replace(/\.md$/, '') + '\n\nWhat was unclear or needs correction?\n'))
 </script>

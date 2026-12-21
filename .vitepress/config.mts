@@ -52,7 +52,7 @@ export default defineConfig({
         returnToTopLabel: 'Back to Top',
         sidebarMenuLabel: 'Menu',
         darkModeSwitchLabel: 'Toggle Appearance',
-        editLink: { pattern: 'https://github.com/hpoenixf/eff-agent-article/edit/main/:path', text: 'Improve This Page on GitHub' },
+        editLink: { pattern: 'https://github.com/hpoenixf/fundlix-article/edit/main/:path', text: 'Improve This Page on GitHub' },
         footer: {
           message: 'Engineering notes, evidence and boundaries. · Contact: <a href="mailto:hpoenixf@foxmail.com">hpoenixf@foxmail.com</a> · WeChat: hpoenixf0510',
           copyright: 'Fundlix Engineering Notes'
@@ -208,7 +208,7 @@ export default defineConfig({
     sidebarMenuLabel: '目录',
     darkModeSwitchLabel: '切换外观',
     editLink: {
-      pattern: 'https://github.com/hpoenixf/eff-agent-article/edit/main/:path',
+      pattern: 'https://github.com/hpoenixf/fundlix-article/edit/main/:path',
       text: '在 GitHub 改进此页'
     },
     search: {

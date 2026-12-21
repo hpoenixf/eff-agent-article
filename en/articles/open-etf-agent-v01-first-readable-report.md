@@ -242,6 +242,6 @@ Those articles will retain their own questions and history, then add the relevan
 The aim is to leave readers with a concrete path: run an example, understand the important branch, then change it and observe the result. The [public engineering repository](https://github.com/hpoenixf/open-etf-agent) preserves these fixed stages. If this progression from small, concrete problems is useful, a Star or a reproducible issue is welcome.
 
 <!-- agent-article-sync:guidance:start -->
-Read the [complete Chinese version](../../articles/open-etf-agent-v01-first-readable-report.md?lang=zh). More articles are available in the [reading catalog](../catalog.md) and the [public collection](https://github.com/hpoenixf/eff-agent-article). A Star is welcome if you would like to follow the connections between module articles and runnable code.
+Read the [complete Chinese version](../../articles/open-etf-agent-v01-first-readable-report.md?lang=zh). More articles are available in the [reading catalog](../catalog.md) and the [public collection](https://github.com/hpoenixf/fundlix-article). A Star is welcome if you would like to follow the connections between module articles and runnable code.
 <!-- agent-article-sync:guidance:end -->
 
