@@ -1,6 +1,6 @@
 ---
 title: "Where Did 4.31% Come From? Fundlix Data, from Source to Report"
-description: 'From one observed rate and a missing Saturday to fund identity, three clocks, provider entitlements and comparable evidence: what ships, what has been verified and what the roadmap still requires.'
+description: "Start with an observed 4.31% and a missing Saturday. A simulated revision shows why today's rate may be unusable in a historical report and how to check timing, sources and permissions."
 date: 2026-12-19
 readingBrief:
   takeaways:
@@ -82,6 +82,27 @@ Imagine an entirely fictional fund whose end-of-March holdings are published in 
 A subsequent correction complicates the example. The same URL may now serve a revised report. Its reporting period and even prominent publication date may be unchanged. To explain an earlier report, connect the run to the source version and input it was allowed to retain. Where a license forbids keeping the entire response, preserve permitted excerpts, retrieval information and the source's public identifiers; say which portion cannot be reconstructed verbatim. Reproducibility is not a license to publish a vendor's history.
 
 Date precision matters too. An observation may be day-level while an “available before market open” question requires a time and time zone. Friday's trading session in one market does not certify that all disclosures from another market were already public. When only a date is provided, claim day-level eligibility if justified; don't invent a midnight publication instant. For SOFR the distinction translates into two plain sentences: “The source reports this value for that effective day” and “A researcher knew this value at that particular time.” Each requires different evidence.
+
+### One millisecond apart, which rate could the researcher cite?
+
+Change “What does today's query return for March 7 SOFR?” to “Which March 7 rate could I cite on the morning of March 10?” The effective date stays put. The second question requires a history of releases.
+
+The **synthetic fixture** in [Fundlix Data #39](https://github.com/hpoenixf/fundlix-data/pull/39) uses invented rates and publication times. Keep these separate from the observed 4.31% at the start of this article. For March 7, 2025, the initial release arrives on March 10 at 08:01 New York time and a revision at 14:33. Daylight saving time puts those events at 12:01 and 18:33 UTC.
+
+| Report cutoff on March 10 (UTC) | Usable rate | Evidence |
+| --- | --- | --- |
+| 12:00:59 | `null` | One second before the first release, `not-yet-published`. |
+| 13:00:00 | 4.34% | Only the initial rate is public. |
+| 18:32:59.999 | 4.34% | One millisecond before the revision, the initial rate still applies. |
+| 18:33:00 | 4.36% | The revision falls exactly on the inclusive cutoff. |
+
+Delete the initial release and keep only the correction. The morning report can no longer substantiate 4.34%. Backfilling 4.36% would leak future information. A missing initial release or coverage ending before the cutoff yields `incomplete-history`. No history file yields `history-unavailable`. Both indicate gaps in evidence. In the first row above we actually know publication had yet to happen.
+
+Two more timestamps matter. The caller declares complete coverage through March 11 at 00:00 UTC. Retrieval follows at 00:01. This history can reconstruct public availability under that assumption. Proving that our system received the rate the previous morning would require retrieval records from that run.
+
+[The New York Fed](https://www.newyorkfed.org/markets/reference-rates/sofr) defines the measure. When the author of #39 checked [the official response for this effective date](https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2025-03-07&endDate=2025-03-07), it contained one row with an effective date and revision indicator but no per-version publication times. The fixture cannot fill that gap. One response also cannot establish what every historical channel offers.
+
+Give a historical evaluator the cutoff, version sources, publication times and coverage declaration. A final value available today alone cannot disprove an answer from that morning. Instead, test whether the agent can identify the missing evidence. All 87 tests passed in #39. The SDK, CLI and MCP used the same synthetic history to check selection. History carries the label `caller-supplied`. The tests neither certify vendor coverage nor backtest a live strategy.
 
 ## A Saturday gap is not a disconnected network
 
