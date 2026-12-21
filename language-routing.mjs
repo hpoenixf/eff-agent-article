@@ -16,3 +16,9 @@ export function localizedSitePath(rawPath, language, translatedArticles) {
   }
   return '/' + (language === 'en' ? 'en/' : '') + path
 }
+
+export function englishSuggestion(path, locale, search, translations) {
+  if (!/^en(?:-|$)/i.test(locale) || !/^articles\//.test(path)) return null
+  if (new URLSearchParams(search).has('lang')) return null
+  return localizedSitePath(path, 'en', translations)
+}
