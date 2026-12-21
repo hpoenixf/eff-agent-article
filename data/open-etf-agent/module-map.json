@@ -6,7 +6,7 @@
     "schemaVersion": 2,
     "reviewedVersion": "0.70.0",
     "reviewedSource": "7b7e3a586c8bae962359654247680a2fe3db3e54",
-    "articleSource": "https://github.com/hpoenixf/fundlix-article/blob/249f0b866f9446f33b57f186fbc6d35b5d82c119/articles/open-etf-agent-v010-system-design.md",
+    "articleSource": "https://github.com/hpoenixf/eff-agent-article/blob/249f0b866f9446f33b57f186fbc6d35b5d82c119/articles/open-etf-agent-v010-system-design.md",
     "evidence": "docs/verification/v070-self-host-diagnostics.md",
     "layers": [
       {
