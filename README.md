@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2026-12-21 · 更新 · [Agent Engineering Suite：让 Agent 从需求一路接到发布](articles/agent-engineering-suite.md)
-- 2026-12-21 · 更新 · [从合并 PR 到生产上线，我们怎样让 Agent 发布 Fundlix](articles/fundlix-pr-to-production.md)
-- 2026-12-21 · 更新 · [用 GitHub Issue 启动服务，怎么知道服务器真的执行了？](articles/github-issue-start-service-receipt.md)
+- 2026-12-22 · 新增 · [真测还在跑，GitHub Actions 可以先退出吗？](articles/async-eval-without-idle-runners.md)
+- 2026-12-22 · 新增 · [合上电脑之后，谁在替我发版？Fundlix 运维全景](articles/fundlix-operations-panorama.md)
+- 2026-12-22 · 新增 · [从 8/10 到 10/10，同一个版本为什么保留两份成绩？](articles/release-eval-second-candidate.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
