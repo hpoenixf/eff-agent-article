@@ -172,6 +172,8 @@ In the complete model cohorts, two high-scoring models differed on only one stri
 
 For a ten-case release, a narrow explicit rule is often more useful than institutional ceremony. A trailing slash can remain a literal failure while separate package tests and a recorded decision establish why the known discrepancy did not block delivery. An error of four orders of magnitude in a material amount is not excused by nine other passes. A gate exists to make consistent decisions possible, not to transfer responsibility to a number.
 
+If several routes fail together, see [how to diagnose a wrong answer key or rubric](./honest-agent-evaluation.md) before using the result to decide whether to release.
+
 Version-specific questions should change with the version. Scores on two different sets of ten are not a trend in model ability. Keep a separate common cohort for a head-to-head comparison. Also inspect strata where a regression matters independently: information cutoff, undisclosed truncation or source authorization. A better total and a worse high-risk stratum can coexist. A metric no one knows how to act on does not yet belong in a release gate.
 
 ## A release gate need not keep a model online
