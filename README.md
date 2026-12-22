@@ -52,8 +52,8 @@
 
 ## 最近更新
 
-- 2026-12-22 · 新增 · [GitHub Actions 额度用完后，我重新设计了整条发布流水线](articles/github-actions-release-costs.md)
 - 2026-12-22 · 更新 · [合上电脑之后，谁在替我发版？Fundlix 运维全景](articles/fundlix-operations-panorama.md)
+- 2026-12-22 · 新增 · [GitHub Actions 额度用完后，我重新设计了整条发布流水线](articles/github-actions-release-costs.md)
 - 2026-12-22 · 新增 · [真测还在跑，GitHub Actions 可以先退出吗？](articles/async-eval-without-idle-runners.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**

@@ -96,6 +96,14 @@ It read back the installed commit, source tree and archive digest, ran four synt
 
 Production raises different questions. Which host is serving requests? Do the web process and worker use the same package? Which process holds the right to claim scheduled tasks? Even after those checks, we still need the particular evening occurrence and its generation and delivery records. When someone reports an empty inbox, a healthy service is only the beginning of the investigation.
 
+## What did the workflow named “Publish” actually publish?
+
+While preparing 2.1.2, I saw another run of [Publish approved GitHub Release](https://github.com/hpoenixf/fundlix/actions/runs/51059114834). PostgreSQL passed 253 of 254 tests. One test waited five seconds for a child task to enter execution and never saw the signal in that window. The job with permission to write the tag was marked `skipped`. I needed to investigate the test. Retrying publication would have targeted a step that never ran.
+
+Why did preparing a development branch start that workflow? The [preparation commit](https://github.com/hpoenixf/fundlix/commit/b9419d5a7384d53e7a79ef978cfbf2fc5b978bae) did not touch the release file. I moved the comparison back to the branch tip before the push. That range included [the merge of v2.1.1 back into main](https://github.com/hpoenixf/fundlix/pull/774). GitHub saw the file change across the push. The tip had simply inherited the request used for the previous release.
+
+I now keep the two records side by side. The [v2.1.1 tag](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.1) points to `80426fd` and has a matching [public installation check](https://github.com/hpoenixf/fundlix/actions/runs/51055746376). Development commit `b9419d5` has its own [build artifact](https://github.com/hpoenixf/fundlix/actions/runs/51059114561). Copying the earlier installation result onto that second line would make an unpublished package look as though someone had already installed it.
+
 ## What I would leave for the next operator
 
 I keep separate entries for the two versions, especially when a new candidate is on staging while the earlier release remains available for download.
