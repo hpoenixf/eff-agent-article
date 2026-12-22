@@ -333,6 +333,10 @@ export const collections = [
             "固定预发与正式发版：怎样证明正在运行的是刚刚验证过的版本"
           ],
           ["fundlix-pr-to-production", "从合并 PR 到生产上线，我们怎样让 Agent 发布 Fundlix"],
+          ["fundlix-operations-panorama", "合上电脑之后，谁在替我发版？Fundlix 运维全景"],
+          ["async-eval-without-idle-runners", "真测还在跑，GitHub Actions 可以先退出吗？"],
+          ["release-eval-second-candidate", "从 8/10 到 10/10，同一个版本为什么保留两份成绩？"],
+          ["who-upgrades-the-deployment-receiver", "部署程序也要升级，谁来更新它？"],
           ["github-issue-start-service-receipt", "用 GitHub Issue 启动服务，怎么知道服务器真的执行了？"],
           ["recover-web-worker-without-duplicate-jobs", "Web 挂了，为什么要让 Worker 继续跑？"],
           ["agent-postgres-locks-and-async-boundaries", "一个数据库锁，为什么能卡住整个 Agent？"],
@@ -421,6 +425,7 @@ export const panoramaSeriesSlugs = Object.freeze([
   'fundlix-credential-lifecycle-panorama',
   'fundlix-data-source-to-report-panorama',
   'fundlix-eval-release-evidence-panorama',
+  'fundlix-operations-panorama',
   'agent-subagent-context-specialization',
   'agent-long-horizon-research-panorama',
   'vertical-financial-agent-principles-panorama',

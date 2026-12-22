@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="625" viewBox="0 0 720 625" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">Runner time inside 197 seconds</title><desc id="desc">The two runner intervals total 29 seconds. The elapsed time from registration job start to retrieval job end was 197 seconds.</desc>
+<defs><marker id="tip" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="#425e6c"/></marker></defs>
+<rect x="0" y="0" width="720" height="625" rx="20" fill="#f9f7f0" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="720" height="10" rx="4" fill="#007563" stroke="none" stroke-width="1"/>
+<text x="30" y="50" font-size="19" font-weight="800" text-anchor="start" fill="#007563">FUNDLIX    /    OPS     02   ·   01</text>
+<text x="688" y="50" font-size="18" font-weight="600" text-anchor="end" fill="#425e6c">FIELD NOTES</text>
+<text x="29" y="100" font-size="35" font-weight="750" text-anchor="start" fill="#102d42">Runner time inside 197 seconds</text>
+<path d="M30 123 H690" fill="none" stroke="#bdcec9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="172" font-size="21" font-weight="600" text-anchor="start" fill="#425e6c">Scale in seconds</text>
+<text x="675" y="172" font-size="20" font-weight="600" text-anchor="end" fill="#425e6c">Relative time</text>
+<rect x="45" y="203" width="630.4" height="48" rx="4" fill="#e0e6e4" stroke="none" stroke-width="1"/>
+<rect x="45" y="203" width="44.800000000000004" height="48" rx="4" fill="#007563" stroke="none" stroke-width="1"/>
+<rect x="627.4" y="203" width="48" height="48" rx="4" fill="#007563" stroke="none" stroke-width="1"/>
+<text x="360" y="235" font-size="24" font-weight="650" text-anchor="middle" fill="#102d42">168 s between jobs</text>
+<text x="45" y="283" font-size="22" font-weight="600" text-anchor="start" fill="#007563">Queue 14 s</text>
+<text x="675" y="283" font-size="22" font-weight="600" text-anchor="end" fill="#007563">Read 15 s</text>
+<rect x="45" y="319" width="387.20000000000005" height="48" rx="4" fill="#dce9f8" stroke="none" stroke-width="1"/>
+<rect x="432.20000000000005" y="319" width="195.20000000000002" height="48" rx="4" fill="#ffe3cf" stroke="none" stroke-width="1"/>
+<text x="237" y="351" font-size="22" font-weight="650" text-anchor="middle" fill="#102d42">Start to host result</text>
+<text x="530" y="351" font-size="22" font-weight="650" text-anchor="middle" fill="#ac421f">61 s ready</text>
+<path d="M45 369 v14" fill="none" stroke="#425e6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M432.20000000000005 369 v14" fill="none" stroke="#425e6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M627.4 369 v14" fill="none" stroke="#425e6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M675.4000000000001 369 v14" fill="none" stroke="#425e6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="43" y="411" font-size="20" font-weight="600" text-anchor="start" fill="#102d42">0 s</text>
+<text x="432.20000000000005" y="411" font-size="20" font-weight="650" text-anchor="middle" fill="#102d42">121 s</text>
+<text x="634" y="411" font-size="20" font-weight="600" text-anchor="end" fill="#102d42">182 s</text>
+<text x="690" y="439" font-size="20" font-weight="500" text-anchor="end" fill="#425e6c">197 s</text>
+<path d="M42 469 H678" fill="none" stroke="#bdcec9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="137" y="537" font-size="43" font-weight="650" text-anchor="middle" fill="#007563">29 s</text>
+<text x="137" y="580" font-size="21" font-weight="650" text-anchor="middle" fill="#425e6c">Two jobs</text>
+<text x="360" y="537" font-size="43" font-weight="650" text-anchor="middle" fill="#102d42">197 s</text>
+<text x="360" y="580" font-size="21" font-weight="650" text-anchor="middle" fill="#425e6c">Elapsed</text>
+<text x="583" y="537" font-size="43" font-weight="650" text-anchor="middle" fill="#ac421f">61 s</text>
+<text x="583" y="580" font-size="21" font-weight="650" text-anchor="middle" fill="#425e6c">Ready to read</text>
+</svg>

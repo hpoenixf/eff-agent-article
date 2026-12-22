@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="636" viewBox="0 0 720 636" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">Three reads, one final record</title><desc id="desc">Two reads can exit cleanly. The first sees pending work. Only the second creates the terminal archive for the original request.</desc>
+<defs><marker id="tip" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="#425e6c"/></marker></defs>
+<style>@media(prefers-reduced-motion:no-preference){.pulse{animation:signal 6s ease-in-out 1 both}@keyframes signal{0%,26%,100%{opacity:0}8%,16%{opacity:.95}}}</style>
+<rect x="0" y="0" width="720" height="636" rx="20" fill="#f9f7f0" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="720" height="10" rx="4" fill="#007563" stroke="none" stroke-width="1"/>
+<text x="30" y="50" font-size="19" font-weight="800" text-anchor="start" fill="#007563">FUNDLIX    /    OPS     02   ·   02</text>
+<text x="688" y="50" font-size="18" font-weight="600" text-anchor="end" fill="#425e6c">FIELD NOTES</text>
+<text x="29" y="100" font-size="35" font-weight="750" text-anchor="start" fill="#102d42">Three reads, one final record</text>
+<path d="M30 123 H690" fill="none" stroke="#bdcec9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="149" width="660" height="77" rx="10" fill="#102d42" stroke="none" stroke-width="1"/>
+<text x="360" y="197" font-size="27" font-weight="650" text-anchor="middle" fill="#fff">Request 41    /    Build A    /    Set P</text>
+<path d="M360 226 V266 H135 V306" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M360 266 H585 V306" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M360 266 V306" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="32" y="312" width="206" height="104" rx="14" fill="#dce9f8" stroke="none" stroke-width="1"/>
+<text x="135" y="351" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">Read 1</text>
+<text x="135" y="384" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">Pending</text>
+<rect x="257" y="312" width="206" height="104" rx="14" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="360" y="351" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">Read 2</text>
+<text x="360" y="384" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">Archived</text>
+<rect x="482" y="312" width="206" height="104" rx="14" fill="#dce9f8" stroke="none" stroke-width="1"/>
+<text x="585" y="351" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">Read 3</text>
+<text x="585" y="384" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">Read again</text>
+<path d="M360 416 V461" fill="none" stroke="#007563" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<circle cx="360" cy="435" r="13" fill="#ecb23e" opacity="0" class="pulse" style="animation-delay:0.2s"/>
+<rect x="94" y="467" width="532" height="87" rx="10" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="360" y="502" font-size="24" font-weight="650" text-anchor="middle" fill="#007563">Only read 2 wrote the archive</text>
+<text x="360" y="534" font-size="21" font-weight="650" text-anchor="middle" fill="#102d42">Match the write receipt to request 41</text>
+<text x="360" y="600" font-size="20" font-weight="650" text-anchor="middle" fill="#425e6c">Example  /  A successful read can return pending</text>
+</svg>

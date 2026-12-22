@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="690" viewBox="0 0 720 690" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">Find the first missing proof</title><desc id="desc">Registration, host execution, verification and publication have separate states. Resume with the earliest missing proof for the original request.</desc>
+<defs><marker id="tip" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="#425e6c"/></marker></defs>
+<rect x="0" y="0" width="720" height="690" rx="20" fill="#f9f7f0" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="720" height="10" rx="4" fill="#007563" stroke="none" stroke-width="1"/>
+<text x="30" y="50" font-size="19" font-weight="800" text-anchor="start" fill="#007563">FUNDLIX    /    OPS     01   ·   03</text>
+<text x="688" y="50" font-size="18" font-weight="600" text-anchor="end" fill="#425e6c">FIELD NOTES</text>
+<text x="29" y="100" font-size="35" font-weight="750" text-anchor="start" fill="#102d42">Find the first missing proof</text>
+<path d="M30 123 H690" fill="none" stroke="#bdcec9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 177 V585" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 9"/>
+<circle cx="66" cy="181" r="22" fill="#007563"/>
+<text x="66" y="189" font-size="23" font-weight="650" text-anchor="middle" fill="#fff">1</text>
+<text x="112" y="180" font-size="26" font-weight="600" text-anchor="start" fill="#102d42">Registered</text>
+<text x="112" y="213" font-size="21" font-weight="500" text-anchor="start" fill="#425e6c">Original request saved</text>
+<rect x="498" y="155" width="191" height="57" rx="10" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="593" y="191" font-size="22" font-weight="650" text-anchor="middle" fill="#102d42">Find request</text>
+<circle cx="66" cy="282" r="22" fill="#007563"/>
+<text x="66" y="290" font-size="23" font-weight="650" text-anchor="middle" fill="#fff">2</text>
+<text x="112" y="281" font-size="26" font-weight="600" text-anchor="start" fill="#102d42">Host finished</text>
+<text x="112" y="314" font-size="21" font-weight="500" text-anchor="start" fill="#425e6c">Originals retained</text>
+<rect x="498" y="256" width="191" height="57" rx="10" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="593" y="292" font-size="22" font-weight="650" text-anchor="middle" fill="#102d42">Read result</text>
+<circle cx="66" cy="383" r="22" fill="#007563"/>
+<text x="66" y="391" font-size="23" font-weight="650" text-anchor="middle" fill="#fff">3</text>
+<text x="112" y="382" font-size="26" font-weight="600" text-anchor="start" fill="#102d42">Verified</text>
+<text x="112" y="415" font-size="20.9" font-weight="500" text-anchor="start" fill="#425e6c">Package, questions and runs match</text>
+<rect x="498" y="357" width="191" height="57" rx="10" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="593" y="393" font-size="22" font-weight="650" text-anchor="middle" fill="#102d42">Check scope</text>
+<circle cx="66" cy="484" r="22" fill="#007563"/>
+<text x="66" y="492" font-size="23" font-weight="650" text-anchor="middle" fill="#fff">4</text>
+<text x="112" y="483" font-size="26" font-weight="600" text-anchor="start" fill="#102d42">Published</text>
+<text x="112" y="516" font-size="21" font-weight="500" text-anchor="start" fill="#425e6c">Anonymous install available</text>
+<rect x="498" y="458" width="191" height="57" rx="10" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="593" y="494" font-size="22" font-weight="650" text-anchor="middle" fill="#102d42">Test install</text>
+<circle cx="66" cy="585" r="22" fill="#ac421f"/>
+<text x="66" y="593" font-size="23" font-weight="650" text-anchor="middle" fill="#fff">5</text>
+<text x="112" y="584" font-size="26" font-weight="600" text-anchor="start" fill="#102d42">Live rollout</text>
+<text x="112" y="617" font-size="20.9" font-weight="500" text-anchor="start" fill="#425e6c">Check service and lease separately</text>
+<rect x="498" y="559" width="191" height="57" rx="10" fill="#ffe3cf" stroke="none" stroke-width="1"/>
+<text x="593" y="595" font-size="22" font-weight="650" text-anchor="middle" fill="#102d42">Separate call</text>
+<text x="360" y="659" font-size="20" font-weight="650" text-anchor="middle" fill="#425e6c">Illustration only. Publication cannot prove rollout.</text>
+</svg>

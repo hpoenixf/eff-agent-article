@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="705" viewBox="0 0 720 705" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">一句发布请求，四个决定</title><desc id="desc">谁能决定什么。操作者给出范围，公开仓负责构建和发行，受管入口核对资格，主机决定现场动作。</desc>
+<defs><marker id="tip" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="#425e6c"/></marker></defs>
+<rect x="0" y="0" width="720" height="705" rx="20" fill="#f9f7f0" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="720" height="10" rx="4" fill="#007563" stroke="none" stroke-width="1"/>
+<text x="30" y="50" font-size="19" font-weight="800" text-anchor="start" fill="#007563">FUNDLIX    /    OPS     01   ·   01</text>
+<text x="688" y="50" font-size="18" font-weight="600" text-anchor="end" fill="#425e6c">运维手记   /   交接</text>
+<text x="29" y="100" font-size="35" font-weight="750" text-anchor="start" fill="#102d42">一句发布请求，四个决定</text>
+<path d="M30 123 H690" fill="none" stroke="#bdcec9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="133" y="148" width="454" height="94" rx="14" fill="#dce9f8" stroke="none" stroke-width="1"/>
+<text x="360" y="187" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">操作者与 AI 助手</text>
+<text x="360" y="220" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">确认目标和授权终点</text>
+<path d="M360 242 V264 H188 V290" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M360 264 H532 V290" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="30" y="296" width="316" height="100" rx="14" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="188" y="335" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">公开构建</text>
+<text x="188" y="368" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">固定候选包和摘要</text>
+<rect x="374" y="296" width="316" height="100" rx="14" fill="#ffe3cf" stroke="none" stroke-width="1"/>
+<text x="532" y="335" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">受管入口</text>
+<text x="532" y="368" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">核对授权，登记请求</text>
+<path d="M188 396 V422 H532 V397" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 422 V450" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="133" y="455" width="454" height="98" rx="14" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="360" y="494" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">预发主机</text>
+<text x="360" y="527" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">核对现场，执行真测，交回结果</text>
+<path d="M29 582 H690" fill="none" stroke="#425e6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 9"/>
+<text x="360" y="625" font-size="25" font-weight="650" text-anchor="middle" fill="#007563">生产切换需要另外一条指令</text>
+<text x="360" y="664" font-size="22" font-weight="650" text-anchor="middle" fill="#425e6c">已有发行包，线上仍可运行旧版本</text>
+</svg>
