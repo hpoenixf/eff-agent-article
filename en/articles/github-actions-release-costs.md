@@ -100,6 +100,8 @@ When I open a slow job now, I look for the last moment it had a decision to make
 
 The most reassuring part of this run was the 96 seconds between 15:52:22 and 15:53:58. GitHub had finished and the server hadn't started. I could shut my laptop, and the next person opening the original issue would know which result to wait for and why to leave the Deploy button alone.
 
+The [application roadmap](https://github.com/hpoenixf/fundlix/blob/v2.0.8/docs/plan/application-integration-roadmap.md) describes planned work. The times above come from individual runs.
+
 ---
 
 [Fundlix on GitHub](https://github.com/hpoenixf/fundlix) · [Who Ships Fundlix After I Close My Laptop?](/en/articles/fundlix-operations-panorama)

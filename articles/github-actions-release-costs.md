@@ -100,6 +100,8 @@ readingBrief:
 
 这次最让我放心的，是下午 15:52:22 到 15:53:58 那 96 秒。GitHub 已经下班，服务器还没接单。我关掉电脑，再换个人打开原来的 Issue，他知道该等哪一次结果，也知道此刻别再按一次部署。
 
+[应用路线图](https://github.com/hpoenixf/fundlix/blob/v2.0.8/docs/plan/application-integration-roadmap.zh-CN.md)记录后续规划，文中的耗时取自单次运行。
+
 ---
 
 [Fundlix 源码](https://github.com/hpoenixf/fundlix) · [合上电脑之后，谁在替我发版？](/articles/fundlix-operations-panorama)
