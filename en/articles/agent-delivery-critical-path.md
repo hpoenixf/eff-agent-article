@@ -152,6 +152,89 @@ I then alternated **0, 8, and 30 definitions**, 12 measured calls per arm in one
 
 Finally, three independent local HTTP processes with the same encoder and a fixed simulated model stream ran 180 calls each. Warm medians for A/B/C were about 1.25/1.21/1.16 ms. A and B each kept one example MCP child with about 80 MiB RSS; C did not. That is one example Node process, not a production estimate. My choice is to keep frequent tools warm, inject tools only for tasks that need them, and consider starting expensive, infrequent tools on demand. There is no reliable several-hundred-millisecond saving established, and lazy startup adds latency to the first request that genuinely needs a tool.
 
+### Why did the average wait rise when both task types got faster?
+
+Suppose the mean wait for the first useful paragraph jumps from 7.5 to 20 seconds after a release. Would you roll it back? Consider this synthetic example. Both periods use the same definition of useful text and exclude progress updates.
+
+| Task | Earlier share | Earlier mean | Later share | Later mean |
+| --- | ---: | ---: | ---: | ---: |
+| Simple Q&A | 90% | 5 s | 20% | 4 s |
+| Deep research | 10% | 30 s | 80% | 24 s |
+
+Mean wait fell by 20% in both groups, yet the slower group grew to four fifths of traffic. This is an example of Simpson’s paradox. **20 seconds** describes the requests people actually made in the later period. What would the wait have been at the earlier mix? Apply the earlier shares to the later means to get **0.9 × 4 + 0.1 × 24 = 6 seconds**.
+
+Holding the mix fixed takes us from 7.5 to 6 seconds, a saving of 1.5 seconds. Changing the mix at the later speeds adds 14 seconds. That split depends on the chosen baseline. Before rolling back, I would compare both versions on identical inputs with the same model settings to check for changes in difficulty within each group. If a group has no later observations, its contribution is unknown.
+
+A weighted average of group P95s will not give the overall P95. For a fixed-mix P95, give each observation its group’s target share divided by its sample count. Sort by wait time and take the first time at which cumulative weight reaches 95%. Storing only group P95s loses the information needed to do this.
+
+### How can mean completion time halve with the same task mix?
+
+Reweighting assumes comparable observations within each group. If slow requests disappear before completion, even the group means can mislead.
+
+Try reducing the timeout from fifteen seconds to five. Give an imaginary library assistant ten fixed questions. Eight shelf lookups take two seconds each. Two searches across libraries take twelve each. Ask each question once. Start the clock at submission and stop when a complete, readable answer appears on screen. Progress indicators, empty cards and error messages do not qualify.
+
+Assume processing stops at the deadline with no retry or later delivery. The work required per question stays identical. Set a user goal of receiving a complete answer within fifteen seconds before running this standalone Node.js experiment.
+
+```js
+const work = [2, 2, 2, 2, 2, 2, 2, 2, 12, 12]
+const goal = 15
+for (const timeout of [15, 5]) {
+  const done = work.filter(t => t <= timeout)
+  const mean = done.length
+    ? done.reduce((sum, t) => sum + t, 0) / done.length
+    : null
+  const onTime = done.filter(t => t <= goal).length
+  const waited = work.reduce((sum, t) => sum + Math.min(t, timeout), 0)
+  console.log({ timeout, mean, onTime, total: work.length, waited })
+}
+```
+
+| Measure | Wait up to 15 seconds | Wait up to 5 seconds |
+| --- | ---: | ---: |
+| Requests with complete answers | 10 | 8 |
+| Mean among completed requests | 4 s | 2 s |
+| Answers delivered within 15 seconds | 10/10 | 8/10 |
+| Total time until answer or error across ten requests | 40 s | 26 s |
+
+Even the last row genuinely improves. Two readers each save seven seconds finding out they have no result. Yet none of the eight successful requests gets faster. If the promise was to help readers find books sooner, claiming those fourteen seconds as a gain hides two failures.
+
+Failing sooner could help if a librarian takes over at five seconds. In that case, extend the clock until the librarian supplies a usable reference and count people who leave the queue. The value of failing early depends on where readers can go next.
+
+Start a query from completion records and require a duration. Both cross-library searches vanish. Switching to P95 merely selects a value from eight identical two-second results.
+
+I would start from submissions, keeping one row per logical request, then join attempts and display receipts back to it. Suppose the first attempt times out after five seconds. One second later the reader retries and waits four more seconds. At the attempt level there is one failure and one four-second success. The reader spent ten seconds finding the book. Keep both views and use a consistent unit for each numerator and denominator.
+
+#### Can we decide with two receipts missing?
+
+Take a separate example. All ten requests have had their full fifteen seconds. Seven have evidence of timely display, one timed out and two lack display receipts. The server generated both answers, but we cannot say when readers saw them.
+
+Put the unknown outcomes at each extreme.
+
+| Assumption | Timely delivery | Consequence |
+| --- | ---: | --- |
+| Neither appeared on time | 7/10 | At least 70% confirmed |
+| Both appeared on time | 9/10 | At most 90% possible |
+
+For a target of at least 95%, recovering every receipt still cannot rescue this batch. Investigate the known failure. For a target of at least 80%, finding just one timely display proves the batch passed. Finding one more failure does not prove it failed. The last receipt could still bring it to exactly 80%.
+
+This range expresses **two unknown outcomes among ten known requests**. It says nothing about tomorrow’s traffic and is not a statistical confidence interval. If severe failures disproportionately lose receipts, imputing the observed success rate can make a problem disappear.
+
+Apply that range to a release decision. If the earlier cohort delivered 85% on time and the later cohort lies between 70% and 90%, the observed change ranges from a 15 percentage point loss to a 5 point gain. Timing successful requests more precisely cannot resolve that uncertainty. Recover the delivery evidence that could change the decision first.
+
+A reader submits at 23:59:55 and sees the answer five seconds after midnight. The wait was ten seconds. Grouping by completion date moves a slow request into tomorrow. Grouping by submission date but closing the report at midnight declares failure too soon.
+
+Fix the cohort by submission time. Let the last request finish its observation window, then allow a stated grace period for late receipts. Separate requests still under observation from those with missing evidence after the window. Revise the original cohort when receipts arrive and record the revision time. Report cancellations separately. If you exclude them, define the rule in advance and show the count. Long waits can themselves cause cancellations.
+
+Likewise, keep requests with unknown versions visible. If a new version identifies itself only in successful receipts, filtering by version drops every request that lost its receipt. Recording the version at acceptance may be the most useful change.
+
+Here is how I would report the library experiment with a five-second timeout.
+
+> Of ten submissions, eight delivered complete answers within fifteen seconds. Two timed out at five seconds. Mean completion time was two seconds across eight completions. All eight questions that succeeded in both versions took exactly as long as before.
+
+The [Google SRE Workbook](https://sre.google/workbook/implementing-slos/) describes the ratio of good events to total events. For an assistant, much of the work is defining “good.” If readers expect a readable first paragraph, measure that milestone separately. For a downloadable result, check that the reader can open the file. A single request can meet its first-text goal and still fail at delivery.
+
+### Put the delivery goal in the acceptance checklist
+
 | Check | Minimum useful comparison |
 | --- | --- |
 | Fix task and evidence | Pin inputs, source versions, permissions, model, and budget; define qualified first and complete versions |

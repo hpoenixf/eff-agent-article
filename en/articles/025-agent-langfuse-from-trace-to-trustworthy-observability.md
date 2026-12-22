@@ -55,6 +55,23 @@ A later, explicit local measurement, `hostHandlerDurationMs`, brackets the actua
 
 In one real Run that ended `partial` after interruption, 77 Host lifecycle records carried this field. That establishes a measurable interval for those observed handlers, not a faster or completed research task. Parallel handler intervals overlap; summing them does not yield Run wall time. Handlers that have not completed have no finished interval to report. Define the **measurement owner and its exact start/end points** before calculating percentiles.
 
+### How much of a 17-second wait can we account for?
+
+Take a synthetic timeline on a single clock. The first useful text leaves the service 17 seconds after the request arrives. Each interval includes its start and excludes its end.
+
+| Operation | Interval (seconds) | Duration |
+| --- | --- | ---: |
+| First model call | [1, 5) | 4 s |
+| Tool A | [5, 9) | 4 s |
+| Tool B | [6, 8) | 2 s |
+| Second model call | [12, 16) | 4 s |
+
+Adding the durations gives 14 seconds, apparently leaving three. But B runs entirely inside A’s interval. Clip each interval to the observation window, sort by start time, then merge overlapping or adjacent intervals. That leaves [1, 9) and [12, 16). The four records cover 12 seconds, **leaving five seconds unexplained**.
+
+Those five seconds give us three places to look. At [0, 1), when did a worker pick up the request? At [9, 12), when were the inputs for the next call ready? At [16, 17), when did the service write the text? The boundaries alone cannot distinguish queueing, network delay and uninstrumented work.
+
+If the next step needs both tools, shaving a second off B still leaves A finishing last. The union reveals gaps. Predicting whether an optimization will move first text earlier also requires knowing what the next step depends on.
+
 <span id="_4-longer-research-demands-more-than-call-logging"></span>
 <span id="_5-missing-data-is-an-observation-fact-not-empty-space"></span>
 

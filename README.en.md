@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-22 · New · [Can GitHub Actions Exit While a Live Evaluation Is Running?](en/articles/async-eval-without-idle-runners.md)
-- 2026-12-22 · New · [Who Ships Fundlix After I Close My Laptop? An Operations Panorama](en/articles/fundlix-operations-panorama.md)
-- 2026-12-22 · New · [From 8/10 to 10/10: Why One Release Keeps Both Scores](en/articles/release-eval-second-candidate.md)
+- 2026-12-22 · Updated · [Agent Observability Panorama: From Model Requests to Verifiable Research Facts](en/articles/025-agent-langfuse-from-trace-to-trustworthy-observability.md)
+- 2026-12-22 · Updated · [A Timer Is Not a Queue: Timely and Recoverable Agent Jobs](en/articles/agent-app-durable-job-queue.md)
+- 2026-12-22 · Updated · [An Agent Client Is More Than an SSE Renderer: Presenting Research Progress Truthfully](en/articles/agent-client-interaction-and-reading.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
