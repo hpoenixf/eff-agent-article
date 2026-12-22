@@ -49,6 +49,21 @@ Commit before calling the model. Completion must check task ID, execution identi
 
 Leases cannot cancel an external request. Connection loss after dispatch may hide a charge or a delivered notification. Preserve unknown and attempt identity; reconcile before retrying, and expose an explicit recovery choice when reconciliation is impossible.
 
+## Which rules apply to yesterday’s queued email after an upgrade?
+
+Suppose the job emails a summary once the report is ready. Try a hypothetical upgrade of that step. A v1 job stores only the recipient and summary. Its contract promises immediate delivery in a fixed language. In v2, users can choose a language and time zone for delivery at 9 a.m. local time. A new worker decodes an old message and fills missing fields from the current profile. An email due immediately now waits until tomorrow.
+
+I would start with a mixed-version test. Enqueue a v1 job at noon, pause consumption, change the profile preferences, then let v2 take over. With permission still valid, the email should go out immediately in the original language. Run it again with permission revoked and expect zero sends. The job preserves the original intent. The worker still checks current permission.
+
+| What can the worker establish? | How to proceed |
+| --- | --- |
+| The old contract is clear and the new format can express it | Convert deterministically, keeping the job identity and idempotency key |
+| The old contract is clear but the new format supports only scheduled delivery | Route by version to a handler that still supports immediate delivery |
+| The recipient or delivery time is ambiguous | Pause for confirmation instead of guessing from current preferences |
+| The connection dropped after dispatch and delivery is unknown | Reconcile the original attempt before considering a resend |
+
+Test the rollout order too. Deploy readers for both versions to all eligible workers before enabling v2 writes. Leave a v2 message queued during a simulated rollback and verify that a v1-only worker cannot claim it. Finally, replay a v1 message from the dead-letter queue. Keep a compatible reader or a tested conversion path as long as delayed jobs, retries or dead-letter replays can bring back old messages.
+
 ## Acceptance
 
 Simulate competing workers, a failed post-commit wakeup, a worker crash, a late expired execution and an external simulator that loses the response after executing. Verify tasks persist, stale workers cannot publish and unknown effects are not unconditionally replayed. Qualify real providers separately.
