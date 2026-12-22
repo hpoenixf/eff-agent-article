@@ -1,16 +1,16 @@
 ---
 title: "Who Ships Fundlix After I Close My Laptop? An Operations Panorama"
-description: "Fundlix v2.0.8 has two commit IDs, one downloadable archive and several kinds of success. Follow the handoffs between an assistant, GitHub and a host to see how someone else can resume a release."
+description: "Two commits identify a single v2.0.8 archive. A later staging job finished 96 seconds before its host started. Follow both handoffs to see what to verify after a disconnect."
 date: 2026-12-22
 readingBrief:
   takeaways:
-    - "Use a build commit to identify code, an archive digest to identify bytes and a host receipt to identify a running service."
-    - "Keep the task with its executor and resume an interrupted handoff using the original request."
-    - "Publication, installation, production rollout and delivery of a report each answer a different question."
+    - "Check the code by its commit, the file by its digest and the live deployment by its host receipt. Keep all three connected."
+    - "GitHub can exit early. A host notification points to the original request. Refresh stale observations with a read-only check."
+    - "Receiver upgrades, application handoffs, live evaluation, publication and production rollout each need their own evidence."
   appliesTo:
-    - "Teams that publish software and run a hosted instance with an AI assistant."
+    - "Teams that publish open-source software, operate a hosted instance and want an AI assistant to handle some deployments and handoffs."
   notFor:
-    - "A one-command production deployment guide."
+    - "Readers looking for a sequence of commands to deploy directly to production."
 ---
 
 # Who Ships Fundlix After I Close My Laptop? An Operations Panorama
@@ -54,7 +54,31 @@ sha256sum fundlix-linux-x64.tar.gz
 
 The first command should report a successful check. Compare the 64 hex digits at the start of the second command's output with `deploymentAsset.sha256` in the [tagged manifest](https://github.com/hpoenixf/fundlix/blob/v2.0.8/.github/release.json). Compare the archive a user downloads. The outer ZIP used to transport it through CI has a different digest. Files from one distribution channel help detect a mix-up or corruption, but do not independently establish the publisher's identity.
 
-## Work can finish before anyone starts the next step
+## GitHub had finished. The server took another 96 seconds to start.
+
+The next staging deployment gave me a green check that was particularly easy to misread.
+
+On December 22, I submitted a request for the Fundlix 2.1.0 candidate at 15:52:01 Beijing time. GitHub started processing it at 15:52:11 and exited successfully 11 seconds later. The Tencent Cloud host claimed the request at 15:53:58. If I had handed over during that 96-second gap with the words “staging passed,” the next operator might have run new questions against the old build.
+
+**My handoff would read “Candidate registered. Check the original issue for the host receipt.”** That leaves someone else enough information to take over and tells them what can wait.
+
+The staging host already pulls authorized requests. Previously, GitHub had to collect the maintenance result and tell the host to continue with installation. Now a single request authorizes both steps. Once it holds the deployment lock, the host checks database revisions and the credentials actually loaded by the services. It can proceed only if those checks pass. The order matters. A database that passed yesterday may have had another migration since then.
+
+The host finished its checks at 15:54:03 and completed the handoff at 15:55:11. One second later, a notification appeared on the issue that started the operation. The whole trip took 3 minutes and 11 seconds. I could close my laptop while the host worked, and no additional runner had to stay online to receive the message.
+
+Could I start a live evaluation as soon as I saw the comment? I still needed to check the receipt it referred to.
+
+| What I check | A mistake this can catch |
+| --- | --- |
+| Original request ID and target environment | Using a previous deployment’s result or a receipt from another environment |
+| Candidate commit, archive digest and the build each process is running | The web process has switched while the worker still runs an older build with the same version number |
+| Open ingress, a single scheduling lease and observation time | The service is unreachable despite a live process, or the observation has gone stale |
+
+This time both processes were running the intended package, ingress was open and there was a single lease. By the time we prepared the evaluation, the observation had passed its 15-minute validity window. A fresh read-only check found the package already running and the queue clear. There was no need for another installation.
+
+The **receiver** accepts work for the host. The **application** serves users. The receiver can be upgraded independently. A successful signature check and load establish that the receiver can take requests. The application still needs its own checks. Staging and production each have their own receiver, requests and receipts. A staging receipt carries no production approval.
+
+## Staging sent a message. How do the ten answers get back?
 
 There is a good moment to close the laptop during a live evaluation. Freeze the questions, confirm the registered package is on staging and register the request. Once the server owns the work, the registration job can exit. Later an operator can retrieve the result for that exact request.
 
@@ -74,7 +98,13 @@ Production raises different questions. Which host is serving requests? Do the we
 
 ## What I would leave for the next operator
 
-My handoff can be short. “v2.0.8 published. Anonymous installation passed. For the evening report, look up the live occurrence by date and edition.” Nobody needs a transcript of the model's reasoning or a guess about my last click.
+I keep separate entries for the two versions, especially when a new candidate is on staging while the earlier release remains available for download.
+
+> v2.0.8 published. Anonymous installation passed. For the evening report, look up the live occurrence by date and edition.
+>
+> The 2.1.0 candidate completed its staging handoff. To check release eligibility, find the frozen question set and original runs for that candidate. This staging receipt alone tells us nothing about publication or production.
+
+**Identify the missing evidence first.** If a notification is late, check the original request. If an observation has expired, inspect the live system again. If a score is available, match it to the candidate and question set. Establish the outcome of the earlier operation before deciding whether to repeat an action that changes a live service.
 
 With one server, start by making one important operation recoverable from its original request. When someone has to sit through long jobs, [separate registration from retrieval](/en/articles/async-eval-without-idle-runners). When the deployment software needs its own upgrade cycle, decide [who maintains the updater](/en/articles/who-upgrades-the-deployment-receiver).
 

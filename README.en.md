@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
+- 2026-12-22 · New · [I Ran Out of GitHub Actions Minutes and Rethought the Release Pipeline](en/articles/github-actions-release-costs.md)
+- 2026-12-22 · Updated · [Who Ships Fundlix After I Close My Laptop? An Operations Panorama](en/articles/fundlix-operations-panorama.md)
 - 2026-12-22 · New · [Can GitHub Actions Exit While a Live Evaluation Is Running?](en/articles/async-eval-without-idle-runners.md)
-- 2026-12-22 · New · [Who Ships Fundlix After I Close My Laptop? An Operations Panorama](en/articles/fundlix-operations-panorama.md)
-- 2026-12-22 · New · [From 8/10 to 10/10: Why One Release Keeps Both Scores](en/articles/release-eval-second-candidate.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
