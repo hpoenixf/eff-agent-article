@@ -173,6 +173,12 @@ Execution checks whether a call is permitted. The model-visible tool set should 
 
 Keep names, purposes, parameters and return semantics clear. Reduce ambiguity before mechanically minimizing tool count. Larger capability sets may use controlled discovery; discovered capabilities still undergo normal admission. “Can query” in a description does not create a grant, and a filename in a directory is not evidence of a completed read.[3]
 
+**Sending half as much on the first request does not halve the cost of the task.** [Deep Agents Code 0.2.28](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.28) defaults to client-side MCP search and dispatch except when Anthropic native search is in use. The [default-switch PR, #8629](https://github.com/langchain-ai/deepagents/pull/8629), reports a fresh GPT-6.2 Sol session connected to Notion (75 tools) and 1Password (8 tools). Switching to client dispatch reduced first-request tokens from 28,578 to 14,334, or about 49.8%. That figure describes the first request with those catalogs attached.
+
+In [a separate comparison, #8628](https://github.com/langchain-ai/deepagents/pull/8628), the authors used 39 stub tools and ran six tasks three times each. Both modes scored 18/18 for tool selection and key arguments on both GPT-6.2 Sol and Claude Sonnet 5.5. Across each complete task, mean input tokens fell from 8,897 to 8,443 and from 15,625 to 15,404, respectively; client dispatch added one model call on average for both. In the implementation tested, the OpenAI native path still sent deferred tool names and descriptions up front. The tested Anthropic path did not, and could search within the same model call.
+
+To choose a default for a new model, fix the tasks, catalog, and acceptance criteria, then measure first-request input, end-to-end usage, model round trips, and task quality separately. Neither first-request savings nor tool selection on these six stubbed tasks establishes the cost or quality of a real delivery.
+
 ### Inspect the first working view, not just the prompt file
 
 For the teaching task, the first view might look like this. These are logical sections, not a recommendation to concatenate everything into one system message:
