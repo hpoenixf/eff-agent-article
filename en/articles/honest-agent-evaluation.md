@@ -284,6 +284,16 @@ The key property of the pipeline is that every stage can stop at the level it ac
 
 A trustworthy system retains both interpretations, along with the old observations and the scorer/rubric versions. Otherwise a chart implies dramatic model improvement that never happened.
 
+### When three models all “fail,” check the answer key first
+
+[Deep Agents #8678](https://github.com/langchain-ai/deepagents/pull/8678) documents a credit-card expiry task whose generator sorted month/year strings, putting February 2026 before June 2025. The project authors reported that three models gave the correct answer across all 18 attempts and that the old key credited none. The fix belongs in the date comparison that generates the key, not in a model retry. The 18 attempts were reported by the project, not independently rerun here.
+
+Check four layers separately: **ground truth**, against the original facts; **the rubric**, for valid equivalent expressions it might reject; **execution**, for the original answer from the same run and comparable conditions; and **aggregation**, for what happened to timeouts, missing answers, and non-comparable cases. Repair a wrong answer key. For a wrong acceptance rule, hold the original answer fixed and change only the scorer.
+
+[Fundlix Eval #121](https://github.com/hpoenixf/fundlix-eval/pull/121) did the latter. It replayed the same question and synthetic report at two fixed historical commits. A correct NAV with a trailing Chinese full stop changed from fail to pass. The bare correct value still passed, and the wrong value with a full stop still failed. Holding the original answer fixed isolated the change to the scoring rule. Retain the original score and save the new rubric and regrade separately; an improved scorer is not an improved model.
+
+Aggregation can hide differences too. In the [synthetic comparison in #119](https://github.com/hpoenixf/fundlix-eval/pull/119), both routes passed 20 of 30 cases, but only 10 of those passes overlapped; each passed 10 that the other did not. To choose a route for a class of tasks, inspect what each route does well and keep missing or non-comparable cases visible. For how these evidence layers inform a release, see the [Fundlix Eval release evidence trail](./fundlix-eval-release-evidence-panorama.md).
+
 For A/B comparison, run both candidates on the same selected cases, establish comparable source windows and resource conditions, record repeats and all unsuccessful attempts, and disclose external variability. If there is only one candidate, one valid result, or two incompatible conditions, a diagnostic report is more accurate than a forced winner.
 
 <div><a id="the-evaluator-can-change-a-long-task-before-measuring-it"></a></div>
