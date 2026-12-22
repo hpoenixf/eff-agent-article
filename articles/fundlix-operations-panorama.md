@@ -96,6 +96,14 @@ v2.0.8 的这一步由两次独立操作完成。服务器负责执行，第二�
 
 生产上还有另一组问题。哪台机器正在运行，Web 和后台 Worker 是否用着同一份包，哪个进程拥有执行定时任务的资格？即使这些都好，还得回到今晚那次具体的任务，查它是否生成了报告、有没有投递记录。用户说收件箱里没有信，查到服务正常也不该结束排查。
 
+## 名字里有“发布”，它到底发了什么？
+
+准备 2.1.2 时，我又看见一次叫作 [Publish approved GitHub Release 的运行](https://github.com/hpoenixf/fundlix/actions/runs/51059114834)。点进去，PostgreSQL 的 254 项测试过了 253 项。剩下的那一项在等子任务进入执行阶段，五秒到了，信号还没来。再往下看，真正有权写标签的作业显示 `skipped`。这次该查的是失败的测试。去重发一遍，连排查的对象都找错了。
+
+那为什么准备开发分支会叫醒发布流程？我打开[这次准备提交](https://github.com/hpoenixf/fundlix/commit/b9419d5a7384d53e7a79ef978cfbf2fc5b978bae)，改动清单里根本没有发布文件。再把比较起点退到推送前的分支头，答案才出现。中间经过了一次[把 v2.1.1 合回主线的合并](https://github.com/hpoenixf/fundlix/pull/774)。GitHub 看到整段推送里发布文件变了，分支尖端带来的却是上一版已经用过的那一份。
+
+我现在会把两次记录并排看。[v2.1.1 的正式标签](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.1)指向 `80426fd`，能找到对应的[公开安装记录](https://github.com/hpoenixf/fundlix/actions/runs/51055746376)。开发提交 `b9419d5` 有自己的[构建产物](https://github.com/hpoenixf/fundlix/actions/runs/51059114561)。把上一版的安装记录贴到这一行，就会让一个尚未发行的包看起来已经有人装过。
+
 ## 我会把哪几件事留给下一位值班人
 
 我会把两个版本分开写，尤其在新候选已经上预发、旧版本还在对外提供下载的时候。
