@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="613" viewBox="0 0 720 613" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">Three sweeps, two records</title><desc id="desc">Three sweeps leave two kinds of signal. The third repeats the first. The failure during the mail check remains visible.</desc>
+<defs><marker id="tip" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="#425e6c"/></marker></defs>
+<style>@media(prefers-reduced-motion:no-preference){.pulse{animation:signal 6s ease-in-out 1 both}@keyframes signal{0%,26%,100%{opacity:0}8%,16%{opacity:.95}}}</style>
+<rect x="0" y="0" width="720" height="613" rx="20" fill="#f9f7f0" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="720" height="10" rx="4" fill="#007563" stroke="none" stroke-width="1"/>
+<text x="30" y="50" font-size="19" font-weight="800" text-anchor="start" fill="#007563">FUNDLIX    /    OPS     03   ·   01</text>
+<text x="688" y="50" font-size="18" font-weight="600" text-anchor="end" fill="#425e6c">FIELD NOTES</text>
+<text x="29" y="100" font-size="35" font-weight="750" text-anchor="start" fill="#102d42">Three sweeps, two records</text>
+<path d="M30 123 H690" fill="none" stroke="#bdcec9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="169" font-size="23" font-weight="600" text-anchor="start" fill="#425e6c">One window  08:00 – 08:15</text>
+<path d="M42 227 H677" fill="none" stroke="#102d42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<circle cx="125" cy="227" r="9" fill="#007563"/>
+<text x="125" y="209" font-size="20" font-weight="650" text-anchor="middle" fill="#102d42">08:02</text>
+<path d="M125 241 L135 295" fill="none" stroke="#425e6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<circle cx="294" cy="227" r="9" fill="#ac421f"/>
+<text x="294" y="209" font-size="20" font-weight="650" text-anchor="middle" fill="#102d42">08:06</text>
+<path d="M294 241 L360 295" fill="none" stroke="#425e6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<circle cx="421" cy="227" r="9" fill="#007563"/>
+<text x="421" y="209" font-size="20" font-weight="650" text-anchor="middle" fill="#102d42">08:09</text>
+<path d="M421 241 L585 295" fill="none" stroke="#425e6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="32" y="302" width="206" height="99" rx="14" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="135" y="341" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">No claim</text>
+<text x="135" y="374" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">Keep</text>
+<rect x="257" y="302" width="206" height="99" rx="14" fill="#ffe3cf" stroke="none" stroke-width="1"/>
+<text x="360" y="341" font-size="22.4" font-weight="650" text-anchor="middle" fill="#102d42">Mail check failed</text>
+<text x="360" y="374" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">Keep</text>
+<rect x="482" y="302" width="206" height="99" rx="14" fill="#dce9f8" stroke="none" stroke-width="1"/>
+<text x="585" y="341" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">No claim</text>
+<text x="585" y="374" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">Repeat</text>
+<path d="M135 402 V452 H265 V482" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M360 402 V438 H458 V482" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M585 402 V432" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 9"/>
+<path d="M577 432 H593" fill="none" stroke="#425e6c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="88" y="489" width="544" height="77" rx="10" fill="#102d42" stroke="none" stroke-width="1"/>
+<text x="360" y="537" font-size="21.2" font-weight="650" text-anchor="middle" fill="#fff">2 signals    ·    Sweep count needs a separate log</text>
+<circle cx="125" cy="227" r="13" fill="#ecb23e" opacity="0" class="pulse" style="animation-delay:0s"/>
+<circle cx="294" cy="227" r="13" fill="#ecb23e" opacity="0" class="pulse" style="animation-delay:1.45s"/>
+<circle cx="421" cy="227" r="13" fill="#ecb23e" opacity="0" class="pulse" style="animation-delay:2.9s"/>
+</svg>

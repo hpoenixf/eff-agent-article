@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="641" viewBox="0 0 720 641" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">Two commits, one archive</title><desc id="desc">The first parent produced the archive. A later commit selects it for publication. The downloader checks the same digest.</desc>
+<defs><marker id="tip" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="#425e6c"/></marker></defs>
+<style>@media(prefers-reduced-motion:no-preference){.pulse{animation:signal 6s ease-in-out 1 both}@keyframes signal{0%,26%,100%{opacity:0}8%,16%{opacity:.95}}}</style>
+<rect x="0" y="0" width="720" height="641" rx="20" fill="#f9f7f0" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="720" height="10" rx="4" fill="#007563" stroke="none" stroke-width="1"/>
+<text x="30" y="50" font-size="19" font-weight="800" text-anchor="start" fill="#007563">FUNDLIX    /    OPS     01   ·   02</text>
+<text x="688" y="50" font-size="18" font-weight="600" text-anchor="end" fill="#425e6c">FIELD NOTES</text>
+<text x="29" y="100" font-size="35" font-weight="750" text-anchor="start" fill="#102d42">Two commits, one archive</text>
+<path d="M30 123 H690" fill="none" stroke="#bdcec9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="154" width="290" height="101" rx="14" fill="#dce9f8" stroke="none" stroke-width="1"/>
+<text x="175" y="193" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">d97b9ff</text>
+<text x="175" y="226" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">Build candidate</text>
+<rect x="400" y="154" width="290" height="101" rx="14" fill="#dce9f8" stroke="none" stroke-width="1"/>
+<text x="545" y="193" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">5faaea4</text>
+<text x="545" y="226" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">Manifest and notes</text>
+<path d="M325 204 H393" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="360" y="294" font-size="22" font-weight="650" text-anchor="middle" fill="#425e6c">First parent  →  Publication merge</text>
+<path d="M174 255 V270 H51 V390 H93" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M545 255 V270 H669 V390 H628" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="98" y="333" width="524" height="125" rx="15" fill="#102d42" stroke="none" stroke-width="1"/>
+<text x="360" y="380" font-size="29" font-weight="650" text-anchor="middle" fill="#fff">fundlix-linux-x64.tar.gz</text>
+<text x="360" y="425" font-size="24" font-weight="650" text-anchor="middle" fill="#9de8d0">SHA-256    980b8aec … d5a00bab</text>
+<path d="M360 458 V497" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="104" y="502" width="512" height="98" rx="14" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="360" y="541" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">Check after anonymous download</text>
+<text x="360" y="574" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">Build commit  ·  Source tree  ·  Archive digest</text>
+<circle cx="51" cy="356" r="13" fill="#ecb23e" opacity="0" class="pulse" style="animation-delay:0s"/>
+<circle cx="669" cy="356" r="13" fill="#ecb23e" opacity="0" class="pulse" style="animation-delay:1.4s"/>
+<circle cx="360" cy="478" r="13" fill="#ecb23e" opacity="0" class="pulse" style="animation-delay:2.8s"/>
+</svg>
