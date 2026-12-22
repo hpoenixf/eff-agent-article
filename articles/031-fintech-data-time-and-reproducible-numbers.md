@@ -170,6 +170,8 @@ flowchart TD
 
 ## 延伸阅读与交流
 
+- [核对参考汇率的日期和单位](https://hpoenixf.com/fundlix/zh-CN/data/#reference-rates)：产品页给出两个不同来源的查询例子。先确认哪种货币作基准，再对齐日期比较。
+
 - [Python 结果为何仍可能被错误消费](financial-agent-python-result-consumption.md)：方法选择、数据资格、结果投影与模型解释。
 - [金融 Agent 的可信证据链](financial-agent-trustworthy-evidence-chain.md)：从来源到计算、发布及历史的身份与口径。
 - [Python：从工具到计算工作台](agent-python-compute-workbench-evolution.md)：计算隔离与实际执行能力。

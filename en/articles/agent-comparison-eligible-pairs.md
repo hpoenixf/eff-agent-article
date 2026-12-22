@@ -99,6 +99,8 @@ A few straightforward scripts can check calculations and coverage at first. For 
 
 Return to those two files. The lesson is not which agent to buy. It is what to check on the next run: **did both agents do the same job, did they deliver it in full, and did you account for the attempts that did not count?** If you have one verifiable good result, report one. When you have a comparable pair, use it to answer the question those tasks actually asked.
 
+One check for the denominator: [this paired 30-task experiment](https://hpoenixf.com/fundlix/eval/#pilot-limits) kept five missing final answers in the attempt count. Dividing by attempts and dividing by recovered answers answer different questions.
+
 Further reading: [Honest Agent Evaluation](/en/articles/honest-agent-evaluation), on designing acceptance criteria around delivered work rather than model responses alone.
 
 If these verification methods are useful to you, consider starring [Fundlix](https://github.com/hpoenixf/open-etf-agent) on GitHub.

@@ -125,4 +125,6 @@ Direct file inspection is useful for testing persistence. For end-to-end deliver
 
 The [fixed CLI guide](https://github.com/hpoenixf/open-etf-agent/blob/988c23edf3afb571750c7cecd6f08a68c6e22299/docs/evaluation-cli.md) includes the full suite and comparison commands. For evaluating claims in a report after delivery, see [Agent Evaluation Panorama](./honest-agent-evaluation.md).
 
+Try the same distinction with [a local release-receipt example](https://hpoenixf.com/fundlix/suite/#suite-commands). Which artifact does it identify, and does it show a production cutover? A successful rehearsal is not a release.
+
 Next: [Deploy Fundlix from Scratch](./open-etf-agent-staged-deployment.md). · [Star the project on GitHub if it is useful](https://github.com/hpoenixf/open-etf-agent).

@@ -83,4 +83,6 @@ The next time you check a piece of research, ask: **Do I need new evidence, or d
 
 [Star the project on GitHub if it is useful](https://github.com/hpoenixf/open-etf-agent).
 
+To check another report, [trace two synthetic Revenue rows in their original PDFs](https://hpoenixf.com/fundlix/product/#synthetic-report). The units differ; once aligned, growth is 20%. Its offline calculation and manifest belong to that example, not to the historical session described here.
+
 Next exercise: [The Agent Answered. How Do You Know It Delivered?](./open-etf-agent-prove-delivery.md).
