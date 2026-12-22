@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-21 · Updated · [Agent Engineering Suite: Connecting Requirements to Release](en/articles/agent-engineering-suite.md)
-- 2026-12-21 · Updated · [How an Agent Ships Fundlix from Pull Request to Production](en/articles/fundlix-pr-to-production.md)
-- 2026-12-21 · Updated · [Did the Server Act on My GitHub Issue?](en/articles/github-issue-start-service-receipt.md)
+- 2026-12-22 · Updated · [Financial Data: Time, Definitions and Reproducibility](en/articles/031-fintech-data-time-and-reproducible-numbers.md)
+- 2026-12-22 · Updated · [Two Agents Got the Answer Right. Why Can't We Say Which Is Better?](en/articles/agent-comparison-eligible-pairs.md)
+- 2026-12-22 · Updated · [The Agent Answered. How Do You Know It Delivered?](en/articles/open-etf-agent-prove-delivery.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
