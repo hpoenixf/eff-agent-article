@@ -203,6 +203,8 @@ That is why computation and research should have different responsibilities. One
 
 ## Further Reading
 
+- [Check the date and units of a reference rate](https://hpoenixf.com/fundlix/data/#reference-rates). The product guide shows queries for two sources. Identify the base currency before comparing dates and levels.
+
 - [Consuming Python results without losing financial semantics](financial-agent-python-result-consumption.md)
 - [A trustworthy financial evidence chain (Chinese original)](/articles/financial-agent-trustworthy-evidence-chain)
 - [Python as a computational research workbench](/en/articles/agent-python-compute-workbench-evolution)

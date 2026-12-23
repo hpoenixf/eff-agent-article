@@ -105,6 +105,8 @@ readingBrief:
 
 最后回到开头的两个文件。教会读者的不是“该选哪一个 Agent”，而是三条能在下一轮立刻用的检查：**两边是不是做同一件事、交付是不是完整、比较排除的尝试有没有照实记账。** 当你还只有一份可核验的好结果，就把它写成一份好结果。等你拿到一组符合条件的对照，再用它回答只属于这组任务的问题。
 
+好结果不等于好分母：[这次 30 题的单双 Agent 对照](https://github.com/hpoenixf/fundlix-eval/blob/v0.5.0/pilot/results/README.md#all-30-pairs)保留了没取回的五份原答。试着用「提交数」和「取回数」分别做分母，看看它们回答的是不是同一个问题。
+
 延伸阅读：[诚实的 Agent 评测](/articles/honest-agent-evaluation)，从模型回答和真实交付的区别开始设计验收。
 
 如果这些验证方法对你有用，欢迎在 GitHub 为 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 点个 Star。

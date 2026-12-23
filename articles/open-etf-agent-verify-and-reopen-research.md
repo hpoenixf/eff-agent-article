@@ -83,4 +83,6 @@ v0.47.0 分开了**正文是否已确认保存**和**任务是否正常收尾**�
 
 [如果这个项目对你有用，欢迎在 GitHub 点 Star](https://github.com/hpoenixf/open-etf-agent)。
 
+想用另一份报告复算？[两份合成财报里的 Revenue 行](https://github.com/hpoenixf/fundlix/blob/4932ae9c784c259854da16a6ef2c80e3e6114ae5/docs/financial-report.md#先跑完整用户路径)使用不同单位，统一后是 20% 的增长。可以核对这份离线报告的来源和清单；它不是本文历史会话的运行记录。
+
 接着练习：[Agent 回答了，怎么证明它真的交付了？](./open-etf-agent-prove-delivery.md)。
