@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2026-12-23 · 新增 · [Agent 答错了，怎样证明究竟是哪一个环节出了问题？](articles/agent-counterfactual-replay.md)
-- 2026-12-23 · 新增 · [基金涨了 20%，为什么我的账户收益率不是 20%？](articles/fund-account-returns.md)
-- 2026-12-23 · 新增 · [GitHub Actions 额度用完后，我重新设计了整条发布流水线](articles/github-actions-release-costs.md)
+- 2026-12-23 · 更新 · [Agent 可观测全景：从一次模型请求到可回查的研究事实](articles/025-agent-langfuse-from-trace-to-trustworthy-observability.md)
+- 2026-12-23 · 更新 · [定时任务不是队列：让 Agent 后台任务及时执行并可恢复](articles/agent-app-durable-job-queue.md)
+- 2026-12-23 · 更新 · [客户端：从进度到可信研究交互](articles/agent-client-interaction-and-reading.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
