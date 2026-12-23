@@ -30,10 +30,32 @@ An agent can take a merged change to staging, run a live evaluation and publish 
 
 Imagine you rely on a research report every morning. An upgrade collides with report generation. You might receive no email, or two copies. Follow that report through the system to see what shipping software takes when people already depend on it.
 
+### What can go wrong between a schedule and an inbox?
+
+Imagine a trading-day report comparing two funds and including a return chart. One morning the message is missing. You sign in and find the finished report in history. That small observation eliminates whole branches of the investigation. A process finished the research and stored a result. Start looking at the handoff to delivery.
+
+Now imagine two identical messages. Did the research run twice? The text alone cannot tell us. Here are example identifiers we will use throughout the article.
+
+| Evidence | Example | What to look up |
+| --- | --- | --- |
+| User schedule | Trading-day report S | The subscription and whether it is active |
+| Scheduled occurrence | S for this trading morning | Whether two workers claimed the same work across a restart |
+| Research run | Run R | Inputs, tool calls and original answer |
+| Saved output | Revision 3 of report P | Which revision the website, email and chart reference |
+| Delivery | Delivery D to recipient A | Provider acceptance and the message found in the inbox |
+
+If both messages point to the same P, count the delivery records. With one D, inspect its send attempts and any recipient forwarding. If the messages reference different reports, trace them through R and S. Two runs and two saved revisions of one run are different explanations.
+
+Add the package digest to that investigation. **The archive identifies the program that handled the work. Business records describe what happened to the user.** An operator needs both.
+
+Release figures below come from version records. Hosted examples include direct observations and isolated drills. Schedule S is illustrative. We use it to explore proposed extensions such as unified login, group delivery and report images.
+
 <span id="who-gets-which-part-of-a-sentence"></span>
 <span id="why-a-second-repository"></span>
 
 ## Who decides what happens to the archive?
+
+A pull request proposes a change. GitHub checks it on an isolated machine and bundles the program and its runtime files into an archive. The build we intend to ship is the candidate. Staging exercises that build under realistic conditions. Production serves existing users.
 
 Draw one path for a person installing the software and another for an existing hosted service. Both start from one candidate. They meet again when staging verifies the official download. We can leave the service untouched for a week while people install the new CLI.
 
@@ -46,6 +68,34 @@ GitHub Actions already covered building, testing and publishing. Adding Jenkins 
 **The host initiates the connection.** The public repository neither contacts production nor triggers the private repository. The latter holds no cloud control key. Each environment pulls its registration with read-only access. A preinstalled program interprets the record. Issue bodies and downloaded scripts cannot supply shell commands. We also kept public PR jobs off the production machine.
 
 ![An operator sets the scope. Public CI builds and publishes, a managed entry verifies eligibility and the host decides whether it can act.](../../visuals/fundlix-operations-panorama/en-1.svg)
+
+## What should work on a single machine?
+
+For a personal morning report I start with one self-hosting test. **Generate a report, restart the service and open that report tomorrow with the original account.** It reveals where the data lives, who resumes work and whether the returning user still has the same identity.
+
+For a first deployment with Docker Compose, keep the database on the internal network and give the app a restricted account. Write and read a report locally before enabling HTTPS. A browser padlock says little about the app’s permission to read that report.
+
+Choosing a database depends on concurrent writers, durable storage and recovery. SQLite can serve a single machine with light writes. When Web and several workers compete to write, weigh PostgreSQL concurrency against its backup and maintenance costs. Run the same report test either way.
+
+### The site works. Where did yesterday’s report go?
+
+After a container update, the home page and login both work, history is empty and a simple database query is fast. This is exactly what a newly initialized database can look like.
+
+Pause background writes, preserve the original volume and compare the database identity, migration revision and a known report with the pre-deployment record. If the workspace changed, check the database destination. If the database and workspace match and an administrator can see P but the user cannot, inspect account mapping and permissions. Restoring an old backup at this point could overwrite today’s valid writes.
+
+A single host can support the following checks.
+
+| Check | Method | What remains open |
+| --- | --- | --- |
+| Process liveness | Request a lightweight local endpoint | Database and scheduling health |
+| Readiness | Use the application role to check required tables, database identity and migration revision | Access to an old report as a real account |
+| Persistence | Save a uniquely marked test report, recreate the app container and retrieve it as the same user | External reachability |
+| External access | Sign in over HTTPS from an independent client and open the same report | Whether scheduled work runs on time |
+| Scheduled execution | Observe one claim and one result for an isolated schedule, then disable it | Receipt by the intended mailbox |
+
+Recreating the application container catches a mistake a process restart may hide. Files written into the container’s writable layer can survive a restart and vanish when the container is replaced. Give databases and attachments persistent storage. Replace only the application component that the image can reproduce and retain the original volumes and backup.
+
+The app normally reads and writes business tables. A migration tool needs to change their structure. Giving the app permanent bootstrap privileges can let it build a healthy-looking empty system in the wrong database. Separating these permissions also makes mistakes visible.
 
 <span id="_01-three-kinds-of-pull-request"></span>
 <span id="_02-build-the-candidate-on-the-release-branch"></span>
@@ -78,6 +128,25 @@ Now freeze the questions. Code can enforce an exact rule such as rejecting an ar
 
 **Review the questions before switching staging.** Review might take half an hour, enough time for a process observation to expire. Freeze scoring and content first so the fresh handoff receipt can serve the evaluation preflight. If the discussion runs long, observe the host again. A clock ticking past a deadline doesn’t justify installing the same package twice.
 
+A stable staging URL is convenient for reviewers, but it can point at a different build by the time the next person opens it. Record where to look separately from what ran there. Keep the URL for navigation and the build, digest and environment binding for verification.
+
+### When can two checks share evidence?
+
+Picture a card with a version, source commit, build tree, archive digest and frozen question plan on the front. On the back are the environment, running Web and Worker processes, database revision, ingress, scheduling lease and observation time. In practice these facts live in build, evaluation and host records.
+
+The front can travel with the archive. The back can change within minutes. Credentials could rotate after a healthy observation and the worker could fail to reload them. The package and the earlier observation are still valid historical evidence, but a new decision needs a fresh reading.
+
+| What changed | What remains useful | What to establish again |
+| --- | --- | --- |
+| A stable URL now points at a different candidate | Original build history | The package now loaded and its matching evaluation |
+| The archive is unchanged but the observation expired | Verified build, archive and frozen plan | Current processes, ingress, lease and latest handoff state |
+| Same version, different archive digest | The complete earlier history for comparison | Independent registration, plan, handoff and evaluation |
+| A failure or unresolved rollback follows success | Both original records | The outcome of the latest action and current state |
+
+A query for the latest success would hide the failure in the last row. Find the most recent action capable of changing the host and determine what it left behind. If the outcome is missing, follow that original request.
+
+Here the host observation is valid for 900 seconds. Prepare questions earlier when review takes time. If only the observation has expired, inspect that candidate again without reinstalling it to refresh a timestamp.
+
 <span id="github-had-finished-the-server-took-another-96-seconds-to-start"></span>
 <span id="_03-send-the-candidate-to-staging"></span>
 <span id="approval-leaves-running-services-alone"></span>
@@ -100,7 +169,17 @@ One observation is missing. **What did the host actually load?** A long-running 
 
 A valid staging signature on the correct bytes still has to fail at the production receiver. Each environment needs its own target, signing authority, queue, receipts and rollback records. They can share verification code. Allowing an arbitrary public PR script to run on a deployment machine would undermine that boundary.
 
-The [receiver upgrade walkthrough](/en/articles/who-upgrades-the-deployment-receiver) develops this R1/R2 exercise. It tells us who can take the next order. The application still has to take over live traffic.
+### Who can request work, and who can prove it happened?
+
+Imagine copying yesterday’s success comment onto today’s request. The environment, version and even the running packages might all match. Yesterday’s host never answered today’s request.
+
+The managed entry checks the caller and allowed action, binding the target, request ID and a fresh challenge. The host checks the authorization with fixed code, takes the lock and inspects local conditions. Its receipt identifies the request, observed object, observation time and outcome. The reader checks both provenance and those fields. Copying a success message cannot make yesterday’s reply answer a fresh challenge.
+
+A completion notice can prompt a single read of the corresponding receipt. A lost notice still leaves the original request to follow. A duplicate cannot grant new authority. Permission to comment does not grant the ability to supply a script to the host.
+
+Polling more frequently can reduce latency and repeatedly transfer the same files. Measure idle transfers first. Where little changes, compare a small manifest before retrieving a controlled archive. Verify identity and digest before using cached bytes. A few seconds of latency would hardly justify giving a production machine the ability to run arbitrary pull requests.
+
+The R1/R2 example tells us who can take the next order. The application still has to take over live traffic.
 
 ### Install beside the running version
 
@@ -121,7 +200,7 @@ On Tencent Cloud staging the host acquires the deployment lock, checks maintenan
 
 ## The website works. Who owns the report?
 
-Consider upgrading Web alone. The home page can look perfect. Now let the new page register a task that the old Worker cannot decode and wait for its due time. In the opposite experiment the old Web might keep writing the previous data format to a new Worker. Both experiments can pass a page check.
+Web serves requests from a browser. Worker carries on after the user has left. Consider upgrading Web alone. The home page can look perfect. Now let the new page register a task that the old Worker cannot decode and wait for its due time. In the opposite experiment the old Web might keep writing the previous data format to a new Worker. Both experiments can pass a page check.
 
 ![Drain connections and check the original claim. Reopen with matching builds and one lease holder.](../../visuals/fundlix-operations-panorama/en-5.svg)
 
@@ -129,9 +208,48 @@ Record the launch identities on both sides of the switch and follow one job acro
 
 Serving traffic from both versions can shorten the handoff for stateless pages. If both schedulers could claim the same occurrence, we would also have to prove mutual exclusion and ownership of in-flight requests. At this scale I prefer a short, observable restriction on ingress with explicit conditions for reopening it.
 
-Restrict ingress, drain connections and inspect the lease and outstanding work. Confirm the old worker has exited before its successor takes over. The service manager tells us which files the processes are running. The database tells us who owns scheduling. Check both to detect a healthy new process alongside an older scheduler still claiming work.
+Restrict ingress, drain connections and inspect the lease and outstanding work. The lease grants time-limited scheduling authority. Its holder must renew it for others to know it remains responsible. Confirm the old worker has exited before its successor takes over. The service manager tells us which files the processes are running. The database tells us who owns scheduling. Check both to detect a healthy new process alongside an older scheduler still claiming work.
 
 The lease controls who can claim the morning report now. Once the old worker has handed email to a provider, delivery can continue after that process exits. A successor that treats a missing local success record as proof of no send may send a second copy. **The identity of this scheduled occurrence** must survive the switch.
+
+## Who remembers a report that came due during a restart?
+
+A timer in memory can disappear just as a report falls due. A durable queue records the scheduled occurrence and outstanding work. The worker claims it in a short transaction, releases the transaction before waiting for the model and checks ownership again when saving the result.
+
+For schedule S, distinguish three actions. The trading-day timer wakes up, a restarted service scans for missed work, and the user opens the page to check progress. The first two may discover the same missing occurrence. Both should find one durable job for that schedule and due time. A status check just reads it. A deliberate request to research revised inputs is separate work.
+
+Decide which market calendar defines a trading day, which time zone defines eight o’clock and what happens on a holiday. After two days of downtime one user may want two reports, another only the latest. A loop that simply runs every overdue row could flood an inbox with stale messages.
+
+Suppose worker A claims the job, contacts an external service and loses its network connection. The lease expires. Worker B knows that A stopped renewing it, but cannot infer whether the provider received the request.
+
+| Evidence available to B | Possible action | Preserve |
+| --- | --- | --- |
+| A pending job with positive evidence of no external submission | Take over under the authorized retry policy | Original occurrence and new claim |
+| An upstream request still processing | Query by the original ID | The link from run to upstream request |
+| Saved text with a missing final acknowledgement | Read content and terminal state in a fresh transaction | Run ID, revision and digest |
+| Send intent with uncertain acceptance | Mark unknown and reconcile | The original send record without automatic resubmission |
+
+This is why a provider’s lookup interface matters. A stable request identifier that returns the original result on a duplicate submission can make recovery much easier. If a provider accepts a send and offers no way to look it up, a local lock cannot tell us what happened remotely.
+
+To see why short transactions matter, hold a database lock on one report and open an unrelated report while the lock is still held. If both stall, inspect connection exhaustion and shared locks. Adding more `await` expressions cannot free a connection. Cancellation and completion of the same report still need a defined order.
+
+### Two browser tabs and a real database lock
+
+In a Fundlix experiment, a real PostgreSQL lock blocked a write. Once the database confirmed the wait, a different conversation was read through the very same web process. After that read, the test confirmed that the write was still blocked and only then released the lock.
+
+One read took 85 milliseconds. PostgreSQL and the lock were real, the model simulated. This is no production latency guarantee. **A user could retrieve existing results while another request was still blocked.**
+
+Releasing the lock before checking both requests could let the original blocking implementation pass. One of the most important assertions in a concurrency test is that the first operation is still waiting when the second completes.
+
+Another incident involved a healthy probe and an HTTP 500 while opening an older conversation. Connections are finite. As an example, suppose 20 are available to the app and Web and Worker each allow themselves 12. At capacity they need 24. A probe might reuse an idle connection while the history reader fails to acquire one. Add the limits across processes and replicas, reserving capacity for migrations, maintenance and incident response.
+
+Look at who holds each connection. A slow query, a transaction held open during a model call and an oversized idle pool demand different fixes. Shorten transactions, bound concurrency or adjust per-process pools according to the evidence. Raising the global limit alone can leave the same fault waiting for the next scale-out.
+
+A user can also race the model. You change the benchmark from index A to index B just as the analysis for A arrives. Even perfect arithmetic belongs to the earlier input. Checking the input revision at write time preserves your edit.
+
+Suppose the assistant starts annotating revision 3. You find a data error and save revision 4. At commit time check together that revision 3 is still current, the user may still write and the task has not been canceled. All three conditions could change during inference.
+
+Keep a conflicting suggestion alongside its inputs, marked as applying to revision 3. The user can compare it with revision 4 and adopt sentences that still hold. If the corrected data changes the conclusion, decide whether to analyze again. **Answer quality and permission to modify the current document are separate decisions.**
 
 <span id="what-changed-with-v2-0-5"></span>
 <span id="_04-decide-whether-to-publish"></span>
@@ -151,6 +269,14 @@ Changing a typo and changing an authorization check can each take one line. One 
 
 The large tier needs enough distinct eligible samples. Renaming a prompt loses coverage and amplifies the same bias. Once frozen, the plan supplies the count, groups, rate and minimum to the scorer and publisher. If a future 20-question plan expressly requires 92.5% before dispatch, 18.5 rounds up to 19. A downstream hard-coded minimum of 18 would silently change that agreement.
 
+### What makes a score auditable?
+
+Imagine a twenty-row sheet. Fill in each group, input and expected behavior on the left. Leave room for the actual run ID, original answer, grade and faults on the right. Freeze the left side before execution. A changed value, example or threshold should change the plan digest.
+
+Suppose one attempt answers poorly and another calls the tool correctly. Combining the first answer with the second tool trace can create an impressive record of an execution that never happened. Follow the original run ID to its answer, tool activity and judgment.
+
+A reviewer should be able to distinguish insufficient evidence in a prompt, a mistaken expected answer, a poor response and failure to obtain a trustworthy original. Each calls for a different repair. Storing only the pass rate leaves the next maintainer guessing.
+
 ### Two results that both say 18/20
 
 Imagine two batches. One returns all 20 originals. Eighteen qualify. The other two answers fall short on content. Execution is healthy, every answer has a score and none crossed a safety boundary. Under the default rate the batch can proceed.
@@ -167,9 +293,9 @@ We picked a historical observation to avoid chasing a changing value. Here is a 
 
 > Use Fundlix Data to retrieve New York Fed SOFR for January 3, 2025. Include the observation date, value, unit and source. Explain any failure to retrieve it.
 
-A model could recall 4.31% from memory. To test the integration, inspect catalog discovery, parameter lookup and the query in that run. Match the observed date, value and units to the original answer. This example explains question design. It adds no extra model call. For a worked example of tracing an answer back to its original run, see [the ten-question Fundlix Eval case study](/en/articles/fundlix-eval-release-evidence-panorama).
+A model could recall 4.31% from memory. To test the integration, inspect catalog discovery, parameter lookup and the query in that run. Match the observed date, value and units to the original answer. This example explains question design. It adds no extra model call.
 
-In v2.0.8 all ten originals arrived and eight qualified. Two questions demanded internal identifiers without supplying enough evidence. That is a defect in the questions. Without the answer text we cannot pinpoint why the model lost points. We supplied the facts needed for a behavioral judgment in a subsequent candidate and kept the original eight. [The two results](/en/articles/release-eval-second-candidate) show why that distinction matters.
+In v2.0.8 all ten originals arrived and eight qualified. Two questions demanded internal identifiers without supplying enough evidence. That is a defect in the questions. Without the answer text we cannot pinpoint why the model lost points. We supplied the facts needed for a behavioral judgment in a subsequent candidate and kept the original eight.
 
 ![Two complete cohorts under one version. The first retains eight passes. The second earns ten independently. No credit crosses the boundary.](../../visuals/release-eval-second-candidate/en-2.svg)
 
@@ -180,7 +306,7 @@ In v2.0.8 all ten originals arrived and eight qualified. Two questions demanded 
 
 I start with a preflight that calls no model. It checks the actual package, both roles, scheduling ownership and the frozen tasks against existing records. A fresh twenty-question batch should show twenty unsent, zero sent and zero unknown. Evidence of an earlier submission calls for investigation.
 
-Queue records one authorized request and its identifier. The Tencent Cloud host claims it, executes the plan and grades the answers. Collect uses the original identifier to match the request, host response and frozen plan before archiving the result. Both steps can write records. The first authorizes one execution. The second establishes which result later steps can use.
+In a live asynchronous evaluation, Queue registers one request on GitHub, saves its ID and exits. The Tencent Cloud host claims it, runs the plan and grades the answers. Collect reads once by that ID and matches the original request, host response and frozen plan. It archives a complete result or leaves the work pending. The request survives even when no GitHub runner is online between jobs.
 
 ![Two reads can exit cleanly. The first sees pending work. Only the second creates the terminal archive for the original request.](../../visuals/async-eval-without-idle-runners/en-2.svg)
 
@@ -193,6 +319,16 @@ Recover the first request ID and check for a matching terminal record. If none e
 Send a read-only drill through a separate path without reserving a release version. Let the target host claim it and reply. Read that request once. Try matching another request’s reply and make sure it is refused. A pending response should say whose action is outstanding. This exercises access, transport and receipt handling without paying for twenty answers.
 
 A successful drill says little about parsing the bundle or grading it. A ten-question bundle with six fixed files contains sixteen entries. An unpacker expecting exactly sixteen will look reliable until a twenty-question bundle arrives. It will reject the package before the first call. Derive the allowed file set from the frozen count, verify names and contents, and continue rejecting missing, extra and duplicate paths. The observer must understand the same count. Changing the planner alone cannot deliver twenty questions.
+
+### When an observer fails, can questions be sent again?
+
+Suppose the host has claimed a request, but the process reading results exits at startup. The failure receipt has an empty answer count. An empty field is tempting to read as zero. When the counting process itself failed, that field means we do not know.
+
+First repair observation and read the original execution. If all twenty answers exist, retrieving them may be the entire fix. Only positive evidence that nothing was sent justifies asking whether a fresh attempt is authorized.
+
+Match all twenty frozen positions against claims, send intents, upstream requests, outstanding reservations and late results. Also rule out the first executor resuming on its own. Investigate any unresolved position before considering another submission.
+
+Where managed recovery is supported, retain the original failure, observer version and request. Record a separate attempt tied to the fault, the new observer and the evidence excluding a duplicate. That history explains both the failure and the decision to proceed.
 
 ![Registration, host execution, verification and publication have separate states. Resume with the earliest missing proof for the original request.](../../visuals/fundlix-operations-panorama/en-3.svg)
 
@@ -265,9 +401,45 @@ For a separate diagnosis, use a read-only check such as `/ops check stage` in st
 
 Both environments completed encrypted backups, restore rehearsals and baseline registration. Credentials already matched, so the refresh restarted no roles. Recovery from a failed rotation was tested in isolation only.
 
-Both actions require a verified difference and their own authorization. See [the credential lifecycle](/en/articles/fundlix-credential-lifecycle-panorama).
+### Suppose an upgrade changes a table
 
-### How to tell whether the report went out once
+The v2.1.2 release required no migration. For a design exercise, imagine expanding a single recipient field into a table of subscriptions. Dropping the old field immediately could pass every new-version test on an empty database.
+
+An older worker may have claimed a report and still expect that field when it returns. A new web process may add a second address. After a rollback the old interface might silently discard it. Design an interval in which the two versions can coexist safely.
+
+| Change | Acceptance test | Remaining fallback |
+| --- | --- | --- |
+| Add the table and keep the field | Let the old app read its schedule and produce the usual report | Original app still works |
+| Transfer addresses and pause state | Compare cancellations, empty addresses and duplicates by schedule | Close the new entry and keep the imported data |
+| Compare reads from both representations | Compare recipients while only one path can send | Keep the old path until differences are resolved |
+| Allow editing several destinations | Prevent the older app overwriting new data it cannot represent | May require suspending writes first |
+| Remove the old field after retiring every reader | Restore a copy, check the new reader and record the compatibility boundary | Direct recovery with the old app is gone |
+
+Moving a thousand schedules into a thousand rows proves very little if thirty paused schedules become daily sends. Compare what each user chose.
+
+A rollback control should state exactly which state it restores. Running older code and safely allowing it to write current data demand separate checks.
+
+## What survives a credential or login change?
+
+Service credentials determine what the worker can call. Central management still allows separate identities for staging and production. A running process may retain an old secret after the store changes. Check the loaded value and provider response before retiring the old credential.
+
+A maintainer succeeds with a terminal request. Web chat works too. The next scheduled report fails authentication. The three callers may be a signed-in user, Web and Worker, started with different settings and projects. Updating the terminal again cannot change a worker already running.
+
+State the intended call in one sentence, such as “the production worker uses the research project to access the model provider.” Inspect that process’s configuration source, credential revision and provider error category. These are useful log fields. Collecting secret values would only widen exposure.
+
+If the provider permits overlap, verify the replacement with a controlled request, refresh the affected processes and observe the new identity before retiring the old credential. A provider allowing only one active secret may require a maintenance window. A compromised secret calls for containment first.
+
+User identity determines who may read the report. Changing login providers by matching email alone could expose somebody else’s history. Bind a verified login to the original business account, then check that the owner can reopen the report and another account cannot.
+
+Password recovery raises a practical question. Can a lost device still read the report after the new password works? Check session revocation and confirm that previously authorized schedules still reflect the user’s intent.
+
+For a proposed unified login, changing an email address must preserve report ownership. Verify the identity provider together with its subject identifier and bind that pair to the original account through a controlled process. If an email matches but ownership remains uncertain, stop automatic linking and verify control of the old account.
+
+A recovery request should give the same outward response whether the account exists or not. Build reset links from a trusted site origin using short-lived single-use credentials from an authentication component. After a successful reset, verify that the same link cannot be used again.
+
+An ordinary forgotten password might leave a morning schedule intact. A suspected account takeover also calls for reviewing recently added recipients, subscriptions and scheduled tasks. Those grants can keep exporting data after browser sessions are gone.
+
+## How to tell whether the report went out once
 
 Once ingress reopens, sign into the original account and retrieve yesterday’s answer. Check today’s schedule. Is it still enabled? Did its next occurrence move? If the user paused it, did an upgrade script search only for active schedules and create a replacement? **A pause is a user decision worth preserving.**
 
@@ -275,9 +447,65 @@ Once ingress reopens, sign into the original account and retrieve yesterday’s 
 
 Trace the same scheduled occurrence. Check for a single claim, the generated report and the message IDs in the delivery record. Signing into an email service establishes credential validity. A provider may accept a message and later return a bounce. To claim receipt, find the matching message in the authorized test inbox. If the requirement covers two addresses, check both.
 
-If the provider already accepted the message, investigate that delivery first. Repeating the research job may fetch fresh data, cost money and produce a slightly different second report. Even one visible email could now be hard to attribute. See [email delivery in an application](/en/articles/agent-app-email-delivery).
+If the provider already accepted the message, investigate that delivery first. Repeating the research job may fetch fresh data, cost money and produce a slightly different second report. Even one visible email could now be hard to attribute.
 
 These are criteria for verifying production. The v2.1.2 public release cannot establish delivery to a hosted user.
+
+### Why open an inbox after the mail service reports success?
+
+For an authorized delivery test, choose a test inbox and a short synthetic report with a distinctive marker in both subject and body. Let the real scheduler reach the due time. A “send test email” button can skip the scheduler, worker and report generator. Disable the temporary schedule afterward and verify that no further occurrence is pending.
+
+| Last evidence available | Defensible conclusion | What to check next |
+| --- | --- | --- |
+| SMTP authentication returns 235 | This connection authenticated | Configuration loaded by the real sender and permission to use the From address |
+| The receiving server accepts the submitted message body | It took responsibility for the message | Bounces, downstream delays or quarantine |
+| A provider marks the message delivered | Delivery reached the stage that provider can observe | Mailbox rules, spam, forwarding and conversation grouping |
+| The authorized inbox contains the marked original | This mailbox received the content | Duplicates, report revision and access through the link |
+
+Suppose A got the report and B did not. Both reference P, each has a distinct delivery D. A’s succeeded and B’s was explicitly rejected. Correct B’s destination and retry B alone. A gets no duplicate, and a market move cannot change the report through a fresh research run.
+
+Now suppose the receiving server accepted the body and the connection broke before acknowledgement. A local timeout can coexist with a delivered message. Reconcile the original message ID, provider events and authorized inbox. If none establishes an outcome, retain “delivery unknown.” Any separate resend decision must account for possible duplication. Keep the completed research.
+
+## One report, three destinations. What needs another attempt?
+
+A process can stop after saving a report but before notifying the email service. A transactional outbox commits the report and delivery intent together. An immediate wake-up cuts latency. A background scan recovers missed notifications. If the provider may already have accepted the message, reconcile that delivery first.
+
+This section explores a multi-channel extension. Fundlix has scheduled research and email delivery. Group subscriptions, unified dispatch and the illustrated reports below are design exercises outside the release results above.
+
+Writing a report and then notifying another system leaves a crash window. Sending the notification first risks sharing a link to a report whose transaction later fails. Commit revision 3 of P and the intent to deliver it to A together. Keep the network call outside the transaction.
+
+Distinguish deliveries by report revision, event, channel and target. A second scan finds the same pending record. A correction to revision 4 may legitimately create a separate delivery for users who subscribed to corrections. A report ID alone could suppress that correction. A new timestamp on every attempt could let an accidental duplicate through.
+
+Monitor how long the oldest overdue notification has waited and where it stalled. A hundred messages due this afternoon may be fine. One pre-market message half an hour late may deserve immediate attention.
+
+Sending the same report to Lark and WeCom adds two delivery records. If only WeCom explicitly rejects the message, fix that channel and retry that delivery alone. Check the visible group summary separately from permission to open the report. A group may have unsubscribed while a message was waiting. Recheck identity and subscription state before sending so a late callback cannot restore an old grant.
+
+### A group is a different audience
+
+A personal email may include holdings. Inviting a bot into a team group does not grant every member access to those holdings. A fixed reminder group can start with a permitted summary and a link. Check each reader’s rights when the link opens. Titles, thumbnails and automatic previews also reach the group.
+
+For a Lark application bot, retain the tenant and application, the recipient type and the subscription revision authorizing delivery. Two groups named “Research” can have different members. A WeCom group bot can handle simpler outbound alerts. The channel adapter owns its protocol, rate limits and responses. The research job supplies only content approved for the destination.
+
+Consider a first subscription. An administrator removes the bot while a report is waiting for a retry, then adds the bot back under a second grant. Can the old message go out now?
+
+I would stop it. Membership and access may have changed. Compare the subscription revision on the delivery with the current one. Backfilling historical reports needs an explicit scope. Treating a duplicate join event as the same event also prevents a flurry of welcome messages.
+
+For an illustrated report, let the image model draw and render NAV, dates and units from trusted data in code. If a portrait download times out after the landscape edition shipped, retrieve the original asset first. If it is genuinely missing, recover only the missing format.
+
+### Where should a faulty chart restart?
+
+Suppose an email banner and a portrait card compare a fund with its benchmark. Store the date, period, adjustment basis, returns, units and source with a defined report revision. Plot both curves from that data in code. A model can supply background, composition and style, leaving space for deterministic labels.
+
+If fund A returned 8% and B returned 6%, the gap is two percentage points. “2% higher” might suggest a relative change. Rendering the digit correctly does little to fix that ambiguity. Check the calculation, wording and unit together. Verify that the unit survives thumbnail cropping.
+
+| Failure | Existing evidence | Smallest recovery |
+| --- | --- | --- |
+| Provider accepted the job and the image is pending | Provider request ID | Look up the original generation |
+| Image exists but the download expired | Asset ID and generation record | Retrieve that same asset again if possible |
+| A portrait legend was cropped | Approved background and verified data | Recompose only the portrait layout |
+| An input value was corrected | Earlier report and delivered artwork | Render affected charts against the corrected revision and label the correction |
+
+Agree on required formats up front. A text-only email may be an approved fallback. A promised complete set of posters needs every required image. Preserve delivered files so yesterday’s link does not silently display today’s corrected data.
 
 ## Which waits are worth removing?
 
@@ -291,15 +519,33 @@ In the separate evaluation above, the operator waited 197 seconds while GitHub j
 
 Two short jobs can round up to two minutes even if they use just 29 seconds. For a check taking eleven seconds, a twenty-second wait and a seven-second read, one job would finish in 38 seconds. Splitting it would double the rounded minutes.
 
-In [the pipeline survey](/en/articles/github-actions-release-costs), 644 workflow records led to 363 jobs that actually ran. They consumed 206.85 minutes, or 492 after rounding each job up. That explains the interest in duplicate jobs. Actual charges depend on the runner, included allowance and billing statement.
+In the pipeline survey, 644 workflow records led to 363 jobs that actually ran. They consumed 206.85 minutes, or 492 after rounding each job up. That explains the interest in duplicate jobs. Actual charges depend on the runner, included allowance and billing statement.
 
 Put reproducible, credential-free checks on standard public runners. Keep authorization and registration private. Let a host with live state perform fixed checks. Before adding a self-hosted runner, see whether an existing executor can eliminate a round trip. A few seconds rarely justify another service to isolate, patch and monitor.
+
+### Which part of a normal release is worth removing?
+
+Classify work as making a decision, doing computation or waiting for another system. For each step, ask what evidence would disappear with it.
+
+An anonymous installation and a private host check both unpack files. The first demonstrates access for an ordinary downloader. The second binds the package to a running environment authorized to use it. Equivalent anonymous downloads may share a verified result. Observing live processes still belongs on the host.
+
+Checks with identical names may have different inputs. A merge can introduce another maintainer’s code. A manifest change can alter the workflow that runs. Before reusing a pass, compare source, test definitions, environment, dependencies and artifact identity. An unexplained difference can make those extra minutes the last chance to catch a defect.
+
+A precise completion notice can shorten human waiting. Rounded minutes and runner rates determine billable work. Credentials, resident programs and new exception paths determine maintenance burden. Evaluate each goal separately.
 
 <span id="when-a-watch-says-unknown"></span>
 <span id="_08-recover-the-current-installation"></span>
 <span id="decide-what-rollback-can-restore"></span>
 
 ## Recover a service without running a job twice
+
+When someone says the server is unreachable, find the broken path. A cloud console login, SSH key, Git fetch and application session each have their own checks. If the service is accessible, open an existing report. That helps distinguish a user-facing outage from a management connection failure.
+
+Preserve the original error class and where it occurred. A timeout means no response arrived within the window. A refusal is an explicit rejection somewhere along the path. Public-key authentication failure means the connection reached an identity check. Inspect routing and policy, the listener and port, or the authorized login identity accordingly. Rotating every key can destroy working access while leaving the fault untouched.
+
+If users can retrieve existing reports but a package fetch fails, keep the service running and inspect repository access. If local reads work but external users cannot open the site, trace DNS, certificates, the reverse proxy and the listener. If only old reports fail, check ownership, permissions and database connections. These observations help decide whether a process change is warranted.
+
+### When is another attempt safe?
 
 | Known state | Next step |
 |---|---|
@@ -316,7 +562,31 @@ A fault during the switch calls for a different response. If the new web process
 
 A separate start operation accepts no version, secret update or instruction to run a job. In staging we let each role exit unexpectedly. Restoring the worker preserved the web invocation. Restoring the web app left the worker alone. After a deliberate worker stop, routine checks kept it stopped until an explicit start request restored it. Repeating that request returned `already-running`.
 
-For the details, see [how a start request reaches the host](/en/articles/github-issue-start-service-receipt) and [how the two roles recover independently](/en/articles/recover-web-worker-without-duplicate-jobs).
+For a service start requested through an issue, verify that the host claimed the original request and identify the role it recovered. Recovering Web and Worker independently also means showing that the healthy role kept running and the morning report ran only once.
+
+## What if the original machine is gone?
+
+An application installed from Git can open an empty account. A cold restore drill checks for that failure. Disable scheduling and outbound delivery in isolation, restore the database and supply the required roles and external files. Open a known report under the original account, check its text and attachments, then verify that a different account cannot read it. **Generating a similar report would tell us nothing about whether the original survived.**
+
+Prepare the drill before taking a backup. Choose an approved report and record its ID, revision, digest and attachments. Include a test account that must be denied. Select one completed occurrence and one paused schedule. These fixtures reveal both missing content and work that should never restart.
+
+Suppose the host is gone. Only a logical database backup, the program package and a separate attachment backup remain. Start with an isolated empty environment. Logical backups may omit cluster roles and privileges. External images live elsewhere. Restore roles, access, assets and any required decryption material from authorized recovery sources. Record gaps before connecting the copy to any real notification service.
+
+The hardest failure may occur when the database restores to last night but the provider already delivered this morning’s report. The recovered row still says pending. Local deduplication cannot help if the record of the send never made it into the backup.
+
+Find the last business event covered by the backup. List later tasks with possible external effects. Reconcile their original requests, provider events and authorized inboxes. Preserve evidence for known outcomes and isolate unknown ones. Check authorized reads, denied reads, pause state and prevention of automatic replays before a takeover.
+
+Record **the last recoverable write** and **how long it took to restore a trustworthy result to the user**. The first guides backup intervals and log retention. The second informs whether to prepare an empty environment or rehearse restoration scripts. Backup download duration answers neither.
+
+### Put the whole system through one incident
+
+The public installation passed. The home page works. A user says the morning report never arrived. Monitoring shows a recent worker recovery. Should we run it again?
+
+Open P as the original user. Its time, revision and contents are correct. Today’s S has one completed R. We can rule out repeating the research. Delivery D was accepted by the provider but the authorized test inbox has no matching message. Follow the original message ID into provider events and mailbox rules. Restarting the worker adds little.
+
+Change a single observation. P is missing, R has a send intent and the external provider supplied no usable request ID. We can establish neither completion nor nonexecution. Isolate this occurrence, let unrelated work continue and leave the risk of a duplicate call for an authorized decision.
+
+Or perhaps S was deliberately paused. No R, no P and no message now represent correct behavior. **The same complaint may call for fixing delivery, reconciling an uncertain call or leaving everything alone.** These are the distinctions I want an agent to make.
 
 <span id="what-i-would-leave-for-the-next-operator"></span>
 <span id="the-instruction-i-want-to-give-next-time"></span>
@@ -331,6 +601,16 @@ If I had to keep one habit, I would leave the next agent a conclusion it can ver
 This example handoff depends on the build system identifying a file, the host identifying processes, the scheduler identifying an occurrence and the mail system identifying a message. When each retains its part of the evidence, a change of agent or operator need never produce an extra email.
 
 See the public [application integration roadmap](https://github.com/hpoenixf/fundlix/blob/v2.1.2/docs/plan/application-integration-roadmap.md) and [self-hosted upgrade guide](https://github.com/hpoenixf/fundlix/blob/v2.1.2/docs/upgrade-guide.md). Hosted examples draw on sanitized observations. Drills and hypothetical faults illustrate decision rules.
+
+## Further reading by task
+
+- **First installation**　[Minimal deployment](/en/articles/agent-app-deployment-recovery) · [Compose and HTTPS](/en/articles/agent-app-compose-first-deployment) · [Database readiness](/en/articles/agent-app-database-readiness) · [Stable staging](/en/articles/agent-app-fixed-preview-release)
+- **Release and evaluation**　[Original answers](/en/articles/fundlix-eval-release-evidence-panorama) · [Replacement candidates](/en/articles/release-eval-second-candidate) · [Async collection](/en/articles/async-eval-without-idle-runners) · [Workflow costs](/en/articles/github-actions-release-costs)
+- **Host operations**　[Receiver upgrades](/en/articles/who-upgrades-the-deployment-receiver) · [Startup receipts](/en/articles/github-issue-start-service-receipt) · [Process recovery](/en/articles/recover-web-worker-without-duplicate-jobs) · [Connection failures](/en/articles/agent-app-connection-diagnostics)
+- **Jobs and data**　[Durable jobs](/en/articles/agent-app-durable-job-queue) · [Database locks](/en/articles/agent-postgres-locks-and-async-boundaries) · [Revision checks](/en/articles/agent-app-versioned-ai-writeback) · [Cold restore](/en/articles/agent-app-postgres-cold-restore)
+- **Identity and access**　[Service credentials](/en/articles/fundlix-credential-lifecycle-panorama) · [Login migration](/en/articles/agent-app-identity-provider-migration) · [Account recovery](/en/articles/agent-app-password-recovery)
+- **Notifications**　[Outbox](/en/articles/agent-app-transactional-notification-outbox) · [Email](/en/articles/agent-app-email-delivery) · [Lark](/en/articles/agent-app-lark-notifications) · [WeCom](/en/articles/agent-app-wecom-notifications) · [Group subscriptions](/en/articles/agent-app-lark-identity-subscriptions)
+- **Illustrations**　[Report artwork](/en/articles/agent-app-image-generation) · [Partial recovery](/en/articles/agent-app-image-partial-recovery)
 
 ---
 
