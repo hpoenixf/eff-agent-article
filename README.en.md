@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-23 · Updated · [From Pull Request to Production: AI-Assisted Deployment and Operations at Fundlix](en/articles/fundlix-operations-panorama.md)
-- 2026-12-23 · Updated · [Did the Server Act on My GitHub Issue?](en/articles/github-issue-start-service-receipt.md)
-- 2026-12-23 · New · [Agent 答错了，怎样证明究竟是哪一个环节出了问题？](articles/agent-counterfactual-replay.md) (Chinese original)
+- 2026-12-23 · Updated · [Agent Observability Panorama: From Model Requests to Verifiable Research Facts](en/articles/025-agent-langfuse-from-trace-to-trustworthy-observability.md)
+- 2026-12-23 · Updated · [A Timer Is Not a Queue: Timely and Recoverable Agent Jobs](en/articles/agent-app-durable-job-queue.md)
+- 2026-12-23 · Updated · [An Agent Client Is More Than an SSE Renderer: Presenting Research Progress Truthfully](en/articles/agent-client-interaction-and-reading.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
