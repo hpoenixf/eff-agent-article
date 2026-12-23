@@ -52,7 +52,7 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-22 · Updated · [Who Ships Fundlix After I Close My Laptop? An Operations Panorama](en/articles/fundlix-operations-panorama.md)
+- 2026-12-23 · Updated · [From Pull Request to Production: AI-Assisted Deployment and Operations at Fundlix](en/articles/fundlix-operations-panorama.md)
 - 2026-12-22 · New · [I Ran Out of GitHub Actions Minutes and Rethought the Release Pipeline](en/articles/github-actions-release-costs.md)
 - 2026-12-22 · New · [Can GitHub Actions Exit While a Live Evaluation Is Running?](en/articles/async-eval-without-idle-runners.md)
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 365" role="img" aria-labelledby="title desc">
+<title id="title">一份候选，两种交付</title><desc id="desc">读者取得公开包。托管服务复核同包后，仍需独立授权才可切换。</desc>
+<rect width="1020" height="365" rx="22" fill="#f4f7fa"/>
+<g font-family="system-ui, sans-serif">
+<text x="38" y="58" font-size="32" fill="#112c44" font-weight="700" text-anchor="start">一份候选，两种交付</text>
+<path d="M38 86H982" stroke="#c8d5de" stroke-width="2"/>
+<text x="38" y="169" font-size="23" fill="#224e92" font-weight="700" text-anchor="start">软件发行</text>
+<rect x="205" y="119" width="228" height="84" rx="13" fill="#fff" stroke="#224e92" stroke-width="2"/>
+<text x="319" y="169" font-size="23" fill="#224e92" font-weight="600" text-anchor="middle">候选验收</text>
+<path d="M441 161h26m-9 -9 9 9-9 9" fill="none" stroke="#224e92" stroke-width="3" stroke-linejoin="round"/>
+<rect x="475" y="119" width="228" height="84" rx="13" fill="#fff" stroke="#224e92" stroke-width="2"/>
+<text x="589" y="169" font-size="23" fill="#224e92" font-weight="600" text-anchor="middle">发布原包</text>
+<path d="M711 161h26m-9 -9 9 9-9 9" fill="none" stroke="#224e92" stroke-width="3" stroke-linejoin="round"/>
+<rect x="745" y="119" width="228" height="84" rx="13" fill="#224e92" stroke="#224e92" stroke-width="2"/>
+<text x="859" y="169" font-size="23" fill="#fff" font-weight="600" text-anchor="middle">匿名安装</text>
+<text x="38" y="291" font-size="23" fill="#07665b" font-weight="700" text-anchor="start">托管服务</text>
+<rect x="205" y="241" width="228" height="84" rx="13" fill="#fff" stroke="#07665b" stroke-width="2"/>
+<text x="319" y="291" font-size="23" fill="#07665b" font-weight="600" text-anchor="middle">预发交接</text>
+<path d="M441 283h26m-9 -9 9 9-9 9" fill="none" stroke="#07665b" stroke-width="3" stroke-linejoin="round"/>
+<rect x="475" y="241" width="228" height="84" rx="13" fill="#fff" stroke="#07665b" stroke-width="2"/>
+<text x="589" y="291" font-size="23" fill="#07665b" font-weight="600" text-anchor="middle">同包复核</text>
+<path d="M711 283h26m-9 -9 9 9-9 9" fill="none" stroke="#07665b" stroke-width="3" stroke-linejoin="round"/>
+<rect x="745" y="241" width="228" height="84" rx="13" fill="#07665b" stroke="#07665b" stroke-width="2"/>
+<text x="859" y="291" font-size="23" fill="#fff" font-weight="600" text-anchor="middle">生产另批</text>
+</g></svg>

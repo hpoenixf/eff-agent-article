@@ -73,8 +73,8 @@ const descriptions: Record<string, { zh: [string, string]; en: [string, string] 
     en: ["RELEASE EVALUATION","Follow one release through ten original answers, nine passes and a scoped release decision."]
   },
   'fundlix-operations-panorama': {
-    zh: ['运维全景', '跟着一个真实版本，分清谁能发版、谁能切换服务，以及断线后该从哪份记录继续。'],
-    en: ['OPERATIONS', 'Follow a release across build, evaluation and distribution, then see how the next operator can resume.']
+    zh: ['运维全景', '拿一份晨报检验整条交付链，看看同包发行、后台交接和故障恢复如何避免漏发或重复发送。'],
+    en: ['OPERATIONS', 'Follow a morning report through release verification, worker handoff and recovery without sending it twice.']
   },
   'agent-subagent-context-specialization': {
     zh: ['Subagent 全景', '讲透独立上下文、专业方法、真实依赖、成果交接、恢复和总开销，让局部自主回到整体交付。'],

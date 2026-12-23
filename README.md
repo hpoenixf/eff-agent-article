@@ -52,7 +52,7 @@
 
 ## 最近更新
 
-- 2026-12-22 · 更新 · [合上电脑之后，谁在替我发版？Fundlix 运维全景](articles/fundlix-operations-panorama.md)
+- 2026-12-23 · 更新 · [从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景](articles/fundlix-operations-panorama.md)
 - 2026-12-22 · 新增 · [GitHub Actions 额度用完后，我重新设计了整条发布流水线](articles/github-actions-release-costs.md)
 - 2026-12-22 · 新增 · [真测还在跑，GitHub Actions 可以先退出吗？](articles/async-eval-without-idle-runners.md)
 
