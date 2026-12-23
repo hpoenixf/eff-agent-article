@@ -47,6 +47,14 @@ GitHub Actions already covered building, testing and publishing. Adding Jenkins 
 
 ![An operator sets the scope. Public CI builds and publishes, a managed entry verifies eligibility and the host decides whether it can act.](../../visuals/fundlix-operations-panorama/en-1.svg)
 
+### What should work on a single machine?
+
+For a personal morning report I start with one [self-hosting test](/en/articles/agent-app-deployment-recovery). **Generate a report, restart the service and open that report tomorrow with the original account.** It reveals where the data lives, who resumes work and whether the returning user still has the same identity.
+
+For a [first deployment with Docker Compose](/en/articles/agent-app-compose-first-deployment), keep the database on the internal network and give the app a restricted account. Write and read a report locally before enabling HTTPS. A browser padlock says little about the app’s permission to read that report.
+
+[Choosing a database](/en/articles/agent-app-database-readiness) depends on concurrent writers, durable storage and recovery. SQLite can serve a single machine with light writes. When Web and several workers compete to write, weigh PostgreSQL concurrency against its backup and maintenance costs. Run the same report test either way.
+
 <span id="_01-three-kinds-of-pull-request"></span>
 <span id="_02-build-the-candidate-on-the-release-branch"></span>
 
@@ -77,6 +85,8 @@ git diff --stat v2.1.1 "$candidate"
 Now freeze the questions. Code can enforce an exact rule such as rejecting an archive mismatch under an unchanged version. A question for a model should supply enough evidence to decide what to do next. Both kinds of checks must trace back to surviving changes. The [candidate scope note](https://github.com/hpoenixf/fundlix/blob/v2.1.2/docs/handoffs/v2.1.2-release-preflight.md) still says evaluation is pending. It records the decision at preparation time. Results belong in a separate record.
 
 **Review the questions before switching staging.** Review might take half an hour, enough time for a process observation to expire. Freeze scoring and content first so the fresh handoff receipt can serve the evaluation preflight. If the discussion runs long, observe the host again. A clock ticking past a deadline doesn’t justify installing the same package twice.
+
+A [stable staging URL](/en/articles/agent-app-fixed-preview-release) is convenient for reviewers, but it can point at a different build by the time the next person opens it. Record where to look separately from what ran there. Keep the URL for navigation and the build, digest and environment binding for verification.
 
 <span id="github-had-finished-the-server-took-another-96-seconds-to-start"></span>
 <span id="_03-send-the-candidate-to-staging"></span>
@@ -133,6 +143,14 @@ Restrict ingress, drain connections and inspect the lease and outstanding work. 
 
 The lease controls who can claim the morning report now. Once the old worker has handed email to a provider, delivery can continue after that process exits. A successor that treats a missing local success record as proof of no send may send a second copy. **The identity of this scheduled occurrence** must survive the switch.
 
+### Who remembers a report that came due during a restart?
+
+A timer in memory can disappear just as a report falls due. A [durable queue](/en/articles/agent-app-durable-job-queue) records the scheduled occurrence and outstanding work. The worker claims it in a short transaction, releases the transaction before waiting for the model and checks ownership again when saving the result.
+
+To see why short transactions matter, hold a [database lock](/en/articles/agent-postgres-locks-and-async-boundaries) on one report and open an unrelated report while the lock is still held. If both stall, inspect connection exhaustion and shared locks. Adding more `await` expressions cannot free a connection. Cancellation and completion of the same report still need a defined order.
+
+A user can also race the model. You change the benchmark from index A to index B just as the analysis for A arrives. Even perfect arithmetic belongs to the earlier input. [Checking the input revision at write time](/en/articles/agent-app-versioned-ai-writeback) preserves your edit.
+
 <span id="what-changed-with-v2-0-5"></span>
 <span id="_04-decide-whether-to-publish"></span>
 <span id="a-useful-live-question"></span>
@@ -180,7 +198,7 @@ In v2.0.8 all ten originals arrived and eight qualified. Two questions demanded 
 
 I start with a preflight that calls no model. It checks the actual package, both roles, scheduling ownership and the frozen tasks against existing records. A fresh twenty-question batch should show twenty unsent, zero sent and zero unknown. Evidence of an earlier submission calls for investigation.
 
-Queue records one authorized request and its identifier. The Tencent Cloud host claims it, executes the plan and grades the answers. Collect uses the original identifier to match the request, host response and frozen plan before archiving the result. Both steps can write records. The first authorizes one execution. The second establishes which result later steps can use.
+In a [live asynchronous evaluation](/en/articles/async-eval-without-idle-runners), Queue registers one request on GitHub, saves its ID and exits. The Tencent Cloud host claims it, runs the plan and grades the answers. Collect reads once by that ID and matches the original request, host response and frozen plan. It archives a complete result or leaves the work pending. The request survives even when no GitHub runner is online between jobs.
 
 ![Two reads can exit cleanly. The first sees pending work. Only the second creates the terminal archive for the original request.](../../visuals/async-eval-without-idle-runners/en-2.svg)
 
@@ -265,7 +283,13 @@ For a separate diagnosis, use a read-only check such as `/ops check stage` in st
 
 Both environments completed encrypted backups, restore rehearsals and baseline registration. Credentials already matched, so the refresh restarted no roles. Recovery from a failed rotation was tested in isolation only.
 
-Both actions require a verified difference and their own authorization. See [the credential lifecycle](/en/articles/fundlix-credential-lifecycle-panorama).
+### What survives a credential or login change?
+
+[Service credentials](/en/articles/fundlix-credential-lifecycle-panorama) determine what the worker can call. Central management still allows separate identities for staging and production. A running process may retain an old secret after the store changes. Check the loaded value and provider response before retiring the old credential.
+
+User identity determines who may read the report. [Changing login providers](/en/articles/agent-app-identity-provider-migration) by matching email alone could expose somebody else’s history. Bind a verified login to the original business account, then check that the owner can reopen the report and another account cannot.
+
+[Password recovery](/en/articles/agent-app-password-recovery) raises a practical question. Can a lost device still read the report after the new password works? Check session revocation and confirm that previously authorized schedules still reflect the user’s intent.
 
 ### How to tell whether the report went out once
 
@@ -278,6 +302,14 @@ Trace the same scheduled occurrence. Check for a single claim, the generated rep
 If the provider already accepted the message, investigate that delivery first. Repeating the research job may fetch fresh data, cost money and produce a slightly different second report. Even one visible email could now be hard to attribute. See [email delivery in an application](/en/articles/agent-app-email-delivery).
 
 These are criteria for verifying production. The v2.1.2 public release cannot establish delivery to a hosted user.
+
+### One report, three destinations. What needs another attempt?
+
+A process can stop after saving a report but before notifying the email service. A [transactional outbox](/en/articles/agent-app-transactional-notification-outbox) commits the report and delivery intent together. An immediate wake-up cuts latency. A background scan recovers missed notifications. If the provider may already have accepted the message, reconcile that delivery first.
+
+Sending the same report to [Lark](/en/articles/agent-app-lark-notifications) and [WeCom](/en/articles/agent-app-wecom-notifications) adds two delivery records. If only WeCom explicitly rejects the message, fix that channel and retry that delivery alone. Check the visible group summary separately from permission to open the report. A group may have unsubscribed while a message was waiting. Recheck [identity and subscription state](/en/articles/agent-app-lark-identity-subscriptions) before sending so a late callback cannot restore an old grant.
+
+For an illustrated report, [let the image model draw](/en/articles/agent-app-image-generation) and render NAV, dates and units from trusted data in code. If a portrait download times out after the landscape edition shipped, retrieve the original asset first. If it is genuinely missing, [recover only the missing format](/en/articles/agent-app-image-partial-recovery).
 
 ## Which waits are worth removing?
 
@@ -301,6 +333,8 @@ Put reproducible, credential-free checks on standard public runners. Keep author
 
 ## Recover a service without running a job twice
 
+When someone says the server is unreachable, find the broken path. A cloud console login, SSH key, Git fetch and application session each have their own checks. If the service is accessible, open an existing report. That helps distinguish a user-facing outage from a [management connection failure](/en/articles/agent-app-connection-diagnostics).
+
 | Known state | Next step |
 |---|---|
 | Failed before registration | Fix and register the same request |
@@ -316,7 +350,11 @@ A fault during the switch calls for a different response. If the new web process
 
 A separate start operation accepts no version, secret update or instruction to run a job. In staging we let each role exit unexpectedly. Restoring the worker preserved the web invocation. Restoring the web app left the worker alone. After a deliberate worker stop, routine checks kept it stopped until an explicit start request restored it. Repeating that request returned `already-running`.
 
-For the details, see [how a start request reaches the host](/en/articles/github-issue-start-service-receipt) and [how the two roles recover independently](/en/articles/recover-web-worker-without-duplicate-jobs).
+For a [service start requested through an issue](/en/articles/github-issue-start-service-receipt), verify that the host claimed the original request and identify the role it recovered. [Recovering Web and Worker independently](/en/articles/recover-web-worker-without-duplicate-jobs) also means showing that the healthy role kept running and the morning report ran only once.
+
+### What if the original machine is gone?
+
+An application installed from Git can open an empty account. A [cold restore drill](/en/articles/agent-app-postgres-cold-restore) checks for that failure. Disable scheduling and outbound delivery in isolation, restore the database and supply the required roles and external files. Open a known report under the original account, check its text and attachments, then verify that a different account cannot read it. **Generating a similar report would tell us nothing about whether the original survived.**
 
 <span id="what-i-would-leave-for-the-next-operator"></span>
 <span id="the-instruction-i-want-to-give-next-time"></span>
