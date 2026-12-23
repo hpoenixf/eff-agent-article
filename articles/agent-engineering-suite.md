@@ -1,151 +1,64 @@
 ---
-description: "后台报告从需求走到上线，下一位 Agent 靠什么接手？看 Spec、History 和 Ops 如何保留决定与回执，再用 Suite 0.3.0 的 npm 发布排查一次下载失败。"
+description: "两份工具都自报 0.4.0，读完整日志也都通过。删掉最后一组回执，才看出哪一份会误报成功。用 Agent Engineering Suite 复验记录、交付包和用户行为。"
 readingBrief:
   takeaways:
-    - "跨会话交接写清目标、版本、产物、遗留问题和下一步，不能只说“已完成”。"
-    - "Spec 写要求，History 留原因，评分找缺口，Roadmap 排工作；分数提高不等于完成。"
-    - "验收需检查用户能否取得结果，以及恢复、取消、权限等关键路径。"
-    - "Ops 可以离线检查主机回执。生成 Issue 标题后，提交权仍在获准操作的人员和工具手里。"
-    - "结构检查只证明记录格式合规，不证明功能正确或获准发布。"
+    - "验收记录可以格式正确、文件存在，却指向另一个包。先从需求确定目标，再独立核对文件。"
+    - "要沿用一次验收的结论，先把用户取到的文件与受测样本对上。即使字节相同，结论也只覆盖当时测过的行为。"
+    - "保留一份正常输入，再只拿掉一个必要条件。正确的软件应当改变判断，并说明缺了什么。"
+    - "发布记录、主机交接和用户实际取得结果各有观察入口。缺哪一步，就去那一步复查。"
   appliesTo:
-    - "多 Agent 或多轮会话协作，需要保留需求、证据和交接信息的研发项目。"
+    - "接手另一个 Agent 的开发任务，或负责把 CI 测过的软件交到用户手里的维护者。"
   notFor:
-    - "需要自动调度、自动验收或自动发布平台的项目。"
+    - "需要完整供应链安全审计、线上部署证明或模型质量评估的读者。"
 ---
-# Agent Engineering Suite：让 Agent 从需求一路接到发布
 
-> 后台报告是教学案例。[原版九个模块和插件安装实验](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0)保留当时的版本。第 6 节用 [Suite 0.4.0](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.4.0) 演示第十个模块 Ops，保留了 0.3.0 的 npm 发布故障复盘。
+# 验收记录全部通过，为什么交付的仍可能不是正确的软件？
 
-一个 Agent 很快写出了后台任务接口，测试通过，README 也补好了。换一个会话继续开发时，新的 Agent 却不知道取消操作应该终止计算，还是只隐藏结果；它找到一份旧提案，把已经放弃的设计重新实现；最后，项目评分提高了，路线图里的恢复任务却仍然没有真实验收。
+我把同一份发布日志交给两份命令行工具。它们都报版本 `0.4.0`，都说发布流程走完了。日志里有发布检查、生产预检、主机交接，三步都成功。到这里，两份工具都答对了。
 
-这是一个合成场景，但它提出的是具体的工程问题：**当写代码越来越容易，需求、实现、证据和下一步之间的断点由谁负责？** 一个正确的局部结果，可能仍然接不到用户需要的最终结果。多个 Agent 并行时，问题也不只是“它们能不能交流”，而是它们交换的内容究竟是要求、猜测、观察，还是已经接受的结论。
+然后我把最后四条记录删掉。剩下八条，前两步依然成功，可我们再也看不出主机有没有接到任务。
 
-我们把项目中使用的需求追问、Spec 流程、架构深化、代码审查、History、文档维护和成熟度评估整合到同一个仓库：[Agent Engineering Suite](https://github.com/hpoenixf/agent-engineering-suite)。已经独立公开的 Spec 与 History 工具也是本次整合的来源，而不是另起两套实现。它们各自有用，但放在一起的价值，应该体现在一次任务怎样交接，而不是插件数量。
+一份工具说「缺少交接回执」，以状态码 1 退出。另一份仍然说「完成」，返回 0。**如果你只拿一份成功日志验收，就会把这两份程序都交给用户。**
 
-**这套工具要保留下来的，是问题、决定和证据之间的联系。** 代码可以继续改，计划也可以调整，但下一步不能只靠 Agent 记得上一轮说过什么。
+这是一次本地对照实验。我从 npm 安装了 `@fundlix/suite@0.4.0`，复制出一份，在副本里故意让最终判断只看前两步。公开包给出了正确答案。日志是随包提供的虚构样例，没有发生真实部署。文末可以用同一组输入检查你手里的版本。
 
-## 先看全景：我们补的是工具之间的接缝
+这个错误有两种查法。拿副本和验过的原件比，会发现文件变了。拿缺少回执的日志去试，会发现程序误报成功。如果错误在验包之前就存在，哪怕交付时一个字节也没变，第二种查法仍然管用。
 
-Issue 可以保存工作项，CI 可以执行检查，ADR 可以解释决策，Git 可以保留变更。它们都不需要被这套工具替换。缺口出现在交接处：Issue 里的“完成”是否对应本次代码？CI 运行的场景是否覆盖需求？旧 ADR 是否仍然有效？下一个执行者为什么应该相信上一轮总结？
+| 接手时要问 | 去哪里查 | 最容易漏掉的情况 |
+| --- | --- | --- |
+| 这次通过记在谁名下？ | 对照任务、命令、版本和实际结果 | 记录写得完整，却引用了别的文件 |
+| 用户拿到了哪一份？ | 从用户渠道取件，和受测归档的摘要比对 | 名字、版本相同，内容已经变了 |
+| 它兑现了哪条承诺？ | 从安装后的入口，分别试应该通过和应该拒绝的输入 | 文件完全相同，验收却从来没试过失败分支 |
 
-把这些材料全部放进上下文，只会让模型读到更多内容，并不会自动解决版本、权威和时效的差异。另一种办法是写一份很长的全局规则，要求每次任务从头执行所有流程，但普通修复也会因此承担完整项目评审的成本。
+## 一份确实存在的文件，怎么会指错包？
 
-Agent Engineering Suite 选择较小的组合：沿用项目已有的代码、测试和工作项，在有实际风险的接缝处补充工作方法、记录格式和确定性检查。它的特点不是某个独创名词，而是把几项容易混淆的职责拆开，再让它们共享能够回读的证据。
+先看一个比改代码更小的实验。任务只有一句话，确认目标包是 `vite@7.2.0`。验收记录里写着检查已经通过，附了一份 `package.json`。你点开文件，里面的 JSON 完好无损。
 
-[![Agent Engineering Suite 全景：九个模块围绕决定、实现、证据与演进协作](/diagrams/agent-engineering-suite/01-landscape-zh.svg)](/diagrams/agent-engineering-suite/01-landscape-zh.svg)
+如果你习惯在仓库根目录找这份文件，下面两次检查会给你不同的答案。
 
-*图 1：九个模块是一张可选择的工作地图。分组表示职责关系，不要求每项任务按固定顺序执行，也不是后台自动执行系统。*
+[Agent Engineering Suite 的一次公开实验](https://github.com/hpoenixf/agent-engineering-suite/pull/49)选了两种项目布局。Fastify 把要找的包放在仓库根目录。Vite 在一个仓库里维护多个包，根目录也有一份很像答案的文件。我们固定了两个项目的提交，核对三份文件的 Git 对象编号，再用发布版 Suite 0.4.0 复跑。
 
-这里有三条主线：第一条把问题变成可以实现的决定，由 Grilling 与 Spec Flow 承担；第二条把决定变成有责任边界的实现，由架构深化、代码审查及 Workflow 的验收模板协助；第三条让成果能够被未来使用，由 History、文档维护、成熟度评估和 Roadmap 分别处理经验、入口、判断与计划。Workflow 只是可选的导航，不是总调度器，更没有比项目现有负责人更高的发布权。
+| 预先指定的目标 | 验收记录指向的文件 | 从文件读出的身份 | 记录检查 | 身份检查 |
+| --- | --- | --- | --- | --- |
+| `fastify@5.6.2` | `package.json` | `fastify@5.6.2` | 0 | 0 |
+| `vite@7.2.0` | `packages/vite/package.json` | `vite@7.2.0` | 0 | 0 |
+| `vite@7.2.0` | `package.json` | `@vitejs/vite-monorepo`，无版本号 | 0 | 1 |
 
-### 哪几种断裂值得优先修复？
+0 表示通过，1 表示拒绝。后两行用的是同一份 Vite 源码。先验对，再只改记录里的文件路径，保留原先的「通过」。第三行指向的文件也真实存在，只不过它描述的是整个工作区。
 
-**目标断裂**发生在需求解释逐渐替代原需求时。用户要“重启后继续”，实现却变成“重启后重新生成”；正常路径一样可以返回结果，但成本、副作用和身份语义已经不同。
+这正是最容易被忽略的一步。让 Agent 打开它自己挑的文件，读出名字和版本，再把这两个值当成预期，选错文件也能自圆其说。**预期要从验收任务里取，实际值才从文件里读。** 两者必须能彼此反驳。
 
-**证据断裂**发生在一个事实跨越了它能够支持的范围时。某版本的单元测试通过，被写成当前版本已经验收；命令成功退出，被写成用户已经拿到文件；模拟模型返回，被写成真实服务已经接通。问题不在于证据太少，而在于证据被用错了地方。
+这里检查到的是包清单。没有构建 Fastify 或 Vite，没有测试它们的功能，也没有证据表明两家项目采用了 Suite。这个实验给维护者的建议很小。通用检查继续负责找出缺失记录和失效路径，知道项目布局的人补上包名和版本检查。把「一律取根目录」写进通用工具，反而会把第一行的经验变成第三行的错误。
 
-**知识断裂**发生在前两者无法被接续时。历史只留下“修好了”，没有解释舍弃了什么；路线图只剩下一串勾选项，无法说明下一项为什么重要。下一轮只好重新提问、重新推理，有时还会把旧问题重新制造出来。
+## 绿色勾选究竟从哪里来
 
-[![从重复猜测到可接续工作：决定、证据和下一步需要跨会话保留](/diagrams/agent-engineering-suite/02-failure-loop-zh.svg)](/diagrams/agent-engineering-suite/02-failure-loop-zh.svg)
+在 Agent Engineering Suite 里，负责读这份记录的是 Spec Flow。它沿用了早期 OpenSpec Evidence Kit 的工具。拿刚才的只读检查为例，任务已经勾选完成，工具会找任务编号相符的 `CHECK` 记录，检查结果是否按约定写为通过、来源是否标成实际观察、路径是否能解析到项目内的文件。
 
-*图 2：改进不是让 Agent 一直循环检查，而是在必要节点留下可复用的决定、观察与下一步。没有新事实时，应停止重复验证。*
-
-## 1. 从一个小功能开始，看见真正的工作量
-
-假设我们要给一个应用增加“后台生成报告”的能力：用户提交任务后可以离开页面，回来查看进度，也可以取消任务。
-
-这个例子看起来很适合直接交给 Agent 实现。加一个接口，接一个任务队列，再做一个进度组件，似乎就够了。但只要继续问几句，设计就会分叉：
-
-- 用户关闭页面，任务应该继续还是停止？
-- 点击取消时，已经生成的报告要不要保留？
-- 服务重启后，是接着执行，还是重新生成？
-- 同一任务被重复投递，会不会产生两份结果？
-- 用户只能看到自己的任务，这个限制由哪里保证？
-
-这些答案会改变实现，不能等代码完成后再靠修补决定。套件的第一个入口，就是把这种分叉提前暴露出来。
-
-### 先追问决定，再写 Spec
-
-Grilling 的作用是沿着设计分支追问，而不是把所有常识都变成问卷。仓库里已有的约定，应当先读；不影响决策的细节，可以合理推导；真正改变权限、交付语义或者成本的选择，才需要明确下来。
-
-在这个例子里，可以先确定一个范围：关闭页面不取消任务；主动取消阻止后续生成；已完成报告仍可读取；恢复不能绕过当前访问权限。
-
-随后由 Spec 流程把这些决定变成可检查的行为。Spec 不必重复所有讨论，却必须留下目标、非目标、关键场景和完成条件。比如“页面关闭后仍能完成”与“服务崩溃后能够恢复”是两个不同的承诺，不能用一个“支持后台运行”笼统覆盖。
-
-这一步交给实现者的，应该是一份能判定对错的约定，而不是一段听起来正确的需求摘要。
-
-### 同一个功能，如何避免悄悄换题
-
-假设这次只支持单人使用、一次生成一个报告，不处理大规模多租户调度。这个非目标应该写出来，否则一个“顺手做完善”的 Agent 可能先引入组织管理、配额服务和新调度层，把一个小能力变成一套新平台。
-
-对于真正相关的分支，则需要具体到可观察行为：取消发生在结果发布前，旧结果不得再变成成功；取消发生在已完成之后，读取现有报告不受影响；崩溃发生在已写文件、未登记结果之间，恢复必须识别原任务，不因重试再创建一份交付。这些只是本例选择的合同，不是所有产品都必须采用的唯一答案。
-
-由此形成的最小实现计划可以分三步：先有任务身份和结果读取，再有可取消执行，最后补跨进程恢复。分期不是缩减最终承诺，而是让每一步都能独立说明得到什么、还没得到什么。Spec Flow 可以保存与检查阶段材料；它不会代替开发者判断这个分期是否适合当前产品。
-
-[![后台报告合成案例：从关键决定到实现、验收和用户取得结果](/diagrams/agent-engineering-suite/03-task-journey-zh.svg)](/diagrams/agent-engineering-suite/03-task-journey-zh.svg)
-
-*图 3：任务按结果推进。失败与取消会回到对应责任方，不是无条件重开整个流程；文件可读、代码完成和验收通过仍是不同事实。*
-
-
-这部分已有独立公开基础：原 OpenSpec Evidence Kit 提供 Spec 检查与证据视图相关工具，现已纳入公开套件。它检查记录与约定的结构，不能替人证明一次真实执行已经发生。统一套件保留了这条边界，没有把一个检查命令包装成自动验收。
-
-## 2. 架构深化与代码审查，分别解决什么问题
-
-有了 Spec，仍然不应该马上新增一个“统一任务管理器”。先看现有代码里谁拥有任务状态，谁负责持久化，谁判断结果可以对用户可见。
-
-如果这几个职责已经有明确归属，新增模块就应该复用它们。否则，一个简单功能很容易带出第二套任务状态、第二份权限检查和第二条发布路径。表面上每个模块都很小，整体却越来越难理解。
-
-架构深化关注这类边界：能否让接口更简单，让完整的业务责任收敛到合适的模块内部？哪些转发层没有承担真实职责？哪些重复状态应该消失？它不以新增抽象的数量衡量进步，也不要求每个项目都长成同一种架构。
-
-代码审查则针对一批具体变更，回答另两个问题：它是否符合工程要求，以及它是否实现了约定的行为。
-
-回到报告任务：实现可能很整洁，却在恢复路径忘记检查用户权限；也可能覆盖了功能，却把状态转换分散到三个调用方。前一种更靠近需求合同缺口，后一种是结构问题。把两类判断区分开，才能给出可以执行的修复意见，而不是泛泛地说“建议优化”。
-
-两者可以相互触发，但不应该互相冒充。小修复不必先做全仓重构；架构问题也不会因为这次 diff 没有明显错误就自动消失。
-
-### 深化不是把复杂度搬进一个大类
-
-“一个 Owner”也可能被误用：为了统一状态，把队列、文件存储、权限、渲染和通知全部塞进一个管理器，调用方少了几行，内部却失去边界。架构深化要检查的是接口隐藏了什么稳定责任，以及调用者是否仍然需要知道内部步骤；它不是用一个巨大对象遮住全部复杂度。
-
-在本例中，任务生命周期可以集中判断“是否允许发布”，文件存储仍然负责文件写入与读取，访问控制仍然负责谁可以访问。取消与迟到结果相遇时，应该有一个明确位置决定结果资格，而不是由 UI、回调和恢复进程分别猜测。一个合适的接口能让调用者表达意图，且不要求它按神秘顺序拼接多个状态修改。
-
-代码审查再验证这个设计是否真的被执行：固定本次审查的起点，沿正常入口与恢复入口追踪同一合同；找具体的反例和调用方，而不是凭类名给架构打分。对每条问题，说明触发条件、违反的约定和修复方向。如果只有潜在风险而没有实际复现，就保留这个证据身份，不把它写成已发生事故。
-
-两项模块因此能组成一个短反馈：审查发现调用方必须维护第二份状态，架构分析定位重复责任，修改后再用同一合同检查。已有边界足够清楚时，只需修复当前缺陷，不必为了展示“架构深化”制造重构。
-
-
-## 3. 验收要沿着用户路径走，而不是停在代码通过检查
-
-后台报告的正常路径很容易演示：提交任务，等待完成，点击下载。真正决定能否采用的，往往是另一条路径：任务执行到一半时服务退出，恢复后用户取消，而旧执行者又返回了结果。
-
-在这个合成场景中，需要检查的是：
-
-1. 取消状态是否阻止旧结果被当成新成功发布。
-2. 恢复是否沿用正确的任务身份，而不是悄悄新建一次执行。
-3. 报告读取是否仍然受当前权限约束。
-4. 重复请求是否产生重复交付。
-
-这些检查可以先用合成数据和受控故障完成。它们有明确价值，但如果实际功能还依赖外部模型或服务，就需要另外完成对应集成的验收。测试里的模拟返回不能替代真实服务已经接通，模型返回了文本也不能证明用户已经拿到了文件。
-
-因此，首版的 Workflow 入口提供验收、发布和交接模板，帮助把“实现了什么”“在哪种环境验证”“还差哪个条件”记录清楚，并绑定到被检查的代码版本。这些模板没有另造测试执行器或自动发布编排器，执行与接受变更仍由项目已有流程负责，也不会因为执行者说了完成就自动归档。
-
-证据可以很小。对这个例子，一份说明输入条件、操作、可观察结果和对应版本的记录，比一长串通过数量更有帮助。下一次修复改变了恢复逻辑，也应当知道哪些旧结论需要重新验证。
-
-### 一个确定性工具能给出怎样的答案
-
-这里可以直接试用套件内保留的 Spec CLI。下面使用仓库自带的虚构格式样例，不需要模型、数据库或真实业务数据。进入已取得的套件源码目录，运行：
-
-```bash
-node skills/aes-spec-flow/toolkit/bin/spec-evidence.mjs lint \
-  --root skills/aes-spec-flow/toolkit/examples \
-  --changes-dir changes --change example --stage apply
-```
-
-本次实际执行得到：
+在随包样例里删掉被引用的 `check.txt`，检查就会失败。可在刚才的 Vite 实验里，把路径换成另一份真实文件，检查返回的却是下面的结果。
 
 ```json
 {
-  "change": "example",
+  "change": "manifest-proof",
   "stage": "apply",
   "issues": [],
   "structuralOnly": true,
@@ -153,242 +66,186 @@ node skills/aes-spec-flow/toolkit/bin/spec-evidence.mjs lint \
 }
 ```
 
-这个小输出比一句“全部通过”更准确。它说明该样例的任务与观测格式满足结构要求，没有宣称后台报告功能已经实现。继续读取样例的 `status` 时，工具报告 `recorded-complete`，同时给出 `rerun: false` 和 `release: not-claimed`：它读到了作者保存的完成记录，没有重新执行历史检查，也没有取得发布批准。
+最后两行划出了这次检查的范围。工具读了别人写下的结果，没有再执行表格里的命令。让一个读文档的工具自动执行文档里的任意命令，还会把读权限扩大成执行权限。需要重跑时，由项目把获准的测试放进独立步骤，输入和输出都容易核对。
 
-这条路径的源码与样例分别见 [Spec CLI](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-spec-flow/toolkit/bin/spec-evidence.mjs)、[证据格式](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-spec-flow/toolkit/docs/evidence-format.md)及[合成样例](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-spec-flow/toolkit/examples/changes/example/evidence.md)。
+随包的格式样例也保留了这个区别。读取 `status` 会看到 `recorded-complete`，同时还有 `rerun: false`、`release: not-claimed`。前人确实留下过完成判断。今天换一个 Agent 打开这份记录，今天的测试次数仍然是零。
 
-一份可复用的证据目录不必复杂。Spec 描述合同与任务，`evidence.md` 保存本次观察及其产物位置，生成的 Verify 视图整理输入，项目选择采用的 `completion.json` 保存已经作出的完成判断。生成视图不能反过来成为观察的来源，更不能为了凑齐绿色状态替用户补造原始结果。
+### 先看全景，再决定从哪里接手
 
-对于后台报告，可以把一条证据写为：“在版本 X，用合成任务触发生成，在文件写入后中断，再恢复；读取到同一任务的单份文件。”这条记录比“恢复功能已完成”更窄，却让后来的执行者知道该复查哪条路径。若访问控制随后改了，而恢复代码没变，也仍需判断旧测试是否覆盖新权限接缝，不能只比较文件修改时间。
+能从现有 Issue、测试和发布记录里找回目标、版本、结果和负责人的团队，继续用它们就好。Suite 最有用的时刻，是下一个人接手时遇到了这样的问题：
+
+> 昨天验证了「服务重启后继续生成报告」。今天改了取消逻辑。昨天的通过还能用吗？
+
+[![Agent Engineering Suite 全景：九个模块围绕决定、实现、证据与演进协作](/diagrams/agent-engineering-suite/01-landscape-zh.svg)](/diagrams/agent-engineering-suite/01-landscape-zh.svg)
+
+*图 1　原版九个模块的分工。需求追问和 Spec 明确约定，架构与审查定位实现，Workflow 提供交接模板。History、文档、成熟度和路线图各自保存后续工作需要的信息。后文用到的 Ops 是后来加入的第十个模块。*
+
+上一个人或许只看到了「重启成功」。接手的人要先找回当时用的版本、重启发生在哪一步、最后读到哪一份报告。找回这些信息，才知道哪些观察可以继续用，哪些问题当时根本没问过。
+
+[![从重复猜测到可接续工作：决定、证据和下一步需要跨会话保留](/diagrams/agent-engineering-suite/02-failure-loop-zh.svg)](/diagrams/agent-engineering-suite/02-failure-loop-zh.svg)
+
+*图 2　交接时保留决定、观察和下一步。只要输入和问题都没变，重复读同一份结论不会增加证据。*
+
+## 后台报告已经取消，旧执行者又带着文件回来了
+
+沿用一个教学案例。用户提交报告，关掉页面去开会。回来发现选错了日期，于是点了取消。此时后台有个早就领到任务的进程，恰好把文件写完了。
+
+工程师可以把取消做成隐藏列表项。这样改得少，用户也很快看不到进度条。如果产品还承诺「取消后不能再下载这次生成的内容」，只隐藏一行就不够了。旧链接、重试和恢复进程都可能绕过列表。
+
+这时值得先用需求追问（Grilling）确定一件事。**取消和发布，哪一个先被系统确认？** 本例选择保留已经交付的报告，也允许关闭页面后继续计算。对尚未发布的任务，取消一旦生效，旧进程即使写完文件，也不得把任务改回成功。这个选择让用户不至于误删旧报告，代价是服务端必须在发布前再核对一次任务状态。
+
+[![后台报告合成案例：从关键决定到实现、验收和用户取得结果](/diagrams/agent-engineering-suite/03-task-journey-zh.svg)](/diagrams/agent-engineering-suite/03-task-journey-zh.svg)
+
+*图 3　后台报告的教学路径。先确定任务身份和读取方式，再加入取消、恢复和重复投递。*
+
+### 代码该改在哪儿，验收就看哪儿吗？
+
+架构上可以让任务状态的维护者决定这一次发布能否生效。文件存储负责读写，访问控制根据当前权限决定谁能下载。这样，页面回调和重启后的进程都经过同一个判断。代价是发布时需要把「仍允许发布」和「登记成功」放在同一次有条件的更新里。先查询、再无条件写入，中间仍可能插进一次取消。
+
+代码审查可以沿这两条调用路径找遗漏。验收还得再走一步，到用户实际访问的位置看结果。只盯数据库里那一列 `cancelled`，就可能漏掉一个仍可用的直链。
+
+给这个例子安排一次复验，我会留着先前成功的下载测试，再把完成和取消的顺序调过来。
+
+| 在同一个任务上安排的先后顺序 | 要从用户入口读到什么 |
+| --- | --- |
+| 报告先发布，用户随后取消，读取权限仍在 | 已交付的那一份仍可读 |
+| 暂停在发布前，确认取消成功，再放行旧进程 | 任务仍显示已取消，原用户也取不到这份迟到的报告 |
+| 写完文件、尚未登记时中断，再恢复并重复投递 | 沿用原任务，最终只有一份可见交付。撤销读取权限后再访问应被拒绝 |
+
+第二行有一个容易省掉的动作。**先确认旧进程确实返回了，再检查下载。** 否则你可能刚好赶在它写回之前访问，得到一次很有说服力、也毫无区分力的失败。还要用第一行排除「下载服务从来就没通」的可能。
+
+这些是给教学应用设计的验收条件。Suite 提供[交接模板](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-workflow/references/handoff.md)，不会替项目实现取消，更不会替它访问真实模型或替用户下载报告。
 
 [![各类材料的责任边界：合同、实现、观察、解释、评估和行动不可互相冒充](/diagrams/agent-engineering-suite/04-evidence-ownership-zh.svg)](/diagrams/agent-engineering-suite/04-evidence-ownership-zh.svg)
 
-*图 4：不同材料回答不同问题。它们靠版本和引用连起来，但没有一份总结可以取代所有来源。*
+*图 4　把要求、实现、观察和判断分开。任务表写要做什么，`evidence.md` 记录观察，Verify 整理视图，`completion.json` 保存已经作出的决定。*
 
-### 接口之外，还要有交接合同
+## 两个 Agent 各领了一张工单，为什么还会撞车？
 
-跨 Agent 交接时，至少留下目标、范围、当前版本、实际产物、尚未解决的问题和下一步允许操作。如果存在其他写入者，要说明文件或模块归属；如果付费服务的调用额度不明，应保留未知状态，而不是把计账清零重新开始。这些是工作边界，不需要暴露私人任务记录或账号信息。
+甲改取消，乙改重启。两份计划都提到 `src/store.mts`。最省心的安排是让乙等甲合并，代价是乙连独立的重启测试也得等。完全放开并行又可能让两人各写一套「谁有权发布」的判断。
 
-因此 Workflow 的价值是帮助提出正确的交接问题，并提供可复制的字段。它不能自动判断一个结果是否被真实消费，也不能通过模板授予另一个 Agent 发布、删除或调用外部服务的权限。执行者拿到交接后，仍应核对当前现场；交接描述的是写下它的那一刻，而不是永久实时状态。
+在这个教学例子里，甲先改共享的写入条件，乙先准备可暂停的旧进程。等甲给出提交号，乙把用例接到新版本上。交接单里最值得留的那句话就是「取消确认后，放行旧进程，原用户还能下载吗？」
 
+共享文件值得提醒，是否需要排队得看具体修改。Suite 的[五组公开记录回放](https://github.com/hpoenixf/agent-engineering-suite/pull/46)里，有两组给出了相同的 `overlap`，处理办法却不同。
 
-## 4. History 留下决定，文档帮助使用
+- Suite 的 #43 和 #44 都改了 `CONTRIBUTING.md`。一处还要求手工认领，另一处介绍了自动认领。即使 Git 容得下两段话，读者也不知道该听谁的。后来 #43 去掉了多余的手工限定。
+- Fundlix Data 的 #52 和 #54 都改了两份 README。一处改顶部导航，另一处在后面追加说明。两份修改可以共存。拿文件重叠直接阻塞合并，会让人白等。
 
-做完功能之后，最容易丢掉的是“为什么”。几周后有人看到取消逻辑里保留已完成文件，可能认为这是残留数据，顺手删除；另一位执行者看到恢复前再次检查权限，可能认为前面已经检查过，可以合并。
+再看 Data #42。当时没有指派人，公开认领和关联 PR 却已经存在。只看指派栏，另一个 Agent 就可能接走正在做的工作。回放固定了各自的观察时点，还放入两组对照，一组修改不同文件，一组在当时没有可见认领。五组记录足以解释这些判断的差异，算不出日常误报率。
 
-History 应当留下当时的约束、被放弃的方案、改变判断的证据以及剩余问题。它不需要保存每一次工具输出，也不应把私人数据、原始日志或临时密钥变成项目知识。
+### 下一轮究竟要留下什么
 
-保存决策理由并不是一个新发明。[架构决策记录（ADR）](https://adr.github.io/)已经明确强调选择背后的理由、取舍与后果。这里希望进一步解决的是 Agent 工作中的衔接：后来的执行者既能找到决定，也能看出它对应哪个版本、是否已经被后续决定替代。
+我会在 History 留下「为什么取消不能删掉已交付的报告」，在用户文档写清「什么时候还能下载」。前一句防止维护者把保留旧文件当成残留数据清掉，后一句让用户决定要不要点取消。
 
-原 Engineering History Skill 的初始化、候选记录、校验和快照工具，以及手工维护区域保护，也已进入公开套件。不过，一份候选材料是否值得成为长期历史，仍然需要判断。工具可以守住记录边界，不能自动赋予材料重要性；它也不会自动访问私人 Agent 对话或替用户总结所有经历。
-
-使用文档承担另一项职责。用户要知道怎样提交、取消、查看报告，以及升级时有哪些限制；贡献者要知道状态归属和修改入口。没有必要让他们先阅读全部设计历史。
-
-所以文档同步与清理要同时做两件事：把当前行为写到正确入口，把过期或重复的说明标记、迁移或者删除。清理前必须检查引用、当前用途和可恢复性。历史验收依据仍在使用时，不能仅凭文件很旧就认定它没有价值。
-
-最终留下的应当是能够继续使用的知识，而不是越来越大的日志仓库。
-
-### 让记录具体，但别让所有记录都晋升
-
-History 模块提供的四层结构可以理解为一条逐渐收敛的阅读路径。Candidate 是便宜的素材缓冲；Time 记录一次有价值的决定；Daily 汇总一天真正改变判断的内容；Type 帮读者跨时间理解同一主题。普通格式修复可以不进入这条链路，未形成新判断的重复测试也不必每天重写一遍。
-
-在本例中，“新增了一个取消按钮”未必值得成为长期历史。“取消只改变任务后续效果，不删除用户已经取得的报告；恢复仍检查当前访问权限”则可能值得保留，因为它解释了未来维护者容易误删的边界。判断材料是否重要仍归人或 Agent，CLI 负责更确定的事情：标识、日期、文件链接和手工内容保护。
-
-下面是一条可复现的最短路径。在一个专门的合成示例目录运行，不要把教学内容写进真实项目历史：
-
-```bash
-AES_ROOT=/absolute/path/to/agent-engineering-suite
-node "$AES_ROOT/skills/aes-history/scripts/cli.mjs" init
-node "$AES_ROOT/skills/aes-history/scripts/cli.mjs" candidate \
-  --task "Synthetic cancellation ownership" \
-  --summary "Teaching example: cancellation and publication need one task identity; no application execution claimed." \
-  --source-id "demo:report:cancel-1"
-node "$AES_ROOT/skills/aes-history/scripts/cli.mjs" validate
-```
-
-本次用独立合成目录实际运行，`init` 创建 `docs/history/` 的索引，`candidate` 返回 `status: written` 并给出 `.work/history-candidates/` 下的记录路径，`validate` 返回 `status: valid`。这里验证的是记录工具工作正常，不是那条取消策略已经在应用中实现。相同 `source-id` 为后续重试提供稳定身份，避免把同一经历反复记成新成果。
-
-记录与保护行为的实际入口在 [History Skill](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-history/SKILL.md)与[随包 CLI](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-history/scripts/cli.mjs)。
-
-如果随后要更新 Daily 或 Type，先创建保护区快照，再核对修改是否只发生在允许维护的区域。被人手工补充的上下文不能因为生成摘要而消失。这使文档维护与 History 形成配合：前者让当前使用入口准确，后者解释为什么这样做；旧入口退役时，保留有价值的理由，不让旧要求继续指挥新代码。
-
-
-## 5. 打分器和 Roadmap 为什么要拆开
-
-项目成熟度评分回答的是“当前能力站在哪里”。Roadmap 回答的是“下一步为什么做这件事，以及怎样才算做完”。
-
-对后台报告功能，评分可能发现：权限隔离已有证据，重启恢复已验证，但真实服务的失败处理还不足。Roadmap 再据此安排下一项工作，写明负责人、依赖、阻碍和验收条件。
-
-两者值得共享证据，却不应该共享一个简单的完成开关。
-
-例如，总体分数提高了，不代表报告任务的恢复问题已经解决；某项能力分数下降，也可能只是评价范围扩大、发现了过去没有覆盖的情形。直接把分数映射成进度百分比，会让计划显得精确，却掩盖真实剩余工作。
-
-这也是把 Roadmap 做成独立模块的原因。它维护稳定的事项身份，允许候选想法经过评估、进入 Spec、实现、验证和验收；被否决或暂缓的事项也保留理由。评分提供观察，路线图负责把观察转成可追踪的选择，完成仍以该事项的验收条件为准。
-
-共享证据并不要求再建一个大型平台。初期用版本化、可审阅的仓库文件就可以连接这些模块，避免为了追踪研发，又先开发一套新的研发管理系统。
+[History 工具](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.4.0/skills/aes-history/scripts/cli.mjs)允许先把这个决定写进候选区，再按时间、日期和主题整理。合成目录里跑过的 `init → candidate → validate` 可以得到 `written` 和 `valid`。这说明记录写入成功、格式可读。是否值得长期保留，仍要看它会不会改变下一次决定。正式整理前，先用快照保护人工维护的段落。
 
 [![成熟度与路线图的反馈：评估提供观察，行动需要独立判断和验收](/diagrams/agent-engineering-suite/05-maturity-roadmap-zh.svg)](/diagrams/agent-engineering-suite/05-maturity-roadmap-zh.svg)
 
-*图 5：评分变化不能直接触发完成。新证据可以更新评估，新的交付工作要有自己的负责人、依赖与接受条件。*
+*图 5　成熟度评分帮助发现缺口，Roadmap 安排要补的工作。分数不能替一条具体任务签收。*
 
-### 一个有用的状态，不一定是“比上次更好”
+例如，恢复测试通过后，[项目评分](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-maturity/references/rubric.json)可以提高，[路线图](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-roadmap/references/item.json)上的「取消后拒绝迟到结果」仍然可以保持候选状态。没有验证过的权限分支应当标为未知。把它记成零分，会让人以为已经观察到失败。把它记成完成，又会让下一位维护者跳过它。
 
-公开默认评价表分别关注合同、正确性、安全、恢复、可运维性与用户价值，没有把这些维度自动压成一个万能总分。对某项能力，缺乏证据可以明确写为 unknown；实现还不存在则是另一个事实。把两者都写成零，会让“尚未评估”和“已证实缺失”混在一起。
+## 装到用户手里的，到底是哪一份？
 
-分数变化还应说明原因。它可能来自产品真正改变，也可能来自新发现的证据、评价口径调整或纠正旧错误。相同量表与范围下保留同一证据，就不应该仅为了呈现进展给出不同结论。换了一套公开评价尺度，更不能把旧私有分数直接搬进来制造历史曲线。
-
-Roadmap 则把模糊愿望收敛为一个可执行事项。下列是依据模块示例字段写的合成条目，表达数据形状，不是有自动状态机在后台运行：
-
-```json
-{
-  "id": "BL-001",
-  "title": "Demonstrate restart recovery",
-  "status": "candidate",
-  "owner": "project-maintainer",
-  "dependsOn": [],
-  "acceptance": "Restart preserves identity and does not duplicate an effect",
-  "evidence": [],
-  "nextAction": "Define representative failure fixture"
-}
-```
-
-对应的[公开通用评价表](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-maturity/references/rubric.json)和[Roadmap 条目形状](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-roadmap/references/item.json)可以直接读取。项目仍需自行选择采用范围，不把示例字段当作已执行的任务记录。
-
-此时最有用的信息是下一步需要建立什么反例，而不是把进度估算成 40%。之后如果工作受阻，要保留阻碍与可独立进行的行动；如果范围改变，重开事项也应保留旧接受记录，不把过去曾完成的事实静默改掉。近期承诺应具体，远期方向可以保留不确定性，这样路线图才不会变成伪精确的工期表。
-
-
-公开成熟度模块只提供通用评价标准、确定性计算工具和合成示例，不携带私有项目路径、职责映射或当前基线。使用者需要提供自己的评价和证据；公开量表使用独立身份，不与私有历史量表直接比较。算术正确不代表评价正确。Roadmap 当前提供独立工作方法和事项模板，没有声称已经实现项目专用的状态验证器或自动关闭流程。
-
-### 两个 Agent 各领了一张工单，为什么还会撞车？
-
-回到后台报告。甲修复“用户取消后，旧任务又写回结果”，乙负责“服务重启后继续执行”。两张工单标题不同，两个分支也不同。直到列出准备修改的文件，才发现两个人都要改 `src/store.mts` 里的状态更新条件。
-
-| 接手前要问什么 | 在这个例子里的决定 |
-| --- | --- |
-| 哪段代码先由谁改？ | 甲先改共享的写入条件。乙可以先准备重启场景，暂缓修改该文件。 |
-| 什么时候可以接着写？ | 甲给出提交号，乙对照新版本确认取消状态的含义，再更新自己的分支。 |
-| 上一次通过的记录还算数吗？ | 保留它。那次只观察了重启恢复，还要在新版本验证取消后旧结果能否写回。 |
-
-假设复核人明天才接手，我会在交接单里留下一句具体的问题。**任务已经取消，旧执行者晚到一步，用户还能下载那份报告吗？** 接手者可以据此检查用户看见的结果。只留下“重试已通过”，这条风险就消失在两个分支之间了。
-
-这是一次手工交接练习。[Suite 路线图](https://github.com/hpoenixf/agent-engineering-suite/issues/3)把写入冲突和失败后的复核分成两项。想先看工具能检查到哪一步，可以试试[本地证据检查](https://hpoenixf.com/fundlix/zh-CN/suite/)。
-
-## 6. 一个仓库，两种使用方式
+同一个模块在源码里只维护一套，用户却有好几种拿到它的办法。只需要 History 的人可以单独接入，使用 Codex 的团队可以安装插件。有人则只想在终端里查一份昨晚的发布日志，装一个 npm 命令就够了。
 
 [![一份核心源生成四类交付：单独与整套 Skill、单独与整套插件](/diagrams/agent-engineering-suite/06-source-packaging-zh.svg)](/diagrams/agent-engineering-suite/06-source-packaging-zh.svg)
 
-*图 6：四种安装选择共享核心内容。平台适配与分发包装独立，修复不应在四份手写副本中重复。*
+*图 6　原版的两种选择可以组合。单模块或整套决定采用范围，独立 Skill 或插件决定接入方式。*
 
-统一仓库维护一份核心内容，通过构建脚本生成 Skill 与 Codex 插件两种形态。图 1 的九个模块包括 Spec Flow、History、Grilling、架构深化、代码审查、文档维护、成熟度评估、Roadmap 和可选 Workflow 入口。前面案例中的环节由这些模块分担，验收与发布模板属于 Workflow，并非额外实现了一套运行平台。
+分发方式越多，越值得从安装之后开始测。2026 年 10 月 28 日的[安装回执](https://github.com/hpoenixf/agent-engineering-suite/blob/b18b0c14b70bc3e9f2b6f9304205bc325bd12ea9/docs/verification/native-remote-install.json)保留了一个很具体的答案。在 Linux、Codex CLI 0.163.0 上，从固定的 Git 提交分别安装 History 插件和当时的整套插件，列出、逐文件比对、再移除。单插件 11 个文件，整套 68 个文件，内容均与当时的构建相符。
 
-旧 Spec 和 History 仓库的来源、提交历史和发布元数据保存在[迁移记录](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/docs/legacy)中，既有中英文文章也使用统一入口。保留的旧版本用于追溯与恢复，不是另一份要继续维护的现行实现。
-
-- **独立 Skill**：适合已经有自己的工作流，只想补一个环节的人。例如只采用架构深化，或者只接入 History。
-- **Codex 插件**：把模块所需的入口、说明与相关资源按宿主格式打包，减少手工组织成本。
-
-构建脚本从同一份源内容生成单模块和完整套件的插件包。完整安装带来的是选择上的方便，不意味着每次任务必须启动全部模块。修复一个拼写错误，不需要先做需求访谈和成熟度评分。
-
-这项整理没有把现有插件目录直接拼起来。有些原组件依赖特定平台的工具；有些带着 ETF 项目的路径、指标和发布习惯。通用版把项目配置与工作方法分开：核心规定怎样识别证据、怎样交接和检查，项目配置提供目录、命令、领域指标及授权边界。例如文档维护改为本地适配与精确清理计划，没有假装移植了原先专属的 ChatGPT GitHub 集成，也不自动永久删除文件。
-
-只安装 Roadmap，不需要被迫接受 ETF 项目的评分表；选择独立 Skill，也不需要暗中安装整个插件集合。安装器会先给出计划，默认不修改目标；已存在的同名 Skill 不直接覆盖，更新与移除需要核对安装记录和文件内容。它还检查已知范围内的重叠安装，但无法保证发现另一个远端宿主或未知缓存中的冲突。
-
-在 Linux 的 Codex CLI 0.163.0 上，已从原版九个模块的固定公开提交完成真实 Git marketplace 获取，并分别验证单个 History 插件和整套插件的安装、列表读取、全部安装文件字节比对与移除。它证明的是这条安装路径，不代表模型任务质量、其他平台兼容性或公开插件商店审批。
-
-如果希望先使用 History，可以沿已验证的固定版本安装：
-
-```bash
-codex plugin marketplace add https://github.com/hpoenixf/agent-engineering-suite.git --ref 3b515de2f30e25b1e0757243f3ce4d1be19b00b0
-codex plugin add agent-engineering-suite-history@agent-engineering-suite
-```
-
-完整套件改用 `codex plugin add agent-engineering-suite@agent-engineering-suite`，不要与已安装的单模块重叠。独立 Skill 的计划预览、更新与移除见[安装说明](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/docs/installation.md)；它们与插件来自同一核心，但使用不同安装机制。当前持续维护入口在[仓库首页](https://github.com/hpoenixf/agent-engineering-suite)。
-
-具体保留、适配与未实现范围列在[模块边界表](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/docs/module-parity.md)；需要了解交接材料时，可以读 [Workflow 模板](https://github.com/hpoenixf/agent-engineering-suite/blob/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/skills/aes-workflow/references/handoff.md)，而不是假设存在一个隐藏的自动验收服务。
-
-### 只想查一条运维记录，要装什么？
-
-假设报告功能上线了，下一位同事只想查昨晚的预检。给他一个带云密钥的部署工具，权限给多了。只给他一张绿色截图，他连主机是否领过这次请求都看不出来。我们把可以公开复用的部分放进 [Ops](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.4.0/skills/aes-ops)，让它读保存下来的事件。仓库授权、主机程序和凭证仍由各项目管理。
-
-用 Node.js 22.x、24.x 或 26.11.1 至 26.x，在空的 npm 项目里试一遍。想看命令会生成什么，执行到第三行就够了。
-
-```sh
-npm install --save-dev --save-exact --ignore-scripts @fundlix/suite@0.4.0
-cli=./node_modules/.bin/agent-engineering-suite
-"$cli" ops plan preflight stage release/1.2.3
-"$cli" init custom ops
-"$cli" init custom ops --apply
-"$cli" doctor --require ops --json
-```
-
-第三行给出 `/preflight stage release/1.2.3` 和 `submitted: false`。它只拟好了标题。下一行预览要写入的文件，加上 `--apply` 才会把 Ops 放进项目。最后一行检查模块是否装好。要查主机有没有领取，用的是另一个命令 `"$cli" ops doctor job.log`，输入是原作业导出的日志。[这里有一份能离线重放的例子](/articles/github-issue-start-service-receipt)。
-
-### 一条生产 Issue，为什么要查三组回执？
-
-同事问“怎么发版”和“昨晚发成了吗”，用的命令不同。第一条只拟标题。第二条读取 [Suite 0.4.0](https://www.npmjs.com/package/@fundlix/suite/v/0.4.0) 自带的虚构记录。两条都可以断网运行。
-
-```sh
-"$cli" ops plan deploy production v1.2.3
-"$cli" ops production node_modules/@fundlix/suite/skills/aes-ops/production.json --issue 42
-```
-
-第一条返回 `/production v1.2.3` 和 `submitted: false`。在支持这套流程的仓库里，所有者只提交一次，Actions 会自动检查发布条件、预检生产环境并交接。第二条按顺序查这三组事件。要知道用户此刻访问的是哪个版本，还要打开原作业里的主机交接回执。
+这样做比检查源码目录多花一次安装和清理的工夫，却能发现打包漏文件、装到了旧缓存之类的问题。那次检查没有运行模型。今天换成 npm 包，也得从 npm 的入口另验。实际使用时，同一模块选一种安装方式，避免单独安装和整套安装互相遮盖。
 
 ### npm 已经收下包，为什么 Actions 还是红的？
 
-[Suite 0.3.0 的发布记录](https://github.com/hpoenixf/agent-engineering-suite/actions/runs/50750988407)里出现过两种红灯。第一回，`verify` 已经验过包，`publish` 却收到 `ENEEDAUTH`。我们在另一台电脑登录 npm，打开这个包的 [Trusted Publisher 设置](https://docs.npmjs.com/trusted-publishers/)，把发布权限绑定到 `hpoenixf/agent-engineering-suite` 的 `publish.yml` 和 `npm-production` 环境。登录让维护者能改设置。保存绑定后，GitHub 才能用工作流自己的短期身份发布。
+2026 年 12 月 21 日，Suite 0.3.0 的同一次发布遇到过两种失败。两次都可以点「重跑」，但该重跑的步骤不同。
 
-[发布工作流](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.3.0/.github/workflows/publish.yml)只给上传作业申请身份令牌的权限。它按产物编号取回验过的压缩包，复核摘要，再向 npm 上传。我们沿用原来的 `npm-v0.3.0` 标签重跑，日志里出现了 `+ @fundlix/suite@0.3.0`。可整条工作流又红了。
+第一次卡在上传。验包通过，`publish` 报 `ENEEDAUTH`。维护者登录 npm，把这个包的发布权限绑定到指定仓库、`publish.yml` 和 `npm-production` 环境，再沿原标签重跑。这回日志里出现了 `+ @fundlix/suite@0.3.0`。
 
-这回失败的是 `consumer`。它能读到版本信息和来源证明，下载压缩包却收到 `404`。这时最有用的问题是，**如果再点一次，究竟想重复哪一步？** 上传已经有回执，缺的是一次成功的下载。等公开地址能取到包后，我们[只重跑失败的作业](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/re-running-workflows-and-jobs)。空目录安装成功，Ops 也能读懂包内示例。下载文件的 SHA-256 与验包时一致，缩写为 `9c68fb7a…2caad625`。
+接着红的是 `consumer`。它能读到版本信息和来源证明，下载压缩包却得到 `404`。如果只保留一个「发版失败」，下一位 Agent 很可能再传一次。可上传已有回执，用户缺的是可下载的包。等公开地址能取到文件后，维护者只重跑了失败的消费端作业。
 
-在刚才的项目里还可以查两项。
+这次工作流有一个值得借用的做法。验包时记录归档摘要，上传作业按产物编号取回那一包，消费端再从公开地址下载，重新计算摘要。三个作业对上了同一个 SHA-256，缩写为 `9c68fb7a…2caad625`。空目录安装后，Ops 也读懂了包内样例。
+
+**摘要要和哪一份记录比，跟计算摘要一样重要。** 如果期望值也在下载后临时从同一个文件算出来，换错包照样能通过。保存受测归档及其独立验收记录要占存储，也得管理保留期限。换来的好处是，下一次排查时能先回答「交出去的文件有没有变」，再决定要不要重新构建。
+
+### 拿到原件，为什么仍然可能有问题？
+
+2026 年 12 月 22 日，Python 客户端 PyMilvus 3.0.6 的公开事件给出了另一条边界。项目仓库的[安全报告](https://github.com/milvus-io/pymilvus/issues/4037)记录，带有恶意初始化代码的 wheel 和源码分发包通过项目自己的发布流程进入 PyPI。按报告时间线，UTC 07:24:24 上传，07:25:43 源码已回退。此时用户从包索引取得的文件并没有随仓库一起回退。维护者随后确认移除了相应版本，并增加了指定维护者审批。
+
+假如把下载文件和这一次被污染的发布产物核对，字节完全一致也可以得到一个坏包。**比对能发现批准之后的替换，发现不了批准时就已经接受的错误。** 这也是为什么还要审查候选变更、限制谁能批准发布，并在出问题时分别检查源码、分发渠道和已安装环境。
+
+这里还有一处需要克制。报告团队在隔离环境里用假凭据和模拟发送接口测试了原样代码，120 次没有观察到发送调用。包中存在恶意代码有公开依据。仅凭这份实验，无法判断每个安装环境实际发生了什么。下面的复验只用 Suite 自带的合成日志，不需要下载或运行涉事版本。
+
+## 最小复验：拿掉最后一组回执
+
+回到开头。现在你拿到的是一份用于检查发布记录的工具。它应该能区别两句话，「前两步通过了」和「三步都有成功回执」。我们不需要一台生产服务器就能试出差别。
+
+在 Linux 的空目录里，用 Node.js 24 和 npm 运行。安装需要联网，后面的检查只读写本地样例。脚本会在当前目录创建并覆盖 `trial.json`。
 
 ```sh
-npm view @fundlix/suite@0.3.0 dist.integrity dist.attestations
-npm audit signatures
+npm init -y >/dev/null
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/suite@0.4.0
 ```
 
-第一行读出指定版本的完整性和证明信息，第二行验证已安装依赖的注册表签名和来源证明。这个只装了 Suite 的项目两项都通过了。换成团队项目，审计范围会扩大到项目里的其他依赖。至于那份后台报告有没有按时生成，仍得查它自己的任务记录。
+下面直接调用安装出来的命令。先喂完整的 12 条事件，再拿掉属于 `handoff` 的 4 条。两次都查同一张虚构工单 42。
 
-### 为什么需要四种入口，而不是只给一个压缩包
+```sh
+node <<'JS'
+const {readFileSync, writeFileSync} = require('node:fs')
+const {spawnSync} = require('node:child_process')
+const assert = require('node:assert/strict')
+const pkg = './node_modules/@fundlix/suite'
+const rows = JSON.parse(readFileSync(pkg + '/skills/aes-ops/production.json'))
+const short = rows.filter(e => e.operation !== 'handoff')
+assert.deepEqual([rows.length, short.length], [12, 8])
 
-“单独还是整套”回答采用范围，“Skill 还是插件”回答宿主接入方式，这是两个独立选择。只想把 History 放进既有团队流程，可以使用单独 Skill；希望由 Codex 管理发现与安装，可以选择单个插件；正在建立新项目工作方式的人，才可能更适合整套入口。
+function check(events, expected) {
+  writeFileSync('trial.json', JSON.stringify(events))
+  const run = spawnSync('./node_modules/.bin/agent-engineering-suite',
+    ['ops', 'production', 'trial.json', '--issue', '42'], {encoding: 'utf8'})
+  if (run.error) throw run.error
+  const out = JSON.parse(run.stdout)
+  const got = [run.status, out.complete, out.firstUnconfirmed, out.liveVerified]
+  console.log(got)
+  assert.deepEqual(got, expected)
+}
+check(rows,  [0, true,  null,      false])
+check(short, [1, false, 'handoff', false])
+JS
+```
 
-源码目录保留核心 Skill 与相关脚本，生成目录承担可分发包。完整套件是相同模块的版本一致组合，不应获得更高的能力宣称。修复一次文件保护逻辑之后，单独包与整套包必须获得同一修复，而不是在 README 上声称相同、实际内容逐渐分叉。
+输出从左向右依次是退出码、记录是否齐全且成功、第一个尚未确认成功的步骤、是否核实了线上状态。
 
-这种组合也有成本：同一个模块同时以单独插件和整套插件存在，会产生重复名称；跨宿主的未知缓存不可能靠当前机器一次检查全部发现。安装器选择保守拒绝可识别的冲突，更新前核对受管理文件，保留用户改动。它不承诺发生磁盘故障时能把多模块写入自动回滚为完整事务，遇到部分状态仍要检查后再继续。
+| 输入 | 公开包 0.4.0 的实测输出 | 故意改错的本地副本 |
+| --- | --- | --- |
+| 三步都有成功回执 | `[0, true, null, false]` | `[0, true, null, false]` |
+| 只保留前两步 | `[1, false, 'handoff', false]` | `[0, true, null, false]` |
 
-因此，正确的采用方式是为同一模块选择一种形态，先看计划、再应用，不把插件缓存当普通文件夹手动修补。需要切换时先通过原宿主正常移除，再安装新的形态。这些约束看起来不如“一键全自动”漂亮，却是在长期更新时保护工作成果的具体机制。
+要复现右栏，只在另一个临时目录的安装副本里，把 `node_modules/@fundlix/suite/skills/aes-ops/scripts/ops.mjs` 中寻找首个未完成步骤的 `phases.find(...)` 改为 `phases.slice(0, 2).find(...)`，其余不动。再跑同一段脚本，第二个断言会失败。这个改动模拟漏查最后一步，实验结束即可丢弃副本。
 
+第二个用例同时检查退出码和具体原因。路径写错、程序崩溃也会导致非零退出，但这些错误说不出缺的是 `handoff`。反过来，只要工具一律报「缺交接」，第二行就能过，第一行会把它拦下来。**两次检查相互约束，才让这份很短的复验有用。**
 
-## 7. 套件应该主动，但权限不能随之扩大
+两行输出的最后一项都是 `false`。即使三步记录完整，工具也没有连上主机。`ops plan deploy production v1.2.3` 只拟出工单标题，返回 `submitted: false`。`ops production` 只读保存的事件，也不会授权重试。要判断用户此刻访问哪一版，仍得查实际运行的制品和入口。若要判断那份后台报告能不能下载，就继续用原用户的身份去取。
 
-研发工具越能连续工作，越需要明确它在哪些地方停下来。
+## 交给下一位 Agent 的一句话
 
-读取代码、提出修改、执行本地验证、写入仓库、推送远端和公开发布，是不同操作。Skill 中的一句“持续推进”不应该自动获得全部权限。外部模型调用也应当遵循项目已有的数据范围和费用限制，而不是以验收为名自行开启付费服务。
+不用给每个任务加六张表。对开头这件事，交接时留下这样一段话就有用：
 
-清理模块同样如此：它可以识别冗余并准备可审阅的清单，但不能把无法判断用途的文件当成垃圾。备份存在也需要核对覆盖范围，不能用一个本地提交号承诺所有工作已经安全。
+> 用 npm 安装 Suite 0.4.0，锁文件随测试保留。工单 42 的完整样例通过。只去掉主机交接事件，命令退出 1，指出缺少 `handoff`。本次只验证离线判断，线上版本尚未核对。
 
-来源许可是另一条边界。这些工作方法中包含对既有开源实践的适配。公开时需要保留上游归属与许可证，确认可再分发范围；私人插件可以使用，不等于其中所有来源材料都能一并公开。无法确认权利的部分，应当先排除或独立重写。
+如果下一位接手的是后台报告，把最后的问题换成「确认取消后，旧进程确实交回了文件，原用户还能下载吗？」就够具体了。
 
-套件的可信度，既来自它帮助完成了什么，也来自它能够准确说明哪些事没有完成、哪些操作没有获准。
+交接前，值得再问一句。**哪一种错误交付也能通过现有检查？** 找到它，改动一个条件，看看结果会不会跟着变。开头那份工具只少查了一步，就把「预检通过」说成了「主机已接手」。让它读一次没有交接回执的日志，这个差别就藏不住了。
 
-## 8. 从你最容易断开的地方开始
+## 来源与复验入口
 
-不必为了使用套件，先把现有研发流程全部替换掉。
+1. [Suite #49 的实验记录与完整复跑命令](https://github.com/hpoenixf/agent-engineering-suite/blob/29a6213946f610c90502ee32ccde2186f1f2da3a/docs/portability-public-manifests.md) · [Fastify 根清单](https://github.com/fastify/fastify/blob/f15d4eaba03d86786bec2de7aed1236718c813f9/package.json) · [Vite 目标包](https://github.com/vitejs/vite/blob/8293de0e17af8a876d49761ed6651bd38b709174/packages/vite/package.json) · [Vite 工作区](https://github.com/vitejs/vite/blob/8293de0e17af8a876d49761ed6651bd38b709174/package.json)。
+2. [Spec Flow 的检查实现](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.4.0/skills/aes-spec-flow/toolkit/src/evidence.mjs) · [CLI 测试](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.4.0/skills/aes-spec-flow/toolkit/test/cli.test.mjs) · [格式样例](https://github.com/hpoenixf/agent-engineering-suite/tree/npm-v0.4.0/skills/aes-spec-flow/toolkit/examples/changes/example) · [早期工具迁移记录](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0/docs/legacy)。
+3. [Suite #46 的冻结输入、回放脚本和各次修改链接](https://github.com/hpoenixf/agent-engineering-suite/tree/bfc9fa78e8ef97c50692e9d72671e65f4cc2ac33/examples/public-maintainer-replay) · [文件范围测试](https://github.com/hpoenixf/agent-engineering-suite/blob/bfc9fa78e8ef97c50692e9d72671e65f4cc2ac33/examples/work-overlap/compare.test.mjs) · [认领状态测试](https://github.com/hpoenixf/agent-engineering-suite/blob/bfc9fa78e8ef97c50692e9d72671e65f4cc2ac33/examples/contribution-availability/availability.test.mjs)。
+4. [原版九个模块和安装入口](https://github.com/hpoenixf/agent-engineering-suite/tree/3b515de2f30e25b1e0757243f3ce4d1be19b00b0) · [插件安装与移除说明](https://github.com/hpoenixf/agent-engineering-suite/blob/b18b0c14b70bc3e9f2b6f9304205bc325bd12ea9/docs/installation.md) · [原稿中的发布故障与安装实验](https://github.com/hpoenixf/fundlix-article/blob/0cf58acf6a569040c7ca6f61dc8e96073addcad4/articles/agent-engineering-suite.md)。
+5. [Suite 0.3.0 发布运行](https://github.com/hpoenixf/agent-engineering-suite/actions/runs/50750988407) · [发布工作流](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.3.0/.github/workflows/publish.yml) · [归档与公开下载比对代码](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.3.0/scripts/npm-release.mjs)。
+6. [PyMilvus #4037 时间线与两种分发文件的摘要](https://github.com/milvus-io/pymilvus/issues/4037) · [维护者确认下架](https://github.com/milvus-io/pymilvus/issues/4037#issuecomment-7942447802) · [报告团队的隔离测试及限制](https://github.com/milvus-io/pymilvus/issues/4037#issuecomment-7943235910) · [维护者确认轮换凭据并增加审批](https://github.com/milvus-io/pymilvus/issues/4037#issuecomment-7944853594)。
+7. [Suite 0.4.0 发布包](https://www.npmjs.com/package/@fundlix/suite/v/0.4.0) · [Ops 样例](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.4.0/skills/aes-ops/production.json) · [三步判断](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.4.0/skills/aes-ops/scripts/ops.mjs) · [Ops 测试](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.4.0/tests/ops.test.mjs) · [安装后测试](https://github.com/hpoenixf/agent-engineering-suite/blob/npm-v0.4.0/packaging/npm/installed.test.mjs)。
 
-一个已经有清晰 CI、代码评审和发布流程的项目，最初甚至只需要 Spec Flow 的结构检查。把它作为已有流程的一个环节，观察哪些完成声明终于变得可追溯；不必为了使用套件重写所有 Issue。一个快速探索的原型，则可以先用 Grilling 压窄决定，用短 History 留下真正改变方向的原因，等恢复和权限开始重要时再引入更完整的证据链。
-
-对于多人或多 Agent 并行开发，优先明确谁拥有当前修改与最终发布，再使用交接模板暴露冲突。不应先启动所有模块同时扫描整个仓库，也不应让多个 Reviewer 因为看到了不同材料就各自产生一套“最终完成”状态。
-
-还要给流程本身设退出条件：普通改动没有产生新设计，就不强迫写 ADR；资料没有长期价值，就不强迫晋升 History；没有新证据，就不重算一份看起来不同的分数。套件应帮助选择下一项有价值的工作，也应该能帮助判断现在没有必要再做什么。
-
-
-如果需求经常做到一半才发现理解不同，可以先接入 Grilling 和 Spec 流程；如果代码持续膨胀、一个改动需要触及许多模块，可以先做架构深化，再让审查检查具体变更；如果任务换一个会话就难以继续，先把 History 与交接整理好；如果总觉得事情很多却不知道下一步，使用成熟度评估识别缺口，再由 Roadmap 排序。
-
-回到后台报告的例子，最终要交付的不只是一段能运行的代码，还包括清楚的行为约定、经过验证的恢复与取消路径、可供用户使用的说明，以及后续改进的依据。发布维护再检查这些入口是否指向同一版本，升级说明是否兑现了实际兼容边界。
-
-创造能力让项目向前走，维护和升级能力让它走得更久。这套研发工具的整理目标，就是让每次前进都留下下一步能接得住的东西。先从一个真实任务验证这条链路，再逐步扩大使用范围，比一开始要求所有 Agent 执行一整套仪式更有意义。
-
-
-完整 Spec 与 History 机制分别见[证据驱动的研发流程](/articles/026-agent-spec-evidence-workflow)与[工程知识维护](/articles/027-agent-context-document-history)。
+延伸阅读：[Agent 研发中的证据链与可信验收](/articles/026-agent-spec-evidence-workflow) · [工程知识维护](/articles/027-agent-context-document-history) · [发版前测过的，是用户下载的那一份吗？](/articles/test-the-artifact-you-ship) · [主机有没有接到任务？](/articles/github-issue-start-service-receipt)
