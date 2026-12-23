@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-23 · Updated · [First Personal Agent Deployment with Docker Compose, PostgreSQL and HTTPS](en/articles/agent-app-compose-first-deployment.md)
-- 2026-12-23 · Updated · [When an Agent Server Is Unreachable: Separate Console, SSH, Git and Application Failures](en/articles/agent-app-connection-diagnostics.md)
-- 2026-12-23 · Updated · [Choosing an Agent Database: A Connection Is Not Readiness](en/articles/agent-app-database-readiness.md)
+- 2026-12-23 · Updated · [Financial Data: Time, Definitions and Reproducibility](en/articles/031-fintech-data-time-and-reproducible-numbers.md)
+- 2026-12-23 · Updated · [Two Agents Got the Answer Right. Why Can't We Say Which Is Better?](en/articles/agent-comparison-eligible-pairs.md)
+- 2026-12-23 · Updated · [The Agent Answered. How Do You Know It Delivered?](en/articles/open-etf-agent-prove-delivery.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

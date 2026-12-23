@@ -125,4 +125,6 @@ cat "$RUN_DIR/comparison.json"
 
 [固定版本 CLI 指南](https://github.com/hpoenixf/open-etf-agent/blob/988c23edf3afb571750c7cecd6f08a68c6e22299/docs/evaluation-cli.md)还提供了全量和基线比较入口。想继续看如何评价已交付文本中的结论，可以读[《Agent 测评全景》](./honest-agent-evaluation.md)。
 
+换一个场景：[用本地样例读一张发布回执](https://hpoenixf.com/fundlix/zh-CN/suite/#suite-commands)。先找它具体指哪份产物，再判断它有没有证明生产已经切换；示例成功不等于完成了一次真实发布。
+
 接着读：[从零上线 Fundlix](./open-etf-agent-staged-deployment.md)。 · [喜欢这个项目，欢迎在 GitHub 点 Star](https://github.com/hpoenixf/open-etf-agent)。
