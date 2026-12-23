@@ -334,8 +334,7 @@ export const collections = [
             "agent-app-fixed-preview-release",
             "固定预发与正式发版：怎样证明正在运行的是刚刚验证过的版本"
           ],
-          ["fundlix-pr-to-production", "从合并 PR 到生产上线，我们怎样让 Agent 发布 Fundlix"],
-          ["fundlix-operations-panorama", "合上电脑之后，谁在替我发版？Fundlix 运维全景"],
+          ["fundlix-operations-panorama", "从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景"],
           ["github-actions-release-costs", "GitHub Actions 额度用完后，我重新设计了整条发布流水线"],
           ["async-eval-without-idle-runners", "真测还在跑，GitHub Actions 可以先退出吗？"],
           ["release-eval-second-candidate", "从 8/10 到 10/10，同一个版本为什么保留两份成绩？"],
@@ -471,6 +470,7 @@ export const introWorkshopSlugs = [
 
 // Previously published URLs remain readable, without duplicating essays in search/navigation.
 export const mergedArticles = {
+  "fundlix-pr-to-production": "fundlix-operations-panorama",
   "rag-end-to-end-system-panorama": "agent-knowledge-retrieval-end-to-end",
   "agent-loop-to-application": "open-etf-agent-v010-system-design",
   "001-one-week-4-billion-tokens-etf-investment-agent": "etf-assistant-engineering-origins",

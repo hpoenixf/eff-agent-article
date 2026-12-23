@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 365" role="img" aria-labelledby="title desc">
+<title id="title">同样拿到 18 分，能继续的只有一批</title><desc id="desc">第一批原答完整且无流程故障，第二批缺两份原答。得分不能替代完整性检查。</desc>
+<rect width="1020" height="365" rx="22" fill="#f4f7fa"/>
+<g font-family="system-ui, sans-serif">
+<text x="38" y="58" font-size="32" fill="#112c44" font-weight="700" text-anchor="start">同样拿到 18 分，能继续的只有一批</text>
+<path d="M38 86H982" stroke="#c8d5de" stroke-width="2"/>
+<text x="38" y="169" font-size="23" fill="#07665b" font-weight="700" text-anchor="start">20 份原答</text>
+<circle cx="235" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="263" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="291" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="319" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="347" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="375" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="403" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="431" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="459" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="487" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="515" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="543" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="571" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="599" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="627" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="655" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="683" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="711" cy="147" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="739" cy="147" r="10" fill="#e5a333" stroke="#b47010" stroke-width="2"/>
+<circle cx="767" cy="147" r="10" fill="#e5a333" stroke="#b47010" stroke-width="2"/>
+<text x="226" y="193" font-size="22" fill="#324d62" font-weight="500" text-anchor="start">18 合格 · 2 不合格</text>
+<text x="896" y="166" font-size="26" fill="#07665b" font-weight="700" text-anchor="middle">可继续</text>
+<text x="38" y="291" font-size="23" fill="#9b391f" font-weight="700" text-anchor="start">18 份原答</text>
+<circle cx="235" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="263" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="291" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="319" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="347" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="375" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="403" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="431" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="459" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="487" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="515" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="543" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="571" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="599" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="627" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="655" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="683" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="711" cy="269" r="10" fill="#0c8076" stroke="#0c8076" stroke-width="2"/>
+<circle cx="739" cy="269" r="10" fill="#fff" stroke="#b2371a" stroke-width="2"/>
+<circle cx="767" cy="269" r="10" fill="#fff" stroke="#b2371a" stroke-width="2"/>
+<text x="226" y="315" font-size="22" fill="#324d62" font-weight="500" text-anchor="start">18 合格 · 2 缺失</text>
+<text x="896" y="288" font-size="26" fill="#9b391f" font-weight="700" text-anchor="middle">先核对</text>
+</g></svg>

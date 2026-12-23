@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
+- 2026-12-23 · Updated · [From Pull Request to Production: AI-Assisted Deployment and Operations at Fundlix](en/articles/fundlix-operations-panorama.md)
+- 2026-12-23 · Updated · [Did the Server Act on My GitHub Issue?](en/articles/github-issue-start-service-receipt.md)
 - 2026-12-23 · New · [Agent 答错了，怎样证明究竟是哪一个环节出了问题？](articles/agent-counterfactual-replay.md) (Chinese original)
-- 2026-12-23 · New · [基金涨了 20%，为什么我的账户收益率不是 20%？](articles/fund-account-returns.md) (Chinese original)
-- 2026-12-23 · Updated · [Agent Engineering Suite: Connecting Requirements to Release](en/articles/agent-engineering-suite.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

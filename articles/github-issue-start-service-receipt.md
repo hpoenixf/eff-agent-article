@@ -43,7 +43,7 @@ flowchart TD
 
 [GitHub 的脚本注入说明](https://docs.github.com/en/actions/concepts/security/script-injections)专门列出了 Issue 标题。解析时从事件 JSON 读取，查表得到固定枚举。把标题插进 shell 的 `run` 块，再在里面判断它是否合法，顺序已经晚了。
 
-主机用只读凭据读取受保护分支上的小文件，限制大小、字段和有效期。仓库写权限也要收紧，能绕开审核直接写请求的人，实际上拥有触发权。主机再按环境查本地批准的安装记录。请求里没有安装路径、下载地址、服务名或脚本。要换版本，另走[发版流程](/articles/agent-app-fixed-preview-release)。实际交接见 [Fundlix 从合并 PR 到生产上线](/articles/fundlix-pr-to-production)。
+主机用只读凭据读取受保护分支上的小文件，限制大小、字段和有效期。仓库写权限也要收紧，能绕开审核直接写请求的人，实际上拥有触发权。主机再按环境查本地批准的安装记录。请求里没有安装路径、下载地址、服务名或脚本。要换版本，另走[发版流程](/articles/agent-app-fixed-preview-release)。实际交接见 [Fundlix 部署与运维全景](/articles/fundlix-operations-panorama)。
 
 ## 在第一步就可能踩坑
 

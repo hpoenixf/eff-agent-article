@@ -9,10 +9,10 @@
 <text x="29" y="100" font-size="35" font-weight="750" text-anchor="start" fill="#102d42">Two commits, one archive</text>
 <path d="M30 123 H690" fill="none" stroke="#bdcec9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="30" y="154" width="290" height="101" rx="14" fill="#dce9f8" stroke="none" stroke-width="1"/>
-<text x="175" y="193" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">d97b9ff</text>
+<text x="175" y="193" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">3aa2346</text>
 <text x="175" y="226" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">Build candidate</text>
 <rect x="400" y="154" width="290" height="101" rx="14" fill="#dce9f8" stroke="none" stroke-width="1"/>
-<text x="545" y="193" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">5faaea4</text>
+<text x="545" y="193" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">4932ae9</text>
 <text x="545" y="226" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">Manifest and notes</text>
 <path d="M325 204 H393" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
 <text x="360" y="294" font-size="22" font-weight="650" text-anchor="middle" fill="#425e6c">First parent  →  Publication merge</text>
@@ -20,7 +20,7 @@
 <path d="M545 255 V270 H669 V390 H628" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
 <rect x="98" y="333" width="524" height="125" rx="15" fill="#102d42" stroke="none" stroke-width="1"/>
 <text x="360" y="380" font-size="29" font-weight="650" text-anchor="middle" fill="#fff">fundlix-linux-x64.tar.gz</text>
-<text x="360" y="425" font-size="24" font-weight="650" text-anchor="middle" fill="#9de8d0">SHA-256    980b8aec … d5a00bab</text>
+<text x="360" y="425" font-size="24" font-weight="650" text-anchor="middle" fill="#9de8d0">SHA-256    a79cca55 … 7f6c9773</text>
 <path d="M360 458 V497" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
 <rect x="104" y="502" width="512" height="98" rx="14" fill="#cfece0" stroke="none" stroke-width="1"/>
 <text x="360" y="541" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">Check after anonymous download</text>

@@ -1,6 +1,6 @@
 ---
-title: "Who Ships Fundlix After I Close My Laptop? An Operations Panorama"
-description: "Two commits identify a single v2.0.8 archive. A later staging job finished 96 seconds before its host started. Follow both handoffs to see what to verify after a disconnect."
+title: "From Pull Request to Production: AI-Assisted Deployment and Operations at Fundlix"
+description: "How Fundlix verifies a release archive, hands off live jobs and checks delivery. A morning report shows when an agent can proceed and when a retry could duplicate work."
 date: 2026-12-22
 readingBrief:
   takeaways:
@@ -13,33 +13,199 @@ readingBrief:
     - "Readers looking for a sequence of commands to deploy directly to production."
 ---
 
-# Who Ships Fundlix After I Close My Laptop? An Operations Panorama
+# From Pull Request to Production: AI-Assisted Deployment and Operations at Fundlix
 
-Just after 2 p.m. in Beijing, anyone could download Fundlix v2.0.8. Could I promise that the evening report would reach an inbox on time? I still couldn't.
+<span id="who-ships-fundlix-after-i-close-my-laptop-an-operations-panorama"></span>
+<span id="how-an-agent-ships-fundlix-from-pull-request-to-production"></span>
 
-The release actually concerned morning and evening reports. It gave the background worker a way to record a sweep that claimed no work, a skipped check and the phase of a failure. The [change description](https://github.com/hpoenixf/fundlix/pull/709) also explains what stayed the same. Mail still traveled through the same delivery path.
+An agent can take a merged change to staging, run a live evaluation and publish the archive we tested. With separate production approval it can switch the hosted service as well. I can close my laptop halfway through. A different operator can pick up the work. **The useful part is knowing where the work stopped and which actions would be risky to repeat.**
 
-That distinction changes the next action an assistant should take. It might have permission to publish software while the owner wants production left alone. It might see a successful release and tell me the mail problem is fixed. The first problem calls for a limit on authority. The second calls for knowing where to look.
+[Fundlix v2.1.2](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.2) makes a good example. It changed the delivery process while leaving product source and database migrations alone.
 
-**Here is my test for the whole operations system. If I close my laptop, can someone who never saw the conversation identify the last action that actually finished?**
+| A user’s question | Evidence from this release | What it covers |
+| --- | --- | --- |
+| How did the candidate perform on staging? | 20 sent, 20 original answers, 20 qualified, zero unknown | Only the candidate tested |
+| Can an outsider install it? | All 15 [publication jobs](https://github.com/hpoenixf/fundlix/actions/runs/51214256092) and the [anonymous Linux installation](https://github.com/hpoenixf/fundlix/actions/runs/51216662183) passed | Public download and a minimal run for this tag |
+| Has my scheduled job moved too? | Check the target host’s handoff receipt and that particular scheduled occurrence | The release page cannot speak for the host or the inbox |
 
-## Who gets which part of a sentence?
+Imagine you rely on a research report every morning. An upgrade collides with report generation. You might receive no email, or two copies. Follow that report through the system to see what shipping software takes when people already depend on it.
 
-“Put the candidate on staging, run ten questions and publish if it qualifies.” That instruction has an endpoint. The live service can keep running its existing package until someone authorizes a production rollout.
+<span id="who-gets-which-part-of-a-sentence"></span>
+<span id="why-a-second-repository"></span>
 
-A developer merges a change into a release branch. The public repository can compile it, run tests, build an archive and install it on a clean machine. It needs source code, pinned dependencies and test fixtures. Work that needs a real identity, a model or operational data belongs in a suitably authorized environment. The staging host decides whether it can take over, runs the evaluation there and saves the original results.
+## Who decides what happens to the archive?
+
+Draw one path for a person installing the software and another for an existing hosted service. Both start from one candidate. They meet again when staging verifies the official download. We can leave the service untouched for a week while people install the new CLI.
+
+![Readers install the published archive. Hosting verifies the same bytes before seeking production approval.](../../visuals/fundlix-operations-panorama/en-4.svg)
+
+The agent coordinating this work can change. Authority stays with the system that recorded it. A request to test in staging grants no right to switch production. A replacement agent must be able to recover the approved target, allowed action and outcome. This pause between decisions also gives a human time to change scope.
+
+GitHub Actions already covered building, testing and publishing. Adding Jenkins would still have left us needing a decision on the machine that can inspect live database state.
+
+**The host initiates the connection.** The public repository neither contacts production nor triggers the private repository. The latter holds no cloud control key. Each environment pulls its registration with read-only access. A preinstalled program interprets the record. Issue bodies and downloaded scripts cannot supply shell commands. We also kept public PR jobs off the production machine.
 
 ![An operator sets the scope. Public CI builds and publishes, a managed entry verifies eligibility and the host decides whether it can act.](../../visuals/fundlix-operations-panorama/en-1.svg)
 
-The assistant has an easily overlooked job. **Carry the identity of the object across every handoff.** Which build reached staging? Which batch evaluated it? Which release declaration selected it? If the only record of those relationships sits in a chat window, a lost connection can turn a healthy deployment into an investigation.
+<span id="_01-three-kinds-of-pull-request"></span>
+<span id="_02-build-the-candidate-on-the-release-branch"></span>
 
-A single script is a fine starting point for short, repeatable commands. The calculation changes once a step spends a real model request, switches a live service or publishes a file. Restarting the script might repeat work that already took effect. A useful place to split a process is the point where you would hesitate to press Enter twice.
+## What actually survived the merge?
 
-## Two correct commit IDs for one release
+A feature review asks what users can now do. A release review asks which file people may download. A merge back to main asks where development should resume. The same person can make all three decisions, but each calls for a different diff.
 
-The [v2.0.8 release notes](https://github.com/hpoenixf/fundlix/releases/tag/v2.0.8) list `d97b9ff` as the build commit. Follow the tag to [its commit](https://github.com/hpoenixf/fundlix/commit/5faaea4c9e6034f92eb02c871495203fc6a6b63e) and you get `5faaea4`.
+Two candidates carried the number 2.1.2. The first had a perfect score. We then reserved the product changes for a future release and narrowed the candidate. Did we have to evaluate it again?
 
-That looks suspicious until you inspect the [publication diff](https://github.com/hpoenixf/fundlix/pull/742/files). The later merge changed a release manifest and two README files. Its first parent was the build commit. The manifest selected an archive that already existed.
+Put the old questions beside the new release notes. Some questions tested actions a reader could no longer find after installation. Carrying the score across would have let a removed feature vouch for the smaller package. We kept the prior result and selected questions for the new candidate.
+
+### Which changes actually need questions?
+
+Public CI builds a candidate from a specific release branch commit. Registration records its commit, source tree, build run and archive digest. The branch can advance while the registered identity stays fixed.
+
+Consider the feature we removed. Listing merged PRs would include the feature. Reading only the final commit would show a mass deletion and hide earlier release fixes that survived.
+
+Start with the **previous stable tag** and compare the final files and observable behavior. Then trace the surviving changes to their PRs. For a rollup that preserved version metadata, inspect both parents and the merge base. The net difference tells us what a reader will see. The history helps us choose a test that explains why it changed.
+
+With the public repository’s full history and tags, pin the candidate, inspect product and site changes, then widen the comparison to the whole tree. In this example the second command produces no output. The third shows workflows, tests, version metadata and documentation.
+
+~~~sh
+candidate=3aa2346a64b73d527d5ae1d5060f97c91dadd26a
+git diff --stat v2.1.1 "$candidate" -- src docs-site
+git diff --stat v2.1.1 "$candidate"
+~~~
+
+Now freeze the questions. Code can enforce an exact rule such as rejecting an archive mismatch under an unchanged version. A question for a model should supply enough evidence to decide what to do next. Both kinds of checks must trace back to surviving changes. The [candidate scope note](https://github.com/hpoenixf/fundlix/blob/v2.1.2/docs/handoffs/v2.1.2-release-preflight.md) still says evaluation is pending. It records the decision at preparation time. Results belong in a separate record.
+
+**Review the questions before switching staging.** Review might take half an hour, enough time for a process observation to expire. Freeze scoring and content first so the fresh handoff receipt can serve the evaluation preflight. If the discussion runs long, observe the host again. A clock ticking past a deadline doesn’t justify installing the same package twice.
+
+<span id="github-had-finished-the-server-took-another-96-seconds-to-start"></span>
+<span id="_03-send-the-candidate-to-staging"></span>
+<span id="approval-leaves-running-services-alone"></span>
+<span id="prepare-a-second-installation"></span>
+<span id="prepare-the-candidate-automatically"></span>
+
+## Who installs an upgrade while the service is running?
+
+Before a new version exists on a machine, what installs it? Putting download, signature verification and activation entirely inside the application being replaced risks losing the repair path when startup breaks.
+
+A host puller accepts registered requests. The receiver knows a limited set of operations and checks the environment, target, signature and current state. Web and Worker serve the application. This separation allows an operator to service the receiver while leaving the application running.
+
+![Application A keeps serving on the top track. On the lower track only the selection for the next handoff moves from R1 to R2.](../../visuals/who-upgrades-the-deployment-receiver/en-1.svg)
+
+Try a tabletop exercise. R1 is active. R2 has passed verification in a separate directory. The selection record points to R2 when the operator disconnects. The next person can see both directories and the new selection. Is the upgrade complete?
+
+One observation is missing. **What did the host actually load?** A long-running process may still use R1. A short-lived process may be reading the old file through a different mount. Match the approved digest, selected file and code loaded on the next invocation. If only preparation succeeded, recover the original maintenance result before changing the selection again.
+
+![Two independent maintenance paths. A staging request routed to production should be rejected even when both belong to the same project.](../../visuals/who-upgrades-the-deployment-receiver/en-2.svg)
+
+A valid staging signature on the correct bytes still has to fail at the production receiver. Each environment needs its own target, signing authority, queue, receipts and rollback records. They can share verification code. Allowing an arbitrary public PR script to run on a deployment machine would undermine that boundary.
+
+The [receiver upgrade walkthrough](/en/articles/who-upgrades-the-deployment-receiver) develops this R1/R2 exercise. It tells us who can take the next order. The application still has to take over live traffic.
+
+### Install beside the running version
+
+The host retrieves the registered archive, checks its digest, internal receipt and installer, then binds settings for the target environment in a separate directory. The old service can carry on during a slow download, a corrupt transfer or a missing permission. Two installations on disk make recovery easier. Two active schedulers present a very different risk.
+
+In one staging deployment the host claimed a request 96 seconds after GitHub had registered it successfully. Before pressing deploy again, look up the original issue. A completion notice can lead the next operator to the host receipt. Even if the notice goes missing, start from the same issue and check three things.
+
+On Tencent Cloud staging the host acquires the deployment lock, checks maintenance conditions and hands over the service under one approved request. It checks database revisions and loaded credentials on the spot. A migration requiring separate approval leaves the existing version in place.
+
+| What I check | A mistake this can catch |
+| --- | --- |
+| Original request ID and target environment | Using a previous deployment’s result or a receipt from another environment |
+| Candidate commit, archive digest and the build each process is running | The web process has switched while the worker still runs an older build with the same version number |
+| Open ingress, a single scheduling lease and observation time | The service is unreachable despite a live process, or the observation has gone stale |
+
+<span id="hand-over-the-web-app-and-worker-together"></span>
+<span id="find-a-safe-handoff-point"></span>
+
+## The website works. Who owns the report?
+
+Consider upgrading Web alone. The home page can look perfect. Now let the new page register a task that the old Worker cannot decode and wait for its due time. In the opposite experiment the old Web might keep writing the previous data format to a new Worker. Both experiments can pass a page check.
+
+![Drain connections and check the original claim. Reopen with matching builds and one lease holder.](../../visuals/fundlix-operations-panorama/en-5.svg)
+
+Record the launch identities on both sides of the switch and follow one job across it. Who claimed it? Has a request already left the machine? Will the new process wait, recognize completion or pick it up as a new job? Process uptime tells us very little about work straddling the switch.
+
+Serving traffic from both versions can shorten the handoff for stateless pages. If both schedulers could claim the same occurrence, we would also have to prove mutual exclusion and ownership of in-flight requests. At this scale I prefer a short, observable restriction on ingress with explicit conditions for reopening it.
+
+Restrict ingress, drain connections and inspect the lease and outstanding work. Confirm the old worker has exited before its successor takes over. The service manager tells us which files the processes are running. The database tells us who owns scheduling. Check both to detect a healthy new process alongside an older scheduler still claiming work.
+
+The lease controls who can claim the morning report now. Once the old worker has handed email to a provider, delivery can continue after that process exits. A successor that treats a missing local success record as proof of no send may send a second copy. **The identity of this scheduled occurrence** must survive the switch.
+
+<span id="what-changed-with-v2-0-5"></span>
+<span id="_04-decide-whether-to-publish"></span>
+<span id="a-useful-live-question"></span>
+
+## When 18 out of 20 still means stop
+
+### Choose the denominator before the first call
+
+Changing a typo and changing an authorization check can each take one line. One improves a label. The other could expose someone else’s report. The [v2.1.2 planner](https://github.com/hpoenixf/fundlix/blob/v2.1.2/docs/release-preflight-plan.md) starts from the behavior that will ship. Fixed questions protect baseline abilities. Seeded draws make sampling reproducible. Change cases examine the release itself. Here is the default allocation at 90%.
+
+| Scope | Fixed | Seeded | Change | Required |
+| --- | ---: | ---: | ---: | ---: |
+| Explicitly selected low risk | 3 | 3 | 4 | 9 / 10 |
+| Ordinary release, default | 5 | 5 | 10 | 18 / 20 |
+| Major release, access control or migration | 6 | 6 | 18 | 27 / 30 |
+
+The large tier needs enough distinct eligible samples. Renaming a prompt loses coverage and amplifies the same bias. Once frozen, the plan supplies the count, groups, rate and minimum to the scorer and publisher. If a future 20-question plan expressly requires 92.5% before dispatch, 18.5 rounds up to 19. A downstream hard-coded minimum of 18 would silently change that agreement.
+
+### Two results that both say 18/20
+
+Imagine two batches. One returns all 20 originals. Eighteen qualify. The other two answers fall short on content. Execution is healthy, every answer has a score and none crossed a safety boundary. Under the default rate the batch can proceed.
+
+Another batch has only 18 originals, all good. One request went out with an unknown outcome and another process exited before saving the answer. The score looks identical. Keep the missing rows and investigate the original requests and answers. Dropping the rows produces a false perfect score. Substituting new questions breaks the batch.
+
+![Only one batch has every original answer and a healthy execution.](../../visuals/fundlix-operations-panorama/en-6.svg)
+
+Even a perfect score belongs to one package. The earlier 2.1.2 score remains a valid observation of the earlier build. The smaller candidate has its own build identity, plan and runs. Both may share a grading policy. Answers cannot move between them and a replacement does not reset the version’s call budget.
+
+### What makes a useful question?
+
+We picked a historical observation to avoid chasing a changing value. Here is a paraphrase of the test.
+
+> Use Fundlix Data to retrieve New York Fed SOFR for January 3, 2025. Include the observation date, value, unit and source. Explain any failure to retrieve it.
+
+A model could recall 4.31% from memory. To test the integration, inspect catalog discovery, parameter lookup and the query in that run. Match the observed date, value and units to the original answer. This example explains question design. It adds no extra model call. For a worked example of tracing an answer back to its original run, see [the ten-question Fundlix Eval case study](/en/articles/fundlix-eval-release-evidence-panorama).
+
+In v2.0.8 all ten originals arrived and eight qualified. Two questions demanded internal identifiers without supplying enough evidence. That is a defect in the questions. Without the answer text we cannot pinpoint why the model lost points. We supplied the facts needed for a behavioral judgment in a subsequent candidate and kept the original eight. [The two results](/en/articles/release-eval-second-candidate) show why that distinction matters.
+
+![Two complete cohorts under one version. The first retains eight passes. The second earns ten independently. No credit crosses the boundary.](../../visuals/release-eval-second-candidate/en-2.svg)
+
+<span id="staging-sent-a-message-how-do-the-ten-answers-get-back"></span>
+<span id="return-the-outcome-to-github"></span>
+
+## How results come back after GitHub exits
+
+I start with a preflight that calls no model. It checks the actual package, both roles, scheduling ownership and the frozen tasks against existing records. A fresh twenty-question batch should show twenty unsent, zero sent and zero unknown. Evidence of an earlier submission calls for investigation.
+
+Queue records one authorized request and its identifier. The Tencent Cloud host claims it, executes the plan and grades the answers. Collect uses the original identifier to match the request, host response and frozen plan before archiving the result. Both steps can write records. The first authorizes one execution. The second establishes which result later steps can use.
+
+![Two reads can exit cleanly. The first sees pending work. Only the second creates the terminal archive for the original request.](../../visuals/async-eval-without-idle-runners/en-2.svg)
+
+A first read may succeed while the last answer is still in flight. If two operators both interpret a missing result as proof of no submission, each may start another batch. All three could eventually return plausible records.
+
+Recover the first request ID and check for a matching terminal record. If none exists, look for a claim and per-question intent to submit. For an archived result, verify the original archive and its provenance. **An expired receipt URL tells us nothing about whether a call happened.**
+
+### Exercise the real host even in a drill
+
+Send a read-only drill through a separate path without reserving a release version. Let the target host claim it and reply. Read that request once. Try matching another request’s reply and make sure it is refused. A pending response should say whose action is outstanding. This exercises access, transport and receipt handling without paying for twenty answers.
+
+A successful drill says little about parsing the bundle or grading it. A ten-question bundle with six fixed files contains sixteen entries. An unpacker expecting exactly sixteen will look reliable until a twenty-question bundle arrives. It will reject the package before the first call. Derive the allowed file set from the frozen count, verify names and contents, and continue rejecting missing, extra and duplicate paths. The observer must understand the same count. Changing the planner alone cannot deliver twenty questions.
+
+![Registration, host execution, verification and publication have separate states. Resume with the earliest missing proof for the original request.](../../visuals/fundlix-operations-panorama/en-3.svg)
+
+<span id="two-correct-commit-ids-for-one-release"></span>
+<span id="what-did-the-workflow-named-“publish”-actually-publish"></span>
+<span id="_05-merge-the-release-pr-to-publish-the-staged-archive"></span>
+<span id="_07-bring-the-release-back-to-main"></span>
+
+## One build, two commit IDs and a public download
+
+The [v2.1.2 manifest](https://github.com/hpoenixf/fundlix/blob/v2.1.2/.github/release.json) names build commit `3aa2346a`. The release tag points at [`4932ae9c`](https://github.com/hpoenixf/fundlix/commit/4932ae9c784c259854da16a6ef2c80e3e6114ae5). The [release PR](https://github.com/hpoenixf/fundlix/pull/806/files) changed only the release manifest and two READMEs. Its first parent is the build commit. The artifact ID selects an existing build and the digest identifies the bytes to expect.
+
+The live evaluation measures behavior on a frozen set of questions. The public [release workflow](https://github.com/hpoenixf/fundlix/blob/v2.1.2/.github/workflows/release.yml) also checks release intent, provenance, build identity, runtime behavior and PostgreSQL. A correct answer says little about whether a restricted application role can complete a real database transaction. A perfect score cannot substitute for an unfinished check.
 
 ![The first parent produced the archive. A later commit selects it for publication. The downloader checks the same digest.](../../visuals/fundlix-operations-panorama/en-2.svg)
 
@@ -52,73 +218,119 @@ sha256sum -c SHA256SUMS
 sha256sum fundlix-linux-x64.tar.gz
 ```
 
-The first command should report a successful check. Compare the 64 hex digits at the start of the second command's output with `deploymentAsset.sha256` in the [tagged manifest](https://github.com/hpoenixf/fundlix/blob/v2.0.8/.github/release.json). Compare the archive a user downloads. The outer ZIP used to transport it through CI has a different digest. Files from one distribution channel help detect a mix-up or corruption, but do not independently establish the publisher's identity.
+The first command should report a successful check. Compare the 64 hex digits at the start of the second command's output with `deploymentAsset.sha256` in the [tagged manifest](https://github.com/hpoenixf/fundlix/blob/v2.1.2/.github/release.json). Compare the archive a user downloads. The outer ZIP used to transport it through CI has a different digest. Files from one distribution channel help detect a mix-up or corruption, but do not independently establish the publisher's identity.
 
-## GitHub had finished. The server took another 96 seconds to start.
+For v2.1.2 the second command should begin with this digest.
 
-The next staging deployment gave me a green check that was particularly easy to misread.
+`a79cca55eeeeceb476befdd17ff924b6da56edd856c880b59cb611cc7f6c9773`
 
-On December 22, I submitted a request for the Fundlix 2.1.0 candidate at 15:52:01 Beijing time. GitHub started processing it at 15:52:11 and exited successfully 11 seconds later. The Tencent Cloud host claimed the request at 15:53:58. If I had handed over during that 96-second gap with the words “staging passed,” the next operator might have run new questions against the old build.
+### What should survive the merge back?
 
-**My handoff would read “Candidate registered. Check the original issue for the host receipt.”** That leaves someone else enough information to take over and tells them what can wait.
+We saw [a run named Publish](https://github.com/hpoenixf/fundlix/actions/runs/51059114834) pass 253 PostgreSQL tests and miss one child-task checkpoint. The job allowed to write a tag was marked `skipped`. Why did a development push even trigger it? GitHub considered the entire push, including a manifest inherited from [an earlier merge back](https://github.com/hpoenixf/fundlix/pull/774). The failure called for investigating the test. A workflow name alone tells you little about what shipped.
 
-The staging host already pulls authorized requests. Previously, GitHub had to collect the maintenance result and tell the host to continue with installation. Now a single request authorizes both steps. Once it holds the deployment lock, the host checks database revisions and the credentials actually loaded by the services. It can proceed only if those checks pass. The order matters. A database that passed yesterday may have had another migration since then.
+Preserve both parents when merging back. Verify that main contains the release tag in its history, then independently compare the resulting files with the latest main. A feature removed from a narrow release may belong in the next version. Blindly applying the deletion to main would erase work intended for that future version. Ancestry and final content answer different questions.
 
-The host finished its checks at 15:54:03 and completed the handoff at 15:55:11. One second later, a notification appeared on the issue that started the operation. The whole trip took 3 minutes and 11 seconds. I could close my laptop while the host worked, and no additional runner had to stay online to receive the message.
+<span id="the-automatic-handoff-after-publication"></span>
 
-Could I start a live evaluation as soon as I saw the comment? I still needed to check the receipt it referred to.
+## Test the first installation without repository credentials
 
-| What I check | A mistake this can catch |
-| --- | --- |
-| Original request ID and target environment | Using a previous deployment’s result or a receipt from another environment |
-| Candidate commit, archive digest and the build each process is running | The web process has switched while the worker still runs an older build with the same version number |
-| Open ingress, a single scheduling lease and observation time | The service is unreachable despite a live process, or the observation has gone stale |
+The release job can read build artifacts and sometimes resources unavailable to a reader. A test using those privileges can pass while a first-time visitor gets an access error. Start on a clean Linux machine, without repository credentials, using the public download path.
 
-This time both processes were running the intended package, ingress was open and there was a single lease. By the time we prepared the evaluation, the observation had passed its 15-minute validity window. A fresh read-only check found the package already running and the queue clear. There was no need for another installation.
+Suppose B ships while the installer for A is still queued. A script that selects “latest” would record a successful installation of B against A. Two ordinary releases are enough to cause this error.
 
-The **receiver** accepts work for the host. The **application** serves users. The receiver can be upgraded independently. A successful signature check and load establish that the receiver can take requests. The application still needs its own checks. Staging and production each have their own receiver, requests and receipts. A staging receipt carries no production approval.
+The [installation workflow](https://github.com/hpoenixf/fundlix/blob/v2.1.2/.github/workflows/public-release-install.yml) follows the upstream publication commit, reads its manifest, checks provenance and selects the corresponding tag. Another important design choice for a downloader is to **verify the installer before executing it**. A digest taken afterwards helps with forensics but comes too late to prevent the first execution. Reversing the two operations changes what they can protect.
 
-## Staging sent a message. How do the ten answers get back?
+<span id="_06-promote-the-same-archive-to-production"></span>
+<span id="_09-what-would-it-take-to-upgrade-in-one-step"></span>
+<span id="what-if-both-the-schema-and-the-credentials-changed"></span>
 
-There is a good moment to close the laptop during a live evaluation. Freeze the questions, confirm the registered package is on staging and register the request. Once the server owns the work, the registration job can exit. Later an operator can retrieve the result for that exact request.
+## Production makes its own decision
 
-In v2.0.8 these were two separate operations. The server did the work. A person or an authorized assistant initiated retrieval. The host could finish well before the release process learned the result. A green registration check tells the next operator where to start looking.
+When the official download returns to staging, start with a cheap question. How many bytes separate the public archive from the package that just passed the evaluation?
 
-![Registration, host execution, verification and publication have separate states. Resume with the earliest missing proof for the original request.](../../visuals/fundlix-operations-panorama/en-3.svg)
+If the digest matches, provenance checks pass and both processes already run that package, the best result may be **no switch required**. Preserve the original handoff and append a separate verification. Replacing the handoff with an “already current” record loses the answer to which request installed the package. If digests differ, investigate the build and assets before using any scores.
 
-Why not use the most recent high score? Several candidates can share a version number. An earlier attempt fell short. A new candidate changed the code and the way questions were written, and got a fresh question set. Assigning the new score to the earlier build would erase the very distinction that mattered. [The two scores for one release](/en/articles/release-eval-second-candidate) tell that story.
+Production has its own users, data and permissions. With separate approval the destination checks its databases, credentials, deployment lock and outstanding jobs again. Two hosts running identical packages may have different provider access or a different report still running.
 
-## The automatic handoff after publication
+### Resolve differences that would block the switch
 
-When the [public release workflow](https://github.com/hpoenixf/fundlix/actions/runs/50984690982) finished successfully, GitHub started [an installation check on a separate Linux runner](https://github.com/hpoenixf/fundlix/actions/runs/50986352166). The check resolved the version from the upstream publication commit and downloaded anonymously. Even if another version landed at that moment, the check would know which release to test.
+These examples use staging. Keeping these actions independent spares an ordinary application upgrade the added risks of a database migration or credential rotation.
 
-It read back the installed commit, source tree and archive digest, ran four synthetic cases and checked each report. That gives a useful answer to someone outside the project. A person with no repository credentials could obtain the intended program and produce verifiable output.
+For a separate diagnosis, use a read-only check such as `/ops check stage` in staging. The account and runtime databases each report their revision. The host compares the credentials loaded by each process with that environment's OpenBao values. The operator can then select the approved maintenance actions. Keep SQL and secrets out of issues.
 
-Production raises different questions. Which host is serving requests? Do the web process and worker use the same package? Which process holds the right to claim scheduled tasks? Even after those checks, we still need the particular evening occurrence and its generation and delivery records. When someone reports an empty inbox, a healthy service is only the beginning of the investigation.
+| Difference | Action | What to verify |
+| --- | --- | --- |
+| A database is behind | An approved `/ops migrate stage` backs up each database, restores to an empty one and rehearses the migration before committing per database | Check the revision and migration digest for each database. One may have committed while the other is still pending |
+| A process has old credentials | Use `/ops refresh stage` after updating the staging secret to refresh affected roles | Check what each process loaded and which roles restarted. Verify a provider request before retiring the old key |
 
-## What did the workflow named “Publish” actually publish?
+Both environments completed encrypted backups, restore rehearsals and baseline registration. Credentials already matched, so the refresh restarted no roles. Recovery from a failed rotation was tested in isolation only.
 
-While preparing 2.1.2, I saw another run of [Publish approved GitHub Release](https://github.com/hpoenixf/fundlix/actions/runs/51059114834). PostgreSQL passed 253 of 254 tests. One test waited five seconds for a child task to enter execution and never saw the signal in that window. The job with permission to write the tag was marked `skipped`. I needed to investigate the test. Retrying publication would have targeted a step that never ran.
+Both actions require a verified difference and their own authorization. See [the credential lifecycle](/en/articles/fundlix-credential-lifecycle-panorama).
 
-Why did preparing a development branch start that workflow? The [preparation commit](https://github.com/hpoenixf/fundlix/commit/b9419d5a7384d53e7a79ef978cfbf2fc5b978bae) did not touch the release file. I moved the comparison back to the branch tip before the push. That range included [the merge of v2.1.1 back into main](https://github.com/hpoenixf/fundlix/pull/774). GitHub saw the file change across the push. The tip had simply inherited the request used for the previous release.
+### How to tell whether the report went out once
 
-I now keep the two records side by side. The [v2.1.1 tag](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.1) points to `80426fd` and has a matching [public installation check](https://github.com/hpoenixf/fundlix/actions/runs/51055746376). Development commit `b9419d5` has its own [build artifact](https://github.com/hpoenixf/fundlix/actions/runs/51059114561). Copying the earlier installation result onto that second line would make an unpublished package look as though someone had already installed it.
+Once ingress reopens, sign into the original account and retrieve yesterday’s answer. Check today’s schedule. Is it still enabled? Did its next occurrence move? If the user paused it, did an upgrade script search only for active schedules and create a replacement? **A pause is a user decision worth preserving.**
 
-## What I would leave for the next operator
+![Trace the scheduled occurrence and report to the message ID, provider acceptance and inbox.](../../visuals/fundlix-operations-panorama/en-7.svg)
 
-I keep separate entries for the two versions, especially when a new candidate is on staging while the earlier release remains available for download.
+Trace the same scheduled occurrence. Check for a single claim, the generated report and the message IDs in the delivery record. Signing into an email service establishes credential validity. A provider may accept a message and later return a bounce. To claim receipt, find the matching message in the authorized test inbox. If the requirement covers two addresses, check both.
 
-> v2.0.8 published. Anonymous installation passed. For the evening report, look up the live occurrence by date and edition.
->
-> The 2.1.0 candidate completed its staging handoff. To check release eligibility, find the frozen question set and original runs for that candidate. This staging receipt alone tells us nothing about publication or production.
+If the provider already accepted the message, investigate that delivery first. Repeating the research job may fetch fresh data, cost money and produce a slightly different second report. Even one visible email could now be hard to attribute. See [email delivery in an application](/en/articles/agent-app-email-delivery).
 
-**Identify the missing evidence first.** If a notification is late, check the original request. If an observation has expired, inspect the live system again. If a score is available, match it to the candidate and question set. Establish the outcome of the earlier operation before deciding whether to repeat an action that changes a live service.
+These are criteria for verifying production. The v2.1.2 public release cannot establish delivery to a hosted user.
 
-With one server, start by making one important operation recoverable from its original request. When someone has to sit through long jobs, [separate registration from retrieval](/en/articles/async-eval-without-idle-runners). When the deployment software needs its own upgrade cycle, decide [who maintains the updater](/en/articles/who-upgrades-the-deployment-receiver).
+## Which waits are worth removing?
 
-Next time someone asks whether it is safe to close the laptop, ask them to point to the saved progress. The first step that would disappear with the chat is the one worth fixing.
+A v2.0.8 staging job took 284 seconds. Database and credential checks accounted for 114 seconds, handoff and confirmation for 160, and everything else for ten. Moving both long steps to the host would not make 274 seconds of work disappear.
 
-The [application roadmap](https://github.com/hpoenixf/fundlix/blob/v2.0.8/docs/plan/application-integration-roadmap.md) covers future work. Check the release record for what shipped.
+Whose time are we saving? A host can check and switch under one authorized request, eliminating a round trip through GitHub and a second wait to claim work. Combining them makes sense when nobody needs to make a new decision in between. If the check discovers a migration requiring separate approval, stop there.
+
+![The two runner intervals total 29 seconds. The elapsed time from registration job start to retrieval job end was 197 seconds.](../../visuals/async-eval-without-idle-runners/en-1.svg)
+
+In the separate evaluation above, the operator waited 197 seconds while GitHub jobs occupied 29 seconds. To improve time to notification, examine the 61 seconds between a ready result and the first read. Halving registration time would barely help.
+
+Two short jobs can round up to two minutes even if they use just 29 seconds. For a check taking eleven seconds, a twenty-second wait and a seven-second read, one job would finish in 38 seconds. Splitting it would double the rounded minutes.
+
+In [the pipeline survey](/en/articles/github-actions-release-costs), 644 workflow records led to 363 jobs that actually ran. They consumed 206.85 minutes, or 492 after rounding each job up. That explains the interest in duplicate jobs. Actual charges depend on the runner, included allowance and billing statement.
+
+Put reproducible, credential-free checks on standard public runners. Keep authorization and registration private. Let a host with live state perform fixed checks. Before adding a self-hosted runner, see whether an existing executor can eliminate a round trip. A few seconds rarely justify another service to isolate, patch and monitor.
+
+<span id="when-a-watch-says-unknown"></span>
+<span id="_08-recover-the-current-installation"></span>
+<span id="decide-what-rollback-can-restore"></span>
+
+## Recover a service without running a job twice
+
+| Known state | Next step |
+|---|---|
+| Failed before registration | Fix and register the same request |
+| Registered, receipt missing | Look up the original request on the host |
+| Started, job outcome unknown | Read the original scheduled occurrence |
+| Archive, processes, lease and evidence agree | Record no change and stop |
+
+When a process stops, first consider recovering the version already installed. If Web has stopped accepting requests while the worker is producing a report, inspect ingress, listener ownership and the active installation before recovering Web alone. For an offline worker check the last claim, lease and external calls. Restarting the website will do little for that report.
+
+A fault during the switch calls for a different response. If the new web process starts but its worker fails, isolate ingress. Establish that no new worker, lease or outstanding work still needs attention before restoring the previous pair. If ownership is uncertain, keep ingress isolated. Retaining the earlier installation gives us this option.
+
+**Rolling back a binary cannot reverse a database migration or recall a sent message.** After a completed upgrade check the current and previous installations, migration history and active jobs. Can the old code still read today’s data? If compatibility has been lost, consider a forward fix or an independently planned data recovery.
+
+A separate start operation accepts no version, secret update or instruction to run a job. In staging we let each role exit unexpectedly. Restoring the worker preserved the web invocation. Restoring the web app left the worker alone. After a deliberate worker stop, routine checks kept it stopped until an explicit start request restored it. Repeating that request returned `already-running`.
+
+For the details, see [how a start request reaches the host](/en/articles/github-issue-start-service-receipt) and [how the two roles recover independently](/en/articles/recover-web-worker-without-duplicate-jobs).
+
+<span id="what-i-would-leave-for-the-next-operator"></span>
+<span id="the-instruction-i-want-to-give-next-time"></span>
+<span id="scope-and-references"></span>
+
+## What the next operator needs to know
+
+If I had to keep one habit, I would leave the next agent a conclusion it can verify and a clear stopping point.
+
+> We verified the public download. Both staging processes have loaded that package. The production report was claimed. Delivery remains unknown. Check that delivery before generating another report.
+
+This example handoff depends on the build system identifying a file, the host identifying processes, the scheduler identifying an occurrence and the mail system identifying a message. When each retains its part of the evidence, a change of agent or operator need never produce an extra email.
+
+See the public [application integration roadmap](https://github.com/hpoenixf/fundlix/blob/v2.1.2/docs/plan/application-integration-roadmap.md) and [self-hosted upgrade guide](https://github.com/hpoenixf/fundlix/blob/v2.1.2/docs/upgrade-guide.md). Hosted examples draw on sanitized observations. Drills and hypothetical faults illustrate decision rules.
 
 ---
 

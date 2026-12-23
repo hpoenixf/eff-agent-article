@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2026-12-23 · 更新 · [从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景](articles/fundlix-operations-panorama.md)
+- 2026-12-23 · 更新 · [用 GitHub Issue 启动服务，怎么知道服务器真的执行了？](articles/github-issue-start-service-receipt.md)
 - 2026-12-23 · 新增 · [Agent 答错了，怎样证明究竟是哪一个环节出了问题？](articles/agent-counterfactual-replay.md)
-- 2026-12-23 · 新增 · [基金涨了 20%，为什么我的账户收益率不是 20%？](articles/fund-account-returns.md)
-- 2026-12-23 · 更新 · [验收记录全部通过，为什么交付的仍可能不是正确的软件？](articles/agent-engineering-suite.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 

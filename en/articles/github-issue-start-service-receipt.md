@@ -43,7 +43,7 @@ Keep the input small enough to review at a glance. Handle only newly opened issu
 
 [GitHub's guidance on script injection](https://docs.github.com/en/actions/concepts/security/script-injections) specifically calls out issue titles. Read the title from the event JSON and map it to a fixed value. By the time a shell script checks a title interpolated directly into its `run` block, the shell may have parsed it as code.
 
-The host uses read-only credentials to fetch a small file from a protected branch. Limit its size, fields and lifetime. Restrict writes too. Anyone able to bypass review and write requests directly can effectively trigger the operation. The host looks up the approved installation for the environment locally. The request carries no installation path, download URL, service name or script. Version changes go through the [release process](/en/articles/agent-app-fixed-preview-release). See [the Fundlix rollout](/en/articles/fundlix-pr-to-production) for an actual handoff.
+The host uses read-only credentials to fetch a small file from a protected branch. Limit its size, fields and lifetime. Restrict writes too. Anyone able to bypass review and write requests directly can effectively trigger the operation. The host looks up the approved installation for the environment locally. The request carries no installation path, download URL, service name or script. Version changes go through the [release process](/en/articles/agent-app-fixed-preview-release). See the [Fundlix operations guide](/en/articles/fundlix-operations-panorama) for the handoff.
 
 ## A failure before the first network call
 
