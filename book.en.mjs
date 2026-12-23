@@ -1,6 +1,8 @@
 // English presentation only. The canonical article IDs and ordering live in book.mjs.
 import { collections, mergedArticles } from './book.mjs'
 export const englishTitles = {
+  "fund-account-returns": "The Fund Gained 20%. Why Didn't My Account?",
+  "agent-counterfactual-replay": "When an Agent Gets It Wrong, Which Step Failed?",
   "fundlix-eval-score-is-not-verdict": "Full Marks. Still Blocked.",
   "test-the-artifact-you-ship": "Did you test the package your users actually download?",
   "cli-json-errors-beyond-stderr": "The CLI wrote JSON. Why can't my automation read it?",
