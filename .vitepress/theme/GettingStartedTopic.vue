@@ -42,6 +42,31 @@ const exerciseDetails = {
     zh: ['看工具调用怎样留下原文', '打开这次独立运行生成的报告，找出一条能回到合成文档的来源。方法说明告诉 Agent 怎么比较，工具才负责读页。'],
     en: ['Trace a tool call to a source', 'Open the report from this separate run and trace one citation to a synthetic source. The method tells the Agent how to compare; the tool fetches the page.'],
   },
+  'tools-function-calling-mcp-skill': {
+    version: 'v0.26.0', command: 'npm run demo -- --case skill-mcp',
+    zh: ['区分“已连接”和“已读到资料”', '在 run.jsonl 找到一次 mcp_read_page，在 report.md 找到该页的引用；只有连接成功不算完成。'],
+    en: ['Distinguish a connection from a retrieved page', 'Find a mcp_read_page call in run.jsonl and the corresponding citation in report.md. A connected tool alone is not enough.'],
+  },
+  'conversation-context-memory-checkpoints': {
+    version: 'v0.26.0', command: 'npm run demo -- --case compact-and-reread',
+    zh: ['从便笺回到原页', '把派生便笺与回读的原页放在一起，指出报告最终引用哪一份。便笺是线索，不是第二份独立证据。'],
+    en: ['Follow a note back to its source', 'Compare the derived note with the reread page and identify which one the report cites. A note is a pointer, not independent evidence.'],
+  },
+  'agent-task-session-run-worker-schedule': {
+    version: '', command: '',
+    zh: ['纸笔练习：请求重试是一轮新研究吗？', '沿文中的重试示例画两列：模型回合、发送尝试。同一请求重发要添一次尝试；读到新工具结果再判断才添下一回合。'],
+    en: ['On paper: does retrying a request start new research?', 'Draw two columns for model turns and send attempts. Count a resend as another attempt; count a decision after a new tool result as another turn.'],
+  },
+  'open-etf-agent-v010-system-design': {
+    version: 'v0.15.0', command: 'node src/specialist-cli.mjs run --session runs/deep-specialist-v015',
+    zh: ['把专家说明与证据分开', '使用新目录并保留返回的 runId，按文章的 read 命令取回报告。分别指出 child.summary 与 sources，不能把专家摘要列作另一份原始材料。'],
+    en: ['Separate the specialist summary from its evidence', 'Use a fresh session directory. Keep the returned runId and follow the lesson’s read command. Identify child.summary and sources separately; the summary is not another primary source.'],
+  },
+  'open-etf-agent-research-project-workshop': {
+    version: 'v0.24.0', command: 'node src/research-cli.mjs run inspect --project ../my-research/dry-project --run comparison',
+    zh: ['提交一份还没执行的研究', '只做文章第二节的本地 fixture：初始化、导入、提交后 inspect。指出任务身份与资料清单，确认模型用量仍是零；到此为止，不进入真实提供方示例。'],
+    en: ['Inspect a submitted but unexecuted project', 'Use only the local fixture in section two: initialize, import, submit, then inspect. Identify the run and manifest and confirm zero model usage. Stop before the live-provider example.'],
+  },
 }
 const exercises = computed(() => entries.value.flatMap(entry => {
   const exercise = exerciseDetails[entry.slug as keyof typeof exerciseDetails]
@@ -56,12 +81,12 @@ const exercises = computed(() => entries.value.flatMap(entry => {
     <h1 id="getting-started-title">{{ english ? 'Getting started' : '新人入门' }}</h1>
     <div class="intro-summary"><slot /></div>
     <section class="intro-exercises" aria-labelledby="intro-exercises-title">
-      <h2 id="intro-exercises-title">{{ english ? 'Try these three first' : '先动手做这三个练习' }}</h2>
-      <p>{{ english ? 'Use the version shown for each exercise. The linked lesson has the setup steps; use a separate checkout for each version. The examples simulate model choices, so no model key or database is needed.' : '按每题标出的版本操作，安装步骤在对应文章里。不同版本请用不同目录。示例用脚本模拟模型决策，不需要模型密钥或数据库。' }}</p>
+      <h2 id="intro-exercises-title">{{ english ? 'Eight short exercises, in order' : '从这八个短练习开始' }}</h2>
+      <p>{{ english ? 'Use the version shown for each exercise. The linked lesson has the setup steps; use a separate checkout for each version. Initial downloads need a network connection and the commands write local practice files. Follow only the offline steps shown here; no model key is needed.' : '按每题标出的版本操作，安装步骤在对应文章里。不同版本请用不同目录。首次下载需要联网，运行会写本地练习文件。只做这里列出的离线步骤，不需要模型密钥。' }}</p>
       <ol>
         <li v-for="exercise in exercises" :key="exercise.slug" :data-exercise="exercise.slug">
-          <a :href="withBase(exercise.href)">{{ exercise.title }}</a> <span>({{ exercise.version }})</span>
-          <code>{{ exercise.command }}</code>
+          <a :href="withBase(exercise.href)">{{ exercise.title }}</a> <span v-if="exercise.version">({{ exercise.version }})</span>
+          <code v-if="exercise.command">{{ exercise.command }}</code>
           <p><strong>{{ english ? 'You are done when:' : '做完应该看到：' }}</strong> {{ exercise.done }}</p>
         </li>
       </ol>

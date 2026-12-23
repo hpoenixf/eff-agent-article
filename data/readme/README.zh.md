@@ -1,12 +1,12 @@
-# ETF Agent · Engineering Notes
+# Fundlix Agent 工程笔记
 
 **从一次聊天到持续研究：把 Agent 的概念、运行机制和工程取舍串起来。**
 
 中文 · [English](https://github.com/hpoenixf/fundlix-article/blob/main/README.en.md)
 
-**[开始阅读 →](https://hpoenixf.com/fundlix-article/) · [全部文章](https://hpoenixf.com/fundlix-article/catalog) · [全景系列](https://hpoenixf.com/fundlix-article/panorama) · [运行开源示例](https://github.com/hpoenixf/open-etf-agent)**
+**[开始阅读 →](https://hpoenixf.com/fundlix-article/) · [全部文章](https://hpoenixf.com/fundlix-article/catalog) · [全景系列](https://hpoenixf.com/fundlix-article/panorama) · [运行开源示例](https://github.com/hpoenixf/fundlix)**
 
-这里是 ETF Agent 的双语工程文集、图解与阅读站源码。面向想上手 Agent 的开发者、梳理系统边界的架构师，以及使用 AI 辅助研发的工程师：从真实用户场景出发，讲清机制如何协作、为什么这样设计，以及实现和验证还到哪里为止。
+这是 Fundlix 的双语 Agent 工程文集。从一个任务怎样调用工具、保留记忆和恢复运行，到怎样判断一份评测报告可不可信，每篇尽量用代码、图解或可复现的例子说明。仓库也包含阅读站源码。
 
 ## 内容许可
 

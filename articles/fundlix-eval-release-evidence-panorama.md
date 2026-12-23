@@ -16,6 +16,8 @@ readingBrief:
 
 # 从十道真题到一次发版：Fundlix Eval 的证据链
 
+> 可运行实战｜原发版故事保留当时的版本。本页练习另固定 @fundlix/eval@0.7.2；从空目录执行下方命令，验得 3 个 unknown、0 条原始回答。升级命令或样例时要重跑，不据此证明线上表现。
+
 Fundlix 1.4.4 发了十道真题，收回十份原答，开源 Eval 判了九题合格。失分的那道跟本次打包变更有关：模型写的目录名末尾多了一个斜杠，当时冻结的字面规则不接受。没有把题再发一遍，也没有改规则把分数补成十分。[发布记录](https://github.com/hpoenixf/fundlix/releases/tag/v1.4.4)把结果关联到[实际受测的候选提交](https://github.com/hpoenixf/fundlix/commit/a023bcdca81accf7d2ea140f5350664bfbf6937c)。
 
 日后回看，真正有用的问题是：**还能确定失分的是哪份原答、按哪版规则判的、对应哪份待发代码吗？** 这决定了接下来是改模型、改规则，还是修发布流程。先固定要测什么，收回那次执行留下的原答，再独立评分。每一步留下的东西，都要能被下一步用上。
@@ -23,6 +25,18 @@ Fundlix 1.4.4 发了十道真题，收回十份原答，开源 Eval 判了九题
 ![发版证据主线：锁定候选、题库和规则，发送并回读同次原答，离线评分后交给发布方。改规则可重评，改候选需新跑。](../visuals/fundlix-eval-release-evidence-panorama/fundlix-eval-release-evidence-panorama-zh.svg)
 
 [放大发版证据图](../visuals/fundlix-eval-release-evidence-panorama/fundlix-eval-release-evidence-panorama-zh.svg)
+
+## 没有原答，能算通过吗？
+
+用 Node.js 26.15.1 和 npm，在空的练习目录中运行。首次安装[固定版本包](https://www.npmjs.com/package/@fundlix/eval/v/0.7.2)需要联网，并在此写入包清单和依赖；练习本身只读取合成示例，结果打印到终端，不需要密钥、数据库或模型调用。
+
+```sh
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/eval@0.7.2
+./node_modules/.bin/fundlix-eval native-data --empty
+```
+
+查找 lookup、missing、explain 三行：都标为 unknown，originals 为 0。没有取到答案不等于答案错误，也不能算验证通过。 这是单独练习，不是下文历史运行的重放。
 
 ## 先辨认自己是在验收软件，还是在研究一个模型
 

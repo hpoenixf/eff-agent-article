@@ -92,6 +92,24 @@ test('bilingual intro uses shared catalogue cards, learning order, and the linke
     globalThis.__catalogChronology.articles = previousChronology
   }
 })
+test('a new reader sees eight linked exercises in each language, seven commands and one paper exercise', async () => {
+  const savedTags = globalThis.__catalogTags.articles
+  try {
+    globalThis.__catalogTags.articles = Object.fromEntries(learningPathSlugs.map(slug => [slug, [{ id: 'intro' }]]))
+    for (const english of [false, true]) {
+      globalThis.__catalogTestState = { data: { lang: ref(english ? 'en-US' : 'zh-CN') } }
+      const html = await renderToString(createSSRApp(IntroComponent))
+      const cards = [...html.matchAll(/<li data-exercise="([^"]+)">([\s\S]*?)<\/li>/g)]
+      assert.deepEqual(cards.map(m => m[1]), learningPathSlugs.slice(0, 8))
+      assert.equal(cards.filter(m => m[2].includes('<code>')).length, 7)
+      for (const [,slug,body] of cards) {
+        assert.ok(body.includes('href="/fundlix-article/' + (english ? 'en/' : '') + 'articles/' + slug + '"'))
+        assert.ok(body.includes(english ? 'You are done when:' : '做完应该看到：'))
+      }
+    }
+  } finally { globalThis.__catalogTags.articles = savedTags }
+})
+
 const languageDescriptor = parse(readFileSync(resolve(theme, 'LanguagePreference.vue'), 'utf8')).descriptor
 const languageBundle = await build({ stdin: { contents: compileScript(languageDescriptor, { id: 'catalog-language-test', inlineTemplate: true }).content, loader: 'ts', resolveDir: theme },
   bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'language-test-router', setup(builder) {

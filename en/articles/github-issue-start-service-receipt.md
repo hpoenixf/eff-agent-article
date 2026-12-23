@@ -14,11 +14,25 @@ readingBrief:
 
 # Did the Server Act on My GitHub Issue?
 
+> Historical account | The incident and its conclusions retain their original context. Use the pinned exercise below to inspect a receipt today; it does not reenact a production deployment. Fix stale navigation rather than rewriting the record.
+
 I wanted a remote start button. Open a GitHub issue, wait a few minutes, then check the login page. There was a simple way to find the flaw in that test. **Skip opening the issue. The test still passes.**
 
 Consider an app that writes a research brief every morning. The web process serves past reports. A worker produces the next one. The worker stopped last night, but yesterday's brief still loads. If I request a start and refresh the page, it loads again. I could even switch off the program that receives start requests without affecting that test.
 
 I need answers to two questions. Did the host see the particular request I just sent? Which process did it start, if any?
+
+## What confirms completion of an issue?
+
+In an empty practice directory, use Node.js 26.15.1 and npm. Installing [the pinned package](https://www.npmjs.com/package/@fundlix/suite/v/0.5.1) needs network access and writes package files and dependencies here. The exercise itself only reads a synthetic example and prints to the terminal. No key, database or model call is needed.
+
+```sh
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/suite@0.5.1
+./node_modules/.bin/agent-engineering-suite ops status node_modules/@fundlix/suite/skills/aes-ops/example.json --issue 17
+```
+
+Find issue 17, SUCCEEDED in its history, and source: saved-events. These are synthetic saved events, not a service start. This is a separate exercise, not a replay of the historical run below.
 
 ## Give the issue one job
 

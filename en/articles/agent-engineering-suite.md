@@ -30,6 +30,18 @@ We have brought the decision interviews, specification workflow, architecture de
 | What did the user receive? | Compare a download from the user channel with the tested archive. | Matching names and versions can conceal different files. |
 | What does it do? | Give the installed program both a valid input and one it must reject. | The tested artifact itself can be wrong. |
 
+## Do three successful steps prove production is live?
+
+In an empty practice directory, use Node.js 26.15.1 and npm. Installing [the pinned package](https://www.npmjs.com/package/@fundlix/suite/v/0.5.1) needs network access and writes package files and dependencies here. The exercise itself only reads a synthetic example and prints to the terminal. No key, database or model call is needed.
+
+```sh
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/suite@0.5.1
+./node_modules/.bin/agent-engineering-suite ops production node_modules/@fundlix/suite/skills/aes-ops/production.json --issue 42
+```
+
+Find release-check, preflight and handoff, then compare complete: true with liveVerified: false. The event record is complete; this exercise has not deployed production. This is a separate exercise, not a replay of the historical run below.
+
 ## The Landscape: Connecting Existing Tools
 
 Issues can hold work items, CI can execute checks, ADRs can explain decisions and Git can preserve changes. None needs to be replaced by this suite. The gaps lie between them: does an issue's completion refer to the current code? Do CI scenarios cover the requirement? Does an old ADR still apply? Why should the next executor trust the previous summary?

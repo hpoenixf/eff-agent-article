@@ -24,6 +24,18 @@ SOFR 是纽约联储发布的有担保隔夜融资利率。本例只问一个窄
 
 [放大查看数据流转图](../visuals/fundlix-data-source-to-report-panorama/fundlix-data-source-to-report-panorama-zh.svg)
 
+## 同一天的收盘价和单位净值是一个数吗？
+
+用 Node.js 26.15.1 和 npm，在空的练习目录中运行。首次安装[固定版本包](https://www.npmjs.com/package/@fundlix/data/v/1.5.1)需要联网，并在此写入包清单和依赖；练习本身只读取合成示例，结果打印到终端，不需要密钥、数据库或模型调用。
+
+```sh
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/data@1.5.1
+./node_modules/.bin/fundlix-data
+```
+
+定位 observation 对象：metric 是 unit-nav，合成观测日为 2028-02-29，数值为 1.2345。不要把另一条收盘价抄成净值；这个例子不请求真实利率。 这是单独练习，不是下文历史运行的重放。
+
 ## 先问一句话：读者看到「收益」时，会以为买到了什么？
 
 如果你在报告中看到「这只基金昨天上涨」，会自然地以为作者说清了哪只基金、哪一天、哪个价格吗？工程师常从接口名出发，觉得既然列名叫价格，后面只要排序、相减、绘图就行。基金研究恰好相反。场内有人以成交价格买入，同一个交易日管理人会计算基金资产净值，场外联接基金还有自己的份额类别与净值。它们可能跟踪相似的东西，甚至名称大部分相同，却不是同一计量对象。观察到场内价格变化，并不能据此给某个场外份额持有人算真实收益。

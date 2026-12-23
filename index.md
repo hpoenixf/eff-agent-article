@@ -17,12 +17,24 @@ hero:
       link: /catalog
     - theme: alt
       text: GitHub
-      link: https://github.com/hpoenixf/open-etf-agent
+      link: https://github.com/hpoenixf/fundlix
 
 ---
 
-<HomeReaderTabs />
+<HomeCuratedReading />
 
 <ContinueReading />
 
+<details class="home-reference-details">
+<summary>按专题查阅完整参考文库</summary>
+
+<HomeReaderTabs />
+
+</details>
+
+<details class="home-reference-details">
+<summary>查看最近更新</summary>
+
 <RecentArticles />
+
+</details>

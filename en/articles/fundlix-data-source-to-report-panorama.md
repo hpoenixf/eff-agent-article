@@ -24,6 +24,18 @@ SOFR is the Secured Overnight Financing Rate published by the New York Fed. The 
 
 [Enlarge the data flow diagram](../../visuals/fundlix-data-source-to-report-panorama/fundlix-data-source-to-report-panorama-en.svg)
 
+## Is the closing price the unit NAV?
+
+In an empty practice directory, use Node.js 26.15.1 and npm. Installing [the pinned package](https://www.npmjs.com/package/@fundlix/data/v/1.5.1) needs network access and writes package files and dependencies here. The exercise itself only reads a synthetic example and prints to the terminal. No key, database or model call is needed.
+
+```sh
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/data@1.5.1
+./node_modules/.bin/fundlix-data
+```
+
+Find the observation: its metric is unit-nav, its synthetic date is 2028-02-29 and its value is 1.2345. Do not substitute a closing price. The exercise fetches no real rates. This is a separate exercise, not a replay of the historical run below.
+
 ## What does the reader think they bought when the report says “return”?
 
 “The fund rose yesterday.” Which security, what date, and which price? An exchange buyer transacts at a market price. A fund manager calculates net asset value. An off-exchange feeder fund can have share classes and valuations of its own. Similar names or exposure to the same index do not make them the same instrument. A change in an exchange-traded quote cannot, on its own, establish what an off-exchange investor earned.

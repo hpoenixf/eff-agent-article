@@ -227,3 +227,16 @@ README。`npm run check:catalog` 包含生成一致性与导航检查。必须�
 ## Application engineering and infrastructure
 
 The fourth canonical collection is `application`. It covers personal Agent deployment, persistence, background jobs, identity, messaging and multimodal delivery. It is not a seventh runtime layer. Keep one article identity and a complete bilingual pair. Use synthetic examples and publicly checkable sources. Do not publish private identities, project details, source, logs, screenshots, deployment configuration or proprietary implementation; never recast private incidents as verified personal-project events. Distinguish a design, an independently exercised example, a public implementation and a verified deployment. Future integrations remain Planned in the [Fundlix application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md); essays do not qualify implementation. The personal blog retains its own curated architecture scope.
+
+## Article scope pilot
+
+The bilingual slug is the existing catalog key, not a second catalog. Three entries in
+`data/readme/reader-scope.json` distinguish current guidance, a reproducible pinned exercise,
+and a historical account. Each edition explains its scope next to the title. Check changed
+upstream files with `node scripts/reader-impact.mjs hpoenixf/fundlix-eval bin/fundlix-eval.mjs`;
+this returns the guide and exercise. An unrelated `assets/logo.svg` returns an empty list,
+not a whole-site rewrite. Paths identify review candidates, not automatic edits.
+Compare the [article/code contract](https://github.com/hpoenixf/fundlix/blob/main/docs/articles-and-code.zh-CN.md)
+and official package releases before changing version claims. The remaining catalog is unclassified:
+the Data source-to-report history and Suite workflow overview both mix reference and practice;
+classify their primary purpose before extending this pilot. Do not infer first-version or verification dates.

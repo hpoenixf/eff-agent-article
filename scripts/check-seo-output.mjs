@@ -311,9 +311,9 @@ for (const prefix of ['', 'en/']) {
   const route = prefix + 'getting-started'
   const html = readFileSync(resolve(output, route + '.html'), 'utf8')
   const slugs = [...html.matchAll(/data-exercise="([^"]+)"/g)].map(match => match[1])
-  assert.deepEqual(slugs, ['agent-in-15-minutes', 'prompt-context-rag-memory', 'agent-ten-modules'], 'First exercise order: ' + route)
+  assert.deepEqual(slugs, ['agent-in-15-minutes', 'prompt-context-rag-memory', 'agent-ten-modules', 'tools-function-calling-mcp-skill', 'conversation-context-memory-checkpoints', 'agent-task-session-run-worker-schedule', 'open-etf-agent-v010-system-design', 'open-etf-agent-research-project-workshop'], 'Exercise order: ' + route)
   for (const slug of slugs) assert.ok(html.includes('href="/fundlix-article/' + prefix + 'articles/' + slug + '"'), 'Missing localized lesson: ' + slug)
   const other = prefix ? 'getting-started' : 'en/getting-started'
   assert.ok(html.includes('href="/fundlix-article/' + other + '"'), 'Missing language switch: ' + route)
-  for (const cmd of ['--case T1', '--case retrieve-reread', '--case skill-mcp']) assert.ok(html.includes(cmd), 'Missing runnable command: ' + route)
+  for (const cmd of ['--case T1', '--case retrieve-reread', '--case skill-mcp', '--case compact-and-reread', 'src/specialist-cli.mjs run', 'src/research-cli.mjs run inspect']) assert.ok(html.includes(cmd), 'Missing runnable command: ' + route)
 }

@@ -14,11 +14,25 @@ readingBrief:
 
 # 用 GitHub Issue 启动服务，怎么知道服务器真的执行了？
 
+> 历史复盘｜正文保留事故当时的状态与结论。今天想理解回执，可做下方固定版本练习；示例不重演生产部署。若入口失效，仅更新导航，不改写原记录。
+
 给自己留一个远程启动按钮，我最初想得很简单。在 GitHub 开一条 Issue，等几分钟，再去看登录页。后来发现，**把开 Issue 这一步删掉，验收照样能过。**
 
 想象一个每天早上生成研究简报的应用。Web 负责展示历史，Worker 负责按时生成下一份。昨晚 Worker 停了，今天打开网页，昨天的简报还在。现在我发出启动请求，再刷新一次，网页当然还是好的。甚至把服务器上负责接收请求的程序关掉，也不影响这个检查。
 
 要让这套办法有用，得让它能回答两个问题。主机看见了我刚才发的那条请求吗？看见以后，它动了哪个进程？
+
+## 谁确认工单完成？
+
+用 Node.js 26.15.1 和 npm，在空的练习目录中运行。首次安装[固定版本包](https://www.npmjs.com/package/@fundlix/suite/v/0.5.1)需要联网，并在此写入包清单和依赖；练习本身只读取合成示例，结果打印到终端，不需要密钥、数据库或模型调用。
+
+```sh
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/suite@0.5.1
+./node_modules/.bin/agent-engineering-suite ops status node_modules/@fundlix/suite/skills/aes-ops/example.json --issue 17
+```
+
+在返回结果中找工单 17、历史状态 SUCCEEDED 和 source: saved-events。这是读回包里的合成记录，不会启动服务。 这是单独练习，不是下文历史运行的重放。
 
 ## 让 Issue 只表达一个动作
 

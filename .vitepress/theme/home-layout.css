@@ -138,3 +138,8 @@
 .VPHome .vp-doc .recent-articles li>a{font-size:17px}
 @media(max-width:767px){.VPHome .VPHero{padding:20px}.VPHome .VPHero.has-image .container{grid-template-columns:minmax(0,1fr) 120px;gap:12px}.VPHome .VPHero.has-image .image-src{max-width:120px;max-height:110px}.VPHome .VPHero.has-image .text{font-size:26px}.VPHome .vp-doc .recent-articles ol{grid-template-columns:1fr}}
 @media(max-width:480px){.VPHome .VPHero.has-image .container{grid-template-columns:minmax(0,1fr)}.VPHome .VPHero.has-image .image{max-width:96px;justify-self:end}.VPHome .VPHero.has-image .image-src{max-width:96px;max-height:86px}}
+
+/* Secondary browsing remains crawlable and keyboard-accessible, but is not a second editorial feed. */
+.VPHome .home-reference-details { margin: 20px 0; border-top: 1px solid var(--vp-c-divider); }
+.VPHome .home-reference-details > summary { min-height: 44px; padding: 12px 0; cursor: pointer; font-weight: 600; }
+.VPHome .home-reference-details > summary:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
