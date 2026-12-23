@@ -59,6 +59,7 @@ test('published releases stay distinct from historical snapshots in both READMEs
   assert.match(row.commit,/^[a-f0-9]{40}$/)
   assert.ok(Number.isFinite(Date.parse(row.publishedAt)))
   if(i) assert.ok(recentPublishedReleases[i-1].publishedAt >= row.publishedAt)
+  assert.equal(row.href, 'https://github.com/hpoenixf/fundlix/releases/tag/' + row.tag)
   assert.ok(zh.includes(row.href) && en.includes(row.href))
  }
  for(const row of recentVersions) assert.ok(!renderVersions('en').includes(row.href))

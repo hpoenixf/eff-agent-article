@@ -18,7 +18,7 @@ import releases from './data/open-etf-agent/published-releases.json' with { type
 export const repo = 'https://github.com/hpoenixf/open-etf-agent'
 export const projectRepo = 'https://github.com/hpoenixf/fundlix'
 // Formal GitHub releases are separate from the pinned qualification and code lineage.
-export const recentPublishedReleases = [...releases].sort((a,b) => b.publishedAt.localeCompare(a.publishedAt) || b.tag.localeCompare(a.tag, undefined, { numeric: true })).slice(0,3).map(row => ({ ...row, version: row.tag.slice(1), href: repo + '/releases/tag/' + row.tag }))
+export const recentPublishedReleases = [...releases].sort((a,b) => b.publishedAt.localeCompare(a.publishedAt) || b.tag.localeCompare(a.tag, undefined, { numeric: true })).slice(0,3).map(row => ({ ...row, version: row.tag.slice(1), href: projectRepo + '/releases/tag/' + row.tag }))
 export const qualification = { sourceCommit: source.commit, commit: receipts.sourceCommit, date: receipts.executedAt.slice(0,10), semanticStatus: receipts.semanticStatus, count: coverage.articles.length, targets: Object.keys(coverage.targets).length }
 export const topicPath = language => language === 'zh' ? '/open-etf-agent' : '/en/open-etf-agent'
 const records = new Map(coverage.articles.map(row => [row.slug, row]))

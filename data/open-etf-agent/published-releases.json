@@ -1,5 +1,187 @@
 [
   {
+    "tag": "v2.1.2",
+    "commit": "4932ae9c784c259854da16a6ef2c80e3e6114ae5",
+    "publishedAt": "2026-12-23T01:16:07Z",
+    "title": "Freeze the release test plan before staging: 10, 20 or 30 questions by risk",
+    "zh": "预发前冻结验收题包：按风险选 10、20 或 30 题"
+  },
+  {
+    "tag": "v2.1.1",
+    "commit": "80426fdd336f3ee3422bbcdd03c9c2fc531271d3",
+    "publishedAt": "2026-12-22T12:19:31Z",
+    "title": "Account versus investor returns, cash dividends and dated QDII valuations",
+    "zh": "账户收益与投资者收益、现金分红与按披露日核对跨境基金估值"
+  },
+  {
+    "tag": "v2.1.0",
+    "commit": "6733f68a54231b654b9c125cb78176dcc4edf465",
+    "publishedAt": "2026-12-22T09:07:45Z",
+    "title": "Tracing report figures to PDFs and separating offline checks from model evaluations",
+    "zh": "从报告数字追溯原始 PDF，区分离线复算与模型评测"
+  },
+  {
+    "tag": "v2.0.8",
+    "commit": "5faaea4c9e6034f92eb02c871495203fc6a6b63e",
+    "publishedAt": "2026-12-22T06:01:55Z",
+    "title": "Worker logs distinguish unclaimed jobs, skips and failure stages",
+    "zh": "从 Worker 日志区分未认领、跳过与失败阶段"
+  },
+  {
+    "tag": "v2.0.7",
+    "commit": "76793055004910fabbd97d1ee9e4df0df3040ad8",
+    "publishedAt": "2026-12-22T01:29:39Z",
+    "title": "Morning and evening schedules tested with a synthetic email relay",
+    "zh": "用测试邮件中继验证早晚报各自的定时任务"
+  },
+  {
+    "tag": "v2.0.6",
+    "commit": "737ce9446086909326f795e9ca010b6748615b7c",
+    "publishedAt": "2026-12-22T00:12:01Z",
+    "title": "Load streaming only for streaming requests",
+    "zh": "仅为流式请求加载流式模块"
+  },
+  {
+    "tag": "v2.0.5",
+    "commit": "bc15f673cae5a377b2bc84c800048f02feff1c75",
+    "publishedAt": "2026-12-21T13:48:58Z",
+    "title": "Check Stage admission and release hooks without running them",
+    "zh": "不发起模型调用的预发检查与发布钩子预检"
+  },
+  {
+    "tag": "v2.0.4",
+    "commit": "e3e18e7f88489099fa5a83430080fc53530edcfb",
+    "publishedAt": "2026-12-21T11:52:26Z",
+    "title": "Read a specific offline report publication",
+    "zh": "按发布序号读取指定的离线报告"
+  },
+  {
+    "tag": "v2.0.3",
+    "commit": "d8900af3d6d10672883992bb87c28b33dbd6804e",
+    "publishedAt": "2026-12-20T18:44:02Z",
+    "title": "Read-only Fundlix Data queries in a bound Owner workspace",
+    "zh": "在已绑定的 Owner 工作区只读查询 Fundlix Data"
+  },
+  {
+    "tag": "v2.0.2",
+    "commit": "7b20f831e52c145db57cd83ecd405445eda2b4f9",
+    "publishedAt": "2026-12-20T09:05:56Z",
+    "title": "Use the native OpenAI tool route without Go credentials",
+    "zh": "原生 OpenAI 工具路由不再要求 Go 凭据"
+  },
+  {
+    "tag": "v2.0.1",
+    "commit": "e4f9469c193e9d47517ba39b15d6d5db2cda8193",
+    "publishedAt": "2026-12-20T07:33:49Z",
+    "title": "Check the Linux archive before installation and read the installed receipt",
+    "zh": "安装前核验 Linux 包，安装后读回版本记录"
+  },
+  {
+    "tag": "v2.0.0",
+    "commit": "2e2b2ffa849e2636c74ef358a9ad72233edcedde",
+    "publishedAt": "2026-12-20T06:32:46Z",
+    "title": "Compare continuous retirement saving with a one-year break",
+    "zh": "对比持续养老储蓄和暂停一年"
+  },
+  {
+    "tag": "v1.9.0",
+    "commit": "b68336a8608754357871c1b3465a0b5a06949f6f",
+    "publishedAt": "2026-12-20T01:09:20Z",
+    "title": "Discover offline CLI examples and check workspace tasks before upgrading",
+    "zh": "查找离线 CLI 示例，升级前核对工作区任务"
+  },
+  {
+    "tag": "v1.8.1",
+    "commit": "ad8fd253efa35f8b5a8e6e83ca77de9d7b870743",
+    "publishedAt": "2026-12-20T00:33:46Z",
+    "title": "Handle concurrent source imports and verify clean CLI installs",
+    "zh": "处理并发原文导入，核验 CLI 全新安装"
+  },
+  {
+    "tag": "v1.8.0",
+    "commit": "6df6f0bfd15b7ee8e4d87830f70c2cd3ad4d294c",
+    "publishedAt": "2026-12-20T00:08:48Z",
+    "title": "Machine-readable CLI errors and checks against a local prospectus",
+    "zh": "机器可读的 CLI 错误与本地招募说明书复核"
+  },
+  {
+    "tag": "v1.7.3",
+    "commit": "255eb69249f506637bd075a561756d3332befa99",
+    "publishedAt": "2026-12-19T23:42:49Z",
+    "title": "Read existing Worker results instead of dispatching twice",
+    "zh": "任务已完成时读回原回执，避免重复派发"
+  },
+  {
+    "tag": "v1.7.2",
+    "commit": "b2c9b8dd71ad14bc9866dd2d049f8d353709d18e",
+    "publishedAt": "2026-12-19T23:13:27Z",
+    "title": "Choose a Fundlix tool by task and check a locked Data package",
+    "zh": "按任务选择工具，核验锁定版本的 Data 包"
+  },
+  {
+    "tag": "v1.7.1",
+    "commit": "5a56b9b4c05350fd941572868655bdfe48047054",
+    "publishedAt": "2026-12-19T22:50:01Z",
+    "title": "Report a missing scheduled Worker without exposing internal errors",
+    "zh": "定时 Worker 未配置时给出明确提示"
+  },
+  {
+    "tag": "v1.7.0",
+    "commit": "343e9fd51343e1dbc8b871d9a3d455186145cd06",
+    "publishedAt": "2026-12-19T22:09:42Z",
+    "title": "Run offline CLI examples and export a saved answer for Eval",
+    "zh": "运行离线 CLI 示例，导出原回答给 Eval"
+  },
+  {
+    "tag": "v1.6.0",
+    "commit": "0eb81ec539f10d4ce9aa71cb0b1519c0166e44ae",
+    "publishedAt": "2026-12-19T16:19:08Z",
+    "title": "Read holdings, preview corrections and compare household cash-flow scenarios",
+    "zh": "查看持仓、预览更正，并比较家庭现金流方案"
+  },
+  {
+    "tag": "v1.5.1",
+    "commit": "be27dfe00b77540aaf87310a23c254f3d445d353",
+    "publishedAt": "2026-12-19T14:36:42Z",
+    "title": "Install the same Linux archive reviewed in Stage",
+    "zh": "安装预发验收过的同一份 Linux 包"
+  },
+  {
+    "tag": "v1.5.0",
+    "commit": "52560d060ea30f81d6753232f75324f697a7dd09",
+    "publishedAt": "2026-12-19T12:32:27Z",
+    "title": "Replay dated research decisions and resume confirmed research batches",
+    "zh": "重放有日期的研究判断，恢复已确认的研究批次"
+  },
+  {
+    "tag": "v1.4.4",
+    "commit": "023701c69266cc75e57a44384a2598159fb6f87d",
+    "publishedAt": "2026-12-19T11:28:57Z",
+    "title": "Restore the optional Data Bridge in the packaged image",
+    "zh": "修复镜像中缺失的可选 Data Bridge"
+  },
+  {
+    "tag": "v1.4.3",
+    "commit": "810b6b7b57c730c7532cc6719cd7902443b4a1a3",
+    "publishedAt": "2026-12-19T10:06:30Z",
+    "title": "Explicit credential input for the Research CLI and text-only comparison",
+    "zh": "Research CLI 显式传入凭据与纯文本模型对比"
+  },
+  {
+    "tag": "v1.4.2",
+    "commit": "cd945c44017c6fbaa652051f7721a4c5d6094a5e",
+    "publishedAt": "2026-12-19T04:57:26Z",
+    "title": "Freeze a ten-question release set and retain same-run answers for Eval",
+    "zh": "冻结十道发布题，保留同一次运行的原回答给 Eval"
+  },
+  {
+    "tag": "v1.4.1",
+    "commit": "45f555a6e636457ad83e607b4363ce542eba70b3",
+    "publishedAt": "2026-12-19T01:14:04Z",
+    "title": "Opt-in Astra CLI profile and ten fixed Stage cases",
+    "zh": "可选 Astra 研究 CLI 配置与十道固定预发题"
+  },
+  {
     "tag": "v1.4.0",
     "commit": "10b7293ac2714044fbef819659282f2e347dd620",
     "publishedAt": "2026-12-18T12:18:52Z",
@@ -446,5 +628,439 @@
     "publishedAt": "2026-11-29T12:41:29Z",
     "title": "Clarify and resume the original Run",
     "zh": "追问后接续原任务"
+  },
+  {
+    "tag": "v1.0.8",
+    "commit": "aab694f530f30f7d88a63983ae35ac44ccf1bcf2",
+    "publishedAt": "2026-11-29T06:01:09Z",
+    "title": "Reserve the final answer step when the evidence budget is tight",
+    "zh": "证据预算紧张时保留作答步骤"
+  },
+  {
+    "tag": "v1.0.7",
+    "commit": "6a0c2b008f07a6d67d1a8029b997dd477b7f7a04",
+    "publishedAt": "2026-11-29T04:10:45Z",
+    "title": "Track research depth, evidence budget and final delivery separately",
+    "zh": "分开记录研究深度、取证预算与末次交付"
+  },
+  {
+    "tag": "v1.0.6",
+    "commit": "89205ac08ddfa53cefefcce5b6d0bfd78e5eb219",
+    "publishedAt": "2026-11-28T10:42:47Z",
+    "title": "Read linked original PDFs and distinguish quarter from year-to-date data",
+    "zh": "读取链接中的原始 PDF，区分单季与累计数据"
+  },
+  {
+    "tag": "v1.0.5",
+    "commit": "6f6fed7882f4d0bf311d8945ce75a89d06800e48",
+    "publishedAt": "2026-11-27T15:40:25Z",
+    "title": "Cite source PDF cells and keep text when a chart is unavailable",
+    "zh": "引用 PDF 原表单元格；不能制图时仍交付正文"
+  },
+  {
+    "tag": "v1.0.4",
+    "commit": "a61717b9a2ff004ebc5f6e0f457f10147efc9e84",
+    "publishedAt": "2026-11-27T07:04:06Z",
+    "title": "Inspect chart details and choose research Skills in the workspace",
+    "zh": "查看图表细节，在工作台选择研究 Skill"
+  },
+  {
+    "tag": "v1.0.3",
+    "commit": "687230e888cd9b7efdc9de1531c84df947e59a15",
+    "publishedAt": "2026-11-27T01:28:06Z",
+    "title": "Build charts from supported numbers without risking the written answer",
+    "zh": "使用有依据的数字制图，图表异常不影响正文"
+  },
+  {
+    "tag": "v1.0.2",
+    "commit": "cf0e2b3a915d8c9660b503a1113a607e3f9fd7b7",
+    "publishedAt": "2026-11-26T12:06:01Z",
+    "title": "Opt-in Jaeger tracing, inline citations and PNG export",
+    "zh": "可选 Jaeger 链路跟踪、行内引用与 PNG 导出"
+  },
+  {
+    "tag": "v1.0.1",
+    "commit": "1cb6999716858f71d77f916e7e210a3af4fa2d31",
+    "publishedAt": "2026-11-26T03:09:27Z",
+    "title": "Choose research Skills independently of depth and retain original source references",
+    "zh": "单独选择研究 Skill 与深度，保留原文出处"
+  },
+  {
+    "tag": "v1.0.0",
+    "commit": "7216b4814c7cefd0c06be1ffad96cdbb8c26037f",
+    "publishedAt": "2026-11-25T10:56:15Z",
+    "title": "Stable research CLI and optional Owner workbench",
+    "zh": "研究 CLI 的首个稳定版与可选 Owner 工作台"
+  },
+  {
+    "tag": "v0.70.0",
+    "commit": "f69926638ec6a6b95285fc82105520529bd517bd",
+    "publishedAt": "2026-11-25T04:21:28Z",
+    "title": "Self-host deployment diagnosis",
+    "zh": "自托管部署排查"
+  },
+  {
+    "tag": "v0.68.0",
+    "commit": "0f574704a9248f8e4e683730c9545486c0741d37",
+    "publishedAt": "2026-11-25T04:13:50Z",
+    "title": "ETF snapshot comparison",
+    "zh": "ETF 快照对比"
+  },
+  {
+    "tag": "v0.69.0",
+    "commit": "47ca0298c699fb349fd5c350836966bb1412721c",
+    "publishedAt": "2026-11-25T04:13:46Z",
+    "title": "Skill author preflight",
+    "zh": "编写 Skill 时的预检"
+  },
+  {
+    "tag": "v0.67.0",
+    "commit": "f1e0d5db1b3e3f5a47a241ded5845e3501f4778d",
+    "publishedAt": "2026-11-25T03:59:51Z",
+    "title": "Offline research report bundle",
+    "zh": "离线研究报告包"
+  },
+  {
+    "tag": "v0.51.0",
+    "commit": "988c23edf3afb571750c7cecd6f08a68c6e22299",
+    "publishedAt": "2026-11-25T02:07:59Z",
+    "title": "Offline delivery evaluation CLI",
+    "zh": "离线交付评测 CLI"
+  },
+  {
+    "tag": "v0.50.0",
+    "commit": "145f3e688ba560aa3bceb0135c268d69010cd013",
+    "publishedAt": "2026-11-24T12:21:37Z",
+    "title": "Daily Brief and complete scheduled email",
+    "zh": "早晚报与完整的定时邮件"
+  },
+  {
+    "tag": "v0.49.0",
+    "commit": "ca0e3b93b5f94d2c021ec771136067149c077b0c",
+    "publishedAt": "2026-11-24T10:56:15Z",
+    "title": "Research runtime reliability",
+    "zh": "研究任务运行可靠性"
+  },
+  {
+    "tag": "v0.48.0",
+    "commit": "22ddc24b6427350c8fdc26eaf19e961f21521dfc",
+    "publishedAt": "2026-11-24T03:21:13Z",
+    "title": "Reopen verified web sources",
+    "zh": "重新打开已核验的网页来源"
+  },
+  {
+    "tag": "v0.47.0",
+    "commit": "648f3cf08bf86865362d773fa4492c9734592b29",
+    "publishedAt": "2026-11-24T02:10:22Z",
+    "title": "Retained web excerpts and verified answer delivery",
+    "zh": "保留网页摘录并核对交付的回答"
+  },
+  {
+    "tag": "v0.46.1",
+    "commit": "f5be6f1e587c423ccfc2847df725c30fa831fd21",
+    "publishedAt": "2026-11-23T08:26:07Z",
+    "title": "Compact research workbench",
+    "zh": "紧凑的研究工作台"
+  },
+  {
+    "tag": "v0.46.0",
+    "commit": "515ceed4bbcdf2c3930e0022898a0dfa6b1f33e6",
+    "publishedAt": "2026-11-23T06:15:30Z",
+    "title": "Deep research evidence and saved answers",
+    "zh": "深度研究证据与保存的回答"
+  },
+  {
+    "tag": "v0.45.0",
+    "commit": "224d49093862eccd4372e0964eb396ea163321c4",
+    "publishedAt": "2026-11-23T04:51:08Z",
+    "title": "Research controls and compact Skill picker",
+    "zh": "研究控制与紧凑的 Skill 选择器"
+  },
+  {
+    "tag": "v0.44.0",
+    "commit": "85aba6cf534855bc9ec5b498430346cba3041a9d",
+    "publishedAt": "2026-11-23T03:05:54Z",
+    "title": "Research workspace GUI",
+    "zh": "研究工作区图形界面"
+  },
+  {
+    "tag": "v0.43.0",
+    "commit": "8fc199812cf0ed43a149bc45c583d8c913eb4816",
+    "publishedAt": "2026-11-22T16:49:43Z",
+    "title": "Isolated account workspace",
+    "zh": "隔离的账户工作区"
+  },
+  {
+    "tag": "v0.42.0",
+    "commit": "e3c13ecc736c3a70312e73b1796faa52ec9bf3af",
+    "publishedAt": "2026-11-22T15:18:40Z",
+    "title": "Daily research runtime",
+    "zh": "每日研究任务的运行机制"
+  },
+  {
+    "tag": "v0.41.0",
+    "commit": "83bd684ea089cd17eebe652084acca679f87a56d",
+    "publishedAt": "2026-11-22T15:17:48Z",
+    "title": "Owner research workspace",
+    "zh": "Owner 研究工作区"
+  },
+  {
+    "tag": "v0.39.0",
+    "commit": "e5de6fe7ed896103f8ce459e627cacb77b5b9cd5",
+    "publishedAt": "2026-11-22T02:24:50Z",
+    "title": "Local research GUI preview",
+    "zh": "本地研究界面预览"
+  },
+  {
+    "tag": "v0.38.0",
+    "commit": "ae57a522461c03db8a3a8b41337db49c343fbe27",
+    "publishedAt": "2026-11-20T09:09:49Z",
+    "title": "Opt-in Wind ETF daily closes",
+    "zh": "按需使用 Wind ETF 日收盘数据"
+  },
+  {
+    "tag": "v0.37.0",
+    "commit": "9be61af7fc478935977103a65afb2e56a5ee8678",
+    "publishedAt": "2026-11-20T06:46:34Z",
+    "title": "Measure Main compaction by the complete request",
+    "zh": "以完整请求衡量主流程的上下文压缩"
+  },
+  {
+    "tag": "v0.36.1",
+    "commit": "83c42d604a39eb71e683bcf4cf1f37160f5c4501",
+    "publishedAt": "2026-11-20T02:41:42Z",
+    "title": "Protect Project Memory during compaction",
+    "zh": "上下文压缩时保留项目记忆"
+  },
+  {
+    "tag": "v0.36.0",
+    "commit": "3680a034e11647d637223a3f6326ee6fe6f48784",
+    "publishedAt": "2026-11-20T01:55:23Z",
+    "title": "Project Memory lifecycle",
+    "zh": "项目记忆的生命周期"
+  },
+  {
+    "tag": "v0.35.0",
+    "commit": "a98d2a8ab9f4222980bc80cedbfaf55dd99aa6a8",
+    "publishedAt": "2026-11-19T10:15:46Z",
+    "title": "Native PDF table evidence",
+    "zh": "使用原生 PDF 表格作为证据"
+  },
+  {
+    "tag": "v0.34.0",
+    "commit": "3f9a656ceddb21adb373c078eb1e6afb40de705a",
+    "publishedAt": "2026-11-19T08:39:12Z",
+    "title": "A14 context projection",
+    "zh": "A14 上下文投影"
+  },
+  {
+    "tag": "v0.33.0",
+    "commit": "949206315b017f482d42cd635eafc78459a0fc2a",
+    "publishedAt": "2026-11-18T10:03:27Z",
+    "title": "A17 research-material lifecycle",
+    "zh": "A17 研究材料的生命周期"
+  },
+  {
+    "tag": "v0.32.0",
+    "commit": "2f8fac7580fcaad942d1a58abe20f24a24e12897",
+    "publishedAt": "2026-11-18T07:01:48Z",
+    "title": "Local dynamic Knowledge queries",
+    "zh": "本地动态知识查询"
+  },
+  {
+    "tag": "v0.31.0",
+    "commit": "14be5d2fb29a537b75fcc36ac40774608e1393d8",
+    "publishedAt": "2026-11-16T16:20:02Z",
+    "title": "Local Knowledge",
+    "zh": "本地知识库"
+  },
+  {
+    "tag": "v0.30.0",
+    "commit": "8b940515bcb2f071f7fc55eb398a6990f87ab10a",
+    "publishedAt": "2026-11-12T23:53:51Z",
+    "title": "Child lifecycle",
+    "zh": "子任务的生命周期"
+  },
+  {
+    "tag": "v0.29.0",
+    "commit": "cb7ebfa0cf9ce282ff4355fea85f6693326463ad",
+    "publishedAt": "2026-11-12T09:11:11Z",
+    "title": "Explicit research conversations",
+    "zh": "显式研究对话"
+  },
+  {
+    "tag": "v0.28.0",
+    "commit": "b34750d1515982dbaaaf4c1aa4da4c380173d753",
+    "publishedAt": "2026-11-11T06:35:09Z",
+    "title": "Bounded report review",
+    "zh": "有范围约束的报告复查"
+  },
+  {
+    "tag": "v0.27.0",
+    "commit": "96dba6123e337f54552c7c27bcb835929238a3d0",
+    "publishedAt": "2026-11-11T03:24:11Z",
+    "title": "Project specialist profiles",
+    "zh": "项目专用的任务配置"
+  },
+  {
+    "tag": "v0.26.0",
+    "commit": "bcc12995c83abfbd5b37b9792f5a86ab74aa788e",
+    "publishedAt": "2026-11-09T07:34:43Z",
+    "title": "Bounded Web evidence",
+    "zh": "有范围约束的网页取证"
+  },
+  {
+    "tag": "v0.25.0",
+    "commit": "99485ed3e7d45d462f9908e53ff5653a8c0791c1",
+    "publishedAt": "2026-11-08T06:11:12Z",
+    "title": "Once Scheduled tasks",
+    "zh": "单次定时任务"
+  },
+  {
+    "tag": "v0.24.0",
+    "commit": "afbfb9865539c18c9358ac65c822f929aaa6e872",
+    "publishedAt": "2026-11-06T23:30:08Z",
+    "title": "Project provider capacity",
+    "zh": "项目供应商容量"
+  },
+  {
+    "tag": "v0.23.1",
+    "commit": "05c61e9c55ef55aab487834fff0397fe20caa367",
+    "publishedAt": "2026-11-06T05:43:19Z",
+    "title": "Runtime finalization maintenance",
+    "zh": "运行收尾维护"
+  },
+  {
+    "tag": "v0.22.0",
+    "commit": "051bba49ff7c3adbfbe76bc07eba675bd7e7b465",
+    "publishedAt": "2026-11-05T12:39:24Z",
+    "title": "Bounded Child execution",
+    "zh": "有范围约束的子任务执行"
+  },
+  {
+    "tag": "v0.21.0",
+    "commit": "b22c43633101a10a50fc5b09ecc5ecba038f873a",
+    "publishedAt": "2026-11-04T03:19:49Z",
+    "title": "Ordinary Human Interaction",
+    "zh": "常规人工交互"
+  },
+  {
+    "tag": "v0.20.0",
+    "commit": "88afb84958ed8de9108d756cdc0d63e6d2fbee24",
+    "publishedAt": "2026-11-03T13:59:14Z",
+    "title": "Local research projects",
+    "zh": "本地研究项目"
+  },
+  {
+    "tag": "v0.19.0",
+    "commit": "fbefc074f161ae8de5b93060beae5b542de31038",
+    "publishedAt": "2026-11-03T06:16:56Z",
+    "title": "Explicit module composition",
+    "zh": "显式模块组合"
+  },
+  {
+    "tag": "v0.18.0",
+    "commit": "fde28d8f192adf8b8799a3516d1250b56146db63",
+    "publishedAt": "2026-11-03T03:14:32Z",
+    "title": "One confirmed Schedule Occurrence",
+    "zh": "一次已确认的定时执行"
+  },
+  {
+    "tag": "v0.17.0",
+    "commit": "4a19962a753ba84b2106b244a1c45da10db09981",
+    "publishedAt": "2026-11-03T02:51:18Z",
+    "title": "Shared local Admission",
+    "zh": "共享的本地任务准入"
+  },
+  {
+    "tag": "v0.16.0",
+    "commit": "96b4b4672defe37e5fe329509e32a01075fdef65",
+    "publishedAt": "2026-11-02T22:00:34Z",
+    "title": "Revocable fixture documents",
+    "zh": "可撤销的测试文档"
+  },
+  {
+    "tag": "v0.5.1",
+    "commit": "a1330008efb9435a1961237e8f74f8b1ccc870ad",
+    "publishedAt": "2026-10-30T12:09:16Z",
+    "title": "receipt-preserving compaction and stream repair",
+    "zh": "保留回执的上下文压缩与流式修复"
+  },
+  {
+    "tag": "v0.4.1",
+    "commit": "3d1f688509cd8bd988afa77ae4caa082395bd198",
+    "publishedAt": "2026-10-30T12:04:52Z",
+    "title": "stream repair with preserved ResultRef contracts",
+    "zh": "保留 ResultRef 约定的流式修复"
+  },
+  {
+    "tag": "v0.3.1",
+    "commit": "c74ec2ac25ce404fab329b4c14f9ca5157635c5a",
+    "publishedAt": "2026-10-30T12:01:16Z",
+    "title": "bounded runtime and stream repair",
+    "zh": "有范围约束的运行与流式修复"
+  },
+  {
+    "tag": "v0.2.1",
+    "commit": "66bb3916280aaa466e30833324e9a2905968b392",
+    "publishedAt": "2026-10-30T11:50:51Z",
+    "title": "verified runtime and stream repairs",
+    "zh": "已验证的运行与流式修复"
+  },
+  {
+    "tag": "v0.6.1",
+    "commit": "38d5e620dc9e79893c98ce2656a484d955c27a19",
+    "publishedAt": "2026-10-30T11:41:34Z",
+    "title": "Runtime repair on the original v0.6 line",
+    "zh": "原 v0.6 分支上的运行修复"
+  },
+  {
+    "tag": "v0.15.2",
+    "commit": "34124cefc6df289e08518173789210b45a716451",
+    "publishedAt": "2026-10-30T11:15:33Z",
+    "title": "Safe null tool-ID continuation",
+    "zh": "工具标识为空时的安全续跑"
+  },
+  {
+    "tag": "v0.15.1",
+    "commit": "8ba24a15cb1ce6ad3a0ebd48141be0549bfda35a",
+    "publishedAt": "2026-10-30T07:06:03Z",
+    "title": "Verified Runtime repairs and receipt preservation",
+    "zh": "运行修复验证与回执保留"
+  },
+  {
+    "tag": "v0.15.0",
+    "commit": "74bd5aa455ccaeb2994eb22aa744affde660bfa2",
+    "publishedAt": "2026-10-29T11:01:43Z",
+    "title": "One serial source-checking specialist Child",
+    "zh": "按顺序运行一个查证来源的专项子任务"
+  },
+  {
+    "tag": "v0.14.0",
+    "commit": "a3e1059a78cf8a4f70fe89d61563980f3d24bc15",
+    "publishedAt": "2026-10-29T03:17:17Z",
+    "title": "Read-only existing Memory",
+    "zh": "只读已有记忆"
+  },
+  {
+    "tag": "v0.13.0",
+    "commit": "300f78f7066ab76fcc4e9efb54137ff021ecc278",
+    "publishedAt": "2026-10-28T22:12:14Z",
+    "title": "One durable ordinary reply",
+    "zh": "持久保留一次常规回复"
+  },
+  {
+    "tag": "v0.12.0",
+    "commit": "46c2822be9865b99696bb70fb9e0ff1b5257ff35",
+    "publishedAt": "2026-10-28T21:00:31Z",
+    "title": "Fixed task-time interpretation",
+    "zh": "固定任务时间的解释规则"
+  },
+  {
+    "tag": "v0.11.0",
+    "commit": "e68c8a8ae93d0e72f088a29fa43fcef26d5df228",
+    "publishedAt": "2026-10-28T20:59:21Z",
+    "title": "Local text-layer PDF",
+    "zh": "本地带文本层的 PDF"
   }
 ]
