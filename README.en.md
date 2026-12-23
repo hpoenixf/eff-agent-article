@@ -65,9 +65,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
-- [v1.4.0 · Research CLI diagnostics and offline Eval](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.4.0)
-- [v1.3.14 · Optional official sources and offline verification](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.14)
-- [v1.3.13 · Workspace recovery, tool controls, and request usage](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.13)
+- [v2.1.2 · Freeze the release test plan before staging: 10, 20 or 30 questions by risk](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.2)
+- [v2.1.1 · Account versus investor returns, cash dividends and dated QDII valuations](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.1)
+- [v2.1.0 · Tracing report figures to PDFs and separating offline checks from model evaluations](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.0)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/fundlix/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/fundlix-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 

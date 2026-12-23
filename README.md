@@ -65,9 +65,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
-- [v1.4.0 · 研究 CLI 用量诊断与离线评测](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.4.0)
-- [v1.3.14 · 可选官方来源与离线核验](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.14)
-- [v1.3.13 · 工作台恢复、工具权限与请求用量](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.3.13)
+- [v2.1.2 · 预发前冻结验收题包：按风险选 10、20 或 30 题](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.2)
+- [v2.1.1 · 账户收益与投资者收益、现金分红与按披露日核对跨境基金估值](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.1)
+- [v2.1.0 · 从报告数字追溯原始 PDF，区分离线复算与模型评测](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.0)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/fundlix-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
