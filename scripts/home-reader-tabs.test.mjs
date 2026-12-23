@@ -101,3 +101,19 @@ test('capsule tabs retain accessible labels, decorative icons and reduced-motion
   assert.match(source, /animation:none!important/)
   assert.match(source, /grid-template-columns:repeat\(var\(--tab-count\),minmax\(0,1fr\)\)/)
 })
+
+test('homepage features exactly six bilingual canonical articles and retains secondary browsing', async () => {
+ const { featuredReading } = await import('../home-curated-reading.mjs')
+ for (const locale of ['zh','en']) {
+   const items = featuredReading(locale)
+   assert.equal(items.length, 6); assert.equal(new Set(items.map(item => item.slug)).size, 6)
+   for (const item of items) {
+     assert.ok(existsSync('.' + item.href + '.md'), item.href)
+     assert.ok(item.label && item.title && item.description)
+   }
+   const home = readFileSync(locale === 'en' ? 'en/index.md' : 'index.md','utf8')
+   assert.ok(home.indexOf('<HomeCuratedReading />') < home.indexOf('<HomeReaderTabs />'))
+   assert.match(home, /<details class="home-reference-details">[\s\S]+?<HomeReaderTabs \/>[\s\S]+?<\/details>/)
+   assert.match(home, /<details class="home-reference-details">[\s\S]+?<RecentArticles \/>[\s\S]+?<\/details>/)
+ }
+})

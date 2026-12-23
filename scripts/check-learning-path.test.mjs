@@ -149,7 +149,7 @@ test('homepage replaces the legacy continuation menu with direct reading tabs', 
   for (const path of ['index.md', 'en/index.md']) {
     const home = read(path)
     assert.ok(!home.includes('  actions:'), 'Duplicate hero CTA is removed; the article remains in the intro topic')
-    assert.ok(home.includes('link: https://github.com/hpoenixf/open-etf-agent'))
+    assert.ok(home.includes('link: https://github.com/hpoenixf/fundlix'))
     assert.ok(home.includes(path.startsWith('en/') ? 'link: /en/catalog' : 'link: /catalog'))
   }
 })
@@ -189,7 +189,7 @@ test('homepage disclosure floats below its trigger without moving the hero layou
     assert.ok(html.includes(prefix ? 'Workshop' : '练手'))
     assert.ok(!html.includes('/articles/' + learningPathSlugs[0]), 'The original hero remains the single primary CTA owner')
     assert.ok(html.includes('href="/fundlix-article/' + prefix + 'catalog"'))
-    assert.ok(html.includes('href="https://github.com/hpoenixf/open-etf-agent" target="_blank" rel="noreferrer"'))
+    assert.ok(html.includes('href="https://github.com/hpoenixf/fundlix" target="_blank" rel="noreferrer"'))
   }
   const css = read('.vitepress/theme/home-layout.css')
   assert.match(css, /\.VPHome \.VPHero \{ margin-top: 0; padding: 48px 32px 32px;/)

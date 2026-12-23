@@ -16,6 +16,8 @@ readingBrief:
 
 # From Ten Live Questions to a Release: The Fundlix Eval Evidence Trail
 
+> Runnable practice | The release account keeps its historical versions. The separate exercise below pins @fundlix/eval@0.7.2: rerunning it in an empty directory yielded three unknowns and zero original answers. Rerun after CLI or fixture changes; this is not a production measurement.
+
 Fundlix 1.4.4 sent ten live questions and recovered ten original answers. The open-source evaluator passed nine. The one miss concerned a directory name related to the release's packaging change: the model added a trailing slash, which the frozen literal rule did not accept. The team did not resubmit the question or change the rule to make the result ten out of ten. The [release notes](https://github.com/hpoenixf/fundlix/releases/tag/v1.4.4) tie the result to the [candidate commit that actually ran](https://github.com/hpoenixf/fundlix/commit/a023bcdca81accf7d2ea140f5350664bfbf6937c).
 
 A few days later, the useful question is **“Can I still identify the original answer, the rule that rejected it, and the code that produced it?”** That determines whether to fix the model, the rubric, or the release process. Pin what you're about to test, retrieve the original answers from that execution, then grade independently. Each step has to leave something the next step can use.
@@ -23,6 +25,18 @@ A few days later, the useful question is **“Can I still identify the original 
 ![The release evidence trail: pin the candidate, questions, and rubric; dispatch and read back same-run originals; grade offline and hand the findings to the release owner. Regrade for rule changes; rerun for candidate changes.](../../visuals/fundlix-eval-release-evidence-panorama/fundlix-eval-release-evidence-panorama-en.svg)
 
 [Open the full vector diagram](../../visuals/fundlix-eval-release-evidence-panorama/fundlix-eval-release-evidence-panorama-en.svg)
+
+## Can a missing answer count as a pass?
+
+In an empty practice directory, use Node.js 26.15.1 and npm. Installing [the pinned package](https://www.npmjs.com/package/@fundlix/eval/v/0.7.2) needs network access and writes package files and dependencies here. The exercise itself only reads a synthetic example and prints to the terminal. No key, database or model call is needed.
+
+```sh
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/eval@0.7.2
+./node_modules/.bin/fundlix-eval native-data --empty
+```
+
+Look for lookup, missing and explain: all three are unknown, with zero originals. Missing evidence is neither a wrong answer nor a pass. This is a separate exercise, not a replay of the historical run below.
 
 ## Are you accepting software or studying a model?
 

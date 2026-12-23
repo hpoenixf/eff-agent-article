@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "fundlix-eval-score-is-not-verdict",
+    "scope": "evergreen",
+    "repo": "hpoenixf/fundlix-eval",
+    "paths": [
+      "bin/fundlix-eval.mjs",
+      "src/evaluate.mjs",
+      "package.json"
+    ]
+  },
+  {
+    "slug": "fundlix-eval-release-evidence-panorama",
+    "scope": "runnable",
+    "repo": "hpoenixf/fundlix-eval",
+    "paths": [
+      "bin/fundlix-eval.mjs",
+      "package.json"
+    ]
+  },
+  {
+    "slug": "github-issue-start-service-receipt",
+    "scope": "historical",
+    "repo": "hpoenixf/agent-engineering-suite",
+    "paths": [
+      "package.json"
+    ]
+  }
+]

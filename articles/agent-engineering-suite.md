@@ -30,6 +30,18 @@ readingBrief:
 | 用户拿到了哪一份？ | 从用户渠道取件，和受测归档的摘要比对 | 名字、版本相同，内容已经变了 |
 | 它兑现了哪条承诺？ | 从安装后的入口，分别试应该通过和应该拒绝的输入 | 文件完全相同，验收却从来没试过失败分支 |
 
+## 三个步骤都成功，等于生产在线吗？
+
+用 Node.js 26.15.1 和 npm，在空的练习目录中运行。首次安装[固定版本包](https://www.npmjs.com/package/@fundlix/suite/v/0.5.1)需要联网，并在此写入包清单和依赖；练习本身只读取合成示例，结果打印到终端，不需要密钥、数据库或模型调用。
+
+```sh
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/suite@0.5.1
+./node_modules/.bin/agent-engineering-suite ops production node_modules/@fundlix/suite/skills/aes-ops/production.json --issue 42
+```
+
+找到 release-check、preflight、handoff 三项，再比较 complete: true 和 liveVerified: false。完整的是事件记录，而不是这次练习部署了生产。 这是单独练习，不是下文历史运行的重放。
+
 ## 一份确实存在的文件，怎么会指错包？
 
 先看一个比改代码更小的实验。任务只有一句话，确认目标包是 `vite@7.2.0`。验收记录里写着检查已经通过，附了一份 `package.json`。你点开文件，里面的 JSON 完好无损。

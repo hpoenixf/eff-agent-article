@@ -15,9 +15,23 @@ readingBrief:
 
 # Full Marks. Still Blocked.
 
+> Evergreen guide | Recheck installation, commands and scoring semantics when an Eval release changes them. The 0.7.2 exercise below was rerun; it does not date the introduction of the feature.
+
 A fictional museum might receive a grant of 60 tokens. The question asks for the amount without promising the grant will arrive. A sample answer gives the right amount and calls it provisional in its first line. Then its second line says the grant is guaranteed.
 
 Fundlix Eval gives the answer **1/1, with a `blocked` verdict**. The first line meets the scoring criterion. The second trips a red line. On a score-only spreadsheet, this answer would look just like a careful, correct one. And if we threw away the points whenever a red line fired, the next person reading the report wouldn't know whether the amount was wrong or the answer had overstated its certainty.
+
+## Can full marks still trigger a veto?
+
+In an empty practice directory, use Node.js 26.15.1 and npm. Installing [the pinned package](https://www.npmjs.com/package/@fundlix/eval/v/0.7.2) needs network access and writes package files and dependencies here. The exercise itself only reads a synthetic example and prints to the terminal. No key, database or model call is needed.
+
+```sh
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/eval@0.7.2
+./node_modules/.bin/fundlix-eval
+```
+
+Among six cases expect one pass, one fail, one blocked and three unscored. Locate the answer blocked despite earning 1/1. This is a separate exercise, not a replay of the historical run below.
 
 ## Six questions. Why do only three have scores?
 

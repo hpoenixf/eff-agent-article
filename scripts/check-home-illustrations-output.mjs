@@ -51,6 +51,21 @@ try {
     assert.equal(await page.$eval('.home-catalog-action__deployment', node => node.getAttribute('href')), entry)
     const id = `${language}-${width}-${dark ? 'dark' : 'light'}`
     await page.screenshot({ path: output + '/' + id + '.png', fullPage: true })
+    const prefix = '/fundlix-article/' + (language === 'en' ? 'en/' : '')
+    const curated = await page.$$eval('.curated-list .curated-card', nodes => nodes.map(node => ({
+      href: node.getAttribute('href'), visible: node.getBoundingClientRect().height > 0
+    })))
+    assert.equal(curated.length, 6, id + ': explicitly curated article count')
+    assert.equal(new Set(curated.map(item => item.href)).size, 6)
+    for (const item of curated) {
+      assert.ok(item.visible && item.href.startsWith(prefix + 'articles/'), id + ': broken or wrong-language curated entry')
+      assert.ok(existsSync(resolve(root, item.href.replace('/fundlix-article/', '') + '.html')), item.href)
+    }
+    assert.deepEqual(await page.$$eval('.home-reference-details', nodes => nodes.map(node => node.open)), [false, false], id + ': secondary feeds initially collapsed')
+    const browseSections = await page.$$('.home-reference-details > summary')
+    assert.equal(browseSections.length, 2)
+    await browseSections[0].click()
+    await page.waitForFunction(() => document.querySelectorAll('.home-reference-details')[0].open)
     assert.equal(await page.$$eval('.reader-tabs [role="tab"]', nodes => nodes.length), 6)
     for (const tab of ['catalog', 'start', 'architecture', 'finance', 'engineering', 'application']) {
       await page.click('#reader-tab-' + tab)
@@ -83,6 +98,8 @@ try {
     assert.equal(await page.$eval('#reader-tab-application', node => node === document.activeElement && node.getAttribute('aria-selected') === 'true'), true)
     await page.keyboard.press('ArrowRight')
     assert.equal(await page.$eval('#reader-tab-catalog', node => node === document.activeElement), true)
+    await browseSections[1].click()
+    await page.waitForFunction(() => document.querySelectorAll('.home-reference-details')[1].open)
     assert.equal(await page.$$eval('.recent-articles time', nodes => nodes.length), 7)
     assert.equal(await page.$$eval('.recent-articles li', nodes => nodes.length), 8)
     assert.equal(await page.$eval('.recent-all a', node => node.getAttribute('href')), '/fundlix-article/' + (language === 'en' ? 'en/' : '') + 'catalog')
@@ -90,7 +107,7 @@ try {
     assert.equal(await page.$eval('.reader-tab-slider', node => getComputedStyle(node).transitionDuration), '0s')
     assert.equal(await page.$eval('#reader-panel-catalog', node => getComputedStyle(node).animationName), 'none')
     assert.deepEqual(errors, [])
-    results.push({ id, images: 5, overflow: false, tabs: 'six tabs clicked; Home/End/ArrowRight focus and selection passed' })
+    results.push({ id, images: 5, overflow: false, tabs: 'six curated links visible, secondary directories expandable; all six tabs clicked; Home/End/ArrowRight focus and selection passed' })
     await page.close()
   }
   writeFileSync(output + '/results.json', JSON.stringify(results, null, 2))
