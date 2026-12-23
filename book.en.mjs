@@ -1,6 +1,8 @@
 // English presentation only. The canonical article IDs and ordering live in book.mjs.
 import { collections, mergedArticles } from './book.mjs'
 export const englishTitles = {
+  "fund-account-returns": "The Fund Gained 20%. Why Didn't My Account?",
+  "agent-counterfactual-replay": "When an Agent Gets It Wrong, Which Step Failed?",
   "fundlix-eval-score-is-not-verdict": "Full Marks. Still Blocked.",
   "test-the-artifact-you-ship": "Did you test the package your users actually download?",
   "cli-json-errors-beyond-stderr": "The CLI wrote JSON. Why can't my automation read it?",
@@ -14,8 +16,8 @@ export const englishTitles = {
   "agent-app-compose-first-deployment": "First Personal Agent Deployment with Docker Compose, PostgreSQL and HTTPS",
   "agent-app-connection-diagnostics": "When an Agent Server Is Unreachable: Separate Console, SSH, Git and Application Failures",
   "agent-app-fixed-preview-release": "Fixed Preview and Production Releases: Prove Which Version Is Actually Running",
-  "fundlix-pr-to-production": "How an Agent Ships Fundlix from Pull Request to Production",
-  "fundlix-operations-panorama": "Who Ships Fundlix After I Close My Laptop? An Operations Panorama",
+  "fundlix-operations-panorama": "From Pull Request to Production: AI-Assisted Deployment and Operations at Fundlix",
+  "github-actions-release-costs": "I Ran Out of GitHub Actions Minutes and Rethought the Release Pipeline",
   "async-eval-without-idle-runners": "Can GitHub Actions Exit While a Live Evaluation Is Running?",
   "release-eval-second-candidate": "From 8/10 to 10/10: Why One Release Keeps Both Scores",
   "who-upgrades-the-deployment-receiver": "Who Updates the Software That Deploys Your Software?",
@@ -197,8 +199,8 @@ export const englishArticleSlugs = [
   "agent-app-compose-first-deployment",
   "agent-app-connection-diagnostics",
   "agent-app-fixed-preview-release",
-  "fundlix-pr-to-production",
   "fundlix-operations-panorama",
+  "github-actions-release-costs",
   "async-eval-without-idle-runners",
   "release-eval-second-candidate",
   "who-upgrades-the-deployment-receiver",
