@@ -167,7 +167,7 @@ We picked a historical observation to avoid chasing a changing value. Here is a 
 
 > Use Fundlix Data to retrieve New York Fed SOFR for January 3, 2025. Include the observation date, value, unit and source. Explain any failure to retrieve it.
 
-A model could recall 4.31% from memory. To test the integration, inspect catalog discovery, parameter lookup and the query in that run. Match the observed date, value and units to the original answer. This illustrates question design. It adds no extra call to the evaluation.
+A model could recall 4.31% from memory. To test the integration, inspect catalog discovery, parameter lookup and the query in that run. Match the observed date, value and units to the original answer. This example explains question design. It adds no extra model call. For a worked example of tracing an answer back to its original run, see [the ten-question Fundlix Eval case study](/en/articles/fundlix-eval-release-evidence-panorama).
 
 In v2.0.8 all ten originals arrived and eight qualified. Two questions demanded internal identifiers without supplying enough evidence. That is a defect in the questions. Without the answer text we cannot pinpoint why the model lost points. We supplied the facts needed for a behavioral judgment in a subsequent candidate and kept the original eight. [The two results](/en/articles/release-eval-second-candidate) show why that distinction matters.
 
