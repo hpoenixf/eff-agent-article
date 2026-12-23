@@ -104,6 +104,18 @@ Two more timestamps matter. The caller declares complete coverage through March 
 
 Give a historical evaluator the cutoff, version sources, publication times and coverage declaration. A final value available today alone cannot disprove an answer from that morning. Instead, test whether the agent can identify the missing evidence. All 87 tests passed in #39. The SDK, CLI and MCP used the same synthetic history to check selection. History carries the label `caller-supplied`. The tests neither certify vendor coverage nor backtest a live strategy.
 
+### One 4.31% observation, three questions
+
+A synthetic fixture can put the boundary within a millisecond. A historical archive may not. ALFRED’s [January 6 vintage](https://alfred.stlouisfed.org/release?rd=2025-01-06&rid=445) lists **4.31% SOFR** for January 3, 2025. Its [January 3 vintage](https://alfred.stlouisfed.org/release?rd=2025-01-03&rid=445) still ends with January 2 at 4.40%. The [New York Fed’s publication convention](https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates) helps explain why the two dates differ, but neither the daily archive nor that convention establishes exactly when this observation first appeared.
+
+| Question | What the answer can say |
+| --- | --- |
+| Look up the January 3 observation now | 4.31%, as a retrospective lookup. |
+| Stand at noon New York time on January 4 and ask only about January 3 | Not available by the cutoff. Do not pull 4.31% forward or relabel January 2’s 4.40%. |
+| Look up January 3 in the January 6 end-of-day vintage | 4.31%, as recorded in that day’s archive. |
+
+Data’s as-of selection fixes the observation date first, then chooses among the versions available by the cutoff. [Eval #126](https://github.com/hpoenixf/fundlix-eval/pull/126) independently checks the finished answer: the reference passes all three conditions, while each deliberate error is rejected in the relevant condition, one for using future information and the other for substituting a stale value. These are three conditions on one real observation, not three independent samples or a model run. Apply the same distinction to macroeconomic releases and filings. If the evidence is daily, do not claim availability at an exact intraday time.
+
 ## A Saturday gap is not a disconnected network
 
 The source responded successfully but had no record for the requested Saturday. That is `missing`: the observation is `null`, the HTML report does not plot a point, and a calculation that requires that day has no input. A timeout, network error, or unexpected response shape does not establish that the source has no record. Treat that as retrieval failure. There is a third case: an observation eventually exists but falls outside the information cutoff. Each can look blank to a reader, but each calls for a different decision.

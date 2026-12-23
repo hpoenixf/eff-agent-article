@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-23 · Updated · [Agent Observability Panorama: From Model Requests to Verifiable Research Facts](en/articles/025-agent-langfuse-from-trace-to-trustworthy-observability.md)
-- 2026-12-23 · Updated · [A Timer Is Not a Queue: Timely and Recoverable Agent Jobs](en/articles/agent-app-durable-job-queue.md)
-- 2026-12-23 · Updated · [An Agent Client Is More Than an SSE Renderer: Presenting Research Progress Truthfully](en/articles/agent-client-interaction-and-reading.md)
+- 2026-12-23 · Updated · [Agent Context Governance Panorama · Practice: From the First Request to Long-Term Memory](en/articles/agent-context-governance-actions.md)
+- 2026-12-23 · Updated · [Where Did 4.31% Come From? Fundlix Data, from Source to Report](en/articles/fundlix-data-source-to-report-panorama.md)
+- 2026-12-23 · Updated · [From Ten Live Questions to a Release: The Fundlix Eval Evidence Trail](en/articles/fundlix-eval-release-evidence-panorama.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
