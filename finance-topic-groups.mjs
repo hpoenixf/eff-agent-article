@@ -4,6 +4,7 @@ export const financeTopicGroups = {
     "agent-weekly-thesis-history-continuous-research"
   ],
   "b1": [
+    "fund-account-returns",
     "031-fintech-data-time-and-reproducible-numbers",
     "financial-briefing-time-contract",
     "agent-numeric-kernel-exact-units-rounding",

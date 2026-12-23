@@ -24,6 +24,12 @@ We have brought the decision interviews, specification workflow, architecture de
 
 **The suite is meant to preserve the relationship between questions, decisions and evidence.** Code can change and plans can evolve, but continuing the work should not depend on an Agent remembering what the previous conversation said.
 
+| Handoff question | Where to check | Easy mistake |
+| --- | --- | --- |
+| What passed? | Compare the task, command, version and observed result. | The record points to a different package. |
+| What did the user receive? | Compare a download from the user channel with the tested archive. | Matching names and versions can conceal different files. |
+| What does it do? | Give the installed program both a valid input and one it must reject. | The tested artifact itself can be wrong. |
+
 ## The Landscape: Connecting Existing Tools
 
 Issues can hold work items, CI can execute checks, ADRs can explain decisions and Git can preserve changes. None needs to be replaced by this suite. The gaps lie between them: does an issue's completion refer to the current code? Do CI scenarios cover the requirement? Does an old ADR still apply? Why should the next executor trust the previous summary?
@@ -114,6 +120,18 @@ Code review then checks whether the design was actually followed. Pin the review
 The modules can form a short feedback loop: a review discovers that callers maintain a second state; architecture analysis identifies the duplicated responsibility; the change is checked again against the same contract. Where boundaries already work, fix the current defect without manufacturing a refactor to demonstrate “architecture deepening.”
 
 
+### A valid file can identify the wrong package
+
+The [Suite 0.4.0 replay](https://github.com/hpoenixf/agent-engineering-suite/pull/49) checked three manifests at pinned revisions. Zero means the check passed. Compare the two Vite rows. Only the path in the evidence record changed.
+
+| Target specified in advance | File in the record | Identity read from the file | Record check | Identity check |
+| --- | --- | --- | --- | --- |
+| `fastify@5.6.2` | `package.json` | `fastify@5.6.2` | 0 | 0 |
+| `vite@7.2.0` | `packages/vite/package.json` | `vite@7.2.0` | 0 | 0 |
+| `vite@7.2.0` | `package.json` | `@vitejs/vite-monorepo`, no version | 0 | 1 |
+
+Read the expected identity from the task. If the agent derives both the expected value and the observed value from its chosen file, the workspace root can pass as the package. This exercise checked manifests only. Neither project was built or tested here.
+
 ## 3. Acceptance Follows the User Path Beyond Code Checks
 
 The happy path is easy to demonstrate: submit a task, wait for completion, and download the report. A more revealing path is a service exit during execution, followed by recovery and cancellation, while an old executor eventually returns a result.
@@ -130,6 +148,14 @@ Synthetic data and controlled faults can check these behaviors first. That is us
 The first version's Workflow entry therefore provides acceptance, release and handoff templates. They help record what was implemented, where it was checked, what remains, and which code revision the observations describe. These templates do not introduce another test runner or automatic release orchestrator. Existing project processes still execute checks and accept changes; an executor saying “done” does not automatically archive the task.
 
 The evidence can be small. A record of the input conditions, operation, observable outcome and corresponding revision is more helpful here than a long list of passing checks. If a later fix changes recovery logic, that record also identifies conclusions that need to be revisited.
+
+Run the same task under three event orders. Check what the original user can access.
+
+| Order of events | Expected result at the user interface |
+| --- | --- |
+| Publish, then cancel while read access remains valid | The delivered report remains readable. |
+| Pause before publication, confirm cancellation, then resume the old worker | The task stays cancelled. The late report is inaccessible. |
+| Interrupt between writing and registering the file, recover, then redeliver | One visible result under the original task. Revoking read access blocks subsequent requests. |
 
 ### What Can a Deterministic Tool Actually Tell Us?
 
@@ -263,11 +289,9 @@ The public maturity module provides only generic assessment criteria, determinis
 
 Return to the background report. One developer must stop a late worker from saving a result after cancellation. Another must resume jobs after a restart. They have separate issues and branches. Listing the intended files reveals that both plan to edit the state transition in `src/store.mts`.
 
-| Question at handoff | Decision in this example |
-| --- | --- |
-| Who edits the shared code first? | The cancellation owner changes the write condition. The other developer can prepare the restart scenario independently. |
-| When can the second writer resume? | Once the first shares a commit, the second checks what cancellation means at that revision before updating their branch. |
-| Does the earlier pass still count? | Keep the record. It covered recovery alone. Check the late write after cancellation on the new revision. |
+- **Who edits the shared code first?** The cancellation owner changes the write condition. The other developer can prepare the restart scenario independently.
+- **When can the second writer resume?** Once the first shares a commit, the second checks what cancellation means at that revision before updating their branch.
+- **Does the earlier pass still count?** Keep the record. It covered recovery alone. Check the late write after cancellation on the new revision.
 
 For someone picking this up tomorrow, I would leave one question. **If the worker finishes after cancellation, can the user still download that report?** The reviewer can check exactly what the user sees. A note saying “retry passed” would hide the risk between the two branches.
 
@@ -332,6 +356,49 @@ The operator needs to answer two different questions. What should I ask GitHub t
 ```
 
 The plan returns `/production v1.2.3` and `submitted: false`. In a compatible repository the owner submits the Issue once. Actions checks the release, runs production preflight and hands the build to the host. The saved log can show all three phases in order. To see which version is actually serving users, open the original handoff receipt.
+
+### Remove the last four events
+
+Try this in an empty directory on Linux with Node.js 24 and npm. Installation requires network access. The replay overwrites `trial.json` locally. It checks the exit code, completion flag, first unconfirmed phase and live verification flag, in that order.
+
+```sh
+npm init -y >/dev/null
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/suite@0.4.0
+```
+
+```sh
+node <<'JS'
+const {readFileSync, writeFileSync} = require('node:fs')
+const {spawnSync} = require('node:child_process')
+const assert = require('node:assert/strict')
+const pkg = './node_modules/@fundlix/suite'
+const rows = JSON.parse(readFileSync(pkg + '/skills/aes-ops/production.json'))
+const short = rows.filter(e => e.operation !== 'handoff')
+assert.deepEqual([rows.length, short.length], [12, 8])
+
+function check(events, expected) {
+  writeFileSync('trial.json', JSON.stringify(events))
+  const run = spawnSync('./node_modules/.bin/agent-engineering-suite',
+    ['ops', 'production', 'trial.json', '--issue', '42'], {encoding: 'utf8'})
+  if (run.error) throw run.error
+  const out = JSON.parse(run.stdout)
+  const got = [run.status, out.complete, out.firstUnconfirmed, out.liveVerified]
+  console.log(got)
+  assert.deepEqual(got, expected)
+}
+check(rows,  [0, true,  null,      false])
+check(short, [1, false, 'handoff', false])
+JS
+```
+
+| Input | Published 0.4.0 | Deliberately broken local copy |
+| --- | --- | --- |
+| Successful receipts for all three phases | `[0, true, null, false]` | `[0, true, null, false]` |
+| Only the first two phases | `[1, false, 'handoff', false]` | `[0, true, null, false]` |
+
+To reproduce the right column in a disposable second installation, change `phases.find(...)` to `phases.slice(0, 2).find(...)` in `node_modules/@fundlix/suite/skills/aes-ops/scripts/ops.mjs`. Run the replay again. The second assertion should fail. Checking the reason excludes unrelated crashes, while the complete log catches a tool that always reports a missing handoff. Neither run contacted a live host.
+
+A matching file can also carry an error already present at release. The [PyMilvus 3.0.6 incident report](https://github.com/milvus-io/pymilvus/issues/4037) describes a source rollback that left published distributions available until removal. Check the repository, distribution channel and installed copies separately. The isolated test described in the report cannot establish what happened in every installation.
 
 ### Why did Actions fail after npm accepted the package?
 
