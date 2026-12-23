@@ -52,7 +52,7 @@ test('current authored finance tags include the case articles and panoramas whil
  const slugs=collections.flatMap(c=>c.chapters.flatMap(c=>c.items.map(([s])=>s)));
  const pages=slugs.map(slug=>({url:'/articles/'+slug,frontmatter:frontmatter(readFileSync(new URL('../articles/'+slug+'.md',import.meta.url),'utf8'))}));
  const members=financeArticleMembers({slugs,pages});
- assert.deepEqual(new Set(members),new Set([...existingFinanceArticleSlugs,'vertical-financial-agent-principles-panorama','etf-agent-framework-comparison-panorama','agent-atomic-portfolio-report-production','financial-agent-from-talk-to-research','financial-briefing-time-contract']));
+ assert.deepEqual(new Set(members),new Set([...existingFinanceArticleSlugs,'fund-account-returns','vertical-financial-agent-principles-panorama','etf-agent-framework-comparison-panorama','agent-atomic-portfolio-report-production','financial-agent-from-talk-to-research','financial-briefing-time-contract']));
 })
 
 test('actual finance component renders every tagged article in both languages and marks fallback', async () => {

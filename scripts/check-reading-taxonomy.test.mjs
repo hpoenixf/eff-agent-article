@@ -72,6 +72,7 @@ test('panorama tag curates full-scope essays without a fourth primary class', ()
     'fundlix-credential-lifecycle-panorama',
     'fundlix-data-source-to-report-panorama',
     'fundlix-eval-release-evidence-panorama',
+    'fundlix-operations-panorama',
     'agent-subagent-context-specialization',
     'agent-long-horizon-research-panorama',
     'vertical-financial-agent-principles-panorama',
@@ -432,7 +433,7 @@ test('execution identity panorama keeps its learning route, localized figures an
 
 test('application engineering has one canonical identity and complete bilingual essays', () => {
   const app = collection('application')
-  const expected = ["agent-app-deployment-recovery","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-compose-first-deployment","agent-app-connection-diagnostics","agent-app-fixed-preview-release","fundlix-pr-to-production","github-issue-start-service-receipt","recover-web-worker-without-duplicate-jobs","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-wecom-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-lark-identity-subscriptions","agent-app-transactional-notification-outbox","agent-app-image-partial-recovery","agent-app-identity-provider-migration","fundlix-credential-lifecycle-panorama","agent-app-password-recovery","agent-app-versioned-ai-writeback"]
+  const expected = ["agent-app-deployment-recovery","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-compose-first-deployment","agent-app-connection-diagnostics","agent-app-fixed-preview-release","fundlix-operations-panorama","github-actions-release-costs","async-eval-without-idle-runners","release-eval-second-candidate","who-upgrades-the-deployment-receiver","github-issue-start-service-receipt","recover-web-worker-without-duplicate-jobs","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-wecom-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-lark-identity-subscriptions","agent-app-transactional-notification-outbox","agent-app-image-partial-recovery","agent-app-identity-provider-migration","fundlix-credential-lifecycle-panorama","agent-app-password-recovery","agent-app-versioned-ai-writeback"]
   assert.deepEqual(slugs(app), expected)
   for (const slug of expected) {
     assert.ok(englishArticleSlugs.includes(slug))
@@ -441,5 +442,22 @@ test('application engineering has one canonical identity and complete bilingual 
       assert.ok(source.length > 1000 && source.includes('readingBrief:'))
       assert.ok(source.includes('application-integration-roadmap'))
     }
+  }
+})
+
+test('the operations panorama owns both editions and preserves the previous PR guide route', () => {
+  const former = 'fundlix-pr-to-production'
+  const current = 'fundlix-operations-panorama'
+  assert.equal(mergedArticles[former], current)
+  assert.ok(!englishArticleSlugs.includes(former))
+  for (const prefix of ['', 'en/']) {
+    const pointer = text(prefix + 'articles/' + former + '.md')
+    assert.ok(pointer.includes("withBase('/" + prefix + "articles/" + current + "')"))
+    assert.ok(pointer.includes('window.location.hash'))
+    assert.ok(pointer.includes('](' + current + '.md)'))
+    const article = text(prefix + 'articles/' + current + '.md')
+    const anchors = [...article.matchAll(/<span id="([^"]+)"><\/span>/g)].map(m => m[1])
+    assert.equal(new Set(anchors).size, anchors.length)
+    assert.ok(anchors.includes(prefix ? '_06-promote-the-same-archive-to-production' : '_06-把同一份正式包推广到生产'))
   }
 })

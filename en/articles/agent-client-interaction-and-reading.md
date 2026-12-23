@@ -196,6 +196,94 @@ The repair stayed with the original History → actual request fitting → new R
 
 Most importantly, optional progress verification must not hold an independent answer hostage. Even if one progress row cannot yet be confirmed, an independently authorized formal answer should still be delivered. Progress serves the research; it must not become another termination authority.
 
+### When history and the live stream each supply half a sentence
+
+The race above concerned whether a progress row could remain visible. In the answer itself, it can change the meaning. This independent experiment assumes durable, consecutive positions within one answer revision. The connection-local `sequence` discussed earlier cannot provide them.
+
+The screen says “Do”, pauses, then adds “open the door.” When the connection recovers, the saved answer reads “Do not open the door.”
+
+Three fragments are enough to test a streaming client. Even if a refresh eventually restores the missing word, someone might already have acted on the earlier instruction. **The final answer must be complete, and the client must never splice two fragments across a gap to form a different instruction.**
+
+Imagine a museum guide. We will hold its answer fixed and vary only the order in which fragments reach the client. Run the example in Node.js without a model or network connection.
+
+The server writes three records for one revision of an answer. The first two fragments each end in a space.
+
+| Position | Fragment | Text after applying it |
+| ---: | --- | --- |
+| 1 | Do | Do |
+| 2 | not | Do not |
+| 3 | open the door. | Do not open the door. |
+
+The client has displayed the first fragment. On reconnect, it fetches history and subscribes to live updates. Fragment 3 arrives live before history supplies fragment 2. Both connections can preserve order perfectly. The race happens where their results meet.
+
+Suppose the client tracks the largest position seen to suppress duplicates. It appends “open the door.” and advances to 3. When 2 arrives, the client discards it because 2 is less than 3. **The duplicate filter has removed the one word that changes the meaning.**
+
+What if we deduplicate by text? In “Go, go, keep moving,” two identical pieces can occupy distinct positions. A repeated record and repeated words need different treatment.
+
+Our toy protocol assumes append-only text, consecutive positions starting at 1 and immutable content at each position. Input is already scoped to one answer revision. Heartbeats and progress messages consume no text positions. With a global log, another conversation could occupy the next position, so arithmetic alone cannot detect gaps.
+
+The program below delivers one permutation followed by a complete replay. Both strategies see identical input. After each update it checks whether the displayed text is a prefix of the reference answer.
+
+```js
+const parts = ["", "Do ", "not ", "open the door."]
+const answer = parts.join("")
+const orders = ["123", "132", "213", "231", "312", "321"]
+
+function replay(order, contiguous) {
+  let cursor = 0, text = "", safe = true
+  const pending = new Map()
+  for (const digit of order + "123") {
+    const i = Number(digit)
+    if (i <= cursor) continue
+    if (contiguous) {
+      pending.set(i, parts[i])
+      while (pending.has(cursor + 1)) {
+        cursor++
+        text += pending.get(cursor)
+        pending.delete(cursor)
+      }
+    } else {
+      text += parts[i]
+      cursor = i
+    }
+    safe &&= answer.startsWith(text)
+  }
+  return { text, safe, complete: text === answer }
+}
+
+for (const mode of [false, true]) {
+  const results = orders.map(order => replay(order, mode))
+  console.log(mode, results.filter(r => r.safe && r.complete).length)
+}
+console.log(replay("132", false), replay("132", true))
+```
+
+Tracking the maximum passes one order. Waiting for a contiguous prefix passes all six. For 132, the first strategy ends at “Do open the door.” The second still shows “Do” when 3 arrives, then applies both remaining fragments when 2 arrives.
+
+There is a limit to this test. Try “Open the door unless the alarm is sounding.” Even a perfectly accurate prefix can mislead. Where acting early is unsafe, wait for a complete, confirmed instruction or display progress alone. Text integrity and permission to act require separate decisions.
+
+#### How far should a snapshot reach when replay expires?
+
+Our experiment guarantees a replay. A service may retain only recent history. Remove position 2 permanently and the loop waits forever. Bound both the wait and the buffer. If either limit is reached, stop accumulating fragments and request a full snapshot for the original answer.
+
+Now freeze the snapshot at position 2. By the time it reaches the browser, position 3 may already have arrived live.
+
+| Local state | Handling a snapshot through 2 | Visible result |
+| --- | --- | --- |
+| Applied 1, buffered 3 | Replace the prefix, drop buffered positions through 2, apply 3 | Do not open the door. |
+| Applied through 3 | Ignore the older snapshot of the same revision | Do not open the door. |
+| Only a completion notice naming final position 3 | Keep fetching 3 and show recovery status | Do not … still recovering |
+
+The snapshot text and position must come from one consistent read. Imagine reading “Do not” and then querying the latest position separately. If “open the door.” arrives between those reads, the snapshot claims to cover position 3. No replay starting after 3 will ever restore the ending. Insert a write between the reads to expose this bug.
+
+Likewise, persist local text and position together or fetch a fresh snapshot on reload. A blank page holding only the number 3 can resume on a healthy connection and never display an answer.
+
+The [HTML standard on server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html#the-last-event-id-header) describes the last event ID that EventSource can send when reconnecting. The ID is a string. The browser does not enforce consecutive numbers or certify that the application persisted the matching text.
+
+For short answers that can be read back by identity, I would start by replacing the entire answer on reconnect. Incremental replay earns its complexity when answers are large, refreshes frequent or recovery traffic demonstrably costly.
+
+If you add only one regression test, hold back “not”, deliver “open the door.” and then release history. Record every render. The final screenshot can look perfect while the frame just before it exposes the bug.
+
 <div id="_3-progress-is-an-independent-capability-not-a-new-runtime-owner" aria-hidden="true"></div>
 
 ## 7. Progress Collaboration: A Distinct Capability, Not New Execution Authority

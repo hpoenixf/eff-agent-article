@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="716" viewBox="0 0 720 716" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">升级究竟完成到了哪一步？</title><desc id="desc">文件准备、选择读回、实际加载各有依据。选择发生异常时先恢复并读回，结果未知时停止继续写。</desc>
+<defs><marker id="tip" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="#425e6c"/></marker></defs>
+<rect x="0" y="0" width="720" height="716" rx="20" fill="#f9f7f0" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="720" height="10" rx="4" fill="#007563" stroke="none" stroke-width="1"/>
+<text x="30" y="50" font-size="19" font-weight="800" text-anchor="start" fill="#007563">FUNDLIX    /    OPS     04   ·   03</text>
+<text x="688" y="50" font-size="18" font-weight="600" text-anchor="end" fill="#425e6c">运维手记   /   维护</text>
+<text x="29" y="100" font-size="35" font-weight="750" text-anchor="start" fill="#102d42">升级究竟完成到了哪一步？</text>
+<path d="M30 123 H690" fill="none" stroke="#bdcec9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="135" y="150" width="450" height="89" rx="14" fill="#dce9f8" stroke="none" stroke-width="1"/>
+<text x="360" y="189" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">新文件已就绪</text>
+<text x="360" y="222" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">比对目标摘要</text>
+<path d="M360 239 V273" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="135" y="280" width="450" height="91" rx="14" fill="#dce9f8" stroke="none" stroke-width="1"/>
+<text x="360" y="319" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">切换后读回选择</text>
+<text x="360" y="352" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">实际指向 R2 吗？</text>
+<path d="M360 371 V390 H185 V446" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M360 390 H535 V446" fill="none" stroke="#425e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="131" y="429" font-size="21" font-weight="650" text-anchor="middle" fill="#007563">是</text>
+<text x="591" y="429" font-size="21" font-weight="650" text-anchor="middle" fill="#ac421f">否</text>
+<rect x="30" y="452" width="310" height="105" rx="14" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="185" y="491" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">核验实际加载</text>
+<text x="185" y="524" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">等待获准的交接</text>
+<rect x="380" y="452" width="310" height="105" rx="14" fill="#ffe3cf" stroke="none" stroke-width="1"/>
+<text x="535" y="491" font-size="26" font-weight="650" text-anchor="middle" fill="#102d42">恢复原选择</text>
+<text x="535" y="524" font-size="21" font-weight="500" text-anchor="middle" fill="#425e6c">再读一次确认 R1</text>
+<rect x="30" y="594" width="660" height="84" rx="10" fill="#102d42" stroke="none" stroke-width="1"/>
+<text x="360" y="629" font-size="24" font-weight="650" text-anchor="middle" fill="#fff">无法确认时暂停写入</text>
+<text x="360" y="660" font-size="20" font-weight="650" text-anchor="middle" fill="#b7dcd8">先保存证据，再调查原因</text>
+</svg>

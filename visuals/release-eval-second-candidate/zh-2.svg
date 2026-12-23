@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="617" viewBox="0 0 720 617" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">同一个版本，两次独立验收</title><desc id="desc">同一个版本下各自完整的两批验收。旧批保留八道合格，新批独立取得十道合格；两批之间没有借分。</desc>
+<defs><marker id="tip" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="#425e6c"/></marker></defs>
+<rect x="0" y="0" width="720" height="617" rx="20" fill="#f9f7f0" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="720" height="10" rx="4" fill="#007563" stroke="none" stroke-width="1"/>
+<text x="30" y="50" font-size="19" font-weight="800" text-anchor="start" fill="#007563">FUNDLIX    /    OPS     03   ·   02</text>
+<text x="688" y="50" font-size="18" font-weight="600" text-anchor="end" fill="#425e6c">运维手记   /   验收</text>
+<text x="29" y="100" font-size="35" font-weight="750" text-anchor="start" fill="#102d42">同一个版本，两次独立验收</text>
+<path d="M30 123 H690" fill="none" stroke="#bdcec9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="178" font-size="25" font-weight="600" text-anchor="start" fill="#102d42">旧候选   /   题单 A</text>
+<text x="681" y="178" font-size="21" font-weight="600" text-anchor="end" fill="#ac421f">保留原结果</text>
+<rect x="36" y="207" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="57" y="243" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="57" y="288" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">1</text>
+<rect x="89" y="207" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="110" y="243" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="110" y="288" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">2</text>
+<rect x="142" y="207" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="163" y="243" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="163" y="288" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">3</text>
+<rect x="195" y="207" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="216" y="243" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="216" y="288" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">4</text>
+<rect x="248" y="207" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="269" y="243" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="269" y="288" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">5</text>
+<rect x="301" y="207" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="322" y="243" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="322" y="288" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">6</text>
+<rect x="354" y="207" width="43" height="55" rx="6" fill="#ffe3cf" stroke="none" stroke-width="1"/>
+<text x="375" y="243" font-size="26" font-weight="650" text-anchor="middle" fill="#ac421f">×</text>
+<text x="375" y="288" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">7</text>
+<rect x="407" y="207" width="43" height="55" rx="6" fill="#ffe3cf" stroke="none" stroke-width="1"/>
+<text x="428" y="243" font-size="26" font-weight="650" text-anchor="middle" fill="#ac421f">×</text>
+<text x="428" y="288" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">8</text>
+<rect x="460" y="207" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="481" y="243" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="481" y="288" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">9</text>
+<rect x="513" y="207" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="534" y="243" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="534" y="288" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">10</text>
+<text x="614" y="247" font-size="33" font-weight="650" text-anchor="middle" fill="#ac421f">8/10</text>
+<text x="35" y="355" font-size="25" font-weight="600" text-anchor="start" fill="#102d42">新候选   /   题单 B</text>
+<text x="681" y="355" font-size="21" font-weight="600" text-anchor="end" fill="#007563">单独达标</text>
+<rect x="36" y="384" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="57" y="420" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="57" y="465" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">1</text>
+<rect x="89" y="384" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="110" y="420" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="110" y="465" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">2</text>
+<rect x="142" y="384" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="163" y="420" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="163" y="465" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">3</text>
+<rect x="195" y="384" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="216" y="420" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="216" y="465" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">4</text>
+<rect x="248" y="384" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="269" y="420" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="269" y="465" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">5</text>
+<rect x="301" y="384" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="322" y="420" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="322" y="465" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">6</text>
+<rect x="354" y="384" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="375" y="420" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="375" y="465" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">7</text>
+<rect x="407" y="384" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="428" y="420" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="428" y="465" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">8</text>
+<rect x="460" y="384" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="481" y="420" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="481" y="465" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">9</text>
+<rect x="513" y="384" width="43" height="55" rx="6" fill="#cfece0" stroke="none" stroke-width="1"/>
+<text x="534" y="420" font-size="26" font-weight="650" text-anchor="middle" fill="#007563">✓</text>
+<text x="534" y="465" font-size="18" font-weight="650" text-anchor="middle" fill="#425e6c">10</text>
+<text x="614" y="424" font-size="33" font-weight="650" text-anchor="middle" fill="#007563">10/10</text>
+<path d="M35 493 H685" fill="none" stroke="#bdcec9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="360" y="540" font-size="23" font-weight="650" text-anchor="middle" fill="#102d42">合格线 9/10  ·  没有跨批借用答案</text>
+<text x="360" y="579" font-size="20" font-weight="650" text-anchor="middle" fill="#425e6c">程序与题单都已变化，不能归因于单个修改</text>
+</svg>

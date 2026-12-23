@@ -170,6 +170,7 @@ export const collections = [
           ["financial-business-agent-trusted-handoff", "金融多业务 Agent 的可信交接：为什么不只是一个 Router？"],
           ["mcp-market-responsibility-retrospective", "金融数据 MCP 为什么变成决策系统"],
           ["fundlix-data-source-to-report-panorama", "4.31% 的来路：Fundlix Data 从数据源到研究报告"],
+          ["fund-account-returns", "基金涨了 20%，为什么我的账户收益率不是 20%？"],
           ["030-fintech-from-research-to-investment-advice", "从投资研究到投顾与交易的边界"],
           ["031-fintech-data-time-and-reproducible-numbers", "金融数字的时点、口径与复算"],
           ["financial-briefing-time-contract", "周一的投研日报，周二补跑时该查哪一天？"],
@@ -257,7 +258,7 @@ export const collections = [
         "desc": "从规范到真实执行证据，再到按需加载的长期工程历史。",
         "items": [
           ["ai-coding-quality-panorama", "AI Coding 质量全景：当代码大多由 AI 编写，怎样对整个项目负责？"],
-          ["agent-engineering-suite", "Agent Engineering Suite：让 Agent 从需求一路接到发布"],
+          ["agent-engineering-suite", "验收记录全部通过，为什么交付的仍可能不是正确的软件？"],
           ["docs-code-tests-evolve-together", "测试比实现还多之后：怎样让文档、代码和测试一起向前"],
           ["open-source-contribution-loop", "陌生人来提 PR 以后，开源项目才算真的开门了吗？"],
           ["agent-article-code-evidence-contract", "文章说能运行，代码真的支持吗？——技术文章与开源实现的证据契约"],
@@ -281,6 +282,7 @@ export const collections = [
           ["agent-evaluation-effective-identity-reuse", "Agent 测评的身份难题：一次任务换了模型，历史成绩还能算数吗？"],
           ["agent-evaluation-set-for-iteration", "怎样建立贯穿研发与验收的 Agent 评测集"],
           ["agent-comparison-eligible-pairs", "两个 Agent 都答对了，为什么还不能说谁更强？"],
+          ["agent-counterfactual-replay", "Agent 答错了，怎样证明究竟是哪一个环节出了问题？"],
           ["agent-multi-agent-value-evaluation", "多 Agent 值不值得开？我们测了启动、送达和最终收益"],
           ["agent-document-navigation-after-empty-search", "资料明明在，Agent 为什么读不到？"],
           ["agent-code-mode-read-only-tool-orchestration", "Code Mode 是什么：让 Agent 用代码串起工具调用"],
@@ -332,7 +334,11 @@ export const collections = [
             "agent-app-fixed-preview-release",
             "固定预发与正式发版：怎样证明正在运行的是刚刚验证过的版本"
           ],
-          ["fundlix-pr-to-production", "从合并 PR 到生产上线，我们怎样让 Agent 发布 Fundlix"],
+          ["fundlix-operations-panorama", "从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景"],
+          ["github-actions-release-costs", "GitHub Actions 额度用完后，我重新设计了整条发布流水线"],
+          ["async-eval-without-idle-runners", "真测还在跑，GitHub Actions 可以先退出吗？"],
+          ["release-eval-second-candidate", "从 8/10 到 10/10，同一个版本为什么保留两份成绩？"],
+          ["who-upgrades-the-deployment-receiver", "部署程序也要升级，谁来更新它？"],
           ["github-issue-start-service-receipt", "用 GitHub Issue 启动服务，怎么知道服务器真的执行了？"],
           ["recover-web-worker-without-duplicate-jobs", "Web 挂了，为什么要让 Worker 继续跑？"],
           ["agent-postgres-locks-and-async-boundaries", "一个数据库锁，为什么能卡住整个 Agent？"],
@@ -421,6 +427,7 @@ export const panoramaSeriesSlugs = Object.freeze([
   'fundlix-credential-lifecycle-panorama',
   'fundlix-data-source-to-report-panorama',
   'fundlix-eval-release-evidence-panorama',
+  'fundlix-operations-panorama',
   'agent-subagent-context-specialization',
   'agent-long-horizon-research-panorama',
   'vertical-financial-agent-principles-panorama',
@@ -463,6 +470,7 @@ export const introWorkshopSlugs = [
 
 // Previously published URLs remain readable, without duplicating essays in search/navigation.
 export const mergedArticles = {
+  "fundlix-pr-to-production": "fundlix-operations-panorama",
   "rag-end-to-end-system-panorama": "agent-knowledge-retrieval-end-to-end",
   "agent-loop-to-application": "open-etf-agent-v010-system-design",
   "001-one-week-4-billion-tokens-etf-investment-agent": "etf-assistant-engineering-origins",

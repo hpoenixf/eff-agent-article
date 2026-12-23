@@ -72,6 +72,10 @@ const descriptions: Record<string, { zh: [string, string]; en: [string, string] 
     zh: ["发布评测全景","追踪一次真实发版，分清十份原答、九项合格与一次受到约束的发布判断。"],
     en: ["RELEASE EVALUATION","Follow one release through ten original answers, nine passes and a scoped release decision."]
   },
+  'fundlix-operations-panorama': {
+    zh: ['运维全景', '拿一份晨报检验整条交付链，看看同包发行、后台交接和故障恢复如何避免漏发或重复发送。'],
+    en: ['OPERATIONS', 'Follow a morning report through release verification, worker handoff and recovery without sending it twice.']
+  },
   'agent-subagent-context-specialization': {
     zh: ['Subagent 全景', '讲透独立上下文、专业方法、真实依赖、成果交接、恢复和总开销，让局部自主回到整体交付。'],
     en: ['SUBAGENTS', 'Connect context isolation, methods, dependencies, handoffs, recovery and total cost so local autonomy serves one delivered result.']
