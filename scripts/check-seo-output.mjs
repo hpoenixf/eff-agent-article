@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chapters, mergedArticles, historicalEditions } from '../book.mjs'
 import { SITE_URL, canonicalUrl } from '../seo-routes.mjs'
+import { recentPublishedReleases } from '../open-etf-topic.mjs'
 import { createContentLoader, resolveConfig } from 'vitepress'
 import { articleStructuredData, breadcrumbStructuredData, landingStructuredData, seoDescription } from '../seo-content.mjs'
 
@@ -22,8 +23,7 @@ const pageSchemas = html => structuredNodes(html).filter(data =>
   ['Article', 'NewsArticle', 'BlogPosting', 'WebPage', 'WebSite', 'CollectionPage'].some(type => isType(data, type)))
 
 // A cached landing page must not present its editorial snapshot as today's release.
-const [snapshot] = [...JSON.parse(readFileSync(resolve('data/open-etf-agent/published-releases.json'), 'utf8'))]
-  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.tag.localeCompare(a.tag, undefined, { numeric: true }))
+const [snapshot] = recentPublishedReleases
 for (const route of ['open-etf-agent', 'en/open-etf-agent']) {
   const html = readFileSync(resolve(output, route + '.html'), 'utf8')
   const section = html.match(/<aside\b[^>]*\bid="latest-release"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? ''
@@ -31,7 +31,7 @@ for (const route of ['open-etf-agent', 'en/open-etf-agent']) {
     'Readers and crawlers must see the official current-release link without JavaScript: ' + route)
   if (snapshot) {
     assert.ok(section.includes('href="https://github.com/hpoenixf/fundlix/releases/tag/' + snapshot.tag + '"'), route)
-    assert.ok(section.includes('datetime="' + snapshot.publishedAt + '"') && section.includes(snapshot.publishedAt.slice(0, 10)), route)
+    assert.ok(section.includes('datetime="' + snapshot.publishedAt + '"') && section.includes('>' + snapshot.publishedAt.slice(0, 10) + '</time>'), route)
   }
 }
 
