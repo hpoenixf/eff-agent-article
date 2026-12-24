@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v2.2.1",
+    "commit": "1d3f3ea1a93cd57947b92d4fca697868b5e053b9",
+    "publishedAt": "2026-12-24T13:59:52Z",
+    "title": "Natural research tools, owner-scoped memory, authorized linked originals and clearer scheduled intent",
+    "zh": "自然使用研究工具、同一 Owner 记忆、授权链接原文及更清晰的定时意图"
+  },
+  {
     "tag": "v2.2.0",
     "commit": "adf405a3dd045fb8a941442ada54377c7a0d6b71",
     "publishedAt": "2026-12-24T02:11:42Z",

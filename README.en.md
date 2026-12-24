@@ -65,9 +65,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
+- [v2.2.1 · Natural research tools, owner-scoped memory, authorized linked originals and clearer scheduled intent](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.1)
 - [v2.2.0 · Household cash-flow planning, research recovery and source evidence](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.0)
 - [v2.1.2 · Freeze the release test plan before staging: 10, 20 or 30 questions by risk](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.2)
-- [v2.1.1 · Account versus investor returns, cash dividends and dated QDII valuations](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.1)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/fundlix/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/fundlix-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
