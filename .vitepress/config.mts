@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { handbookDownloadLinks } from '../handbook-download-links.mjs'
 import { openEtfSidebar } from '../open-etf-sidebar.mjs'
 import { projectRepo } from '../open-etf-topic.mjs'
 import { articleReadingBriefPlugin } from '../article-reading-brief.mjs'
@@ -142,6 +143,7 @@ export default defineConfig({
     lineNumbers: true,
     config(md) {
       md.use(articleReadingBriefPlugin)
+      md.use(handbookDownloadLinks, SITE_URL)
       const fallback = md.renderer.rules.fence
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
         const token = tokens[idx]

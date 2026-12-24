@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chapters, mergedArticles, historicalEditions } from '../book.mjs'
 import { SITE_URL, canonicalUrl } from '../seo-routes.mjs'
@@ -34,6 +34,26 @@ for (const route of ['open-etf-agent', 'en/open-etf-agent']) {
     assert.ok(section.includes('datetime="' + snapshot.publishedAt + '"') && section.includes('>' + snapshot.publishedAt.slice(0, 10) + '</time>'), route)
   }
 }
+
+// Bookshelf pages remain indexed. Every book link must resolve from its actual clean
+// page URL to an existing PDF, not to the /public/ source tree.
+const handbookDir = 'downloads/agent-handbooks/'
+const shelfBooks = readdirSync(resolve(output, handbookDir)).filter(name => name.endsWith('.pdf')).sort()
+const allLinkedBooks = new Set()
+for (const page of ['README', 'CONTENTS']) {
+  const route = 'public/' + handbookDir + page
+  assert.ok(listed.has(SITE_URL + route), 'Keep the bookshelf entry in the sitemap: ' + route)
+  const html = readFileSync(resolve(output, route + '.html'), 'utf8')
+  const links = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+\.pdf)"[^>]*>/g)].map(match => new URL(match[1], SITE_URL + route))
+  assert.ok(links.length > 0, 'Missing handbook links: ' + route)
+  for (const link of links) {
+    const name = link.pathname.split('/').pop()
+    assert.equal(link.href, new URL(handbookDir + name, SITE_URL).href, 'Wrong PDF route from ' + page)
+    assert.ok(shelfBooks.includes(name), 'Linked PDF is not in the built shelf: ' + name)
+    allLinkedBooks.add(name)
+  }
+}
+assert.deepEqual([...allLinkedBooks].sort(), shelfBooks, 'Every published handbook must be reachable from the shelf')
 
 for (const route of ['README', 'MAINTENANCE', 'en/README', 'en/MAINTENANCE', 'HOME-READING-ROUTES', 'OPEN-MODULE-MAP-MAINTENANCE']) {
   if (!existsSync(route + '.md')) continue
