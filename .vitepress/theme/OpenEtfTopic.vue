@@ -40,10 +40,14 @@ async function copyQuickstart() {
         <figcaption>{{ t('Xiaoling · the Fundlix phoenix', '小翎 · Fundlix 的凤凰吉祥物') }}</figcaption>
       </figure>
     </section>
-    <aside v-if="recentPublishedReleases.length" id="latest-release" class="oet-boundary" aria-labelledby="latest-release-title">
-      <strong id="latest-release-title">{{ t('Latest open-source release:', '最新开源版：') }} <a :href="recentPublishedReleases[0].href">{{ recentPublishedReleases[0].tag }}</a></strong>
-      <p>{{ en ? recentPublishedReleases[0].title : recentPublishedReleases[0].zh }}. {{ t('A source release, not a production deployment. The six-layer map below remains a historical reading guide.', '这是源码发布，不代表生产已部署。下方六层图仍是历史阅读导航。') }}</p>
-      <p><a v-for="release in recentPublishedReleases.slice(1)" :key="release.tag" :href="release.href">{{ release.tag }} · </a><a :href="projectRepo + '/releases'">{{ t('Full release history ↗', '完整发布记录 ↗') }}</a></p>
+    <aside id="latest-release" class="oet-boundary" aria-labelledby="latest-release-title">
+      <strong id="latest-release-title"><a :href="projectRepo + '/releases/latest'">{{ t('Current source release on GitHub ↗', '在 GitHub 查看当前正式源码版 ↗') }}</a></strong>
+      <template v-if="recentPublishedReleases.length">
+        <p>{{ t('From the reading guide:', '本文收录：') }} <a :href="recentPublishedReleases[0].href">{{ recentPublishedReleases[0].tag }}</a>
+          (<time :datetime="recentPublishedReleases[0].publishedAt">{{ recentPublishedReleases[0].publishedAt.slice(0, 10) }}</time>) · {{ en ? recentPublishedReleases[0].title : recentPublishedReleases[0].zh }}</p>
+        <p>{{ t('This dated source release is not proof of a production deployment. The six-layer map below is a historical reading guide.', '这条记录是当时的源码发布，不代表生产部署状态。下方六层图是历史阅读导航。') }}</p>
+        <p><a v-for="release in recentPublishedReleases.slice(1)" :key="release.tag" :href="release.href">{{ release.tag }} · </a><a :href="projectRepo + '/releases'">{{ t('Full release history ↗', '完整发布记录 ↗') }}</a></p>
+      </template>
     </aside>
     <slot name="module-map" />
     <section id="reading" class="oet-section oet-reading" aria-labelledby="reading-title">
