@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v2.2.0",
+    "commit": "adf405a3dd045fb8a941442ada54377c7a0d6b71",
+    "publishedAt": "2026-12-24T02:11:42Z",
+    "title": "Household cash-flow planning, research recovery and source evidence",
+    "zh": "家庭现金流规划、研究恢复与原始证据"
+  },
+  {
     "tag": "v2.1.2",
     "commit": "4932ae9c784c259854da16a6ef2c80e3e6114ae5",
     "publishedAt": "2026-12-23T01:16:07Z",
