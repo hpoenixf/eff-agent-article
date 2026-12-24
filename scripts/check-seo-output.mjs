@@ -21,6 +21,20 @@ const isType = (data, type) => [data['@type']].flat().includes(type)
 const pageSchemas = html => structuredNodes(html).filter(data =>
   ['Article', 'NewsArticle', 'BlogPosting', 'WebPage', 'WebSite', 'CollectionPage'].some(type => isType(data, type)))
 
+// A cached landing page must not present its editorial snapshot as today's release.
+const [snapshot] = [...JSON.parse(readFileSync(resolve('data/open-etf-agent/published-releases.json'), 'utf8'))]
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.tag.localeCompare(a.tag, undefined, { numeric: true }))
+for (const route of ['open-etf-agent', 'en/open-etf-agent']) {
+  const html = readFileSync(resolve(output, route + '.html'), 'utf8')
+  const section = html.match(/<aside\b[^>]*\bid="latest-release"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? ''
+  assert.match(section, /<a\b[^>]*href="https:\/\/github\.com\/hpoenixf\/fundlix\/releases\/latest"/,
+    'Readers and crawlers must see the official current-release link without JavaScript: ' + route)
+  if (snapshot) {
+    assert.ok(section.includes('href="https://github.com/hpoenixf/fundlix/releases/tag/' + snapshot.tag + '"'), route)
+    assert.ok(section.includes('datetime="' + snapshot.publishedAt + '"') && section.includes(snapshot.publishedAt.slice(0, 10)), route)
+  }
+}
+
 for (const route of ['README', 'MAINTENANCE', 'en/README', 'en/MAINTENANCE', 'HOME-READING-ROUTES', 'OPEN-MODULE-MAP-MAINTENANCE']) {
   if (!existsSync(route + '.md')) continue
   assert.ok(!listed.has(SITE_URL + route) && !listed.has(SITE_URL + route + '.html'),
