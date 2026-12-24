@@ -65,9 +65,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v2.2.1 · 自然使用研究工具、同一 Owner 记忆、授权链接原文及更清晰的定时意图](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.1)
 - [v2.2.0 · 家庭现金流规划、研究恢复与原始证据](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.0)
 - [v2.1.2 · 预发前冻结验收题包：按风险选 10、20 或 30 题](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.2)
-- [v2.1.1 · 账户收益与投资者收益、现金分红与按披露日核对跨境基金估值](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.1)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/fundlix-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
