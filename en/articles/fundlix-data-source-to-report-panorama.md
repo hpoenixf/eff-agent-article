@@ -112,6 +112,20 @@ Delete the initial release and keep only the correction. The morning report can 
 
 Two more timestamps matter. The caller declares complete coverage through March 11 at 00:00 UTC. Retrieval follows at 00:01. This history can reconstruct public availability under that assumption. Proving that our system received the rate the previous morning would require retrieval records from that run.
 
+### One response, three different questions
+
+Suppose the endpoint returns HTTP 200 with only the revised 4.36%, its effective date and the revision timestamp. Before switching providers, read out the sentence you want to put in the report.
+
+- **“What was the revised rate for March 7?”** After checking the instrument, unit and effective date, cite 4.36% and label it as a revision.
+- **“What could the market see at 13:00 UTC on March 10?”** You can rule out 4.36%. You cannot infer 4.34%. Find the initial release and the revision history through the cutoff.
+- **“Which rate did our assistant use at 13:00?”** Even a complete public archive leaves this open. Check which input the calculation selected in that run. A retrieval log alone records what arrived.
+
+The questions concern a value, the version available at a particular time and an observed action. **Write down the conditions for each claim to see what evidence is missing.** If a request specifies dollars but the response omits the currency, check the provider contract or instrument definition. If the currency remains unclear, quote the raw figure with that caveat and defer conversion and aggregation. Repeating the request ten times cannot supply a missing definition.
+
+For an evaluation, give the assistant the same response for all three questions. Then add only a public archive covering the cutoff. The second question becomes answerable. The third stays open until you supply the input actually used in the calculation. The data layer describes versions and gaps. The evaluation checks whether the assistant changes precisely the claim that the new evidence supports.
+
+### How precise is the public archive?
+
 [The New York Fed](https://www.newyorkfed.org/markets/reference-rates/sofr) defines the measure. When the author of #39 checked [the official response for this effective date](https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2025-03-07&endDate=2025-03-07), it contained one row with an effective date and revision indicator but no per-version publication times. The fixture cannot fill that gap. One response also cannot establish what every historical channel offers.
 
 Give a historical evaluator the cutoff, version sources, publication times and coverage declaration. A final value available today alone cannot disprove an answer from that morning. Instead, test whether the agent can identify the missing evidence. All 87 tests passed in #39. The SDK, CLI and MCP used the same synthetic history to check selection. History carries the label `caller-supplied`. The tests neither certify vendor coverage nor backtest a live strategy.
