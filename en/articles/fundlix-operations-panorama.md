@@ -609,8 +609,8 @@ See the public [application integration roadmap](https://github.com/hpoenixf/fun
 - **Host operations**　[Receiver upgrades](/en/articles/who-upgrades-the-deployment-receiver) · [Startup receipts](/en/articles/github-issue-start-service-receipt) · [Process recovery](/en/articles/recover-web-worker-without-duplicate-jobs) · [Connection failures](/en/articles/agent-app-connection-diagnostics)
 - **Jobs and data**　[Durable jobs](/en/articles/agent-app-durable-job-queue) · [Database locks](/en/articles/agent-postgres-locks-and-async-boundaries) · [Revision checks](/en/articles/agent-app-versioned-ai-writeback) · [Cold restore](/en/articles/agent-app-postgres-cold-restore)
 - **Identity and access**　[Service credentials](/en/articles/fundlix-credential-lifecycle-panorama) · [Login migration](/en/articles/agent-app-identity-provider-migration) · [Account recovery](/en/articles/agent-app-password-recovery)
-- **Notifications**　[Outbox](/en/articles/agent-app-transactional-notification-outbox) · [Email](/en/articles/agent-app-email-delivery) · [Lark](/en/articles/agent-app-lark-notifications) · [WeCom](/en/articles/agent-app-wecom-notifications) · [Group subscriptions](/en/articles/agent-app-lark-identity-subscriptions)
-- **Illustrations**　[Report artwork](/en/articles/agent-app-image-generation) · [Partial recovery](/en/articles/agent-app-image-partial-recovery)
+- **Notifications**　[Outbox](/en/articles/agent-app-transactional-notification-outbox) · [Email](/en/articles/agent-app-email-delivery) · [Lark groups and individual subscriptions](/en/articles/agent-app-lark-notifications) · [WeCom](/en/articles/agent-app-wecom-notifications)
+- **Illustrations**　[Report artwork and partial recovery](/en/articles/agent-app-image-generation)
 
 ---
 

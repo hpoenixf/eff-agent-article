@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-25 · New · [After a Watch Changes, What Happens to Yesterday’s Report and the Queued Alert?](en/articles/editing-recurring-task-identity.md)
-- 2026-12-25 · Updated · [The Daily Brief Is Ready. Why Not Just Send the Email Again?](en/articles/open-etf-agent-daily-mail-unknown.md)
-- 2026-12-25 · New · [When the User Changes Course Mid-Sentence](en/articles/agent-streaming-answer-correction.md)
+- 2026-12-25 · Updated · [Three Research Cards Don’t Have to Mean Three Image Generations](en/articles/agent-app-image-generation.md)
+- 2026-12-25 · Updated · [Lark Research Alerts: When Should a Group Webhook Become an App Bot?](en/articles/agent-app-lark-notifications.md)
+- 2026-12-25 · Updated · [From Pull Request to Production: AI-Assisted Deployment and Operations at Fundlix](en/articles/fundlix-operations-panorama.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
@@ -65,9 +65,9 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 <a id="three-recent-version-entry-points"></a>
 ### Three latest published releases
 
+- [v2.2.2 · Owner-scoped memory import, household ledger and clearer workspace evidence](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.2)
 - [v2.2.1 · Natural research tools, owner-scoped memory, authorized linked originals and clearer scheduled intent](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.1)
 - [v2.2.0 · Household cash-flow planning, research recovery and source evidence](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.0)
-- [v2.1.2 · Freeze the release test plan before staging: 10, 20 or 30 questions by risk](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.2)
 
 These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/fundlix/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/fundlix-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 

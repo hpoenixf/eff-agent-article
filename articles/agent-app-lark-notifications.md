@@ -1,54 +1,48 @@
 ---
-title: "为个人 Agent 接入 Lark：从研究报告到群消息"
-description: "比较群 Webhook 与应用机器人，从已保存报告生成受控通知，区分平台接受与真实可见。"
+title: "研究提醒发到 Lark：什么时候该从群 Webhook 换成应用机器人？"
+description: "从一份已保存的研究早报出发，比较固定群推送与个人订阅，走一遍绑定收件人、撤销积压通知和实际回读。"
 readingBrief:
   takeaways:
-    - "固定群单向提醒可以先用群机器人。"
-    - "收件人来自授权订阅，不由模型决定。"
-    - "平台接受、群内可见与链接权限分别验收。"
+    - "只往一个固定群发早报，Webhook 就够了；要由用户订阅或解绑私聊，才需要应用机器人和身份绑定。"
+    - "收件人来自已授权的订阅，不是报告正文里的名字。撤销后，旧任务不能借着新订阅发送。"
+    - "分别查平台是否接受、目标用户是否看见、报告链接是否对这个用户开放。"
   appliesTo:
-    - "希望把个人研究提醒推送到 Lark 的开发者。"
+    - "准备给个人 Agent 加群提醒，或由固定群扩展到按人订阅的开发者。"
   notFor:
-    - "已上线双向交互或送达 SLA。"
+    - "将设计示例当成已上线的 Lark 集成、投递时效承诺或组织级数据授权。"
 ---
 
-# 为个人 Agent 接入 Lark：从研究报告到群消息
+<span id="为个人-agent-接入-lark-从研究报告到群消息"></span>
 
-当个人 Agent 生成早晚报，我希望在消息应用里看到短提醒，不必反复打开网站。先设计只向明确绑定的测试群发送合成摘要的路径。
+# 研究提醒发到 Lark：什么时候该从群 Webhook 换成应用机器人？
+
+同一份早报，发到我指定的测试群，和发给所有订阅它的人，是两个不同的需求。前者的收件地址是部署时定好的；后者必须能回答：**这个人是谁，他现在还同意接收吗？** 下面用一份合成早报说明两种做法。本例没有创建真实应用，也没有发送消息。
 
 ## 先选择接入方式
 
-[Lark 官方机器人概览](https://open.larksuite.com/document/client-docs/bot-v3/bot-overview)区分自定义群机器人和应用机器人。固定群单向推送先用前者；需要私聊、交互、用户身份时再评估应用机器人，独立处理权限与回调。
-
-按[自定义机器人指南](https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/bot-v3/use-custom-bots-in-a-group)创建受控测试群机器人。Webhook 是秘密，留在服务端，遵守配置的关键词、IP 或签名校验。下面是假设测试群未启用签名的未执行示例：
-
-```js
-const response = await fetch(process.env.LARK_TEST_WEBHOOK, {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    msg_type: 'text',
-    content: { text: 'Synthetic research briefing ready: sample-001' }
-  }),
-  signal: AbortSignal.timeout(10000)
-})
-const result = await response.json()
-if (!response.ok || result.code !== 0) {
-  throw new Error('Lark did not confirm acceptance')
-}
-```
-
-接入时核对当前响应合同并处理非 JSON、限流和业务错误；超时可能已经发出，不自动重跑研究。
+| 需要什么 | 用什么 | 需要自己负责什么 |
+| --- | --- | --- |
+| 只往一个固定群单向推送 | [自定义群机器人](https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/bot-v3/use-custom-bots-in-a-group) | Webhook 留在服务端，遵守群配置的关键词、IP 或签名校验 |
+| 私聊、按人订阅，或依据群成员事件调整投递 | [应用机器人](https://open.larksuite.com/document/client-docs/bot-v3/bot-overview) | 应用与租户、接收者类型、绑定状态、回调和撤销 |
 
 ## 通知来自固定报告
 
-已提交报告的标题、摘要、受保护链接形成消息。收件目标是服务端批准的订阅。用 report_revision、channel、target 关联投递记录，对重复触发本地去重，但不能据此宣称远端恰好执行一次。
+先保存报告，再用它的固定版本生成标题、简短摘要和受保护的链接。向测试群发送的文字可以只有「示例早报已生成」。共享群不需要看到私人组合或报告全文。把报告版本、渠道和目标关联到投递记录：研究已完成而消息超时时，查原次投递，不重新做研究。
 
-| 状态 | 怎样验证 |
-| --- | --- |
-| 平台接受 | 保存业务回执 |
-| 群内可见 | 用授权客户端确认 |
-| 链接可打开 | 使用对应账号验证应用权限 |
-| 撤销 | 未发送记录取消 |
+<span id="lark-机器人进阶-个人身份绑定与群订阅怎样可靠生效"></span>
 
-默认不把私人组合和报告全文发到共享群。先测试合成文本，再测试合成报告链接和失败恢复。Fundlix 的 Lark adapter 仍为[计划接入](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)，不是可启用的既有功能。
+## 从应用身份到正确的收件人
+
+假设读者希望改为私聊。让他从已经登录的业务账号完成绑定，并把应用、租户、接收者类型、平台标识及绑定版本一起保存。邮件地址或显示名不能代替这个过程。[官方入门](https://open.larksuite.com/document/home/develop-a-bot-in-5-minutes/configuration)演示了应用凭证与 `open_id`；[消息示例](https://open.larksuite.com/document/ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/send-message-card/send-messages-using-card-json-data)也说明了群使用的 `chat_id`。由服务端读取绑定，不让模型从正文里挑一个收件人。
+
+## 群订阅不是永久发送许可
+
+周一，群在第 3 次订阅期间生成了一条待发早报。周二群退出，周三又加入。只检查「群现在已加入」，就会把周一的旧消息补发出去。应把待发记录绑定到**那一轮**订阅；群退出时取消未派发记录，重新加入创建新一轮。已发出的旧消息需单独核对，不能因为撤销就声称收回了。
+
+按[官方事件订阅指南](https://open.larksuite.com/document/home/develop-a-bot-in-5-minutes/step-5-configure-event-subscription)验证回调及其应用、租户和群范围；重复回调按事件标识去重，无法判断先后的事件先核对当前成员状态，核对不了就暂缓发送。如果加入时补发刚出的报告，让补发和正常发布沿用同一个「目标＋报告版本＋订阅轮次」标识，避免一份报告触发两次。平台的去重参数不能代替自己的投递记录。
+
+## 验收要到真实客户端
+
+用获准的测试账号和合成报告，分别检查三件事：平台返回了业务成功；正确的群或私聊里看得到；用接收者而非开发者的账号能打开报告。再让群退出、重新加入，回放一份旧的待发通知；它不应该出现在新订阅里。这个反例比反复发送一条正常消息更能检验订阅设计。
+
+相关设计见 [Fundlix 的应用接入路线图](https://github.com/hpoenixf/fundlix/blob/d8d4b5d83cad6183878da3ccf01ea866fe8cf101/docs/plan/application-integration-roadmap.zh-CN.md)；路线图说明计划范围，不是线上验证记录。
