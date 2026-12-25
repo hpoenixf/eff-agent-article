@@ -19,6 +19,8 @@ import { withBase } from 'vitepress'
 
 # Checkpoint System Design: What Does an Agent Save, and What Lets It Continue?
 
+> **Version boundary:** The comparison diagram below retains an earlier implementation example, not general recovery qualification for v2.2.2. Fundlix’s current Session checkpoint transition is in [fixed public source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/session/checkpoint-transition.mts); the [upgrade guide](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/docs/upgrade-guide.md) requires incompatible active Runs to complete or be isolated first.
+
 A research task has read two documents, completed a calculation and saved the first section of a report. It is about to inspect a third source. Closing the page, restarting the server and receiving a stop request are three different events.
 
 Handling them requires both a record of research progress and a trustworthy account of what has already happened. Checkpoints help with progress. The second requirement also depends on tool receipts, report versions, grants, request records and execution leases.
@@ -166,11 +168,11 @@ This was a decision about responsibilities in that project. Applications that ne
 Set aside our migration for a moment and use one teaching task: **read sources A and B → draft a report → wait for approval → publish it.** The walkthroughs below apply documented mechanisms; they are not a cross-framework benchmark we ran. LangGraph uses the JavaScript Graph API here, Microsoft Agent Framework uses Python workflows, and Temporal represents a different durable-workflow approach.
 
 <picture>
-  <source media="(max-width: 640px)" :srcset="withBase('/diagrams/checkpoint-system/en/recovery-models-mobile.svg')" />
-  <img :src="withBase('/diagrams/checkpoint-system/en/recovery-models.svg')" alt="Four continuation models for the same report task: LangGraph graph state, Microsoft Agent Framework executor and message state, Temporal event-history replay, and ETF Agent's latest snapshot plus original receipts. External effects still require confirmation." loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
+  <source media="(max-width: 640px)" :srcset="withBase('/diagrams/checkpoint-system/en/recovery-models-history-mobile.svg')" />
+  <img :src="withBase('/diagrams/checkpoint-system/en/recovery-models-history.svg')" alt="Four continuation models for the same report task: LangGraph graph state, Microsoft Agent Framework executor and message state, Temporal event-history replay, and an earlier implementation’s latest snapshot plus original receipts. External effects still require confirmation." loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
 </picture>
 
-<a :href="withBase('/diagrams/checkpoint-system/en/recovery-models.svg')">Open the four-model comparison</a>
+<a :href="withBase('/diagrams/checkpoint-system/en/recovery-models-history.svg')">Open the four-model comparison</a>
 
 #### LangGraph: the graph runtime saves at boundaries defined by nodes
 

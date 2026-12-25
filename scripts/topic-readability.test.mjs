@@ -253,7 +253,7 @@ const expected = {
     "linksHash": "8aa98898e42c50dae10fd5b697eca8b85deedf59b9a3fc9fa84871dd851ba9ac",
     "protected": [
       "[金融专题精选](/fintech)负责展示**已经有深度文章**的问题；本清单只记录**还要研究什么、缺少什么资料、有哪些不同观点**，是唯一的编辑选题索引。",
-      "研究状态依次为：**待取证 → 研究中 → 形成论点 → 编辑决策 → 深化旧稿／独立新稿／暂缓**。只有实际开始攻克一个题目时才开 GitHub Issue，不给所有候选预建空任务；研究完成不必产出文章。产品功能改动才进入 ETF Agent 独立的工程 OpenSpec。",
+      "研究状态依次为：**待取证 → 研究中 → 形成论点 → 编辑决策 → 深化旧稿／独立新稿／暂缓**。只有实际开始攻克一个题目时才开 GitHub Issue，不给所有候选预建空任务；研究完成不必产出文章。产品功能改动才进入 Fundlix 独立的工程 OpenSpec。",
       "**F01 → F02 → F09 → F13** 是编辑优先级，不是任务依赖，也不是四篇新文章的发表承诺。",
       "第一项任务已建：[F01 · 怎样证明一次投资研究真正有效（Issue #12）](https://github.com/hpoenixf/fundlix-article/issues/12)。先使用“多只 AI 行业基金是否重复集中，应维持还是调整”的完整金融问题，区分数据可靠、方法适用、反证和决策帮助。结束时产出有来源的研究笔记与编辑判断，不要求立即写新文。",
       "- **《券商APP里那些AI功能，到底能干什么、不能干什么》：** F09、F14、F15；产品功能、投资者理解、信息与判断的关系。\n- **《AI炒股亏损潮的真相：拿到了工具，没拿到工序》：** F02、F06、F08、F12、F15；错误资产、护栏和复盘、回测与同质化。\n- **《券商AI落地的真相：喊“拥抱”的人多，想清楚的人少》：** F03、F09、F11、F13、F14；场景 ROI、专业评测、实质复核、员工端和业务准入。",
@@ -366,7 +366,7 @@ const expected = {
     "linksHash": "e4249fc43a84dd16a27cf341f58e552b594f9f7188279f901b98079612a63757",
     "protected": [
       "The [curated finance topics](/en/fintech) show what is already worth reading. This backlog records **questions still needing evidence, method, cases and opposing views**. It is the only editorial topic register: open an Issue when a topic is actively researched, rather than opening fifteen empty tasks.",
-      "Research states: **evidence needed → researching → thesis formed → editorial decision → deepen / publish separately / defer**. A completed study need not become an essay. Product changes, if any, belong to ETF Agent's separate engineering OpenSpec. Source dates, financial definitions, jurisdiction and uncertain findings must be preserved.",
+      "Research states: **evidence needed → researching → thesis formed → editorial decision → deepen / publish separately / defer**. A completed study need not become an essay. Product changes, if any, belong to Fundlix's separate engineering OpenSpec. Source dates, financial definitions, jurisdiction and uncertain findings must be preserved.",
       "**F01 → F02 → F09 → F13** is the editorial priority, not a dependency chain or a commitment to publish four essays.",
       "The first actionable item is [F01 · When is an AI investment study genuinely useful? (Issue #12)](https://github.com/hpoenixf/fundlix-article/issues/12). Use a worked case: whether multiple AI-sector funds cause overlapping exposure and whether the evidence supports holding, adjusting or waiting. A valid deliverable is a sourced research note with methodology, counterexamples, limits and an editorial decision—**not a new publication by default**.",
       "- **“What AI Features in Brokerage Apps Can and Cannot Do”** raises F09/F14/F15: product functionality, service boundaries and investor reliance.\n- **“AI Trading Losses: Tools Without Work Processes”** raises F02/F06/F08/F12/F15: domain error sets, guards, evidence, investor reviews, strategy tests and correlated judgments.\n- **“Why AI Adoption in Brokerages Is Harder Than Saying Yes”** raises F03/F09/F11/F13/F14: business ROI, domain evaluation, substantial human review, employee workflows and approvals.",

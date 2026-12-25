@@ -1,5 +1,5 @@
 ---
-title: "ETF Agent vs LangGraph: Concept Mapping, Recovery, and Research Delivery"
+title: "An Agent-Owned Research Harness and LangGraph: A Historical Comparison"
 description: "Why ETF Agent adopted and then retired LangGraph, how 26 LangGraph concepts map to concrete research-runtime responsibilities, and where persistence, human interaction, and publication contracts diverge."
 readingBrief:
   takeaways:
@@ -13,7 +13,11 @@ readingBrief:
     - "Framework speed rankings or claims that the public tutorial implements every capability in the private application."
 ---
 
-# ETF Agent vs LangGraph: Concept Mapping, Recovery, and Research Delivery
+<span id="etf-agent-vs-langgraph-concept-mapping-recovery-and-research-delivery"></span>
+
+# An Agent-Owned Research Harness and LangGraph: A Historical Comparison
+
+> **Reading scope:** This essay retains earlier architecture design and historical examples. Verify the current public Fundlix modules, source and review limits in the [six-layer module map](/en/open-etf-agent#module-map). Do not promote responsibilities in the earlier diagram or framework experiments into current implemented modules. See the [fixed earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/en/articles/etf-agent-vs-langgraph.md).
 
 ETF Agent has a direct history with LangGraph: we once used LangGraph.js to organize our research loop, then removed that layer.
 

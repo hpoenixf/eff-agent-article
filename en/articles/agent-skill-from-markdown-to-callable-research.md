@@ -17,6 +17,8 @@ import { withBase } from 'vitepress'
 
 # How Is a Skill Different from a Prompt? From Loading to Script Execution
 
+> **Scope:** This essay retains earlier Skill design examples. Fundlix’s [current public skill catalog](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/skills/catalog.mts) and [trusted plugin loader](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/tools/plugins.mts) are inspectable source; the public trusted plugin is not a JavaScript sandbox. The earlier Docker analysis path does not establish OS isolation for current public Skills.
+
 Suppose a user asks: “Compare the tracking quality of two index funds, then tell me whether they duplicate exposure in my portfolio.”
 
 You could write a prompt asking an Agent to check share classes and benchmarks, calculate tracking error, and inspect holdings. That may work. But why inject the entire set of instructions on every request? How does the model discover which instructions to use? How can a calculation be reproduced—and who allowed its script to run?
@@ -133,7 +135,7 @@ This describes expected fields; it does not fetch prices, access a portfolio, or
 
 But the actual `runSkillPython` executor starts a **Host-side Python subprocess**. It does **not** establish an independent network, filesystem, environment-variable, or subprocess sandbox. Path validation restricts *which script is selected*, not *everything that script could access after starting*. The reviewed built-in scripts are intended to process supplied JSON without networking, package installation, or unrelated file reads; these are properties of reviewed trusted code, not OS isolation guarantees.
 
-<a :href="withBase('/diagrams/agent-skill/security-en.svg')" aria-label="Trust and sandbox boundary for ETF Agent Skill scripts versus Docker Analysis Sandbox"><picture><source media="(max-width: 700px)" :srcset="withBase('/diagrams/agent-skill/security-en-mobile.svg')" /><img :src="withBase('/diagrams/agent-skill/security-en.svg')" alt="Trust and sandbox boundary for ETF Agent Skill scripts versus Docker Analysis Sandbox" loading="lazy" /></picture></a>
+<a :href="withBase('/diagrams/agent-skill/security-en.svg')" aria-label="Historical design: trust and isolation boundaries for reviewed Skill scripts and a separate Docker analysis path"><picture><source media="(max-width: 700px)" :srcset="withBase('/diagrams/agent-skill/security-en-mobile.svg')" /><img :src="withBase('/diagrams/agent-skill/security-en.svg')" alt="Historical design: trust and isolation boundaries for reviewed Skill scripts and a separate Docker analysis path" loading="lazy" /></picture></a>
 
 *Figure 3: package path checks are not a sandbox; Docker Analysis Sandbox is a distinct execution route.*
 

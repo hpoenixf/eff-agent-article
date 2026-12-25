@@ -17,6 +17,8 @@ import { withBase } from 'vitepress'
 
 # Skill 与普通 Prompt 有什么不同？从按需加载到脚本执行
 
+> **范围：** 文章保留早期 Skill 执行机制的历史设计例。现行 Fundlix 的公开[Skill 目录](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/skills/catalog.mts)和[可信插件加载](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/tools/plugins.mts)是可核对的源码；公开可信插件不是 JavaScript 沙箱。下文历史 Docker 分析路径不等于当前公开 Skill 提供系统隔离。
+
 假设用户问：“比较两只指数基金的跟踪质量，再看看它们在我的组合里是否重复暴露。”
 
 你可以给 Agent 一段 Prompt：“先核对基金份额和基准，再计算跟踪误差，最后判断持仓重叠。”这当然可能有用。但下一次碰到只问跟踪质量的用户，是否还要塞进整份指引？模型如何知道应该调用哪份规则？真正计算时输入和结果怎样复查？脚本凭什么能执行？
@@ -135,7 +137,7 @@ ETF Agent 的内部受审基金 Skill 包可通过原有 `run_skill_script` 工�
 
 但是，当前 `runSkillPython` 最终调用的是宿主侧 Python 子进程（`spawn`），**并没有在这个执行器里建立独立的网络、文件系统、环境变量或子进程沙箱**。路径校验限制“选择哪份脚本”，不保证这份脚本运行后“只能访问哪个路径”。受审内置脚本约定只处理输入 JSON、不联网、不安装依赖；这属于可信代码与审查约束，不能等同于 OS 级隔离。
 
-<a :href="withBase('/diagrams/agent-skill/security-zh.svg')" aria-label="ETF Agent 受审 Skill 脚本与独立 Docker Analysis Sandbox 的安全边界"><picture><source media="(max-width: 700px)" :srcset="withBase('/diagrams/agent-skill/security-zh-mobile.svg')" /><img :src="withBase('/diagrams/agent-skill/security-zh.svg')" alt="ETF Agent 受审 Skill 脚本与独立 Docker Analysis Sandbox 的安全边界" loading="lazy" /></picture></a>
+<a :href="withBase('/diagrams/agent-skill/security-zh-history.svg')" aria-label="早期设计：受审 Skill 脚本与独立 Docker 分析路径的安全边界"><picture><source media="(max-width: 700px)" :srcset="withBase('/diagrams/agent-skill/security-zh-mobile.svg')" /><img :src="withBase('/diagrams/agent-skill/security-zh-history.svg')" alt="早期设计：受审 Skill 脚本与独立 Docker 分析路径的安全边界" loading="lazy" /></picture></a>
 
 *图 3：受审包执行器的路径约束不是沙箱。Docker Analysis Sandbox 是另一条路径，不可混为一谈。*
 

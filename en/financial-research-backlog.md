@@ -312,7 +312,7 @@ Study outsourced judgment, automation and confirmation bias, and investor learni
 
 ## How this research is managed
 
-Research states: **evidence needed → researching → thesis formed → editorial decision → deepen / publish separately / defer**. A completed study need not become an essay. Product changes, if any, belong to ETF Agent's separate engineering OpenSpec. Source dates, financial definitions, jurisdiction and uncertain findings must be preserved.
+Research states: **evidence needed → researching → thesis formed → editorial decision → deepen / publish separately / defer**. A completed study need not become an essay. Product changes, if any, belong to Fundlix's separate engineering OpenSpec. Source dates, financial definitions, jurisdiction and uncertain findings must be preserved.
 
 ## What We Took from Three Industry Essays
 

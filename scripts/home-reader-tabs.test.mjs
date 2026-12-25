@@ -65,10 +65,10 @@ test('tabs render six accessible controls, ordered links, locale base paths and 
 test('standalone topic map links keep a single site base in both languages', async () => {
   const { createMarkdownRenderer } = await import('vitepress')
   const md = await createMarkdownRenderer(process.cwd(), { highlight: code => code })
-  for (const [page, asset] of [['open-etf-agent.md','module-map.fundlix.zh-CN.svg'],['en/open-etf-agent.md','module-map.fundlix.svg']]) {
+  for (const [page, asset] of [['open-etf-agent.md','module-map.zh-CN.svg'],['en/open-etf-agent.md','module-map.svg']]) {
     const source = readFileSync(page,'utf8')
     const link = source.split('\n').find(line => line.includes('interactive SVG directly') || line.includes('在独立页面打开图'))
-    const expected = 'https://hpoenixf.com/fundlix-article/visuals/open-etf-agent/'+asset
+    const expected = 'https://hpoenixf.com/fundlix-article/visuals/fundlix/'+asset
     assert.ok(link.includes(']('+expected+')'))
     const html = md.render(link)
     assert.ok(html.includes('href="'+expected+'"'))
@@ -115,5 +115,28 @@ test('homepage features exactly six bilingual canonical articles and retains sec
    assert.ok(home.indexOf('<HomeCuratedReading />') < home.indexOf('<HomeReaderTabs />'))
    assert.match(home, /<details class="home-reference-details">[\s\S]+?<HomeReaderTabs \/>[\s\S]+?<\/details>/)
    assert.match(home, /<details class="home-reference-details">[\s\S]+?<RecentArticles \/>[\s\S]+?<\/details>/)
+ }
+})
+
+test('reviewed public module snapshot stays separate from frozen historical evidence', () => {
+ const current=JSON.parse(readFileSync('data/fundlix/module-map.json','utf8'));
+ const old=JSON.parse(readFileSync('data/open-etf-agent/module-map.json','utf8'));
+ const releases=JSON.parse(readFileSync('data/open-etf-agent/published-releases.json','utf8'));
+ assert.equal(current.repository,'hpoenixf/fundlix');
+ assert.ok(releases.some(release=>release.tag==='v'+current.manifest.reviewedVersion&&release.commit===current.sourceCommit));
+ assert.equal(old.manifest.reviewedVersion,'0.70.0');
+ assert.notEqual(current.sourceCommit,old.sourceCommit);
+ const modules=current.manifest.cards.filter(c=>c.kind==='module').length;
+ const sites=current.manifest.cards.filter(c=>c.kind==='call-site').length;
+ assert.equal(modules+sites,current.manifest.cards.length);
+ for(const [prefix,suffix] of [['','.zh-CN'],['en/','']]){
+   const source=readFileSync(prefix+'open-etf-agent.md','utf8');
+   assert.ok(source.includes('v'+current.manifest.reviewedVersion));
+   assert.match(source,prefix?new RegExp(modules+' modules \\+ '+sites+' call-sites'):new RegExp(modules+' 个模块 \\+ '+sites+' 个调用位置'));
+   const display=readFileSync('visuals/fundlix/module-map'+suffix+'.svg','utf8');
+   assert.doesNotMatch(display,/>[^<>]*Open ETF Agent[^<>]*</i);
+   assert.match(readFileSync('data/fundlix/module-map-source'+suffix+'.svg','utf8'),/Open ETF Agent|Fundlix/i);
+   assert.ok(source.includes('https://github.com/hpoenixf/fundlix/tree/'+current.sourceCommit));
+   assert.ok(source.includes('https://github.com/hpoenixf/fundlix/tree/'+current.manifest.reviewedSource));
  }
 })

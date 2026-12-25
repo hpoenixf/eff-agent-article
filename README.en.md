@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-25 · Updated · [First Personal Agent Deployment with Docker Compose, PostgreSQL and HTTPS](en/articles/agent-app-compose-first-deployment.md)
-- 2026-12-25 · Updated · [After an Agent Sends Email: What Counts as Delivery?](en/articles/agent-app-email-delivery.md)
-- 2026-12-25 · Updated · [Fixed Preview and Production Releases: Prove Which Version Is Actually Running](en/articles/agent-app-fixed-preview-release.md)
+- 2026-12-25 · Updated · [Six-Layer Request Lifecycle: From Prompt to Visible Answer](en/articles/017-prompt-to-answer-six-layer-panorama-v3.md)
+- 2026-12-25 · Updated · [Checkpoint System Design: What Does an Agent Save, and What Lets It Continue?](en/articles/agent-checkpoint-ownership-and-recovery.md)
+- 2026-12-25 · Updated · [How Is a Skill Different from a Prompt?](en/articles/agent-skill-from-markdown-to-callable-research.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

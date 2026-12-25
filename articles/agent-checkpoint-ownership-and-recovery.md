@@ -1,5 +1,5 @@
 ---
-description: "讲清检查点何时保存、由谁发起、一次 Run 如何多次更新；用同一任务比较 LangGraph、Microsoft Agent Framework、Temporal 与 ETF Agent 的接续机制和职责边界。"
+description: "讲清检查点何时保存、由谁发起、一次 Run 如何多次更新；用同一任务比较 LangGraph、Microsoft Agent Framework、Temporal 与历史 Agent 实现的接续机制和职责边界。"
 readingBrief:
   takeaways:
     - "检查点保存下一步所需的进度；一次 Run 可多次保存，当前实现只保留最新快照。"
@@ -18,6 +18,8 @@ import { withBase } from 'vitepress'
 </script>
 
 # Checkpoint 系统设计：Agent 保存什么，又凭什么继续？
+
+> **版本边界：** 下文的跨框架对照图保留了旧架构的实现例，不是 v2.2.2 的完整恢复资格。现行 Fundlix 的 Session 检查点迁移见[固定公开源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/session/checkpoint-transition.mts)；[升级指南](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/docs/upgrade-guide.md)要求先完成或隔离不兼容活跃 Run。
 
 一个研究任务读完两份资料，完成一次计算，保存了第一段报告，接下来准备核对第三份文件。此时关掉页面、重启服务、收到用户停止指令，会发生三件不同的事。
 
@@ -166,11 +168,11 @@ import { withBase } from 'vitepress'
 先把我们的迁移经历放在一边，用同一个教学任务比较：**读取资料 A 和 B → 写初稿 → 等人确认 → 发布报告。** 下面的过程是按官方机制推演的示例，不是本项目跑过的跨框架测评。LangGraph 使用 JavaScript Graph API 口径；Microsoft Agent Framework 使用 Python 工作流口径；Temporal 则代表另一类持久工作流方案。
 
 <picture>
-  <source media="(max-width: 640px)" :srcset="withBase('/diagrams/checkpoint-system/zh/recovery-models-mobile.svg')" />
-  <img :src="withBase('/diagrams/checkpoint-system/zh/recovery-models.svg')" alt="同一报告任务的四种接续依据：LangGraph 保存图状态，Microsoft Agent Framework 保存执行器与消息状态，Temporal 从事件历史重建工作流，ETF Agent 使用最新进度快照和原回执；外部效果仍需单独确认" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
+  <source media="(max-width: 640px)" :srcset="withBase('/diagrams/checkpoint-system/zh/recovery-models-history-mobile.svg')" />
+  <img :src="withBase('/diagrams/checkpoint-system/zh/recovery-models-history.svg')" alt="同一报告任务的四种接续依据：LangGraph 保存图状态，Microsoft Agent Framework 保存执行器与消息状态，Temporal 从事件历史重建工作流，历史实现使用最新进度快照和原回执；外部效果仍需单独确认" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
 </picture>
 
-<a :href="withBase('/diagrams/checkpoint-system/zh/recovery-models.svg')">打开四种接续机制对照图</a>
+<a :href="withBase('/diagrams/checkpoint-system/zh/recovery-models-history.svg')">打开四种接续机制对照图</a>
 
 #### LangGraph：由图运行时保存，边界由节点划分决定
 
