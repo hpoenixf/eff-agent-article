@@ -97,6 +97,33 @@ A more useful practice is to leave three questions with each coding-agent task.
 
 This is **layered verification without ceremony for its own sake**: local code changes get local proofs, mandatory handoffs get real readback checks, and product claims get actual tasks and content review. The layers inform one another, but none can issue the other's verdict.
 
+
+
+<span id="we-spent-an-entire-evening-on-a-weekly-report—why-was-the-first-deliverable-still-missing"></span>
+<span id="_1-we-only-wanted-the-agent-to-write-a-weekly-review"></span>
+<span id="_2-an-evening-later-we-were-still-building-the-periphery"></span>
+<span id="_3-the-turning-point-was-redefining-the-first-result"></span>
+<span id="_4-html-revealed-that-some-capabilities-did-not-belong-to-weekly-reviews"></span>
+<span id="_5-what-did-the-three-phases-actually-deliver"></span>
+<span id="_6-after-the-split-delivery-became-something-we-could-demonstrate"></span>
+<span id="_7-how-we-tried-to-prevent-the-next-oversized-spec"></span>
+<span id="first-define-the-first-deliverable-during-design"></span>
+<span id="second-design-broadly-but-do-not-implement-every-phase-early"></span>
+<span id="third-give-each-phase-a-real-task-queue-and-acceptance-boundary"></span>
+<span id="fourth-review-whether-a-new-mechanism-is-needed-at-all"></span>
+<span id="fifth-verify-the-real-delivery-path-and-stop-when-the-question-is-answered"></span>
+<span id="when-should-this-approach-be-used"></span>
+<span id="_8-what-changed-in-our-idea-of-a-complete-design"></span>
+<span id="further-reading"></span>
+
+## Weekly report case: one downloadable report matters more than another framework
+
+An earlier private research system's weekly-report project carried a complete plan, yet after an evening of history, subscription, thesis and renderer work the ordinary command still had not delivered a retrievable first report. A later real check was clearer: saved report links existed, but five authenticated downloads returned 404. Unify general HTML/Python expression with the original Publication and Artifact storage/authorized download instead of inventing a weekly-report router; let the Skill own research method. Phase one required generation, saving, real download through the normal entry point and matching bytes while preserving access, source and file safety. History comparison became phase two and longer-term subscription phase three. Requirements, tasks, dependencies and acceptance were changed together instead of labeling the old checklist MVP.
+
+The historical October 20 phase-one result showed the ordinary CLI followed by authenticated retrieval of matching saved content. Later scoped Runtime acceptance for the other phases was recorded independently; none certified financial analysis or long-term subscription value.
+
+[Fixed original edition and full phase table](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-weekly-review-staged-delivery.md). This is a reusable design lesson from a prior delivery failure, not a claim that older private infrastructure is part of current public Fundlix.
+
 ## 6. How Do Spec, Evidence, History, and Skill Reduce Repeated Work?
 
 Coding agents make documentation cheap to produce, too. Creating a fresh bundle of Specs, History entries, and Skills for every failure can make the next agent spend more time figuring out which document still applies.

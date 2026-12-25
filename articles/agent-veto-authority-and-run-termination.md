@@ -148,7 +148,7 @@ Settled --> ReplayOriginal["回放原记录"]
 
 服务器记录了结束，也不代表浏览器收到了全部正文。生成、提交、发送、客户端实际显示是不同观察点。第二段正文失败不能删除第一段；第一段存在也不能证明整道问题完成。附件能否打开，还要看文件自己的保存与访问结果。
 
-如果最后只能交付部分内容，对外状态就要保留“部分完成”，而不是沿用早先乐观的完成标记。[发布系统](019-agent-answer-publication.md)负责正文版本，[断线与恢复专文](agent-disconnect-is-not-crash-recovery-contract.md)解释更细的恢复承诺。
+如果最后只能交付部分内容，对外状态就要保留“部分完成”，而不是沿用早先乐观的完成标记。[发布系统](019-agent-answer-publication.md)负责正文版本，[断线与恢复专文](agent-checkpoint-ownership-and-recovery.md#断线不是崩溃-为什么-agent-不必恢复原来的执行图)解释更细的恢复承诺。
 
 公开教学实现中的 [v0.20 Run 控制](https://github.com/hpoenixf/open-etf-agent/blob/a5cef6d5cf1a4597f0f1271025cd6cc16be151e5/docs/run-control.zh-CN.md)进一步把“本步可纠正”和“整个任务终结”分开：只有原 Owner 对精确调用给出无未知或部分效果的校验证明，才允许沿原预算纠正一次；资料权限失败和任意插件异常不因此获得通用重试许可。Child 混批在成员派发前拒绝并写齐配对结果，不能先执行一半再声称安全回退。
 

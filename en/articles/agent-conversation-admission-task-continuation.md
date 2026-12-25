@@ -168,7 +168,7 @@ Change one condition and the outcome changes:
 
 There are at least two meanings of “continuing” an Agent task.
 
-**Same-Run recovery and settlement (Recover / Resume):** The original recovery contract handles the **same Run**, using its durable identity, lease, dispatched calls and persisted receipts. The name does not promise to restart the old model loop. The published [interruption boundary](./agent-disconnect-is-not-crash-recovery-contract.md) distinguishes ordinary Root cold re-entry without an accepted control wake—which performs bounded settlement and retains committed results—from a lawful Human/Child wake already accepted by its responsible control component, which may continue within supported checkpoints and the original resource limits. Neither may assume that an external call with an unknown outcome did not occur.
+**Same-Run recovery and settlement (Recover / Resume):** The original recovery contract handles the **same Run**, using its durable identity, lease, dispatched calls and persisted receipts. The name does not promise to restart the old model loop. The published [interruption boundary](./agent-checkpoint-ownership-and-recovery.md#a-disconnected-browser-is-not-a-crashed-agent-why-recovery-need-not-rebuild-the-execution-graph) distinguishes ordinary Root cold re-entry without an accepted control wake—which performs bounded settlement and retains committed results—from a lawful Human/Child wake already accepted by its responsible control component, which may continue within supported checkpoints and the original resource limits. Neither may assume that an external call with an unknown outcome did not occur.
 
 **Cross-Run Continue:** A user explicitly chooses to continue earlier research. The system verifies the parent identity and eligibility, then creates a **new linked Run**. It may use eligible historical materials, but does not restart the parent's executor or replay completed tools.
 
@@ -190,7 +190,7 @@ The [release evidence](https://github.com/hpoenixf/open-etf-agent/blob/cb7ebfa0c
 
 ### Historical Session-only example
 
-The [Fundlix public repository](https://github.com/hpoenixf/open-etf-agent) contains a durable Session example. Using its fixed public commit [`34124cef`](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451) and [Session implementation](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/session.mjs), install Node.js 26.8.1–26.x and run:
+The [Fundlix public repository](https://github.com/hpoenixf/fundlix) contains a durable Session example. Using its fixed public commit [`34124cef`](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451) and [Session implementation](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/session.mjs), install Node.js 26.8.1–26.x and run:
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git
@@ -208,7 +208,7 @@ npm run session -- inspect --session runs/a02-boundary-demo --run RUN_ID
 npm run session -- resume --session runs/a02-boundary-demo --run RUN_ID
 ```
 
-After `start` completes normally, this `resume` sequence demonstrates **a repeated terminal call and readback of the original result**: the fixed [Runtime terminal branch](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/runtime.mjs#L145-L160) reads the saved outcome rather than executing again. It does not demonstrate checkpoint recovery after a process interruption, or the full multi-turn HTTP Conversation / Continue experience. These commands and the fixed source were reviewed, not re-executed; no fault injection was performed for this article. The public educational project uses local SQLite and an offline scripted Gateway. This older snapshot demonstrates fundamental identity and execution contracts, not the Conversation paths introduced later. The moving public entry point is [main](https://github.com/hpoenixf/open-etf-agent/tree/main), with further details in the [module guide](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/module-guide.md).
+After `start` completes normally, this `resume` sequence demonstrates **a repeated terminal call and readback of the original result**: the fixed [Runtime terminal branch](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/runtime.mjs#L145-L160) reads the saved outcome rather than executing again. It does not demonstrate checkpoint recovery after a process interruption, or the full multi-turn HTTP Conversation / Continue experience. These commands and the fixed source were reviewed, not re-executed; no fault injection was performed for this article. The public educational project uses local SQLite and an offline scripted Gateway. This older snapshot demonstrates fundamental identity and execution contracts, not the Conversation paths introduced later. The moving public entry point is [main](https://github.com/hpoenixf/fundlix/tree/main), with further details in the [module guide](https://github.com/hpoenixf/fundlix/blob/main/docs/module-guide.md).
 
 <div><a id="_8-a02-does-not-decide-what-the-model-should-do"></a><a id="8-a02-does-not-decide-what-the-model-should-do"></a></div>
 

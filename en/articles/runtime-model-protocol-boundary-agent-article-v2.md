@@ -15,11 +15,13 @@ readingBrief:
 
 **Let the model choose what to do next. Let the program that performs the operation record what actually happened.** Separating these jobs keeps the model from researching while also maintaining a second, potentially inaccurate system ledger.
 
-Consider a teaching example. A user asks an office assistant to find a meeting room for tomorrow afternoon and reserve it once authorized. The model must understand the time, capacity, and equipment requirements. But permission to book, a confirmed reservation, and consumed quota cannot be established by the model writing a sentence. This is an illustrative scenario, not a capability offered by ETF Agent.
+Consider a teaching example. A user asks an office assistant to find a meeting room for tomorrow afternoon and reserve it once authorized. The model must understand the time, capacity, and equipment requirements. But permission to book, a confirmed reservation, and consumed quota cannot be established by the model writing a sentence. This is an illustrative scenario, not a capability offered by Fundlix.
 
 If the booking API does not reply, “it probably worked” is not proof of success. “Try again” may also be unsafe: the first request might already have taken effect. Conversely, knowing that a request was sent does not tell the program which room best suits the user's preferences.
 
 The boundary is therefore two-sided: **do not ask the model to maintain facts the program already owns, and do not pretend a program understands meaning merely because it can apply a rule.**
+
+The earlier private protocol and its simplification are historical design evidence. Only the fixed public example later in this article carries the stated reproducible scope; the private behavior is not a claim about current public Fundlix.
 
 ## 1. How two conflicting versions of state appear
 
@@ -74,9 +76,9 @@ Using the original essay's simplified call name, `finish()` means the model cons
 
 Suppose the assistant has explained room availability but the reservation outcome remains unknown. It may stop looking for rooms; the system still cannot call the unknown reservation successful. The original request must retain its actual state, including what is known and what is not.
 
-Research systems need a similar distinction: **continuing research, committing answer text, and saving a file are related but separate facts.** The current publication contract accepts both text submitted by the publication tool and ordinary assistant text routed through the same publication mechanism. No publication-tool call does not automatically mean no valid answer exists.
+Research systems need a similar distinction: **continuing research, committing answer text, and saving a file are related but separate facts.** The publication contract in that historical design accepted both text submitted by the publication tool and ordinary assistant text routed through the same publication mechanism. No publication-tool call does not automatically mean no valid answer exists.
 
-The original essay treated valid current citations as a hard condition for finishing. That statement needs narrowing under the current contract: broken citations, unverified public sources, or attachment-capacity problems affect the relevant attachments and limitation notices. They must not, by themselves, erase independent authorized prose or veto completion. Actual permissions, private-source dependencies, and execution identity still require protection; deleting a citation cannot bypass them.
+The original essay treated valid current citations as a hard condition for finishing. That statement needs narrowing under that later historical contract: broken citations, unverified public sources, or attachment-capacity problems affect the relevant attachments and limitation notices. They must not, by themselves, erase independent authorized prose or veto completion. Actual permissions, private-source dependencies, and execution identity still require protection; deleting a citation cannot bypass them.
 
 A program can establish that a passage committed without establishing that every question was answered correctly. Evidence support and research sufficiency still require semantic judgment and appropriate review, not certification by a completion flag.
 
@@ -88,7 +90,7 @@ If the user subsequently authorizes booking, the existing admission mechanism mu
 
 Three responsibilities are sufficient: **the program records permission, the program prepares available tools, and the model selects a tool.** The model need not maintain a duplicate of each list.
 
-ETF Agent's current contract preserves the original grant and accepted additions within the same logical Run, rather than rewriting past execution from today's permission table. A new Run needs its own admission; concrete actions remain constrained by account, scope, cancellation, and resources. This is a specific lifecycle choice, not a claim that every product must use the same authorization policy.
+The historical private research contract preserved the original grant and accepted additions within the same logical Run, rather than rewriting past execution from today's permission table. A new Run needs its own admission; concrete actions remain constrained by account, scope, cancellation, and resources. This is a specific lifecycle choice, not a claim that every product must use the same authorization policy.
 
 ## 5. A failed action should not redo completed work
 
@@ -96,7 +98,7 @@ Suppose the assistant found available rooms but supplied an invalid time paramet
 
 This applies to independently handleable actions. If a later action depends on an earlier success, that dependency still matters. “Local failure” is not permission to execute every remaining operation regardless.
 
-Recovery likewise uses original records. Confirmed results are read under their original identities; unknown external effects are reconciled rather than treated as non-events. Supported checkpoints and recoverable interruptions depend on actual implementation, not a promise of seamless continuation after any crash. See [Disconnects and Crash-Recovery Contracts](agent-disconnect-is-not-crash-recovery-contract.md).
+Recovery likewise uses original records. Confirmed results are read under their original identities; unknown external effects are reconciled rather than treated as non-events. Supported checkpoints and recoverable interruptions depend on actual implementation, not a promise of seamless continuation after any crash. See [Disconnects and Crash-Recovery Contracts](agent-checkpoint-ownership-and-recovery.md#a-disconnected-browser-is-not-a-crashed-agent-why-recovery-need-not-rebuild-the-execution-graph).
 
 ### One correction in the public version is not an automatic retry policy
 
@@ -104,7 +106,7 @@ The room-booking example illustrates a design principle; public **v0.15.1** impl
 
 This applies only to a single-call path without Hooks or prior partial or unknown effects. A zero denominator, mismatched units, a bound `ResultRef` failure, a permission rejection, or an effectful operation does not gain retry permission. Recovery also verifies the persisted correction count and rejection identity; restarting does not replenish the opportunity. Clearer types in the tool Schema do not replace actual Host validation.
 
-The program supplies the fact that “this input has not executed and may receive a bounded correction.” It does not guess the correct number for the model or treat an unknown booking as a non-event. See the [fixed Host](https://github.com/hpoenixf/open-etf-agent/blob/8ba24a15cb1ce6ad3a0ebd48141be0549bfda35a/src/tools.mjs), [Runtime](https://github.com/hpoenixf/open-etf-agent/blob/8ba24a15cb1ce6ad3a0ebd48141be0549bfda35a/src/runtime.mjs), [controlled regression](https://github.com/hpoenixf/open-etf-agent/blob/8ba24a15cb1ce6ad3a0ebd48141be0549bfda35a/test/bounded-validation.test.mjs), and [current main](https://github.com/hpoenixf/open-etf-agent). This public calculation slice does not implement the room-booking scenario above.
+The program supplies the fact that “this input has not executed and may receive a bounded correction.” It does not guess the correct number for the model or treat an unknown booking as a non-event. See the [fixed Host](https://github.com/hpoenixf/open-etf-agent/blob/8ba24a15cb1ce6ad3a0ebd48141be0549bfda35a/src/tools.mjs), [Runtime](https://github.com/hpoenixf/open-etf-agent/blob/8ba24a15cb1ce6ad3a0ebd48141be0549bfda35a/src/runtime.mjs), [controlled regression](https://github.com/hpoenixf/open-etf-agent/blob/8ba24a15cb1ce6ad3a0ebd48141be0549bfda35a/test/bounded-validation.test.mjs), and [current main](https://github.com/hpoenixf/fundlix). This public calculation slice does not implement the room-booking scenario above.
 
 ## 6. Do not turn keyword matching into factual judgment
 

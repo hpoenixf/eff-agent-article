@@ -121,7 +121,7 @@ An external host writing a result file does not generate that GitHub event. A na
 
 If a report has to arrive within a minute, those 61 seconds deserve attention. If releases happen once a day and someone already needs to inspect the result, a single read may be enough. Put all three clocks on the table before deciding.
 
-The [application roadmap](https://github.com/hpoenixf/fundlix/blob/v2.0.8/docs/plan/application-integration-roadmap.md) describes planned work. Continue with [From 8/10 to 10/10: Why One Release Keeps Both Scores](/en/articles/release-eval-second-candidate).
+The [application roadmap](https://github.com/hpoenixf/fundlix/blob/v2.0.8/docs/plan/application-integration-roadmap.md) describes planned work. Continue with [From 8/10 to 10/10: Why One Release Keeps Both Scores](/en/articles/fundlix-eval-release-evidence-panorama#from-8-10-to-10-10-why-one-release-keeps-both-scores).
 
 ---
 

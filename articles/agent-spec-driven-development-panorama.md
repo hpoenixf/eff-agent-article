@@ -252,7 +252,7 @@ Proposal 中的 `First deliverable` 要影响任务顺序；Design 表中的 `Te
 
 完整讨论一个能力，不等于本期就要实现所有增强。文件接入先交付任务内可读取的材料，OCR、跨任务缓存和长期入库分别保留后续归属；但来源准入、范围隔离和真实覆盖是当前结果成立的条件，不能一起延期。
 
-周报项目也曾让历史、比较和订阅遮住首份文件交付。后来将当前承诺收拢为用户能取得真实保存、可下载的 HTML，并同步改动范围、任务依赖和验收，而不是只补一句“MVP 优先”。具体经历见[分期复盘](/articles/agent-weekly-review-staged-delivery)。这里可以复用的方法是：围绕第一个有用结果组织必要工作，将增强移出当前完成条件，同时保留必要保护和旧失败记录。
+周报项目也曾让历史、比较和订阅遮住首份文件交付。后来将当前承诺收拢为用户能取得真实保存、可下载的 HTML，并同步改动范围、任务依赖和验收，而不是只补一句“MVP 优先”。具体经历见[分期复盘](/articles/032-ai-development-from-bug-loop-to-task-convergence#做了一整晚-周报还停在外围-我们为什么把一个大-spec-拆成三期)。这里可以复用的方法是：围绕第一个有用结果组织必要工作，将增强移出当前完成条件，同时保留必要保护和旧失败记录。
 
 <figure style="max-width:640px;margin:2rem auto">
 <a :href="withBase('/visuals/agent-spec-driven-development-panorama/04-delivery-scope.svg')" target="_blank" rel="noopener" aria-label="在新标签页查看完整图"><img :src="withBase('/visuals/agent-spec-driven-development-panorama/04-delivery-scope.svg')" alt="完整设计，不等于本期全做" width="720" height="840" loading="lazy" style="width:100%;height:auto" /></a>

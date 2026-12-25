@@ -1,10 +1,10 @@
 ---
 title: "An Agent-Owned Research Harness and LangGraph: A Historical Comparison"
-description: "Why ETF Agent adopted and then retired LangGraph, how 26 LangGraph concepts map to concrete research-runtime responsibilities, and where persistence, human interaction, and publication contracts diverge."
+description: "Why the earlier research harness adopted and then retired LangGraph, how 26 LangGraph concepts map to concrete research-runtime responsibilities, and where persistence, human interaction, and publication contracts diverge."
 readingBrief:
   takeaways:
     - "LangGraph can let models choose paths dynamically. Compare who owns state, recovery and external operations."
-    - "ETF Agent removed an overlapping graph layer because its small loop already had recovery machinery, not because graphs cannot support agents."
+    - "The earlier research system removed an overlapping graph layer because its small loop already had recovery machinery, not because graphs cannot support agents."
     - "Consider LangGraph for multiple stages, parallel branches and durable human waits. A custom loop leaves recovery and maintenance with your team."
     - "When combining runtimes, define task identity, retries, cancellation, budgets and report commits to prevent duplicate operations."
   appliesTo:
@@ -347,4 +347,4 @@ It produces a local report and execution record according to the corresponding [
 
 ---
 
-[中文版](/articles/etf-agent-vs-langgraph) · [Engineering articles](https://github.com/hpoenixf/fundlix-article) · [Fundlix](https://github.com/hpoenixf/open-etf-agent). If these examples help you reason about Agent architecture, you are welcome to Star the open-source project or discuss concrete counterexamples.
+[中文版](/articles/etf-agent-vs-langgraph) · [Engineering articles](https://github.com/hpoenixf/fundlix-article) · [Fundlix](https://github.com/hpoenixf/fundlix). If these examples help you reason about Agent architecture, you are welcome to Star the open-source project or discuss concrete counterexamples.

@@ -1,11 +1,11 @@
 ---
-description: "Learn who saves checkpoints, when they are triggered and how one Run updates them. Follow the same task through LangGraph, Microsoft Agent Framework, Temporal and ETF Agent to compare continuation models and ownership."
+description: "Learn who saves checkpoints, when they are triggered and how one Run updates them. Follow the same task through LangGraph, Microsoft Agent Framework, Temporal and an earlier research system to compare continuation models and ownership."
 readingBrief:
   takeaways:
-    - "A checkpoint saves progress needed for the next step. One Run can save repeatedly; this implementation retains only the latest snapshot."
+    - "A checkpoint saves progress needed for the next step. One Run can save repeatedly; the earlier private design retained only the latest snapshot."
     - "A snapshot neither proves a tool executed nor authorizes continuation. Recovery still checks original receipts and current execution authority."
     - "Handle pre-write failure, unknown write outcomes and lost leases separately. An auxiliary snapshot failure must not erase confirmed work."
-    - "ETF Agent removed LangGraph to avoid duplicating its own recovery system, not because graph frameworks are unsuitable for Agents."
+    - "The earlier research system removed LangGraph to avoid duplicating its own recovery system, not because graph frameworks are unsuitable for Agents."
     - "Choose recovery by save boundaries and interruption guarantees. Graph snapshots, workflow snapshots and event replay still require external-effect checks."
   appliesTo:
     - "Designing Agent progress and recovery, or comparing checkpoint and durable-workflow approaches."
@@ -52,7 +52,7 @@ A short, simple task can run without one. For longer work or supported waits and
 
 ### What triggers a save?
 
-The execution protocol calls the save interface at explicit stage boundaries. A model saying “I remember” does not create a checkpoint, and every token, event or log entry need not create one. The current ETF Agent implementation has these classes of save call:
+The execution protocol calls the save interface at explicit stage boundaries. A model saying “I remember” does not create a checkpoint, and every token, event or log entry need not create one. The earlier private implementation had these classes of save call:
 
 - **Initialization:** when no checkpoint exists, attempt to save the initial execution position.
 - **Continuation-position updates:** for example, prepare state before a model request, or update the continuation hint after a model turn and its ordered proposals have been sealed but before Host effects are dispatched. The turn and proposals retain their own durable records.
@@ -144,13 +144,30 @@ Think of an execution checkpoint as a work handover. It can point to a completed
 
 **The page disconnects.** If the server process and original run remain valid, research may continue. Reopening the page reads existing content and progress; restoring the display needs no new model call.
 
-**The server process stops.** Recovery first checks for a valid executor, then reconciles fencing, committed work and unresolved requests. ETF Agent currently permits limited loss of uncommitted progress after an ordinary interruption. It does not automatically reconstruct the original root task, child tasks and wait relationships in a new process. The original run is settled according to actual deliverables; an explicit continuation proceeds as a new Run with its own admission.
+**The server process stops.** Recovery first checks for a valid executor, then reconciles fencing, committed work and unresolved requests. The historical private research system permitted limited loss of uncommitted progress after an ordinary interruption. It does not automatically reconstruct the original root task, child tasks and wait relationships in a new process. The original run is settled according to actual deliverables; an explicit continuation proceeds as a new Run with its own admission.
 
 **An authorized control wake arrives.** An accepted human response or Child notification may continue its permitted work when the original wait, safe point, supported format and execution identity match. This requires both a usable checkpoint and a wake accepted by the original control owner. Finding an old database row is insufficient.
 
 **The user asks to stop.** The original control channel first accepts the request, and the current execution seam adopts it. Cancellation and final settlement have their own owners. A failed checkpoint cannot turn an actual cancellation into successful continuation; it also cannot roll back committed reports or confirmed tool effects. Unresolved external effects remain governed by their original request records.
 
 All four paths preserve established facts, but promise different kinds of continuation. Choose the product promise first, then decide how much state a checkpoint must retain.
+
+
+
+<span id="a-disconnected-browser-is-not-a-crashed-agent-why-recovery-need-not-rebuild-the-execution-graph"></span>
+<span id="_1-which-connection-actually-disconnected"></span>
+<span id="_2-why-the-older-recovery-design-was-reasonable—and-why-we-reduced-the-promise"></span>
+<span id="_3-stop-rebuilding-the-graph-not-preserving-its-effects"></span>
+<span id="_4-continue-the-research-by-reusing-evidence-not-execution-authority"></span>
+<span id="_5-keep-legitimate-wakes-instead-of-deleting-every-checkpoint"></span>
+<span id="_6-verify-preserved-facts-not-the-appearance-of-a-reconstructed-graph"></span>
+<span id="conclusion-preserve-truth-not-the-illusion-of-continuous-execution"></span>
+
+## A historical example of deliberately narrowing recovery guarantees
+
+On October 27, 2026 the earlier private research system deliberately accepted loss of a bounded amount of uncommitted work on ordinary process failure, rather than reconstructing the old Root/Child graph by default. Original committed results, unknown external effects, authorization and fencing remained durable. A closed page merely loses its view; a legitimately accepted Human/Child wake keeps its bounded safe-point path; an explicitly new Run may read eligible past materials without inheriting old allowance or execution authority. A database record is not permission to dispatch again, and a missing acknowledgement is not proof of nondispatch. A controlled historical cross-process PostgreSQL safe-point test reread original Tool/Python/ResultRef observations without repeating committed work; the complete closure of that separate simplification Spec was not established, much less arbitrary interruption without loss.
+
+Interpret current public Fundlix continuation using its released contract, not by equating it to the historical private policy. [Fixed historical edition and three-entry diagram](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-disconnect-is-not-crash-recovery-contract.md).
 
 ## 4. Why we used LangGraph, then removed it
 
@@ -213,7 +230,7 @@ An application can choose a checkpoint ID and restore it into a matching workflo
 
 Save boundaries evolve too. Python 1.13.0 added an entry checkpoint before initial execution and another after requested responses arrive but before their consuming step. Original input and human responses thereby become replayable boundary material, rather than only their processed results being saved. [The 1.13.0 upgrade](https://learn.microsoft.com/en-us/agent-framework/support/upgrade/python-1-13-0-workflow-checkpoint-upgrade-guide)
 
-Like LangGraph, it incorporates continuation into the workflow execution model. Our current implementation instead organizes it around application Runs, receipts and accepted control wakes. Compare these concrete states and entry points, not whether every library has a class named Checkpoint. The documented workflow-state scope also provides no basis for inferring a cross-service transaction or exactly-once external publication.
+Like LangGraph, it incorporates continuation into the workflow execution model. The earlier private implementation instead organized it around application Runs, receipts and accepted control wakes. Compare these concrete states and entry points, not whether every library has a class named Checkpoint. The documented workflow-state scope also provides no basis for inferring a cross-service transaction or exactly-once external publication.
 
 ### Temporal: rebuild workflow state from event history
 
@@ -343,7 +360,7 @@ All three existing save entry points use the same interface: ordinary snapshots,
 
 Unlike an “ignore errors” switch, this interface explicitly classifies the save fact; callers still handle it within their own effect scope. Checkpointing can have an independent interface while remaining inside Recovery's existing storage and authority boundaries.
 
-The interface and all three call-site migrations are integrated into the current implementation. Local verification without real-model calls and independent review covered the original recovery, terminal and wait seams. **Existing boundary tests already passed before this refactor and continued to pass afterward. The established change is centralized classification with preserved tested behavior, not conversion of previously failing business tasks into successes.** This change neither rewrote storage transactions nor expanded recovery after ordinary interruptions. Those engineering results do not establish acceptance with real models, a production database or a deployed service. The remote CI run failed without a reported cause; it cannot be counted as a successful remote pipeline.
+The interface and all three call-site migrations were integrated into the earlier private implementation. Local verification without real-model calls and independent review covered the original recovery, terminal and wait seams. **Existing boundary tests already passed before this refactor and continued to pass afterward. The established change is centralized classification with preserved tested behavior, not conversion of previously failing business tasks into successes.** This change neither rewrote storage transactions nor expanded recovery after ordinary interruptions. Those engineering results do not establish acceptance with real models, a production database or a deployed service. The remote CI run failed without a reported cause; it cannot be counted as a successful remote pipeline.
 
 Existing initial-checkpoint handling remains narrow, and its separate qualification is unfinished. Other independent checkpoint work is not automatically completed by this interface consolidation. A clearer module boundary does not mean every recovery scenario in the wider system has been verified.
 
@@ -366,7 +383,7 @@ This update inspected the [fixed test source](https://github.com/hpoenixf/open-e
 - With a committed result, assert one total tool dispatch, one stored tool message and one consumed ID after recovery.
 - With dispatch but no result, assert `TOOL_OUTCOME_UNKNOWN`, one unresolved effect and still only one effect invocation in the recorded attempts.
 
-Inspect call counts, original receipts and final status rather than the amount of generated prose. These tests need no live model calls and do not reproduce the complete private-system isolation protocol. The [current project entry](https://github.com/hpoenixf/open-etf-agent) links newer versions, whose behavior should be read against their own documentation.
+Inspect call counts, original receipts and final status rather than the amount of generated prose. These tests need no live model calls and do not reproduce the complete private-system isolation protocol. The [current project entry](https://github.com/hpoenixf/fundlix) links newer versions, whose behavior should be read against their own documentation.
 
 ## Design for the next handover
 
@@ -376,7 +393,8 @@ Before designing the next checkpoint, answer three questions: **Who will read th
 
 ## Further reading
 
-- [A Disconnect Is Not a Crash: Why an Agent Need Not Restore Its Original Execution Graph](agent-disconnect-is-not-crash-recovery-contract.md)
+[Asynchronous research: real delivery and notification](agent-asynchronous-research-time-bound-delivery.md) · [When saved results are actually consumed](tool-results-outside-model-context.md)
+
 - [When Every Module Can Say No: Run Termination, Stage Budgets and Safe Recovery](agent-veto-authority-and-run-termination.md)
 - [When Context Fills Up, Why Not Just Ask a Model to Summarize the History?](agent-main-run-context-compaction.md)
 

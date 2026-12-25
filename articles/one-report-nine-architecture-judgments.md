@@ -62,7 +62,7 @@ readingBrief:
 
 假设把这项工作分成三期：第一期交付带原文出处、能够打开的单次比较报告；第二期再处理更长的研究和必要的恢复；第三期再考虑多种资料格式或持续更新。每期的完成条件分别写清，例如第一期要验证报告能否保存、打开和回到对应原文。某一期完成只说明它自己的承诺成立，不等于后续功能已经实现，也不免除原本需要的授权和来源保护。这是沿本案例作的分期示意，不是 Lab 已交付这三期的声明。
 
-这种排序来自我们对[周报大 Spec 分期交付的复盘](https://hpoenixf.com/fundlix-article/articles/agent-weekly-review-staged-delivery)：当外围能力与首份交付混在一起时，项目可能一直在推进，却迟迟没有用户能取得的结果。报告案例借用的是“先定义第一份结果，再安排必要依赖”的判断，而不是把周报的开发经历移植成这份报告实际发生过的事。
+这种排序来自我们对[周报大 Spec 分期交付的复盘](https://hpoenixf.com/fundlix-article/articles/032-ai-development-from-bug-loop-to-task-convergence#做了一整晚-周报还停在外围-我们为什么把一个大-spec-拆成三期)：当外围能力与首份交付混在一起时，项目可能一直在推进，却迟迟没有用户能取得的结果。报告案例借用的是“先定义第一份结果，再安排必要依赖”的判断，而不是把周报的开发经历移植成这份报告实际发生过的事。
 
 这也是之后讨论架构时的参照：每增加一个能力，都要能指出它改变了用户任务的哪一部分，或保护了哪一项真实边界。组件多、目录整齐、运行次数增加，都不能自行说明这份报告变得更有用。
 
@@ -370,7 +370,7 @@ const multiple = newLimit / oldLimit; // 5 倍
 | 设计职责怎样划分：事实、权力、故障与价值 | [Model、Runtime、MCP、Skill 的职责](https://hpoenixf.com/fundlix-article/articles/agent-model-runtime-mcp-skill-boundaries) · [否决权与 Run 终结权](https://hpoenixf.com/fundlix-article/articles/agent-veto-authority-and-run-termination) |
 | 一项能力的稳定边界在哪里 | [差异化演进契约：稳定什么，改变什么](https://hpoenixf.com/fundlix-article/articles/agent-differentiated-evolution-contracts) |
 | 结果经过多次传递还能相信什么 | [金融 Agent 的可信证据链](https://hpoenixf.com/fundlix-article/articles/financial-agent-trustworthy-evidence-chain) |
-| 复杂需求应该如何分期 | [周报大 Spec 为什么拆成三期](https://hpoenixf.com/fundlix-article/articles/agent-weekly-review-staged-delivery) |
+| 复杂需求应该如何分期 | [周报大 Spec 为什么拆成三期](https://hpoenixf.com/fundlix-article/articles/032-ai-development-from-bug-loop-to-task-convergence#做了一整晚-周报还停在外围-我们为什么把一个大-spec-拆成三期) |
 | 如何选择验证并定位失败 | [测试全绿、模型有返回，就算 Agent 成功了吗](https://hpoenixf.com/fundlix-article/articles/honest-agent-evaluation) · [别把每个失败都算给模型](https://hpoenixf.com/fundlix-article/articles/agent-failure-is-a-boundary-problem) |
 | 如何让旧方案真正退出 | [工程 Context 与 History：知识如何退役](https://hpoenixf.com/fundlix-article/articles/027-agent-context-document-history) |
 

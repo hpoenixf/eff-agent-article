@@ -63,6 +63,25 @@ The [Daily Worker switch-back experiment](https://github.com/hpoenixf/open-etf-a
 
 Refusing to resend prevents duplication; it does not prove receipt. If the product must confirm delivery automatically, it also needs a queryable receipt or an idempotency protocol. The [architecture panorama](./agent-independent-evolution-panorama.md) records the experiment and its limits.
 
+
+
+<span id="why-did-one-subagent-change-hold-up-our-work-for-an-entire-day"></span>
+<span id="why-did-one-rule-spread-across-modules"></span>
+<span id="shared-state-defeats-file-boundaries"></span>
+<span id="old-compatibility-promises-quietly-become-permanent-costs"></span>
+<span id="tests-inherit-obsolete-contracts-too"></span>
+<span id="parallel-work-depends-on-boundaries-not-just-headcount"></span>
+<span id="leave-each-problem-with-the-right-owner"></span>
+<span id="further-reading"></span>
+
+## A real retrospective: one Child change reached two stores and recovery
+
+On October 25, 2026 an earlier private research Agent's Child work was blocked: one handoff rule was interpreted in a recovery codec exceeding five thousand lines, an in-memory store and a PostgreSQL store, and two changes touched all three. The problem was not too few folders but multiple owners of one decision; even an encapsulated publication candidate leaked a mutable reference. The refactor separated the Human acceptance fact, Child business decision, storage's original transaction/concurrency controls and the Run's final state. Parallel work was organized by shared invariants rather than paths.
+
+Old pending Main @39/@44 readers with no current consumers were retired; still-consumed HIO @41 and composite Child @43 requests retained original identity, arguments and tool descriptions. This is a historical protocol decision, not a current public compatibility guarantee. Red tests also require precise attribution: a PostgreSQL case failed at a 1.5-second helper wait before the business assertion; improving coordination preserved that assertion. Other obsolete fixtures used `type:"web"` while the then-current input required `agentId`: migrate the real input rather than revive the obsolete product contract. On October 27 the defined offline/PG/fixture engineering scope passed; production, live-model quality, maintenance efficiency and complete data scope were not independently established.
+
+[Fixed historical edition and its concrete prevention rules](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-runtime-refactor-one-day-blocked.md). Retiring readerless protocols must not erase useful historical facts or negative assertions.
+
 ## Put a small migration table in the Spec
 
 Use it when the executor, write path, evidence semantics, or client state protocol changes. Routine feature work and directory moves with no semantic change do not need it.
@@ -78,4 +97,4 @@ Use it when the executor, write path, evidence semantics, or client state protoc
 
 A rollback is not a database rewind. It cannot unmake an external call. Route new tasks back as one action; handle accepted, committed, and uncertain work as separate actions. Each batch can then be explained, verified, and stopped on its own.
 
-For long-lived responsibility boundaries, see [how the four layers evolve independently](/en/articles/agent-independent-evolution-panorama). To apply the table, start with the [existing Spec and acceptance workflow](/en/articles/agent-spec-driven-development-panorama). Principles identify the boundary; the Spec turns a particular handoff into a testable promise. For public examples of agent engineering, see [Fundlix](https://github.com/hpoenixf/open-etf-agent).
+For long-lived responsibility boundaries, see [how the four layers evolve independently](/en/articles/agent-independent-evolution-panorama). To apply the table, start with the [existing Spec and acceptance workflow](/en/articles/agent-spec-driven-development-panorama). Principles identify the boundary; the Spec turns a particular handoff into a testable promise. For public examples of agent engineering, see [Fundlix](https://github.com/hpoenixf/fundlix).

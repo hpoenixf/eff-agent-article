@@ -58,7 +58,7 @@ readingBrief:
 
 这不是承诺所有改动只改一个文件。若新方法需要增加“等待人工确认”的持久状态，真实消费者就受到了影响，必须一起设计。先说明是否改变了数据和行为约定，才能判断协调范围。
 
-ETF Agent 的子任务重构也来自类似摩擦：交接规则散在运行时、恢复编解码和两种存储中，同一条规则需要反复解释。把领域判断收回负责它的模块，让存储继续负责原事务，解决的是责任归属；再区分哪些方法可变、哪些交接事实稳定，才解决演进策略。具体过程见[Runtime 重构复盘](agent-runtime-refactor-one-day-blocked.md)。相关工程验证不能替代真实研究质量或维护成本收益的比较。
+ETF Agent 的子任务重构也来自类似摩擦：交接规则散在运行时、恢复编解码和两种存储中，同一条规则需要反复解释。把领域判断收回负责它的模块，让存储继续负责原事务，解决的是责任归属；再区分哪些方法可变、哪些交接事实稳定，才解决演进策略。具体过程见[Runtime 重构复盘](agent-refactor-with-stable-contracts.md#一个-subagent-改动-为什么拖住了我们整整一天)。相关工程验证不能替代真实研究质量或维护成本收益的比较。
 
 ## 四、方法升级之后，旧结果应该怎样打开
 
@@ -161,7 +161,7 @@ AffectedContracts --> AdapterChecks["适配器检查"]
 
 ## 延伸阅读与交流
 
-- [Runtime 重构复盘](agent-runtime-refactor-one-day-blocked.md)：本文思考来自哪些实际职责问题。
+- [Runtime 重构复盘](agent-refactor-with-stable-contracts.md#一个-subagent-改动-为什么拖住了我们整整一天)：本文思考来自哪些实际职责问题。
 - [代码与系统演化](code-cheaper-systems-harder-to-evolve.md)：怎样减少依赖和退出成本。
 - [Memory：保存、召回与遗忘](026-agent-memory-forget-durable-effects.md)：方法变化与数据使用保护的具体案例。
 - [按接口区分稳定性与演进方式](/principles#method-7)：原则导航。

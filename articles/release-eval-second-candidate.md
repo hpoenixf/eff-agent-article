@@ -1,78 +1,37 @@
 ---
-title: "从 8/10 到 10/10，同一个版本为什么保留两份成绩？"
-description: "一次早晚报调度改动带来两道很难公平评分的题。把代码契约、行为证据和交付结论拆开，看看为什么旧成绩应该保留，新成绩也不能用来证明模型变强。"
-date: 2026-12-22
-readingBrief:
-  takeaways:
-    - "拿不到原答正文，就不能替答题者编造失分原因。"
-    - "精确标识适合检查接口契约，行为判断题应提供能够区分结论的证据。"
-    - "新包和新题单可以重新验收，跨批次成绩不能拼成一次通过。"
-  appliesTo:
-    - "维护 Agent 回归题库、设置上线资格或调查评测失败的人。"
-  notFor:
-    - "根据两次十题测试给模型排名。"
+title: "从 8/10 到 10/10，同一个版本为什么保留两份成绩？（已合并）"
+search: false
+outline: false
 ---
 
-# 从 8/10 到 10/10，同一个版本为什么保留两份成绩？
+<script setup>
+import { onMounted } from 'vue'
+import { withBase } from 'vitepress'
+onMounted(() => {
+  window.location.replace(withBase("/articles/fundlix-eval-release-evidence-panorama") + (window.location.hash || "#从-8-10-到-10-10-同一个版本为什么保留两份成绩"))
+})
+</script>
 
-十道题全部发出，十份原答全部找回，八道合格。发布要求至少九道合格，结果很清楚，这一批没过。
+# 从 8/10 到 10/10，同一个版本为什么保留两份成绩？（已合并）
 
-麻烦从下一句开始。有人问：“那两道到底错在哪儿？”
+本文已并入现行主文；旧书签仍可到达对应章节。禁用自动跳转时，也可从下面直接阅读。
 
-我们能看到失分项涉及什么，也能核对代码。第七题问调度器这一轮没有认领任务时的状态。第八题问巡查历史邮件时失败发生在哪个阶段。两题都要求给出准确的内部英文标识，题面却没给出足以推出拼写的材料。当时用于排查的视图没有展示原答正文。
+[继续读主文](fundlix-eval-release-evidence-panorama.md)
 
-**知道哪一题没有拿分，距离知道它为什么没拿分，还差一份证据。** 可能是概念理解错了，可能是说对了行为却写了另一个词。也可能还有我们没有看到的偏差。没有原文，这些解释都只能留在假设栏里。
+<span id="从-8-10-到-10-10-同一个版本为什么保留两份成绩"></span>
 
-## 先亲自答一次
+[从 8/10 到 10/10，同一个版本为什么保留两份成绩？](fundlix-eval-release-evidence-panorama.md#从-8-10-到-10-10-同一个版本为什么保留两份成绩)
 
-下面是根据[公开测试](https://github.com/hpoenixf/fundlix/blob/v2.0.8/test/daily-brief-scheduler-diagnostics.test.mjs)改写的教学情境。时间和选项是为了讲解而设置的。
+<span id="先亲自答一次"></span>
 
-早上 8 点 02 分，后台完成一轮巡查，没有领到新任务。8 点 06 分，下一轮处理积压邮件时出现错误。8 点 09 分，第三轮再次没有领到任务。三个时间点都落在同一个 15 分钟窗口内。相同信号在窗口内只记一次，不同信号各自保留。
+[先亲自答一次](fundlix-eval-release-evidence-panorama.md#先亲自答一次)
 
-![三轮巡查只有两种信号。第三轮与第一轮重复，第二轮的邮件检查失败仍然可见。](../visuals/release-eval-second-candidate/zh-1.svg)
+<span id="精确字符串也有它的位置"></span>
 
-现在有两种问法。
+[精确字符串也有它的位置](fundlix-eval-release-evidence-panorama.md#精确字符串也有它的位置)
 
-**问法一。** 请写出第二轮错误在日志协议中的精确英文值。
+<span id="版本号可以相同-两次考试要分开"></span>
 
-如果没有提供字段定义，`mail-check`、`outbox`、`pending-mail` 从英语上都说得通。要求答题人命中最后一个词，实际上还在考他有没有见过这份约定。
+[版本号可以相同，两次考试要分开](fundlix-eval-release-evidence-panorama.md#版本号可以相同-两次考试要分开)
 
-**问法二。** 值班同事看见两条日志，认为上午只巡查了两次，还断定今天的早报没有发出去。哪两个推断需要撤回？要继续排查，下一步找什么？
-
-第一，重复信号被抑制，记录数无法还原巡查次数。第二，处理积压邮件时出错，仍不能确定哪一封信受到了影响。接下来该按日期和报告场次去查对应任务，再找该任务的投递凭证。如果只答“邮件系统出了问题”，这道题依然拿不到完整分数。
-
-## 精确字符串也有它的位置
-
-假如升级之后，监控程序用 `pending-mail` 做过滤，而 Worker 突然改成了 `pending_mail`，人能看懂，告警却可能安静下来。这时拼写差一位也值得拦截。
-
-所以我会把字符串检查留给可以直接读取字段定义的程序。要考模型能否依据手册读日志，就把字段表一起交给它，再要求精确引用。要考排障，重点放在它有没有区分观测范围，能否指出下一份具体证据。
-
-在 [v2.0.8 源码](https://github.com/hpoenixf/fundlix/tree/v2.0.8) 根目录，用支持项目的 Node.js 26 可以单独运行这组检查。
-
-```sh
-node --test test/daily-brief-scheduler-diagnostics.test.mjs
-```
-
-第一项把未认领、历史邮件阶段失败、认领阶段失败各发两遍，检查最后恰好留下三种记录。第二项故意让日志写入失败一次，看后续阶段能否继续被报告。两项都通过，说明这里的诊断行为满足样例。它们没有向真实邮箱发信。
-
-## 版本号可以相同，两次考试要分开
-
-旧题封存以后，我们把“回答者能从哪里得到这个结论”提前到出题环节。涉及内部常量的题，先找可供回答者使用的依据。找不到就换成有证据的行为判断。评分线保持原样。
-
-代码这边也有实际改动。[新候选](https://github.com/hpoenixf/fundlix/commit/d97b9ff12ac99ea3d229ce09cf49f44b5fbd6f73)从日志可见的状态、原因和阶段生成去重依据，补了混合巡查和写入失败测试。它有独立的包和冻结题单，十道题都用新的运行记录。
-
-![同一个版本下各自完整的两批验收。旧批保留八道合格，新批独立取得十道合格；两批之间没有借分。](../visuals/release-eval-second-candidate/zh-2.svg)
-
-[正式发布页](https://github.com/hpoenixf/fundlix/releases/tag/v2.0.8)记录了新候选的十份原答、十道合格和零未知。保留旧批次，才能回答“第一次为什么没发”。把新记录单独保存，才能回答“最后放行的到底是哪份包”。
-
-读到这里，最容易写出的标题是“优化提示，准确率提升二十个百分点”。这个结论经不起追问。候选改过，题目也变了，十题的样本又小。要估计出题方式本身的作用，得另做实验，固定程序、模型和材料，让两套问法考同一组行为，让盲审者按事先写好的规则判分。
-
-这次我们解决了一个范围更明确的问题。面对一份没有过线的记录，团队终于能修题、修程序、再验收，同时保留当初说“不发”的全部理由。
-
-延伸阅读：[十道题怎样进入发布判断](/articles/fundlix-eval-release-evidence-panorama) · [真测结束后怎样取回同一批原答](/articles/github-actions-release-costs#真测还在跑-github-actions-可以先退出吗)
-
-[应用路线图](https://github.com/hpoenixf/fundlix/blob/v2.0.8/docs/plan/application-integration-roadmap.zh-CN.md)列出后续方向，具体交付以相应版本的发布记录为准。
-
----
-
-[Fundlix 源码](https://github.com/hpoenixf/fundlix) · 如果这篇文章对你有用，欢迎给项目点一颗 Star。
+[固定原始历史全文](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/release-eval-second-candidate.md)

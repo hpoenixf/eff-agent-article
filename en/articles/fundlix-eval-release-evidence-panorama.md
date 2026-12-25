@@ -96,6 +96,23 @@ If a downstream consumer requires an exact directory name, an extra character is
 
 The [pinned public Fundlix Eval source](https://github.com/hpoenixf/fundlix-eval/tree/5d5c7f2f83ba06f8aa537e71c360c398e110284a) provides offline literal grading, frozen sampling, and controlled regrades. It can read saved answers or Fundlix CLI reports; read the verdict from the result file rather than inferring it from a successful exit code. The 1.4.4 record still says nine passes under the rule in force at the time, not a hypothetical perfect score under a relaxed rule. That awkward number makes it possible to see what moving the line would change.
 
+
+
+<span id="from-8-10-to-10-10-why-one-release-keeps-both-scores"></span>
+<span id="try-answering-first"></span>
+<span id="where-exact-strings-belong"></span>
+<span id="one-version-two-separate-examinations"></span>
+
+## Two scores for one version: fix the question and behavior, not the historical score
+
+On December 22, 2026 the first v2.0.8 candidate sent ten questions and recovered all ten answers; eight qualified, below the 9/10 threshold. The misses concerned scheduler diagnostics and the stage of a historical mail-check failure. Both expected precise internal labels without providing a source from which the spelling could be derived; the investigation view did not show the original answers, so no specific explanation of their mistakes is established. A better behavior question uses three checks in one 15-minute window: duplicate signals are suppressed and distinct signals survive. Two logs cannot establish two executions or prove that today's report did not arrive. Inspect its particular date, slot, task, and delivery receipt. Deterministic interface tests should still require the exact label.
+
+The [published test](https://github.com/hpoenixf/fundlix/blob/v2.0.8/test/daily-brief-scheduler-diagnostics.test.mjs) checks repeated distinct diagnostics and failed log writes without sending mail. The [new candidate](https://github.com/hpoenixf/fundlix/commit/d97b9ff12ac99ea3d229ce09cf49f44b5fbd6f73) fixed mixed diagnostics and deduplication with an independent package and frozen question set; the [release record](https://github.com/hpoenixf/fundlix/releases/tag/v2.0.8) records ten answers, ten qualifiers, zero unknown. Both program and questions changed, and ten is a small sample. It cannot establish a twenty-point gain in model quality. Isolating question-design effects requires a separate fixed program/model/material/rubric experiment.
+
+![Two independent candidate records, not eight scores borrowed into ten](../../visuals/release-eval-second-candidate/en-2.svg)
+
+[Fixed historical edition and original diagnostic figure](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/release-eval-second-candidate.md). These are historical observations, not a new run.
+
 ## Failed runs, regrades and new experiments deserve separate rows
 
 Keeping old answers doesn't make them valid for a new question. Change a cutoff date, evidence document or allowed tool and you change what the respondent could see. An old answer cannot demonstrate the behavior of a model presented with the new world. Changing only whether a trailing slash is acceptable is different: the same prompt and original answer can receive a separately versioned regrade. A useful first question is: *Did the world visible to the respondent change?* If it did, run again. If not, still check that the new scoring rule applies.

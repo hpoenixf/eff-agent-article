@@ -433,7 +433,7 @@ test('execution identity panorama keeps its learning route, localized figures an
 
 test('application engineering has one canonical identity and complete bilingual essays', () => {
   const app = collection('application')
-  const expected = ["agent-app-compose-first-deployment","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-connection-diagnostics","agent-app-fixed-preview-release","fundlix-operations-panorama","github-actions-release-costs","release-eval-second-candidate","github-issue-start-service-receipt","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-transactional-notification-outbox","agent-app-identity-provider-migration","fundlix-credential-lifecycle-panorama","agent-app-versioned-ai-writeback"]
+  const expected = ["agent-app-compose-first-deployment","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-connection-diagnostics","agent-app-fixed-preview-release","fundlix-operations-panorama","github-actions-release-costs","github-issue-start-service-receipt","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-transactional-notification-outbox","agent-app-identity-provider-migration","fundlix-credential-lifecycle-panorama","agent-app-versioned-ai-writeback"]
   assert.deepEqual(slugs(app), expected)
   for (const slug of expected) {
     assert.ok(englishArticleSlugs.includes(slug))
@@ -801,6 +801,158 @@ test('consolidated material, review, provider and research readings retain legac
    assert.ok(page.includes('search: false'));
    assert.ok(page.includes(']('+row.target+'.md)'));
    for(const id of ids){assert.ok(page.includes('id="'+id+'"'));assert.ok(receiving.includes('id="'+id+'"'));}
+   assert.ok(receiving.includes('https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/'+prefix+'articles/'+old+'.md'));
+  }
+ }
+});
+
+
+test('consolidated release, engineering and lifecycle readings retain legacy fragments', async () => {
+ const {mergedArticles}=await import('../book.mjs');
+ const rows={
+  "release-eval-second-candidate": {
+    "target": "fundlix-eval-release-evidence-panorama",
+    "zh": [
+      "从-8-10-到-10-10-同一个版本为什么保留两份成绩",
+      "先亲自答一次",
+      "精确字符串也有它的位置",
+      "版本号可以相同-两次考试要分开"
+    ],
+    "en": [
+      "from-8-10-to-10-10-why-one-release-keeps-both-scores",
+      "try-answering-first",
+      "where-exact-strings-belong",
+      "one-version-two-separate-examinations"
+    ]
+  },
+  "agent-runtime-refactor-one-day-blocked": {
+    "target": "agent-refactor-with-stable-contracts",
+    "zh": [
+      "一个-subagent-改动-为什么拖住了我们整整一天",
+      "一条规则-为什么会散落在多个模块",
+      "共享状态让文件边界失效",
+      "旧兼容承诺会悄悄变成永久负担",
+      "测试也会继承已经过期的契约",
+      "并行能力取决于边界-而不只是人数",
+      "把问题留在该由谁解决的地方",
+      "延伸阅读"
+    ],
+    "en": [
+      "why-did-one-subagent-change-hold-up-our-work-for-an-entire-day",
+      "why-did-one-rule-spread-across-modules",
+      "shared-state-defeats-file-boundaries",
+      "old-compatibility-promises-quietly-become-permanent-costs",
+      "tests-inherit-obsolete-contracts-too",
+      "parallel-work-depends-on-boundaries-not-just-headcount",
+      "leave-each-problem-with-the-right-owner",
+      "further-reading"
+    ]
+  },
+  "agent-weekly-review-staged-delivery": {
+    "target": "032-ai-development-from-bug-loop-to-task-convergence",
+    "zh": [
+      "做了一整晚-周报还停在外围-我们为什么把一个大-spec-拆成三期",
+      "一、我们原本只是想让-agent-写一份周报",
+      "二、一个晚上过去了-我们还在完善外围能力",
+      "三、真正改变方向的-是重新定义第一份结果",
+      "四、html-又让我们发现-有些能力根本不该属于周报",
+      "五、一期、二期、三期-最后到底怎样划分",
+      "六、拆分之后-交付终于有了可证明的结果",
+      "七、怎样防止下一个大-spec-再次陷入这种困境",
+      "第一-设计阶段必须先说清第一份交付物",
+      "第二-允许完整设计-但不允许提前实施所有阶段",
+      "第三-真正按阶段维护任务和验收-不只是给清单加标签",
+      "第四-把-是否值得新增机制-放回原有设计评审",
+      "第五-验收沿真实交付路径-证据足够就停止扩大范围",
+      "这一套方法什么时候启动",
+      "八、最后-我们改变了对完整设计的理解",
+      "延伸阅读与交流"
+    ],
+    "en": [
+      "we-spent-an-entire-evening-on-a-weekly-report—why-was-the-first-deliverable-still-missing",
+      "_1-we-only-wanted-the-agent-to-write-a-weekly-review",
+      "_2-an-evening-later-we-were-still-building-the-periphery",
+      "_3-the-turning-point-was-redefining-the-first-result",
+      "_4-html-revealed-that-some-capabilities-did-not-belong-to-weekly-reviews",
+      "_5-what-did-the-three-phases-actually-deliver",
+      "_6-after-the-split-delivery-became-something-we-could-demonstrate",
+      "_7-how-we-tried-to-prevent-the-next-oversized-spec",
+      "first-define-the-first-deliverable-during-design",
+      "second-design-broadly-but-do-not-implement-every-phase-early",
+      "third-give-each-phase-a-real-task-queue-and-acceptance-boundary",
+      "fourth-review-whether-a-new-mechanism-is-needed-at-all",
+      "fifth-verify-the-real-delivery-path-and-stop-when-the-question-is-answered",
+      "when-should-this-approach-be-used",
+      "_8-what-changed-in-our-idea-of-a-complete-design",
+      "further-reading"
+    ]
+  },
+  "agent-disconnect-is-not-crash-recovery-contract": {
+    "target": "agent-checkpoint-ownership-and-recovery",
+    "zh": [
+      "断线不是崩溃-为什么-agent-不必恢复原来的执行图",
+      "一、先问清哪一种连接断了",
+      "二、旧方案当时为什么合理-现在为何愿意后退",
+      "三、取消旧图重建-不能取消原效果",
+      "四、短期继续研究-继承材料-不继承执行权",
+      "五、保留受限唤醒-不要一刀切关掉恢复",
+      "六、把验收从-能重建图-改为-没有丢失该保留的事实",
+      "结语-恢复最重要的是保持事实-不是维持幻觉",
+      "延伸阅读"
+    ],
+    "en": [
+      "a-disconnected-browser-is-not-a-crashed-agent-why-recovery-need-not-rebuild-the-execution-graph",
+      "_1-which-connection-actually-disconnected",
+      "_2-why-the-older-recovery-design-was-reasonable—and-why-we-reduced-the-promise",
+      "_3-stop-rebuilding-the-graph-not-preserving-its-effects",
+      "_4-continue-the-research-by-reusing-evidence-not-execution-authority",
+      "_5-keep-legitimate-wakes-instead-of-deleting-every-checkpoint",
+      "_6-verify-preserved-facts-not-the-appearance-of-a-reconstructed-graph",
+      "conclusion-preserve-truth-not-the-illusion-of-continuous-execution",
+      "further-reading"
+    ]
+  },
+  "agent-three-host-lifecycle-architecture": {
+    "target": "fundlix-operations-panorama",
+    "zh": [
+      "把-agent-拆成三个进程-究竟换来了什么-从单体-runtime-到独立宿主",
+      "一、先算清收益-不是更快-而是可以分别停、分别继续",
+      "产品服务维护时-已确认的后台研究仍能完成",
+      "product-出现故障时-普通研究和已保存成果可以保持独立",
+      "交互优先级变得可定义-也可验证",
+      "二、为什么恰好三个-而不是把每个模块都做成服务",
+      "三、沿一次定时研究-看它怎样完整跨过三个宿主",
+      "四、第一道架构关-前台排队-为什么后台-run-仍然能先创建",
+      "五、第二道架构关-旧-worker-掉线后-新-worker-凭什么接管",
+      "六、第三道架构关-product-端口还在-为什么请求可能发错进程",
+      "七、成本、边界和采用条件-什么情况下不该拆",
+      "结语-真正拆开的-是运行生命周期",
+      "延伸阅读"
+    ],
+    "en": [
+      "why-split-an-agent-into-three-processes-independent-lifecycles-without-splitting-business-truth",
+      "_1-what-actually-improved-independence-not-a-benchmark-speedup",
+      "maintenance-of-product-services-no-longer-inherently-interrupts-accepted-research",
+      "a-product-failure-need-not-make-ordinary-research-unavailable",
+      "foreground-work-obtains-an-enforceable-narrow-priority-rule",
+      "_2-why-three-hosts-rather-than-a-microservice-per-module",
+      "_3-follow-one-confirmed-research-schedule-end-to-end",
+      "_4-challenge-one-why-did-a-queued-foreground-request-lose-to-a-new-background-run",
+      "_5-challenge-two-when-a-worker-disappears-what-allows-takeover",
+      "_6-challenge-three-a-product-port-can-listen-after-the-original-product-is-gone",
+      "_7-costs-and-decision-criteria-when-should-an-agent-stay-in-one-process",
+      "conclusion-separate-lifetimes-not-sources-of-truth",
+      "further-reading"
+    ]
+  }
+};
+ for(const [old,row] of Object.entries(rows)){
+  assert.equal(mergedArticles[old],row.target);
+  for(const [prefix,ids] of [['',row.zh],['en/',row.en]]){
+   const page=text(prefix+'articles/'+old+'.md'), receiving=text(prefix+'articles/'+row.target+'.md');
+   assert.ok(page.includes('search: false'));
+   assert.ok(page.includes(']('+row.target+'.md)'));
+   for(const id of ids){assert.ok(page.includes('id="'+id+'"'));assert.ok(receiving.includes('id="'+id+'"') || (old==='agent-disconnect-is-not-crash-recovery-contract' && ((id==='延伸阅读'&&receiving.includes('## 延伸阅读'))||(id==='further-reading'&&receiving.includes('## Further reading')))));}
    assert.ok(receiving.includes('https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/'+prefix+'articles/'+old+'.md'));
   }
  }

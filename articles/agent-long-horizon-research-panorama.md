@@ -305,6 +305,6 @@ ETF Agent 选择由既有原生循环直接顺序推进模型回合、动作执�
 
 [全景系列](/panorama) · [完整英文版](/en/articles/agent-long-horizon-research-panorama)
 
-延伸阅读：[后台研究与前台交互](agent-client-interaction-panorama.md#想聊就聊-没收-ai-对话框的中止按钮-一天让你的-agent-支持异步后台深度研究)提供真实交互案例；[同一 Run 上下文压缩](agent-main-run-context-compaction.md)展开工作集减负；[断线与恢复](agent-disconnect-is-not-crash-recovery-contract.md)讨论执行生命期；[异步研究的时间约定](agent-asynchronous-research-time-bound-delivery.md)讨论期限与阶段成果。
+延伸阅读：[后台研究与前台交互](agent-client-interaction-panorama.md#想聊就聊-没收-ai-对话框的中止按钮-一天让你的-agent-支持异步后台深度研究)提供真实交互案例；[同一 Run 上下文压缩](agent-main-run-context-compaction.md)展开工作集减负；[断线与恢复](agent-checkpoint-ownership-and-recovery.md#断线不是崩溃-为什么-agent-不必恢复原来的执行图)讨论执行生命期；[异步研究的时间约定](agent-asynchronous-research-time-bound-delivery.md)讨论期限与阶段成果。
 
 更多工程实践见 [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article)，欢迎 Star，方便后续阅读。
