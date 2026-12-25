@@ -281,6 +281,7 @@ export const collections = [
           ["fundlix-eval-release-evidence-panorama", "从十道真题到一次发版：Fundlix Eval 的证据链"],
           ["agent-evaluation-effective-identity-reuse", "Agent 测评的身份难题：一次任务换了模型，历史成绩还能算数吗？"],
           ["agent-evaluation-set-for-iteration", "怎样建立贯穿研发与验收的 Agent 评测集"],
+          ["agent-evaluation-environment-design", "昨天测了 75 分，今天测了 90 分，Agent 真的变强了吗？"],
           ["agent-comparison-eligible-pairs", "两个 Agent 都答对了，为什么还不能说谁更强？"],
           ["agent-counterfactual-replay", "Agent 答错了，怎样证明究竟是哪一个环节出了问题？"],
           ["agent-multi-agent-value-evaluation", "多 Agent 值不值得开？我们测了启动、送达和最终收益"],
