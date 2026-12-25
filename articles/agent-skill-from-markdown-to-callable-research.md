@@ -17,6 +17,9 @@ import { withBase } from 'vitepress'
 
 # Skill 与普通 Prompt 有什么不同？从按需加载到脚本执行
 
+> **Fundlix v2.2.2 公开模块 · Skill：** 公开 Skill 目录先给元数据，选择后按原快照读取正文与受限资源，拒绝重复名称、超限及越界资源。方法说明不能给模型增加工具权；旧 Skill 图是历史设计。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/skills/catalog.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/skills.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 > **范围：** 文章保留早期 Skill 执行机制的历史设计例。现行 Fundlix 的公开[Skill 目录](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/skills/catalog.mts)和[可信插件加载](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/tools/plugins.mts)是可核对的源码；公开可信插件不是 JavaScript 沙箱。下文历史 Docker 分析路径不等于当前公开 Skill 提供系统隔离。
 
 假设用户问：“比较两只指数基金的跟踪质量，再看看它们在我的组合里是否重复暴露。”

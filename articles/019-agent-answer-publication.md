@@ -18,6 +18,9 @@ readingBrief:
 
 # Agent 已经生成答案，为什么还需要一个独立的发布系统？
 
+> **Fundlix v2.2.2 公开模块 · Publication：** Publication 接收已封存正文并保存原版本；终态恢复读原提交回执，缺失或不一致绑定在模型请求之前拒绝。一份合法正文不依赖可选 Report 文件先成功。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/publication.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/publication-runtime.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 一个研究 Agent 先后查了组合、检索了资料，模型终于写出了回答。服务端已经拿到 Markdown，似乎只要把字符串转发给浏览器就可以了。
 
 渐进回答、来源撤销和断线恢复让问题具体起来：正文可能已显示但还没保存；一段已提交，下一次模型调用仍可能失败；新预览和旧回执也可能同版本号却带着不同来源提示。若用最后一次模型调用的结果判断整篇答案是否存在，就会抹掉前面已经发生的事实。

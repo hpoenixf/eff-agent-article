@@ -13,6 +13,9 @@ readingBrief:
 ---
 # Agent 问完用户之后：持久人机交互如何接回原研究
 
+> **Fundlix v2.2.2 公开模块 · Human Interaction：** 普通澄清的问题、回复与原任务接续是持久的人机交互；回复经过原 Session 的写入边界，不替代另需明确授权的业务动作确认。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/human/response.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/postgres-runtime-response-write.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 一份基金风险报告已经收集了披露资料，却还不知道该用哪个基准比较。Agent 向用户提问后，应该停下来，还是继续工作？
 
 答案取决于接下来要做什么。整理基金费用、核对披露日期，不需要先知道基准；计算相对收益、给出相对风险判断，则需要。如果把整个任务都停住，会浪费可以并行推进的时间；如果一边问一边默认一个基准算下去，最后很可能返工，甚至把猜测写成结论。

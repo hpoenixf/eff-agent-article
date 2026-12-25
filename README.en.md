@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-25 · Updated · [Six-Layer Request Lifecycle: From Prompt to Visible Answer](en/articles/017-prompt-to-answer-six-layer-panorama-v3.md)
-- 2026-12-25 · Updated · [Checkpoint System Design: What Does an Agent Save, and What Lets It Continue?](en/articles/agent-checkpoint-ownership-and-recovery.md)
-- 2026-12-25 · Updated · [How Is a Skill Different from a Prompt?](en/articles/agent-skill-from-markdown-to-callable-research.md)
+- 2026-12-25 · Updated · [Models Understand; Code Authorizes: Run-Scoped Authorization Through Recovery](en/articles/011-model-understands-code-authorizes.md)
+- 2026-12-25 · Updated · [Publication: Why Answers Need Their Own Delivery System](en/articles/019-agent-answer-publication.md)
+- 2026-12-25 · Updated · [Extension Host: From Feature Phone to Smartphone](en/articles/020-agent-extension-host-smartphone.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

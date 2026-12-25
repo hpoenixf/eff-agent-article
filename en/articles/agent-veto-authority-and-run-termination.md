@@ -14,6 +14,9 @@ readingBrief:
 ---
 # When Every Module Can Say No: Agent Run Termination, Stage Budgets, and Safe Recovery
 
+> **Fundlix v2.2.2 public module · Run Control:** Run Control owns the decision for cancellation, unknown effects and required readback failure. Only a proven refusal can qualify for a bounded repair; forged identity, permissions or plugin errors cannot mint retries. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/runtime/run-control.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/run-control.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 **A failed read should stop that read, not automatically erase everything the system has already accomplished.** Continuing is not permission to retry forever: authorization, cancellation, total budgets, and unknown effects may still require a stop.
 
 Consider a teaching example. A user uploads three authorized product documents and asks an assistant to compare them and save a report. The first two are readable; the third is temporarily unavailable. The assistant should disclose the gap and deliver comparisons that stand on their own. It must not turn “unread” into “no differences,” or delete the results already saved. This illustrates a design choice, not a recorded production run.

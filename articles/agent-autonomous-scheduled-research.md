@@ -13,6 +13,9 @@ readingBrief:
 ---
 # Agent 不必一直在线思考：我们怎样让研究在对话结束后按时继续？
 
+> **Fundlix v2.2.2 公开模块 · Schedule：** Schedule 维护具体任务与执行机会，Worker 独立启动并凭原身份领取；竞争唤醒不得重新生成同一任务，未结算的模型调用保持未知。源码、时间触发与实际邮件送达是三件事。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/schedule/tasks.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/scheduled-tasks-fresh.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 “每周三晚上帮我检查一次持仓，发现重要变化再提醒我。”
 
 对话里的 Agent 很容易回答“好的”。困难在于：等浏览器关闭、服务器重启、下一次时间到来时，这句话究竟由谁记住、谁有权启动研究、又如何保证不会把同一份报告生成两次？

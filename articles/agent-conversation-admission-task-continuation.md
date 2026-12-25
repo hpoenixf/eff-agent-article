@@ -20,6 +20,9 @@ readingBrief:
 
 # “接着聊”不等于“接着执行”：Agent 对话接纳与任务接续的设计
 
+> **Fundlix v2.2.2 公开模块 · Conversation：** Conversation 负责同一任务的有序进度回放、游标和授权；断线后重订阅不启动第二次模型回合，明确取消另走控制路径。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/conversation/progress.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/conversation-progress-replay.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 用户在聊天框补了一句“那改成近一年呢？”，看起来只是继续对话。可对 Agent 来说，它至少包含三个问题：这是一条**新的用户消息**吗？它需要**新的任务执行**吗？它能否**沿用之前研究的权利和结果**？
 
 如果系统把这三件事混成一件事，短期内可能毫无异常；直到请求重试、长研究中断、用户切换任务，才出现重复执行、错误继承旧权限，或者模型连原问题是什么都不知道。

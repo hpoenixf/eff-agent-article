@@ -14,6 +14,9 @@ readingBrief:
 
 # A Timer Is Not a Queue: Timely and Recoverable Agent Jobs
 
+> **Fundlix v2.2.2 public module · Worker:** Worker consumes the original task binding, lease, context and report contract; stop/reopen follows the admitted execution record. A possibly dispatched call without a receipt is not replayed by a new Worker. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/runtime/worker.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/worker-composition.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 Suppose a report takes two minutes to generate while a scheduler scans a jobs table every five minutes. Normal queue waiting can approach five minutes; longer model timeouts cannot fix it. These numbers are teaching assumptions. Frequent scans can also increase idle database activity.
 
 Use a daily synthetic research brief as the running example. An ad-hoc web request and the scheduled morning occurrence should go through the same submission boundary. The timer answers “which job is due when?” The durable record answers “does the work exist?” The worker answers “who is running it?” If the web process also owns the timer, a release can cross the trigger time. Recovery then needs a schedule ledger that can discover a missed occurrence. Separate processes can help on a single host without adding a broker; they do not turn a shared host and database into high availability.

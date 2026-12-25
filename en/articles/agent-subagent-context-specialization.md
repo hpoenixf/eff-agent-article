@@ -12,6 +12,9 @@ readingBrief:
 ---
 # Subagent Panorama: Independent Context, Specialist Work and Real Handoffs
 
+> **Fundlix v2.2.2 public module · Child Lifecycle:** Child executes with its own bounded method, isolated context, slot and result identity. An unknown provider outcome cannot be adopted or create a new execution, and child failure does not decide Main's end state. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/child/execution.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/child-execution.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 ![Subagent panorama: independent exploration, one shared research task](../../visuals/en/panorama-subagents/cover.svg)
 
 **ETF Agent's Subagent system now goes well beyond Web, PDF, and Python “tool specialists.”** It includes a general Child, built-in specialists, six investment research methods, account-defined experts, an optional Research Reviewer, and bounded Bull/Bear challenges. They reuse one execution substrate but not one shared conversation history. Different working methods do not transfer tool permissions or responsibility for the final answer.

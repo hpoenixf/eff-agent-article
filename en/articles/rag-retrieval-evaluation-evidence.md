@@ -15,6 +15,9 @@ readingBrief:
 
 # RAG Recall Looks Great. Why Doesn't That Prove an Agent Found the Right Financial Evidence?
 
+> **Fundlix v2.2.2 public module · Retrieval:** Retrieval changes real local lexical candidates and page locators as the query changes, within the admitted set. Zero hits do not authorize hidden material; a hit does not prove original text entered the model. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/memory/retrieval.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/retrieval.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 When evaluating retrieval for a financial research agent, I started with a straightforward question: would BM25 find more useful evidence than our existing PostgreSQL full-text retrieval fused with vector search?
 
 The offline numbers looked impressive almost immediately. But once I checked the results against an actual ETF announcement, a more important question emerged: **What exactly does a top-ranked passage support, and did it ever reach the model's research process?**

@@ -18,6 +18,9 @@ readingBrief:
 
 # How Do We Know the Main Agent Actually Used a Specialist’s Findings?
 
+> **Fundlix v2.2.2 public module · Child Results:** Child Results returns source locators, actual tool results and derived advice for Main to consume; numeric derivation and originals remain separate. Saving advice proves neither adoption nor correctness. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/child-results.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-integration.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 Three specialists ran, three reports came back, and the final answer still looked as though the main agent had written it alone. What, precisely, succeeded in this “successful multi-agent collaboration”?
 
 The question is not merely whether specialists ran. We need to know what they submitted, what the main agent received, which final claims correspond to those findings, and whether the additional work was worthwhile.

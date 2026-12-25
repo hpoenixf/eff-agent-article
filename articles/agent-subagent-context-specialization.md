@@ -12,6 +12,9 @@ readingBrief:
 ---
 # Subagent 全景：独立上下文、专业协作与真实成果交接
 
+> **Fundlix v2.2.2 公开模块 · Child Lifecycle：** Child 执行拥有自己的有界方法、隔离上下文、槽位与结果身份；未知供应商效果不可被采用或另造执行，某个 Child 失败也不替 Main 作终态决定。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/child/execution.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/child-execution.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 ![Subagent 全景：独立探索，共同完成一项研究](../visuals/panorama-subagents/cover.svg)
 
 **ETF Agent 的 Subagent 已经不止 Web、PDF、Python 三种“工具专家”。** 目前我们有通用 Child、内置专业角色、六种投资研究方法、账户自定义专家，以及按需参与的 Research Reviewer 和有界 Bull/Bear 质询。它们复用同一套执行机制，却不共享一团对话历史；专业方法可以不同，访问权限和最终回答责任并不会随角色名称转移。

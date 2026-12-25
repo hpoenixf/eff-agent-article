@@ -17,6 +17,9 @@ import { withBase } from 'vitepress'
 
 # How Is a Skill Different from a Prompt? From Loading to Script Execution
 
+> **Fundlix v2.2.2 public module · Skill:** The public Skill catalog first exposes metadata; selecting a skill reads its exact snapshot and bounded resources. Duplicate names, oversized or unsafe resources are rejected. Method text grants no tool authority; older Skill diagrams are historical designs. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/skills/catalog.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/skills.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 > **Scope:** This essay retains earlier Skill design examples. Fundlix’s [current public skill catalog](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/skills/catalog.mts) and [trusted plugin loader](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/tools/plugins.mts) are inspectable source; the public trusted plugin is not a JavaScript sandbox. The earlier Docker analysis path does not establish OS isolation for current public Skills.
 
 Suppose a user asks: “Compare the tracking quality of two index funds, then tell me whether they duplicate exposure in my portfolio.”

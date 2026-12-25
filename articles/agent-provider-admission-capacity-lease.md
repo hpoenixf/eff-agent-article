@@ -15,6 +15,9 @@ readingBrief:
 
 # 模型返回了 HTTP 200，为什么下一次请求还得排队？Provider 容量准入的租约与未知占用
 
+> **Fundlix v2.2.2 公开模块 · Admission：** Admission 用持久预算身份竞争最后一个 Root 许可并隔离原占用；可见排队、执行和最终结算互不冒充，也不证明供应商全局额度。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/admission/owner.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/postgres-runtime-contention.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 同一时间，主研究正在请求模型，两个 Child 在并行分析，另一进程准备给报告做质量复核。每个进程都认为自己的模型调用“没有超过并发上限”，但它们可能通过同一个外部端点争用同一份容量。
 
 更令人困惑的情况发生在请求结束时：服务端已经收到 HTTP 200 和若干流片段，页面也可能开始渲染文字，下一次请求却仍在排队。是限流器没有释放许可，还是**我们根本无法证明上一次远端调用已经结束**？

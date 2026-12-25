@@ -17,6 +17,9 @@ readingBrief:
 
 # 011 Models Understand; Code Authorizes
 
+> **Fundlix v2.2.2 public module · Action Confirmation:** Action Confirmation separately fixes preview, scope and deadline, then checks the native receipt through the action owner. Concurrent confirms share one effect; a lost reply is recovered by readback, not replay. An ordinary clarification does not confer action authority. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/actions/confirmation.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/action-confirmation.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A user says, “That fund looks good; I could buy a little.” The model may understand the user's interest and propose a research direction. The sentence does not establish how much money is in the account, or prove that a trade has happened.
 
 An investment research assistant handles three different activities: interpreting the user, developing an analysis, and producing controlled effects. The model can explain a question, choose research methods and propose actions. The system must use real identity, granted scope and execution records to determine whether a concrete action is allowed and whether it actually occurred.

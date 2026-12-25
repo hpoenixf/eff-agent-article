@@ -18,6 +18,9 @@ readingBrief:
 
 <LearningPathNav />
 
+> **Fundlix v2.2.2 公开模块 · Loopback Reader：** Loopback Reader 使用当前权限及原回执提供本机 HTTP 的报告/附件回读，GET/HEAD 不触发重新研究；即使先前合法保存，撤权后也不能绕过原范围。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/reader/server.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/protected-runtime.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 你让 Agent 比较两份资料。屏幕上已经出现一段回答，任务也标成了「已完成」。第二天重开，正文不见了，或者打开的是前一个版本。你该换模型、改提示词，还是先查报告怎么存、怎么读？
 
 别急着重跑。不妨先换成读者的视角：**不用再生成答案，能不能通过实际读取入口，取回本轮保存的同一份正文和它引用的材料？** 跑过这一步，才知道问题出在交付，还是出在答案本身。

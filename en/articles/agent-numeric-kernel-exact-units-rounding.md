@@ -15,6 +15,9 @@ readingBrief:
 
 # Exact Numbers Are Not Correct Investments: A Numeric Kernel for Units, Rounding, and Residuals
 
+> **Fundlix v2.2.2 public module · Calculation:** Typed Calculation keeps original algorithm and output bytes. Numeric inputs, units, precision and comparison binding can be checked separately; standalone numbers acquire no source provenance automatically. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/core/calculation.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/calculation-contract.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A financial research agent returns **CNY 2.06**. Its arithmetic may be reproducible even when the investment meaning is wrong: shares and net asset value might refer to different dates, different currencies might have been combined, or a fee already reflected in NAV might be deducted again.
 
 Two responsibilities must remain separate. **The Numeric kernel** guarantees a deterministic operation for specified decimal inputs, units, and rounding policies. **The deterministic investment calculation module and other domain modules** select formulas, determine input eligibility and denominators, and decide what the financial result actually means.

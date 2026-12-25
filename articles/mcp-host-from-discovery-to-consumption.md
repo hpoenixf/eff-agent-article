@@ -13,6 +13,9 @@ readingBrief:
 ---
 # 从接上 MCP 到真正用上工具：Agent 的接入链路怎样构建
 
+> **Fundlix v2.2.2 公开模块 · MCP：** MCP 会话实际发现、分页、调用和关闭；发现的工具仍需 allowlist 与参数资格，一条连接的 catalog/协议失败不能变成任意调用授权。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/mcp/session.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/mcp.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 2026 年 9 月，我们遇到过一次很奇怪的失败：Market MCP 已注册，工具目录也能发现，业务参数还没有生成，模型请求却直接返回 **HTTP 400**。原因不是行情服务宕机，而是一个工具的 JSON Schema 使用了模型供应商不支持的正则表达式。**工具尚未调用，就先拖垮了整次模型请求。**
 
 几周后，又出现相反的问题：某个可选远程 MCP 不可用，应用自己的就绪检查竟然也跟着失败；另一次回归则发现，供应商工具描述已经刷新，下一轮真正发给模型的请求仍拿着旧描述。连接成功、工具可见、模型可调用、结果能消费，原来是四件不同的事。
@@ -271,7 +274,7 @@ node src/cli.mjs --case skill-mcp --output runs/article-mcp
 
 ## 继续阅读
 
-- [把个人持仓接入 Agent：我们怎样设计一个只读金融 MCP](https://hpoenixf.com/fundlix-article/articles/portfolio-mcp-readonly-investment-data)
+- [把个人持仓接入 Agent：从可核对的组合账本到只读研究](https://hpoenixf.com/fundlix-article/articles/portfolio-mcp-readonly-investment-data)
 - [一个金融数据 MCP，为什么长成了研究决策系统](https://hpoenixf.com/fundlix-article/articles/mcp-market-responsibility-retrospective)
 
 <!-- agent-article-sync:guidance:start -->

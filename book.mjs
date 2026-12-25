@@ -77,7 +77,7 @@ export const collections = [
           ["agent-numeric-kernel-exact-units-rounding", "精确数字并不等于正确投资：数值核的单位、舍入与残差"],
           ["agent-deterministic-fund-allocation", "确定性基金计算：从持仓事实到金额建议"],
           ["agent-atomic-portfolio-report-production", "一份组合报告，为什么不能边算边写？"],
-          ["portfolio-mcp-readonly-investment-data", "把个人持仓接入 Agent：我们怎样设计一个只读金融 MCP"],
+          ["portfolio-mcp-readonly-investment-data", "把个人持仓接入 Agent：从可核对的组合账本到只读研究"],
           ["agent-knowledge-retrieval-end-to-end", "RAG 全链路：从文档入库到可引用回答"],
           ["mcp-host-from-discovery-to-consumption", "从接上 MCP 到真正用上工具：Agent 的接入链路怎样构建"],
           ["agent-research-assets-identity-version-lifecycle", "一份研究报告，为什么需要先变成「资产」？"],

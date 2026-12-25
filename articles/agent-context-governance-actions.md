@@ -19,6 +19,9 @@ readingBrief:
 
 # Agent 上下文治理全景·行动篇：从首轮输入到长期记忆，怎样真正落地
 
+> **Fundlix v2.2.2 公开模块 · Context：** Owner 近期对话引用在合格普通研究发送前按需装配、失败有界；原话、参考材料与真实执行效果仍属不同身份。该特定入口不向 PDF 或定时任务注入，不是所有任务共享历史。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/recent-context/dispatch.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/owner-recent-context-http.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 [全景系列](/panorama) · [原则篇](/articles/agent-context-governance-principles) · [行动篇](/articles/agent-context-governance-actions)
 
 一个 Agent 需要知道目标、当前依据、行动边界、历史入口、未知信息的取得路径，以及离完成还差什么。但这些要求不会自己变成一份好的模型输入。

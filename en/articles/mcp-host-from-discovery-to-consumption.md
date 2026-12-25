@@ -13,6 +13,9 @@ readingBrief:
 ---
 # From Connecting MCP to Actually Using Its Tools: Building an End-to-End Agent Integration Path
 
+> **Fundlix v2.2.2 public module · MCP:** An MCP session discovers, paginates, calls and closes. Discovered tools still need allowed identities and argument checks; catalog or protocol failures do not authorize arbitrary tools. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/mcp/session.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/mcp.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 In September 2026 we saw an unusual failure: Market MCP was registered, discovery worked, and the model had not yet generated business arguments—yet its request immediately failed with **HTTP 400**.
 
 The market service was not down. A tool's JSON Schema contained a regular expression unsupported by that model Provider. **The tool had not even been invoked, but its definition broke the entire model request**.

@@ -15,6 +15,9 @@ readingBrief:
 
 # Agents Don't Need to Think Continuously: How Research Continues on Schedule After a Conversation Ends
 
+> **Fundlix v2.2.2 public module · Schedule:** Schedule owns concrete definitions and occurrences; a separately started Worker claims the original identity. A competing wake cannot rematerialize a task, and unsettled calls remain unknown. Source, firing and mail delivery are separate facts. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/schedule/tasks.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/scheduled-tasks-fresh.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 “Check my holdings every Wednesday evening, and notify me only if something important has changed.”
 
 An agent in a chat can easily say “Okay.” The harder question comes later: when the browser is closed, the server restarts and the next date arrives, **who remembers the commitment, who is allowed to begin research, and what prevents duplicate reports?**

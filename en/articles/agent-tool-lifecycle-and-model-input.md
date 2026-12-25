@@ -15,6 +15,9 @@ readingBrief:
 
 # From Tool Invocation to Model Input: Connecting an Agent's Observability Chain
 
+> **Fundlix v2.2.2 public module · Tool Host:** Tool Host authorizes and dispatches proposals; the operation owner issues verifiable results. Calculation uses original operands; completing a bounded read does not supply a missing tail record. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/tools/host.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/result-consumption.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 The tool succeeded, the backend has the result—so why did the model fail to use it?
 
 Investigating this question requires two linked traces: one showing **how the tool executed**, and another showing **how its result entered subsequent model requests**. Tool logs alone stop at “the tool is fine.” Input snapshots alone cannot explain where data changed along the way.

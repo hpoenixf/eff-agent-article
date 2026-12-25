@@ -12,6 +12,9 @@ readingBrief:
 ---
 # 从 Claude、Pi 到 Codex：我们如何在自己的 Agent Runtime 中实现多生态 Hook？
 
+> **Fundlix v2.2.2 公开模块 · Hooks：** Hook 前置变更只限声明字段并保留冻结原输入，后置观察失败不能替换不可变回执；执行点扩展不能越过工具授权、期限或 Run 控制。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/tools/hooks.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/hooks.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 在上一篇文章[《Agent 持续进化的秘诀：让你的 Agent 从大哥大进化成智能手机！》](020-agent-extension-host-smartphone.md)中，我们介绍了 ETF Agent 的 Extension Host：如何识别、审核、加载外部插件，让 Claude、Pi、Codex 等生态中的部分能力在自己的 Agent 中运行。
 
 但其中有个问题没有展开：**插件加载成功之后，它的 Hook 究竟怎样运行？**

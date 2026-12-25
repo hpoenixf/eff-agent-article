@@ -20,6 +20,9 @@ readingBrief:
 
 # Keep Chatting Is Not Keep Executing: Agent Conversation Admission and Task Continuation
 
+> **Fundlix v2.2.2 public module · Conversation:** Conversation owns ordered progress replay, cursors and access checks. Reconnecting does not start a second model turn; explicit cancellation follows the control path. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/conversation/progress.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/conversation-progress-replay.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A user says, “What if we look at just the past year?” That sounds like a straightforward follow-up. For an Agent, however, three different questions arise: **Is it a new user message? Does it require a new execution? May it reuse the previous research's permissions and results?**
 
 Mixing these up can seem harmless until a client retries after a timeout, a long research task is interrupted, or the user switches topics. Then the system may repeat work, inherit the wrong permissions, or hand the model a continuation that has lost the original research question.

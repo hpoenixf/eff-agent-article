@@ -13,6 +13,9 @@ readingBrief:
 ---
 # 工具查到的数据，为什么不一定要给大模型看？
 
+> **Fundlix v2.2.2 公开模块 · Result / ResultRef：** ResultRef 留住原结果身份、版本和范围，能读部分并不构成完整输入。绑定计算按真实操作数消费，不凭结果引用或模型转述补造数据。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/result-store.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/result-consumption.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 做 Agent 时，一个自然的做法是：工具查到了什么，就把结果交给模型。查持仓，返回持仓；查行情，返回行情。模型读完，再决定下一步。
 
 研究变长以后，这个做法会同时遇到两个问题。完整结果反复进入上下文，挤占后续工作的空间；中间层为了控制容量，又可能悄悄删掉记录，让模型把局部数据当成全集。

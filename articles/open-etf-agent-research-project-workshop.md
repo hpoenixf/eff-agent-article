@@ -21,6 +21,9 @@ import { withBase } from 'vitepress'
 
 <LearningPathNav />
 
+> **Fundlix v2.2.2 公开模块 · Research Project：** Project 固定资料清单、任务配置、批准范围与原 Run；原答可沿精确身份交接评测，交接并不调用评审模型。下文 v0.24 是固定练习，不是当前账户系统安装指南。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/research-project/eval-handoff.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-project.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 你交给 Agent 一份很短的试验记录：投入 64 单位，可用产出 48 单位，损失原因尚未确定。你想要的不是一句“可用比例为 75%”，而是一份保存下来的报告：原文说了什么、哪些是计算、哪些仍然不知道，都能检查。关掉执行程序后还能打开；明天材料更新了，也知道旧报告依据的是哪一版。
 
 **这篇要完成的，就是“自己的资料进来，一份可核对的报告和一个可继续的任务留下”。** 我们会创建项目，把问题绑定到资料快照，让真实模型选择下一步，再把资料检索与受限专家核对放进同一项新任务，最后检查怎样继续未完成的工作。不是照着预写的工具动作跑一次 Demo。

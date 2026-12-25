@@ -18,6 +18,9 @@ readingBrief:
 
 <LearningPathNav />
 
+> **Fundlix v2.2.2 public module · Loopback Reader:** Loopback Reader provides local HTTP readback of reports and attachments under current proofs. GET/HEAD does not rerun research; revocation still denies previously saved restricted material. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/reader/server.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/protected-runtime.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 You ask an agent to compare two documents. An answer appears on screen, and the task is marked complete. When you reopen it the next day, the report is gone, or you get an older revision. Do you switch models, rewrite the prompt, or look at how the report was saved and fetched?
 
 Before rerunning the agent, try the reader's question: **Can I use the actual reading interface to get back the exact report and evidence this run saved, without generating another answer?** The result tells you whether to investigate delivery or the answer itself.

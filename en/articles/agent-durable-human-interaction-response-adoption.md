@@ -13,6 +13,9 @@ readingBrief:
 ---
 # After an Agent Asks the User: Returning a Durable Human Response to the Original Research
 
+> **Fundlix v2.2.2 public module · Human Interaction:** An ordinary clarification binds the question, response and continuation to the original task. Response writes use the Session boundary; they do not authorize a separate business action. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/human/response.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/postgres-runtime-response-write.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A fund-risk report has collected the relevant disclosures but still lacks a comparison benchmark. After asking the user, should the agent stop or keep working?
 
 It depends on the next operation. Checking fund fees and disclosure dates does not require the benchmark. Computing relative returns and assessing relative risk does. Stopping everything wastes work that could proceed in parallel. Asking the question while silently calculating against an assumed benchmark creates rework and may turn a guess into a conclusion.

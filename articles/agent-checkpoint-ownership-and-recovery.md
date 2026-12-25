@@ -19,6 +19,9 @@ import { withBase } from 'vitepress'
 
 # Checkpoint 系统设计：Agent 保存什么，又凭什么继续？
 
+> **Fundlix v2.2.2 公开模块 · Session：** Session 拥有持久检查点与最终提交权；恢复检查上下文协议和 frontier 的原身份，不能用后来状态替换过去版本。图示和旧论文不是新旧任意检查点迁移的承诺。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/session/checkpoint-transition.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/runtime-compaction-checkpoint.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 > **版本边界：** 下文的跨框架对照图保留了旧架构的实现例，不是 v2.2.2 的完整恢复资格。现行 Fundlix 的 Session 检查点迁移见[固定公开源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/session/checkpoint-transition.mts)；[升级指南](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/docs/upgrade-guide.md)要求先完成或隔离不兼容活跃 Run。
 
 一个研究任务读完两份资料，完成一次计算，保存了第一段报告，接下来准备核对第三份文件。此时关掉页面、重启服务、收到用户停止指令，会发生三件不同的事。

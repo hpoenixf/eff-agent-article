@@ -15,6 +15,9 @@ readingBrief:
 
 # When Context Is Nearly Full, Why Can't We Simply Ask a Model to Summarize History?
 
+> **Fundlix v2.2.2 public module · Compaction:** Compaction accepts a derived note only for a settled span, with net savings and a current basis. Failure or no saving keeps the baseline; the latest call and actual ledger are not rewritten by the note. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/runtime/compaction.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/compaction.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A research agent has inspected dozens of fund documents and still has work to do. The obvious fix is to ask the model to summarize earlier turns. But the real risk is not a verbose summary. It is **a fluent sentence turning an intended action into a completed tool call, or last quarter's figures into current facts**.
 
 We use **LLM abstractive summarization**: select safe older tool turns in chronological order, ask the existing model to condense their tool proposals into a short working note, and retain the latest two turns plus original-result references. New prose stands in for older actions, making this lossy semantic compression; original records still supply the facts. First, let us unpack the algorithm, then explain the incremental, non-recursive choice.

@@ -1,197 +1,112 @@
 ---
-description: "Follow a portfolio query from a limited overview to a rebalancing scenario. Report identity, dates, denominators and explicit cash assumptions keep account facts separate from hypothetical calculations—and neither a feasible scenario nor a confirmed plan proves a trade occurred."
+description: "Use Fundlix's public portfolio ledger to turn selected local holdings into dated, reviewed, immutable facts. Keep the ledger, hypothetical calculations, authorization, and trades separate."
 readingBrief:
   takeaways:
-    - "Read-only tools can calculate rebalancing scenarios. ‘Feasible under these assumptions’ is not user approval, an account change or an executed trade."
-    - "Start with an overview and fetch details when needed. Inspect actual model input so another path does not reintroduce the full account report."
-    - "Keep report identity, dates and portfolio denominators with every query. A report can change between reads; do not assume one shared snapshot."
-    - "Bind rebalancing to report and strategy versions, with complete weights, fees and cash assumptions. A displayable value may still be ineligible for calculation."
+    - "Preflight creates a draft; review and confirmation commit a version. Repeated confirmation cannot add a second set of holdings."
+    - "Known values, missing NAV, coverage and holding dates determine what can be computed. Unknown is not zero."
+    - "A model can read only its authorized scope; scenarios neither change the account nor prove a trade."
   appliesTo:
-    - "Letting an Agent inspect holdings and calculate scenarios without excessive disclosure or unintended account changes."
+    - "Engineers designing personal portfolio ledgers, import, history reconciliation and read-only research."
   notFor:
-    - "Placing orders, confirming allocations for the user or finding optimal weights. Read-only labels and plan status cannot prove a trade occurred."
+    - "Broker synchronization, actual account operation, trading, optimal allocation or a hosted multi-tenant support claim."
 ---
-# Bringing Personal Holdings into an Agent: Designing a Read-Only Financial MCP
 
-**A read-only financial MCP does not have to stop at converting holdings into JSON. It can help an investor calculate “what if I change this?” But it must always distinguish current account facts, hypothetical proposals, and actual executed trades.**
+<span id="bringing-personal-holdings-into-an-agent-designing-a-read-only-financial-mcp"></span>
 
-When a user asks, “What proportion is in technology?”, the answer needs the real portfolio denominator from a particular report and date. The follow-up, “If I reduce technology exposure, what happens to cash?”, calls for a scenario calculation with explicit weights, fees, and cash conditions. Even a feasible simulation does not authorize the model to confirm a decision or trade on the user's behalf.
+# Bringing Personal Holdings into an Agent: A Verifiable Ledger for Read-Only Research
 
-In ETF Agent, we chose to have Portfolio MCP read an atomic `portfolio-report@1` produced by the underlying investment system. It provides an overview, details, and registered metrics and hypothetical scenarios on demand. Business calculations remain with the original domain methods, and the service has no tools for writing to the account. **The point is not to centralize all investment logic in one MCP. It is to bring every number into research with its original subject, time, denominator, and eligibility for use.**
+> **Fundlix v2.2.2 public module · Owner Portfolio:** The current public focus is a local-input portfolio ledger: preflight, reviewed confirmation, concurrent deduplication, immutable revisions and dated queries. It is not the historical private financial MCP, broker synchronization or hosted account holdings page. Examples are synthetic. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/portfolio-ledger/cli.mjs) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/portfolio-ledger-cli.test.mjs). These are source and test references, not a new run or production acceptance claim.
 
-The scenario below is explicitly constructed for teaching: a user wants to inspect the current allocation, locate technology funds, and calculate cash and constraints after changing target weights. The code, amounts, and dates do not represent a real personal account or completed trades.
+Suppose your January holdings statement totals 2,200 yuan. February has new share data but a missing NAV for one fund. You want the agent to explain what changed, not replace the whole history with the latest incomplete set of numbers. Giving facts their own identity is more reliable than handing the agent an unrestricted account tool.
 
-## 1. Before the Tools, Establish Account Facts That Can Be Explained
+This article starts with the formal public local portfolio ledger and the repository's **synthetic 2030-01-31 fixture**: not a person's account. The previous title concerned a read-only financial MCP, a different early design. Its [fixed historical edition](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/portfolio-mcp-readonly-investment-data.md) preserves the original text and diagram; that older private structure is not the public interface.
 
-Our underlying investment system already owns holdings, cash, deterministic calculations, and user confirmation. It assembles those results into a `portfolio-report@1` report. Portfolio MCP consumes that report rather than opening separate holdings files, cash files, and old recommendations for every answer and stitching together a new account state on the fly.
 
-An “atomic report” is, first of all, a snapshot delivered under a shared report identity. Some parts may still be missing. It may also contain different business dates: holdings have a snapshot date, funds have net asset value dates, and the report has a generation time. Putting them in one file does not make those dates equal. What it enables is identifying, validating, and reading related parts together.
+<span id="_1-before-the-tools-establish-account-facts-that-can-be-explained"></span>
 
-The reader finds canonically named report files in an authorized directory, checks paths and structure, preserves the report identifier, evidence version, generation time, and snapshot date, and computes a content hash. Downstream tools can therefore answer “Which report did these numbers come from?” instead of returning amounts stripped of context.
+## 1. Establish ledger facts before asking the model to infer holdings
+
+`portfolio-import@1` keeps the holding date, currency, completeness, shares, NAV date and value provenance together. Currency amounts use integer cents and shares/NAV use decimal strings. Two funds with similar names need exact fund codes and account-row identity; a fund held in two accounts remains two original rows.
+
+The [synthetic January fixture](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/fixtures/portfolio-ledger/january.json) declares 220,000 cents across two accounts. The original [CLI lifecycle test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/portfolio-ledger-cli.test.mjs) queries by date after confirmation and checks that the known total is 2,200.00 yuan. This is a fixed test expectation, not actual account data or a new model run.
+
+| Object | What it establishes | What it cannot establish |
+| --- | --- | --- |
+| Original input | What the selected file declares | Bank/broker data is necessarily accurate |
+| Preflight draft | Normalized data, input hash and anomalies | Current ledger changed |
+| Reviewed, confirmed version | That data entered the local ledger | Trading occurred or the values are current today |
+| Derived query | Result within an authorized scope and date | The model may write or trade |
+
+
+<span id="_2-when-the-user-asks-for-an-overview-give-them-an-actual-overview"></span>
+
+## 2. Do not collapse three import actions into one
 
 ```mermaid
-graph TD
-InvestmentLedger --> ReportProducer
-InvestmentMethods --> ReportProducer
-ReportProducer --> AtomicReport
-AtomicReport --> PortfolioReader
-PortfolioReader --> Overview
-PortfolioReader --> ScopedQueries
-PortfolioReader --> ScenarioMethods
-ExplicitHypothesis --> ScenarioMethods
-Overview --> AgentResearch
-ScopedQueries --> AgentResearch
-ScenarioMethods --> AgentResearch
+flowchart TD
+  A[Local input and origin] --> B[Preflight: draft/hash/anomalies]
+  B --> C[User checks and reviews]
+  C --> D[Confirm: ledger version]
+  D --> E[Dated or versioned query]
+  D --> F[Bounded scenario calculation]
+  E --> G[Read-only research]
+  F --> G
 ```
 
-The arrows represent data dependencies. The underlying investment system produces the report, and the reader creates views for different queries. Scenario methods also require explicit hypotheses. Research then interprets the results; there is no path from research back into the investment ledger.
+Preflight does not create the current portfolio. Review binds the input digest and explicitly acknowledged anomalies; an account total inconsistent with rows cannot be waived. Confirmation binds the review digest and commits an immutable version through the storage contract. Even competing, separately reviewed drafts of identical normalized content return one version. Importing an older confirmed date cannot move the latest portfolio backward.
 
-We once defined the entire data structure twice, in the report producer and the Agent reader, before extracting a shared structural contract and decoder. Both sides retained their own validation, however: the underlying system can represent a report whose snapshot date is unknown, while the Agent reader requires a usable date and will still reject it.
+The original [test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/portfolio-ledger-cli.test.mjs) contains a useful scenario: eight competing confirmation processes return one non-duplicate commit, one version and one confirm audit event. Another case races eight independently prepared and reviewed drafts, again creating one version. **Idempotence protects the ledger effect, not merely the UI button.**
 
-This is a practical trade-off. **Sharing field definitions reduces structural drift; eligibility for consumption remains the consumer's decision.** Importing the report-production module directly into the reader would also bring file-writing and investment-calculation dependencies. We ultimately shared the contract without those side effects, while the reader kept its requirements for dates and view completeness.
+To reproduce, use a separate checkout pinned to `v2.2.2` and the [then-current CLI guide](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/docs/portfolio-ledger.md) to run `preflight` → `review` → `confirm` → `query` on synthetic inputs; the test command is `node --test test/portfolio-ledger-cli.test.mjs`. The fixed version's local-store SQLite implementation is relevant only to that historical reproduction, not a promise of later legacy database support. This is not a production PostgreSQL or hosted-deployment tutorial. No actual holdings or credentials need be sent to a model.
 
-## 2. When the User Asks for an Overview, Give Them an Actual Overview
 
-Return to the first question: “What does my overall allocation look like?”
+<span id="_3-from-overview-to-detail-return-every-number-with-its-scope"></span>
+<span id="change-in-conditions-1-one-name-may-refer-to-different-funds"></span>
+<span id="change-in-conditions-2-complete-holding-rows-do-not-guarantee-relationship-evidence"></span>
 
-The early no-argument portfolio query returned all holdings along with broader context about recurring investments, budgets, and execution. A user might only want the overall allocation, yet the model would already receive every fund, share quantity, net asset value, and unrelated decision field. We wanted to reduce default disclosure while giving the model a stable allocation overview.
+## 3. Move from overview to details without losing the denominator
 
-`get_portfolio_overview` therefore provides a restricted presentation view: the portfolio total, eight display groups, and necessary classification information. It uses the presentation basis already established by the underlying report. Unknown categories have an explicit place, and overlapping risk labels are not added together as if they were mutually exclusive groups. The full account report stays inside the service; a tool receives only the projection needed for the current question.
+For a total-value query, show the amount, date, currency, coverage and version first. Only fetch specific fund rows when needed. Industry or constituent look-through requires separate disclosures and their actual availability dates. Complete holding rows do not prove every fund's constituents have been obtained.
 
-The current overview also returns a small number of evidence-backed candidate fund relationships, helping further research find useful subjects to inspect. These candidates can contain fund codes, so “overview” does not mean a complete absence of product identities. Its boundary is: **do not expand all holdings, shares, net asset values, and decision sections by default, but preserve a way into further research.**
+On the synthetic complete 2,200 yuan snapshot, allocation can be computed against the known total for that date. If a fund lacks NAV or an account has incomplete coverage, distinguish the known slice from the total portfolio. Do not renormalize incomplete coverage to 100% or turn a missing row into zero. The [query model](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/portfolio-ledger/query.mts) and [domain model](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/portfolio-ledger/model.mts) keep version, row identity and limits.
 
-There is a real lesson worth retaining from this change. Initially, MCP was already returning the restricted overview, but the actual application injected both a direct data source and an MCP Host. Another context-assembly path still preferred the full report, so what the model ultimately saw bypassed the new overview. Testing only the MCP return value could not reveal that problem.
+If the request specifies February 20 but the latest confirmed snapshot is January 31, return the actual latest snapshot on or before the requested date. Do not relabel January observations as February. Look-through also checks the disclosure's availability date; later revisions cannot become information known at the earlier date.
 
-A later controlled regression covered the actual dual-injection entry point and changed the default model context to the restricted view. Data minimization must reach the point where data is actually consumed; a correct tool result does not prove the application used it.
 
-An overview has costs, of course. Further analysis requires another detail request. Too little default information, however, turns every research task into mechanical paging. We therefore organized tools around questions rather than making every field a separate call.
+<span id="_4-why-a-read-only-service-can-still-calculate-proposals"></span>
 
-| What the user needs now | Tool entry point | Focus of the result |
-| --- | --- | --- |
-| Understand the overall allocation | `get_portfolio_overview` | Total, display groups, coverage, and a few relationship clues |
-| Inspect a fund or a group of holdings | `get_fund_position`, `get_portfolio_holdings` | Holding facts for an explicit product or portfolio scope |
-| Assess relationships between products | `get_portfolio_relationships` | Feeder relationships, tracked indices, and existing constituent-overlap evidence |
-| Query a metric or compare hypothetical proposals | `query_portfolio_metric` | Registered method, input scope, time, and calculation result |
+## 4. Calculate a scenario without changing the account
 
-## 3. From Overview to Detail: Return Every Number with Its Scope
+When comparing confirmed snapshots, amount changes can be decomposed under explicit conventions into share changes, NAV changes and residual. A share change does not prove a specific transaction. Missing opening NAV may leave the exact amount difference known but its attribution unknown. Deterministic attribution explains the inputs rather than inventing a transaction ledger.
 
-The user next asks about technology. “Technology” can span multiple allocation groups. The model must first clarify whether this means one group or cross-fund sector exposure, then select the appropriate query. The current `get_portfolio_holdings` can also return the whole portfolio; full access is a reasonable capability when the question genuinely requires fund-by-fund analysis. A default overview and on-demand detail serve different questions.
+Scenario calculations require complete applicable assumptions: target weights, fees and cash floor for example. Feasible does not mean approved, ordered or traded. Bounded disclosure is not merely asking for fewer fields in the usual case: a host's [query adapter](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/portfolio-ledger/query.mts) uses fixed owner/workspace authorization for read-only queries; a model cannot choose the principal, path or confirmation operation.
 
-Consider a teaching fund in the Nasdaq group. Suppose the report's allocatable portfolio total is RMB 100,000, with 1,000 shares of fictional fund `900001`, valued using a net asset value of RMB 12 in that snapshot. A single-fund query can take this input:
+One design principle from the earlier MCP remains worth preserving: report identity, date, denominator, estimation status and assumptions determine eligibility. A stale cash constraint should not erase independently valid historical holdings, but it also must not inherit permission from those holdings in a current rebalance scenario. This is a design rule for future read interfaces, not a claim that public v2.2.2 ships all the earlier private MCP tools.
 
-```json
-{
-  "fundCode": "900001"
-}
-```
 
-The following excerpt shows fields relevant to understanding the result, omitting full protocol fields and the separately returned presentation projection. The numbers only illustrate the current interface's meaning:
+<span id="_5-how-queries-should-continue-when-data-becomes-stale-or-incomplete"></span>
+<span id="change-in-conditions-3-a-valuation-suitable-for-display-may-not-qualify-for-current-rebalancing"></span>
+<span id="_6-three-boundaries-worth-protecting-in-a-read-only-financial-mcp"></span>
 
-```json
-{
-  "status": "available",
-  "analysis": {
-    "fundCode": "900001",
-    "name": "教学科技基金",
-    "category": "nasdaq",
-    "shares": 1000,
-    "nav": 12,
-    "value": 12000,
-    "weight": 0.12,
-    "view": {
-      "query": { "kind": "fund", "fundCode": "900001" },
-      "snapshot": { "asOf": "2026-10-18", "freshness": "fresh" }
-    }
-  },
-  "provenance": {
-    "reportId": "demo-report-2026-10-18",
-    "evidenceVersion": "demo-v1",
-    "snapshotDate": "2026-10-18",
-    "authority": "report-snapshot"
-  }
-}
-```
+## 5. A minimal acceptance checklist for investment agents
 
-The example name `教学科技基金` means “Teaching Technology Fund.” Here, 12% uses the underlying report's portfolio total as the denominator, not the fund's share within the technology group. `fresh` means the configured freshness requirements for reading are satisfied. The snapshot is still October 18; it must not be rewritten as “today's holdings.”
+| Injected condition | Expected observation |
+| --- | --- |
+| Preflight, no confirmation | No version yet; history stays empty |
+| Concurrent confirmation of the same reviewed input | One version and confirm event; original result can be read back |
+| Missing NAV or incomplete account | Known value separated from unknown and qualifying limits visible |
+| Later disclosure or old-date import | Historical query uses information available at the time; latest identity does not move backwards |
+| Guest or model-supplied owner claim | Unauthorized action rejected; read access does not grant write or trading authority |
 
-Presentation amounts also have a clear origin: the current implementation multiplies shares by net asset value within the same report, then calculates display weights. It does not fetch a newer market price and silently substitute a different account valuation. The model is explaining the snapshot it read. If it needs to research newer market developments, it can obtain separate market evidence and explain the time difference.
-
-Multiple reads in a conversation should not automatically be treated as a single snapshot transaction, either. Current tools read the available report separately. If a new report is produced between calls, a later result may be newer. Cross-result comparisons must check report identities and dates. The teaching example uses one snapshot throughout only to make the mechanism clear.
-
-### Change in Conditions 1: One Name May Refer to Different Funds
-
-When the user says “that technology fund,” a tool cannot select a product just because its name looks similar. A single-name query with multiple matches reports ambiguity and requires a more precise identity; batch queries preserve matching candidates and ambiguity markers. A nonexistent fund has its own unavailable result. It is not disguised as a zero holding, nor must it cause every other fund in the batch to fail.
-
-### Change in Conditions 2: Complete Holding Rows Do Not Guarantee Relationship Evidence
-
-Two funds may be a feeder fund and its target product, track the same index, or share only some underlying companies. Each relationship requires different evidence.
-
-Relationship queries therefore record holding-scope completeness separately from relationship-evidence completeness. Even when every holding row has been returned, a product without constituent data cannot be judged to have “no overlap.” The model can explain known relationships and identify where more research is needed. A tool-level success status does not supply the missing premises of a financial conclusion.
-
-## 4. Why a Read-Only Service Can Still Calculate Proposals
-
-The third question is: “What happens if I reduce technology exposure?” **Read-only constraints protect account state and external side effects; they do not prohibit calculations on an authorized snapshot.** A hypothetical proposal may show buy/sell differences, fees, and cash shortfalls, but it cannot be written back into actual holdings or interpreted as the user's agreement to execute. Original business methods own the calculation definitions; MCP provides only scoped read and invocation entry points.
-
-The MCP [tool annotation specification](https://modelcontextprotocol.io/specification/2025-11-25/schema#toolannotations) defines `readOnlyHint` as a hint about whether a tool modifies its environment, and explicitly states that annotations are hints rather than guarantees of actual behavior. Our tools declare themselves read-only, but the concrete guarantees come from connecting only read capabilities, invoking explicit domain methods, and exposing no ledger-writing or trading entry point. A Boolean field cannot replace those implementations.
-
-The current `query_portfolio_metric` permits queries for registered metrics. Each has a formula version, source fields, permitted dimensions, and freshness requirements. Results distinguish report snapshots from deterministic calculations. The model cannot invent a metric name and thereby make the service execute an arbitrary investment formula.
-
-Rebalancing scenarios use the same query entry point but additionally invoke existing portfolio scenario methods. Research first reads `portfolio.rebalance.context` to obtain the identities of the report and current strategy, the portfolio denominator, cash roles, and missing scenario conditions, then supplies explicit hypotheses.
-
-“Reduce technology a little” is not sufficient calculation input. The current method requires complete target weights, fee assumptions, a budget, and whether sale proceeds may fund purchases in that scenario. Targets must cover existing funds and remain within the currently confirmed allocation scope. The method does not choose optimal weights for the user or automatically introduce new products.
-
-A scenario request also binds the report identifier, evidence version, report content hash, and strategy identity. Execution compares these with the content actually read for that call. If the report changed after the model constructed its hypotheses, a binding mismatch is rejected. This prevents targets based on old holdings from being applied directly to a new account state. It is a specific version check, not a guarantee that the entire conversation is locked to one report.
-
-Once conditions are met, the method can calculate buy/sell differences, fees, cash shortfalls, and allocation constraints. Even when the result is `feasible-under-assumptions`, it explicitly retains `targetAuthority: "hypothesis"`, `stateChanged: false`, `executionEligibility: "unknown"`, and `executionAvailable: false`. These fields mean “the numbers work under these assumptions”; they do not create a trade fact.
-
-Account facts, derived results, and confirmation status therefore require separate explanations:
-
-| Content read | What it can establish | What remains missing |
-| --- | --- | --- |
-| Holdings and cash snapshot | Account state in a specified report and at a specified time | Account changes after that snapshot |
-| Metrics, recommendations, or scenario results | Derived results under explicit methods and inputs | User confirmation and actual execution facts |
-| A confirmed recurring-investment plan | The plan has reached the corresponding confirmation state | Actual trades, fund transfers, and receipts for later changes |
-
-For example, `get_dca_plan` reads recommendations; `get_execution_status` reads confirmed plans and their current or last known state. Although the latter contains “execution” in its name, plan rows still cannot be translated into “these funds were bought today.” Tool descriptions must state these easily confused meanings directly, while result identities preserve the basis for later explanations.
-
-## 5. How Queries Should Continue When Data Becomes Stale or Incomplete
-
-Financial data does not update neatly in unison. Account uploads, fund net asset values, and daily report calculations follow different schedules; QDII funds may disclose net asset values later still. Availability, dates, estimation status, and coverage must therefore be expressed separately.
-
-### Change in Conditions 3: A Valuation Suitable for Display May Not Qualify for Current Rebalancing
-
-If a report contains explicitly labeled estimated holdings, the overview can give the model the known information and estimation coverage to explain. The current rebalancing scenario, however, requires actual, complete, matchable holding evidence, together with valid strategy and cash constraints. An amount being displayable in the overview does not automatically make it eligible for that calculation.
-
-Likewise, if no snapshot exactly matches a historical date, a query cannot silently use the nearest available day and echo back the requested date. The user can research an available date instead or accept an explicit data gap. The data service should preserve that distinction.
-
-Local failures must remain within the scope they affect. In a controlled path, we reproduced a case where a later cash-budget read became stale and the consumer consequently cleared a previously valid holdings total to an unverified state. After the fix, independent holding facts could still be presented while stale cash remained restricted. If the same field became invalid or the report identity changed, the relevant eligibility still had to be withdrawn.
-
-That fix belonged to result consumption and publication-eligibility management. The Portfolio service supplied clear report identities, scopes, and field provenance. Together, these responsibilities make it possible to express “some data is insufficient” accurately: one failure need not leave the whole research task with nothing to say, and stale data cannot keep circulating on the strength of other valid results.
-
-## 6. Three Boundaries Worth Protecting in a Read-Only Financial MCP
-
-**Its value is not that the Agent knows more numbers. It is that account facts, hypothetical calculations, and actual operations no longer become one indistinguishable story in a fluent answer.**
-
-The next time you design a personal investment data interface, test it with three questions:
-
-1. **Where do the facts come from?** Do holdings, cash, and valuations come from the same identified report? Are names, share classes, dates, snapshot denominators, and freshness preserved?
-2. **What exactly is this calculation?** Are the real method version, complete target weights, fees, and cash conditions explicit? If the report changes, can the old scenario binding prevent accidental use against a new snapshot?
-3. **Has the real account changed?** A calculated `feasible-under-assumptions` result remains a scenario, not approval, an order, or a completed trade. Subsequent effects must be settled by the original authorization and execution process.
-
-The read layer incurs the maintenance cost of report validation, view definitions, and consumption eligibility. That does not grant it authority over bookkeeping, confirmation, or investment decisions. The current implementation and controlled tests cover some engineering paths through these boundaries; whether real conversations consistently produce valuable allocation analysis requires separate observation.
-
-**Let the Agent research “what if,” while reserving the right to declare “it happened” for the real ledger and execution receipts.**
+These are source-backed ledger responsibilities and suggested checks, not certification of answers to arbitrary financial questions or proof of hosted production availability. Only after the ledger, real data and appropriate authorization are fixed can an agent analyze “what if.” What actually happened to the account remains the responsibility of original business records.
 
 ## Further Reading
 
-- [From Connecting MCP to Actually Using Tools: Building the Agent Integration Path](https://hpoenixf.com/fundlix-article/en/articles/mcp-host-from-discovery-to-consumption)
-- [Why a Financial Data MCP Grew into a Research Decision System](https://hpoenixf.com/fundlix-article/en/articles/mcp-market-responsibility-retrospective)
+- [Exact financial numbers: units and rounding](agent-numeric-kernel-exact-units-rounding.md)
+- [Model understanding, code authorization](011-model-understands-code-authorizes.md)
+- [Real tool-result consumption](mcp-host-from-discovery-to-consumption.md)
+- [Fixed historical read-only MCP edition](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/portfolio-mcp-readonly-investment-data.md)
 
-
-<!-- agent-article-sync:guidance:start -->
 ## More Reading and Discussion
 
-Visit the [independent reading site](https://hpoenixf.com/fundlix-article/en/) to read the series with its catalog, architecture diagrams, and adjacent articles.
-
-The series and illustrated materials are collected in the [GitHub repository](https://github.com/hpoenixf/fundlix-article). If this article helped you, a **Star** is welcome, as are questions and discussion through Issues.
-<!-- agent-article-sync:guidance:end -->
+Explore the [Fundlix article library](https://github.com/hpoenixf/fundlix-article) for current public module boundaries and independent verification.

@@ -140,3 +140,29 @@ test('reviewed public module snapshot stays separate from frozen historical evid
    assert.ok(source.includes('https://github.com/hpoenixf/fundlix/tree/'+current.manifest.reviewedSource));
  }
 })
+
+
+test('every actual released module has one distinct current bilingual primary article', () => {
+ const {manifest,sourceCommit}=JSON.parse(readFileSync('data/fundlix/module-map.json','utf8'));
+ const reading=JSON.parse(readFileSync('data/fundlix/module-primary-reading.json','utf8'));
+ const modules=manifest.cards.filter(c=>c.kind==='module');
+ const canonical=new Set(collections.flatMap(g=>g.chapters.flatMap(c=>c.items.map(([slug])=>slug))));
+ assert.deepEqual(Object.keys(reading).sort(),modules.map(c=>c.id).sort());
+ assert.equal(new Set(Object.values(reading)).size,modules.length);
+ for(const [prefix,suffix] of [['','.zh-CN'],['en/','']]) {
+  const svg=readFileSync('visuals/fundlix/module-map'+suffix+'.svg','utf8');
+  const cards=new Map([...svg.matchAll(/<a href="([^"]+)"[^>]*><title>([^<]+)<\/title>/g)].map(([,href,title])=>[title.split(':')[0],href]));
+  const page=readFileSync(prefix+'open-etf-agent.md','utf8');
+  assert.equal(cards.size,manifest.cards.length);
+  for(const module of modules) {
+   const slug=reading[module.id],url='https://hpoenixf.com/fundlix-article/'+prefix+'articles/'+slug;
+   assert.ok(canonical.has(slug),module.id+': canonical primary');
+   assert.equal(cards.get(module.name),url,module.id+': one exact SVG link');
+   const line=page.split('\n').find(line=>line.startsWith('- **'+module.name+'** → '));
+   assert.ok(line?.includes(']('+url+')'),module.id+': matching text link');
+   const body=readFileSync(prefix+'articles/'+slug+'.md','utf8');
+   assert.ok(body.includes('Fundlix v2.2.2')&&body.includes('https://github.com/hpoenixf/fundlix/blob/'+sourceCommit+'/'+module.source),module.id+': current public source in primary article');
+   assert.ok(body.includes('https://github.com/hpoenixf/fundlix/blob/'+sourceCommit+'/test/'),module.id+': concrete test reference');
+  }
+ }
+});

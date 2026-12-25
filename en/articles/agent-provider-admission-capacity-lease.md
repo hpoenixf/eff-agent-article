@@ -15,6 +15,9 @@ readingBrief:
 
 # Why the Next Model Request Still Queues After HTTP 200: Provider Admission, Leases and Unknown Occupancy
 
+> **Fundlix v2.2.2 public module · Admission:** Admission coordinates the last root permit against durable identity and original occupancy. Queueing, execution and settlement are separate, and none establishes a provider's global capacity. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/admission/owner.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/postgres-runtime-contention.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 The main research loop is invoking a model while two Child agents analyze evidence and a separate process is about to review a report. Each process believes it is "below its concurrency limit." Yet all of them may use the same external endpoint and compete for the same capacity.
 
 The less obvious problem appears at completion: the server has received HTTP 200 and several streaming fragments, and the UI may already show words, while the next request remains queued. Did the limiter forget to release its permit, or **is there insufficient proof that the previous remote invocation has actually ended**?

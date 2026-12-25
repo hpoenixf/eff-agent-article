@@ -14,6 +14,9 @@ readingBrief:
 
 # 从独立登录到统一身份：怎样保住 Agent 的历史研究与权限？
 
+> **Fundlix v2.2.2 公开模块 · Account Site：** Account Site 是实际认证和 Workspace 装配边界：未准备账户工作区不启动监听，登录退出后旧会话不可重放；独立账户项目及 PostgreSQL 组件不等于自动迁移或启动 Worker。下文身份提供方迁移属于方案讨论。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/account/postgres-workspace.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/account-site.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 假设我有一个个人研究站和一个独立的报告阅读器。早期两边分别登录，后来希望使用同一个身份提供方。最简单的做法是将登录页改成 OIDC，但如果历史报告已经属于旧的业务 ID，登录成功并不保证用户仍能看到这些报告。
 
 这是一个合成迁移案例。当前 Fundlix 的账户隔离与这里规划的第三方登录不是一件事。

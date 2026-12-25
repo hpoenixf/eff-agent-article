@@ -14,6 +14,9 @@ readingBrief:
 
 # From two financial filings to a chart someone can recompute
 
+> **Fundlix v2.2.2 public module · Financial Report:** Public Financial Report selects original pages, locks, reports, traces and rereads offline. Values and charts share the dataset; missing scanned values or accounting-basis mismatch do not justify invented numbers. This path calls neither models nor OCR. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/finance/report/financial-report-report.mjs) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/financial-report-cli.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A colleague asks you to compare two years of profit for an afternoon presentation. The agent finds the PDFs and draws a rising line. Both numbers match the filings, but the first point is GAAP net income and the second is adjusted net income. The chart was drawn correctly. **The mistake was connecting those two points.**
 
 In this exercise, make a chart that survives three questions: Where did those numbers come from? Why are the periods comparable? Could someone else use the retained evidence to get the same result?

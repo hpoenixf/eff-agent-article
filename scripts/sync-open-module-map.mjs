@@ -30,7 +30,9 @@ const snapshot=JSON.parse(await readFile(resolve(root,sourceDir,'module-map.json
 if(snapshot.schemaVersion!==1||snapshot.repository!=='hpoenixf/fundlix'||!/^[a-f0-9]{40}$/.test(snapshot.sourceCommit??''))throw Error('Fixed Fundlix import commit required');
 const m=snapshot.manifest;requireReviewedRelease(m,snapshot.sourceCommit);
 const displayBrand=text=>text.replace(/\bOpen[ \t]+ETF[ \t]+Agent\b/gi,'Fundlix');
-const kinds={zh:{'module-article':'模块专文',overview:'导读','open-walkthrough':'练手导读',workshop:'专题练手篇'},en:{'module-article':'Module article',overview:'Overview','open-walkthrough':'Walkthrough',workshop:'Workshop'}};
+// Editorial reading assignments are independent of the frozen upstream implementation artwork.
+const primary=JSON.parse(await readFile(resolve(root,sourceDir,'module-primary-reading.json'),'utf8'));
+const callSiteReading={'mainchild':'agent-subagent-context-specialization','save':'agent-html-evolution-challenges','localgui':'agent-conversation-admission-task-continuation','readcli':'open-etf-agent-prove-delivery','report-bundle':'open-etf-agent-prove-delivery','etf-compare':'open-etf-agent-recompute-financial-chart-workshop','skill-preflight':'agent-skill-from-markdown-to-callable-research','deploy-doctor':'fundlix-operations-panorama'};
 const titles=new Map(chapters.flatMap(chapter=>chapter.items));
 const canonicalSlug=slug=>{
  const current=mergedArticles[slug]??slug;
@@ -49,26 +51,42 @@ await hashCheck(historical,/^visuals\/open-etf-agent\/module-map(?:\.zh-CN)?\.sv
 const moduleCount=m.cards.filter(c=>c.kind==='module').length;
 const callSiteCount=m.cards.filter(c=>c.kind==='call-site').length;
 if(moduleCount+callSiteCount!==m.cards.length||moduleCount===0)throw Error('Invalid module/call-site inventory');
+const modules=m.cards.filter(c=>c.kind==='module');
+const byName=new Map(m.cards.map(c=>[c.name,c]));
+if(byName.size!==m.cards.length||Object.keys(primary).length!==moduleCount||modules.some(c=>!Object.hasOwn(primary,c.id)))throw Error('Primary article assignments must cover every module, not call-sites');
+if(new Set(modules.map(c=>canonicalSlug(primary[c.id]))).size!==moduleCount)throw Error('Every module needs a distinct current bilingual primary article');
+const readingSlug=c=>canonicalSlug(c.kind==='module'?primary[c.id]:callSiteReading[c.id]??c.article.slug);
+const readingUrl=(c,zh)=>`https://hpoenixf.com/fundlix-article/${zh?'':'en/'}articles/${readingSlug(c)}`;
 for(const lang of ['zh','en']){
  const zh=lang==='zh',file=zh?'open-etf-agent.md':'en/open-etf-agent.md',original=sourceDir+'/module-map-source'+(zh?'.zh-CN':'')+'.svg';
  const asset=displayDir+'/module-map'+(zh?'.zh-CN':'')+'.svg';
- // Preserve byte-pinned upstream artwork; adapt the display brand and canonical reading links only.
+ // Match each card by its invariant title/name, not its previously shared slug or drawing order.
+ // Source bytes stay immutable; distinct links are an editorial display mapping.
  let svg=displayBrand(await readFile(resolve(root,original),'utf8')).replaceAll('/eff-agent-article/', '/fundlix-article/');
- for(const c of m.cards){if(!c.article)continue;const from=c.article.slug,to=canonicalSlug(from);if(from!==to)svg=svg.replaceAll('/articles/'+from+'"','/articles/'+to+'"');}
+ const seen=new Set();
+ svg=svg.replace(/<a href="([^"]+)"([^>]*><title>)([^<]+)<\/title>/g,(whole,href,attrs,title)=>{
+  const card=byName.get(title.split(':')[0]);
+  if(!card||seen.has(card.id))throw Error('Unexpected or duplicate map card: '+title);
+  if(!href.endsWith('/articles/'+card.article.slug))throw Error('Imported map article identity differs: '+card.id);
+  seen.add(card.id);
+  return '<a href="'+readingUrl(card,zh)+'"'+attrs+title+'</title>';
+ });
+ if(seen.size!==m.cards.length)throw Error('Map SVG lacks assigned cards: '+asset);
  const dims=svg.match(/viewBox="0 0 (\d+) (\d+)"/);
  if(process.argv.includes('--check')){
   if(await readFile(resolve(root,asset),'utf8')!==svg)throw Error('Stale branded map: '+asset);
  }else await writeFile(resolve(root,asset),svg);
  if(!dims)throw Error('Map viewBox missing');
  const label=zh?'Fundlix 六层模块地图：点击模块阅读对应文章':'Fundlix six-layer map: select a module to read its article';
- let block=`${begin}\n<div class="vp-doc" style="max-width: 1440px; margin: 24px auto; padding: 0 24px;">\n\n<a id="module-map"></a>\n## ${zh?'按模块与能力阅读六层地图':'Read the six-layer map by module and capability'}\n\n${zh?'点击图内卡片进入对应文章；可全屏展开、缩放和滚动。图中展示 Fundlix 的有界公开实现审阅截面；不是逐模块实测或生产验收。':'Select a card to open its corresponding article. Expand, zoom and scroll the map. The map is a reviewed snapshot of bounded Fundlix public implementation, not individual module qualification or a production acceptance claim.'}\n\n**${zh?'模块审阅截面':'Reviewed module snapshot'} v${m.reviewedVersion}** · ${moduleCount} ${zh?'个模块':'modules'} + ${callSiteCount} ${zh?'个调用位置（不另计为模块）':'call-sites (not counted as modules)'} · [${zh?'正式版地图源':'Formal release map source'}](https://github.com/hpoenixf/fundlix/tree/${snapshot.sourceCommit}) · [${zh?'审阅实现基线':'Reviewed implementation baseline'}](https://github.com/hpoenixf/fundlix/tree/${m.reviewedSource}) · [${zh?'代码与验证边界':'Code and verification limits'}](https://github.com/hpoenixf/fundlix/blob/${snapshot.sourceCommit}/docs/module-status${zh?'.zh-CN':''}.md)\n\n${zh?'正式源码发布、此固定模块图与生产部署是不同事实。后续发布以独立发布记录为准。旧版图保留为历史截面，不作为现行模块数量。':'Formal source releases, this fixed module map, and production deployment are separate facts. Later releases have their own records. Earlier maps remain historical snapshots and do not establish current module counts.'}\n\n<PanoramaViewer src="/fundlix-article/${asset}" label="${label}" :canvas-width="${dims[1]}" :canvas-height="${dims[2]}">\n<div style="overflow: auto; max-width: 100%;">\n<object type="image/svg+xml" data="/fundlix-article/${asset}" style="display:block;width:1320px;max-width:none;height:${Math.round(1320*Number(dims[2])/Number(dims[1]))}px;" aria-label="${label}">\n<a href="/fundlix-article/${asset}">${zh?'打开可点击 SVG':'Open clickable SVG'}</a>\n</object>\n</div>\n</PanoramaViewer>\n\n[${zh?'在独立页面打开图':'Open the interactive SVG directly'}](https://hpoenixf.com/fundlix-article/${asset})\n\n<details>\n<summary>${zh?'逐模块文章入口（与图内链接一致）':'Article links by module (same destinations as the map)'}</summary>\n\n`;
+ let block=`${begin}\n<div class="vp-doc" style="max-width: 1440px; margin: 24px auto; padding: 0 24px;">\n\n<a id="module-map"></a>\n## ${zh?'按模块与能力阅读六层地图':'Read the six-layer map by module and capability'}\n\n${zh?'点击图内卡片进入对应文章；可全屏展开、缩放和滚动。图中展示 Fundlix 的有界公开实现审阅截面；不是逐模块实测或生产验收。':'Select a card to open its corresponding article. Expand, zoom and scroll the map. The map is a reviewed snapshot of bounded Fundlix public implementation, not individual module qualification or a production acceptance claim.'}\n\n**${zh?'模块审阅截面':'Reviewed module snapshot'} v${m.reviewedVersion}** · ${moduleCount} ${zh?'个模块':'modules'} + ${callSiteCount} ${zh?'个调用位置（不另计为模块）':'call-sites (not counted as modules)'} · [${zh?'正式版地图源':'Formal release map source'}](https://github.com/hpoenixf/fundlix/tree/${snapshot.sourceCommit}) · [${zh?'审阅实现基线':'Reviewed implementation baseline'}](https://github.com/hpoenixf/fundlix/tree/${m.reviewedSource}) · [${zh?'代码与验证边界':'Code and verification limits'}](https://github.com/hpoenixf/fundlix/blob/${snapshot.sourceCommit}/docs/module-status${zh?'.zh-CN':''}.md)\n\n${zh?'正式源码发布、此固定模块图与生产部署是不同事实。'+moduleCount+' 个模块各有一篇不同的主读文章，属文集编辑选择，不改变原地图的文章覆盖资格。调用位置只指向相关主题，不新增模块名额。后续发布以独立发布记录为准。旧版图保留为历史截面。':'Formal source releases, this fixed module map, and production deployment are separate facts. Each of the '+moduleCount+' modules has a distinct primary reading article, an editorial assignment rather than new upstream coverage qualification. Call-sites point to related reading without increasing the module count. Earlier maps remain historical snapshots.'}\n\n<PanoramaViewer src="/fundlix-article/${asset}" label="${label}" :canvas-width="${dims[1]}" :canvas-height="${dims[2]}">\n<div style="overflow: auto; max-width: 100%;">\n<object type="image/svg+xml" data="/fundlix-article/${asset}" style="display:block;width:1320px;max-width:none;height:${Math.round(1320*Number(dims[2])/Number(dims[1]))}px;" aria-label="${label}">\n<a href="/fundlix-article/${asset}">${zh?'打开可点击 SVG':'Open clickable SVG'}</a>\n</object>\n</div>\n</PanoramaViewer>\n\n[${zh?'在独立页面打开图':'Open the interactive SVG directly'}](https://hpoenixf.com/fundlix-article/${asset})\n\n<details>\n<summary>${zh?'逐模块文章入口（与图内链接一致）':'Article links by module (same destinations as the map)'}</summary>\n\n`;
  for(const layer of m.layers){block+=`### ${layer.id} · ${layer.title[lang]}\n\n`;for(const c of m.cards.filter(c=>c.layer===layer.id)){
  const a=c.article;if(!a){block+=`- **${c.name}**: ${zh?'无公开对应文章':'No corresponding public article'}\n`;continue;}
- const slug=canonicalSlug(a.slug),path=`${zh?'':'en/'}articles/${slug}.md`;const body=await readFile(resolve(root,path),'utf8');if(body.length<200)throw Error('Empty article edition '+path);
- const url=`https://hpoenixf.com/fundlix-article/${zh?'':'en/'}articles/${slug}`;
+ const slug=readingSlug(c),path=`${zh?'':'en/'}articles/${slug}.md`;const body=await readFile(resolve(root,path),'utf8');if(body.length<200)throw Error('Empty article edition '+path);
+ const url=readingUrl(c,zh);
  if(!svg.includes(url))throw Error('Article index and SVG differ: '+c.id);
- const name=zh?titles.get(slug):englishTitles[slug],kind=slug===a.slug?(kinds[lang][a.kind]??a.kind):(zh?'合并阅读':'Consolidated reading');
- block+=`- **${c.name}** → [${displayBrand(name)}](${url}) · ${kind}\n`;
+ const name=zh?titles.get(slug):englishTitles[slug],kind=c.kind==='module'?(zh?'主读文章':'Primary article'):(zh?'调用位置导读':'Call-site reading');
+ const fixedSource=`https://github.com/hpoenixf/fundlix/blob/${snapshot.sourceCommit}/${c.source}`;
+ block+=`- **${c.name}** → [${displayBrand(name)}](${url}) · ${kind} · [${zh?'正式版源码':'Release code'}](${fixedSource}) · ${c.boundary[lang]}\n`;
  }block+='\n';}
  block+=`</details>\n\n${zh?'虚线卡片是已有模块的调用位置，不另算独立模块。文章链接属于阅读导航，不改变已有文章覆盖资格与历史验收记录。GitHub README 中的图仅作预览，图内交互在本页提供。':'Dashed cards represent call-sites of existing modules, not additional modules. Article links provide reading navigation only; existing coverage qualification and historical evidence remain unchanged. The GitHub README image is a preview; interactive card navigation is available here.'}\n\n</div>\n${end}`;
  const p=resolve(root,file),old=await readFile(p,'utf8');if(old.split(begin).length!==2||old.split(end).length!==2||old.indexOf(end)<old.indexOf(begin))throw Error('Missing topic map markers');

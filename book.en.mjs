@@ -120,7 +120,7 @@ export const englishTitles = {
   "investment-perspectives-and-thesis-falsification": "More Than One Investment Expert: How Multi-Perspective Agents Test an Investment Thesis",
   "adaptive-research-python-workbench": "Adaptive Research and Python",
   "agent-python-compute-workbench-evolution": "Python: From Tool to Computational Workbench",
-  "portfolio-mcp-readonly-investment-data": "Connecting Portfolio Data Through a Read-Only MCP",
+  "portfolio-mcp-readonly-investment-data": "Bringing Personal Holdings into an Agent: A Verifiable Ledger for Read-Only Research",
   "unavailable-is-correct": "Controlled Refresh for Stale Data",
   "tool-results-outside-model-context": "Externalized Results and Input Completeness",
   "agent-main-run-context-compaction": "Main Context Compaction Without Rewriting Facts",

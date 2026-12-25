@@ -19,6 +19,9 @@ import { withBase } from 'vitepress'
 
 # Checkpoint System Design: What Does an Agent Save, and What Lets It Continue?
 
+> **Fundlix v2.2.2 public module · Session:** Session owns durable checkpoints and the final commit. Recovery checks original context protocol and frontier identity, not newer states substituted into old versions. Historical diagrams do not promise arbitrary checkpoint migration. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/session/checkpoint-transition.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/runtime-compaction-checkpoint.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 > **Version boundary:** The comparison diagram below retains an earlier implementation example, not general recovery qualification for v2.2.2. Fundlix’s current Session checkpoint transition is in [fixed public source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/session/checkpoint-transition.mts); the [upgrade guide](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/docs/upgrade-guide.md) requires incompatible active Runs to complete or be isolated first.
 
 A research task has read two documents, completed a calculation and saved the first section of a report. It is about to inspect a third source. Closing the page, restarting the server and receiving a stop request are three different events.

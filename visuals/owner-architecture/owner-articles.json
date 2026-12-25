@@ -40,7 +40,7 @@
     "financial-agent-trustworthy-evidence-chain": "金融 Agent 的可信证据链",
     "mcp-host-from-discovery-to-consumption": "从接上 MCP 到真正用上工具：Agent 的接入链路怎样构建",
     "mcp-market-responsibility-retrospective": "金融数据 MCP 为什么变成决策系统",
-    "portfolio-mcp-readonly-investment-data": "把个人持仓接入 Agent：我们怎样设计一个只读金融 MCP",
+    "portfolio-mcp-readonly-investment-data": "把个人持仓接入 Agent：从可核对的组合账本到只读研究",
     "tool-results-outside-model-context": "结果外置与完整性：模型到底读到了多少",
     "unavailable-is-correct": "数据过期后的受控刷新",
     "agent-content-trust-prompt-injection": "内容信任：Prompt Injection 不只是恶意文本",

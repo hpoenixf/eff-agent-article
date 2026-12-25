@@ -18,6 +18,9 @@ readingBrief:
 
 # The Agent Has Generated an Answer. Why Does It Still Need a Separate Publication System?
 
+> **Fundlix v2.2.2 public module · Publication:** Publication commits sealed text by original version. Terminal recovery reads the original receipt; missing or conflicting binding refuses before calling the model. A valid text publication does not require an optional Report file first. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/publication.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/publication-runtime.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A research agent has queried a portfolio and retrieved materials, and the model has finally written an answer. The server already has the Markdown. Surely it only needs to forward that string to the browser.
 
 Progressive answers, source revocation, and reconnection make the problem more concrete: the body may be visible but not yet saved; one section may have been committed while the next model call can still fail; a new preview and an old receipt may share a revision number but carry different source notices. Using the outcome of the last model call to decide whether the entire answer exists would erase facts that have already occurred.

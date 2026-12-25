@@ -24,6 +24,9 @@ import { withBase } from 'vitepress'
 
 # The RAG Lifecycle: From Document Ingestion to Cited Answers
 
+> **Fundlix v2.2.2 public module · Knowledge:** Knowledge owns current material versions, incremental rebuild and original readback. Identical content under separate logical IDs keeps independent removal authority; a corrupt original is not cured by a new index. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/knowledge/current.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/current-knowledge-cli.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A user asks: “What changed in the 2023 notice for 510500, and what can the later prospectus add?” The corpus contains three sources: a 2021 prospectus, the 2023 notice and a 2025 prospectus.
 
 A RAG system, short for Retrieval-Augmented Generation, has a concrete job: **turn those files into locatable material, find the passages needed for the question, give the model those passages with their sources, and produce an answer the reader can check.**

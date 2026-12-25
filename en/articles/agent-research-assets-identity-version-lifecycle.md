@@ -14,6 +14,9 @@ readingBrief:
 
 # Why a Research Report Must Become an Asset Before an Agent Can Reuse It
 
+> **Fundlix v2.2.2 public module · Research Materials:** Registration binds logical ID, version, content and manifest. Replacement or removal cannot rewrite an admitted task; competing changes against one revision have one winner. Distinguish this public contract from the historical asset design below. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/research-project/materials.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-materials.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A financial-research agent receives a prospectus PDF, extracts some text, locates a fee clause, and produces a summary. That first exchange may look successful. Weeks later, the document has changed, and another research run wants to refer to the earlier report.
 
 “Being able to read a PDF” is no longer enough. The system must also establish **which source and version it read, which passages were actually extracted and consumed, and whether the material remains eligible for use today**.
