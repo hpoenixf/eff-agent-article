@@ -52,7 +52,7 @@
 
 ## 最近更新
 
-- 2026-12-25 · 新增 · [当用户改口时，Agent 已经写出的半句话怎么办？](articles/agent-streaming-answer-correction.md)
+- 2026-12-25 · 更新 · [当用户改口时，Agent 已经写出的半句话怎么办？](articles/agent-streaming-answer-correction.md)
 - 2026-12-25 · 更新 · [Agent 问完用户之后：持久人机交互](articles/agent-durable-human-interaction-response-adoption.md)
 - 2026-12-25 · 新增 · [昨天测了 75 分，今天测了 90 分，Agent 真的变强了吗？](articles/agent-evaluation-environment-design.md)
 

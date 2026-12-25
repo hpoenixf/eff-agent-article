@@ -52,7 +52,7 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-25 · New · [When the User Changes Course Mid-Sentence](en/articles/agent-streaming-answer-correction.md)
+- 2026-12-25 · Updated · [When the User Changes Course Mid-Sentence](en/articles/agent-streaming-answer-correction.md)
 - 2026-12-25 · Updated · [After an Agent Asks: Durable Human Response Adoption](en/articles/agent-durable-human-interaction-response-adoption.md)
 - 2026-12-25 · New · [75 Yesterday, 90 Today. Did the Agent Really Improve?](en/articles/agent-evaluation-environment-design.md)
 

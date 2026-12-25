@@ -2,7 +2,7 @@
 description: "Why can a browser keep typing an obsolete conclusion after a user changes the question? Replay a streaming race and design corrections that survive a reload."
 readingBrief:
   takeaways:
-    - "Stopping generation leaves text in the browser queue."
+    - "Cancellation saves work; committing an answer and rendering it each need their own validity check."
     - "Track which assumptions a draft used separately from the order in which events arrived."
     - "Withdraw incomplete previews and explain changes to published judgments."
   appliesTo:
@@ -65,7 +65,14 @@ console.log(play(["paint", "adopted"], true))
 
 The first call finishes the obsolete sentence. The second leaves “Over” hanging. The third finishes the sentence again, this time before the confirmation arrives.
 
-What would you do with the fragment? What about the complete comparison someone might already have read? Keep those two screens in mind as we decide when to release text.
+What would you do with the fragment? What about the complete comparison someone might already have read?
+
+<figure style="margin:1.6rem auto;max-width:440px">
+  <img src="../../visuals/en/agent-streaming-answer-correction/race.svg" alt="Two event orders: adoption wins and the old preview is withdrawn; publication wins and the original judgment remains with a correction" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
+  <figcaption style="text-align:center;color:var(--vp-c-text-2);font-size:.88rem;line-height:1.6">Figure 1 | Swap the order of adoption and publication, and history has two different correct outcomes (illustrative) · <a href="../../visuals/en/agent-streaming-answer-correction/race.svg">View full size</a></figcaption>
+</figure>
+
+Keep those screens in mind. A complete sentence on screen is not automatically published text. If it is clearly labeled as a provisional preview, it can still be withdrawn. The second branch in the figure deliberately commits the judgment before adopting the new condition. String length cannot tell these cases apart.
 
 ## 2. What work is worth starting while we wait?
 
@@ -113,9 +120,18 @@ function commitPart(part: Part) {
 }
 ```
 
-Check held parts again on release. A duplicate part ID must have only one effect. Keep network writes outside the transaction so a slow browser cannot block a user update.
+Check held parts again on release. A duplicate part ID must have only one effect: return the recorded result, and report a conflict if the same ID carries different content. Keep network writes outside the transaction so a slow browser cannot block a user update. If sending fails after the transaction, the next model call should not have to regenerate committed text.
 
-**The condition version tells us which question a draft answers. The event sequence tells us what happened first.** Many parts can share a version. After a disconnect the browser needs a position within that stream.
+These are three different problems. Cancellation during generation saves resources. The commit check decides which content can become an authoritative record. The display check decides what may still appear as the current conclusion. The browser’s [AbortController](https://dom.spec.whatwg.org/#interface-abortcontroller) can notify abort-aware asynchronous operations, but cannot undo business records that already exist or automatically clear an application’s typing queue.
+
+<figure style="margin:1.6rem auto;max-width:440px">
+  <img src="../../visuals/en/agent-streaming-answer-correction/three-gates.svg" alt="Generation cancellation, authoritative commit and display checks have independent responsibilities; committed records serve history while previews follow current conditions" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
+  <figcaption style="text-align:center;color:var(--vp-c-text-2);font-size:.88rem;line-height:1.6">Figure 2 | Cancellation is only the first defense; commit and display need separate constraints (design illustration) · <a href="../../visuals/en/agent-streaming-answer-correction/three-gates.svg">View full size</a></figcaption>
+</figure>
+
+**The condition version tells us which question a draft answers. The event sequence tells us what happened first.** Many parts can share a version. After a disconnect the browser needs a position within that stream. Suppose event 41 commits the three-year judgment (condition version 1), event 42 adopts one week (version 2), and event 43 commits the new analysis. If the reconnect delivers event 43 first, do not append it merely because its version is newest: event 42 and its correction relation are still missing. Fill the gap or fetch an authoritative snapshot with a consistent sequence cursor before projecting events again. Deduplicate by event identity; assess applicability by condition version.
+
+For example, SSE’s [Last-Event-ID](https://html.spec.whatwg.org/multipage/server-sent-events.html#the-last-event-id-header) provides a resume position. Retention, replay and gap handling still belong to the application. Reopening a connection is not starting a new task, and the latest version number alone cannot reconstruct its history.
 
 On submission the browser can pause the animation and display “Confirming.” Once adoption is confirmed, discard queued previews from older versions and reject late arrivals. A receipt saying the request was stored cannot justify “Reanalyzing for one week.”
 
@@ -127,7 +143,7 @@ Give provisional previews and published text distinct behavior. For conclusions 
 
 **If only “Over” is visible**, withdraw the fragment and show “Now comparing the next week.” There is no need to explain a ranking that never appeared.
 
-**If “I prefer A” was already published**, keep it, label its original horizon and explain the change.
+**If “I prefer A” was already committed as published text**, keep it regardless of whether the screen displayed it in full, label its original horizon and explain the change. If it was only a provisional preview, it can be withdrawn even if someone might have seen it. Do not assume that nobody did.
 
 > I ranked A first based on earnings growth over three years. You plan to hold for a week. That growth tells us little about what might happen during those days.
 >
@@ -138,6 +154,8 @@ A correction need not flip A to B. A more precise question can expose how little
 A server knows what it sent. Even a browser paint acknowledgment cannot prove that someone read it. I would keep every formally published judgment in history with its correction. For previews that may have appeared, “The earlier analysis used three years” avoids guessing what someone saw.
 
 If every character is already a permanent record, calling the whole paragraph a preview after the fact breaks that promise. Mark the fragment as interrupted or wait for a period before committing it.
+
+Choose the delivery granularity for the task. For ordinary chat or short copy independent of mutable assumptions, cancelling and restarting the request is often enough. Structured conclusions, costly tool evidence or long research that allows amendments benefit more from sentence- or paragraph-level commits and versioned projections. The first deliverable sentence may arrive slightly later, and the server must retain more state and check ordering. A compromise is to show genuine condition-independent progress immediately, deferring only conditional judgments to a safe delivery boundary.
 
 ## 5. The last tenth of a second
 
@@ -160,7 +178,9 @@ A card identifies its task. With “I’ll only hold for a week,” the model ca
 
 Remember the earnings forecast button? The first model call produced suggested questions. The interface displayed them. Then another analysis appeared underneath. The reader got an invitation to leave halfway through the article.
 
-Keep suggestions provisional. Clear them when another analysis starts, even if the condition version stays the same. At completion, check for accepted amendments still awaiting processing and commit at most the last valid group with the final state. If the last pass has no suggestions, show none.
+Keep suggestions provisional. Clear them when another analysis starts, even if the condition version stays the same. A one-week analysis might first examine filings and then trading data. The first pass’s suggestions do not belong to the second simply because both used the same horizon. Bind candidate suggestions to the run, the condition version and the analysis pass. At completion, check for accepted amendments still awaiting processing and commit at most the last valid group with the final state. If the last pass has no suggestions, show none.
+
+Apply the same rule to titles, conclusion-bearing progress, interpretations of sources and actionable cards. Protecting the body alone lets old rankings and recommendations escape through another component. The original filing can appear independently; “this filing supports ranking A first” is an interpretation tied to the old assumption and does not inherit current validity.
 
 This also settles a race at completion. An amendment accepted first must be handled before closing. If completion wins, an explicitly sent message can start a linked turn. Rebuild the answer, corrections and suggestions from the same committed record after reload.
 
@@ -178,7 +198,9 @@ Inspect three records.
 
 Now swap two events. Publish and show the complete ranking before submitting “one week.” This time the test should require a trace of the earlier judgment and an explanation of why it no longer applies.
 
-Both tests could end with exactly the same short-term analysis. They demand different assertions about the path to it.
+Both tests could end with exactly the same short-term analysis. They demand different assertions about the path to it. Add two counterexamples: let an old suggestion arrive after the next pass finishes under the same condition version, and check that it is not selected; deliver event 43 before missing event 42 and check that gap recovery restores the same history as an uninterrupted client.
+
+These are public design cases awaiting implementation, not a claim of an already deployed Fundlix feature. The work is tracked separately as [research conditions and delivery control](https://github.com/hpoenixf/fundlix/issues/992), [clarification and mid-turn submission identity](https://github.com/hpoenixf/fundlix/issues/993), and [UI projection and replay](https://github.com/hpoenixf/fundlix/issues/994). Readers can use the same opposing event orders in regression tests even without Fundlix.
 
 Frontend engineers already deal with cancellation, stale responses, unmounted components and animation queues. Streaming agents give us one more question to ask.
 
