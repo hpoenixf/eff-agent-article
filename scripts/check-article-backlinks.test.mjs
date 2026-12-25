@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, writeFile, readFile } from 'node:fs/promises';
 import { join, resolve, dirname } from 'node:path';
+import {fixedPublicSourceUrl,readFixedPublicBytes} from './fixed-public-source.mjs';
 import { validateContract, verifyArticles, sameContract, commandFor, parseEnglishCatalog, checkArticles, checkCode } from './check-article-backlinks.mjs';
 const pin = '2'.repeat(40), other = '3'.repeat(40);
 const target = { kind: 'test', file: 'test/worker-cli.test.mjs', name: '9.1 original Run (same identity)' };
@@ -34,7 +35,7 @@ async function localTree(entries) {
  for (const [path, text] of entries) { await mkdir(dirname(join(root, path)), { recursive: true }); await writeFile(join(root, path), text); }
  return root;
 }
-const claim = { schemaVersion: 1, repository: 'hpoenixf/open-etf-agent', commit: '4'.repeat(40) };
+const claim = { schemaVersion: 1, repository: 'hpoenixf/fundlix', commit: '4'.repeat(40) };
 const claimRead = async (repository, commit, path) => {
  assert.equal(repository, claim.repository); assert.equal(commit, claim.commit);
  const files = { 'docs/verification/article-coverage.json': manifest, 'docs/verification/article-coverage-receipts.json': receipt, 'docs/verification/article-coverage-source.json': source };
@@ -130,4 +131,56 @@ test('backlinks: Schedule preserves ordered provider-free CLI separately from ac
  assert.equal((await verify(body)).checkedBodies,2);
  for(const text of [body.replace(scheduleCommands[1],''),body.replace(scheduleCommands[1]+'\n'+scheduleCommands[2],scheduleCommands[2]+'\n'+scheduleCommands[1]),body.replace('CONFIRMATION_HASH','WRONG_HASH'),body.replace('v018-schedule.safe.json','v018-release.safe.json'),body.replace('v018-real-ten.safe.json','v018-release.safe.json')])await assert.rejects(verify(text),/sequence|receipt/);
  await assert.rejects(verify(body.replace('/src/schedule.mjs','/src/session-cli.mjs')),/source/);
+});
+
+test('fixed source namespace accepts the verified rename alias but always reads canonical exact SHA/path', () => {
+  assert.equal(fixedPublicSourceUrl('hpoenixf/open-etf-agent', pin, target.file), fixedPublicSourceUrl('hpoenixf/fundlix', pin, target.file));
+  assert.equal(fixedPublicSourceUrl('hpoenixf/fundlix', pin, target.file), `https://raw.githubusercontent.com/hpoenixf/fundlix/${pin}/${target.file}`);
+  assert.throws(()=>fixedPublicSourceUrl('another/fundlix',pin,target.file),/Unsafe/);
+  assert.throws(()=>fixedPublicSourceUrl('hpoenixf/fundlix','main',target.file),/Unsafe/);
+  assert.throws(()=>fixedPublicSourceUrl('hpoenixf/fundlix',pin,'../private'),/Unsafe/);
+  assert.throws(()=>validateContract({...manifest,repository:'another/fundlix'},receipt,source),/Invalid code contract/);
+});
+test('backlinks: precise renamed links qualify without rewriting historical fixed citations', async () => {
+  const files = data();
+  files.set('articles/worker-example.md',block().replace('hpoenixf/open-etf-agent','hpoenixf/fundlix'));
+  assert.equal((await verifyArticles(options(files))).checkedBodies,2);
+  files.set('articles/worker-example.md',block().replace('hpoenixf/open-etf-agent','another/fundlix'));
+  await assert.rejects(verifyArticles(options(files)),/visible|link/i);
+});
+test('backlinks: historical article pin still reads canonical same-repository SHA', async () => {
+  const files = data(); files.set('.github/open-etf-code-source.json', JSON.stringify({...claim,repository:'hpoenixf/open-etf-agent'})); files.set('book.en.mjs', 'export const englishArticleSlugs = ["worker-example"]');
+  const root = await localTree(files);assert.equal((await checkArticles(root,claimRead)).checkedBodies,2);
+});
+test('fixed public GET uses bounded backoff only for 502/503/504 and returns original bytes', async () => {
+  let attempts=0,time=0;const delays=[],retries=[];
+  const result=await readFixedPublicBytes('hpoenixf/open-etf-agent',pin,target.file,{
+    now:()=>time,sleep:async ms=>{delays.push(ms);time+=ms;},onRetry:event=>retries.push(event),
+    fetchImpl:async (url,opts)=>{assert.equal(url,`https://raw.githubusercontent.com/hpoenixf/fundlix/${pin}/${target.file}`);assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');assert.ok(opts.signal instanceof AbortSignal);attempts++;
+      return attempts===1?new Response('',{status:503}):attempts===2?new Response('',{status:502}):new Response('fixed fixture');}
+  });
+  assert.equal(result.toString(),'fixed fixture');assert.equal(attempts,3);assert.deepEqual(delays,[250,750]);assert.deepEqual(retries.map(r=>[r.attempt,r.reason]),[[2,'HTTP 503'],[3,'HTTP 502']]);
+});
+test('fixed public GET retries explicit timeout but never refused, missing, redirect, or ambiguous failure', async () => {
+  let calls=0;
+  const result=await readFixedPublicBytes('hpoenixf/fundlix',pin,target.file,{
+    sleep:async()=>{},fetchImpl:async ()=>{calls++;if(calls===1)throw new DOMException('deadline','TimeoutError');return new Response('same fixed bytes');}
+  });
+  assert.equal(result.toString(),'same fixed bytes');assert.equal(calls,2);
+  for(const status of [301,403,404,429,500]) {
+    let count=0,sleeps=0;
+    await assert.rejects(readFixedPublicBytes('hpoenixf/fundlix',pin,target.file,{fetchImpl:async()=>{count++;return new Response('',{status});},sleep:async()=>{sleeps++;}}),new RegExp('HTTP '+status));
+    assert.equal(count,1);assert.equal(sleeps,0);
+  }
+  for(const error of [new Error('unexpected redirect'),new DOMException('cancelled','AbortError'),new TypeError('unknown network failure')]){
+   let count=0;await assert.rejects(readFixedPublicBytes('hpoenixf/fundlix',pin,target.file,{fetchImpl:async()=>{count++;throw error;},sleep:async()=>{assert.fail('no retry')}}),error);assert.equal(count,1);
+  }
+});
+test('fixed public GET preserves the byte bound, retry count and total deadline', async () => {
+  let count=0;
+  await assert.rejects(readFixedPublicBytes('hpoenixf/fundlix',pin,target.file,{fetchImpl:async()=>{count++;return new Response(Buffer.alloc(1024*1024+1));},sleep:async()=>{assert.fail('size failure cannot retry')}}),/size bound/);
+  assert.equal(count,1);count=0;
+  await assert.rejects(readFixedPublicBytes('hpoenixf/fundlix',pin,target.file,{fetchImpl:async()=>{count++;return new Response('',{status:504});},sleep:async()=>{}}),/HTTP 504/);assert.equal(count,3);
+  let now=0;count=0;
+  await assert.rejects(readFixedPublicBytes('hpoenixf/fundlix',pin,target.file,{now:()=>now,fetchImpl:async()=>{count++;now=24800;return new Response('',{status:503});},sleep:async()=>{assert.fail('deadline cannot retry')}}),/HTTP 503/);assert.equal(count,1);
 });
