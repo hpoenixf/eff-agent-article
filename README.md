@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2026-12-25 · 新增 · [当用户改口时，Agent 已经写出的半句话怎么办？](articles/agent-streaming-answer-correction.md)
+- 2026-12-25 · 更新 · [Agent 问完用户之后：持久人机交互](articles/agent-durable-human-interaction-response-adoption.md)
 - 2026-12-25 · 新增 · [昨天测了 75 分，今天测了 90 分，Agent 真的变强了吗？](articles/agent-evaluation-environment-design.md)
-- 2026-12-25 · 更新 · [这道题拿了满分，为什么还没通过？](articles/fundlix-eval-score-is-not-verdict.md)
-- 2026-12-24 · 更新 · [4.31% 的来路：Fundlix Data 从数据源到研究报告](articles/fundlix-data-source-to-report-panorama.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
