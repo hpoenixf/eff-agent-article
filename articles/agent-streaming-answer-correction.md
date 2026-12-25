@@ -10,6 +10,11 @@ readingBrief:
   notFor:
     - "需要直接接入生产系统的完整协议或投资建议。"
 ---
+
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 # 当用户改口时，Agent 已经写出的半句话怎么办？
 
 投研助手问我，比较 A、B 两家公司，更关心短期反弹，还是长期持有？
@@ -72,8 +77,8 @@ console.log(play(["paint", "adopted"], true))
 第二行看起来最安全，却给我们留下了半句话。第三行更麻烦，用户可能已经读完了整句。你会怎么处理这两块屏幕？
 
 <figure style="margin:1.6rem auto;max-width:440px">
-  <img src="../visuals/agent-streaming-answer-correction/race.svg" alt="两个事件顺序：新条件先采用则撤下旧预览；原判断先正式发布则保留原判断并附更正" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
-  <figcaption style="text-align:center;color:var(--vp-c-text-2);font-size:.88rem;line-height:1.6">图 1｜只交换采用条件与正式提交的先后，历史就有两种正确答案（教学示意） · <a href="../visuals/agent-streaming-answer-correction/race.svg">放大查看</a></figcaption>
+  <img :src="withBase('/visuals/agent-streaming-answer-correction/race.svg')" alt="两个事件顺序：新条件先采用则撤下旧预览；原判断先正式发布则保留原判断并附更正" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
+  <figcaption style="text-align:center;color:var(--vp-c-text-2);font-size:.88rem;line-height:1.6">图 1｜只交换采用条件与正式提交的先后，历史就有两种正确答案（教学示意） · <a :href="withBase('/visuals/agent-streaming-answer-correction/race.svg')">放大查看</a></figcaption>
 </figure>
 
 先记下这个问题。还要分清：完整的一句话出现在屏幕上，并不自动说明它是正式发布的正文。若它仍是标有“草稿”的临时预览，依然可以撤下；图中的第二条分支特意让**正式提交**先于新条件生效。两者不能只凭字符串长短判断。
@@ -135,8 +140,8 @@ function commitPart(part: Part) {
 这是三个不同的问题。生成时的取消是资源优化，提交时的校验决定哪份内容有资格成为正式记录，展示时的校验决定哪份内容还可以作为当前结论露出。浏览器的 [AbortController](https://dom.spec.whatwg.org/#interface-abortcontroller) 可用于通知支持取消的异步操作，但不能撤回已经产生的业务记录，也不会替应用自动清空自己的打字队列。
 
 <figure style="margin:1.6rem auto;max-width:440px">
-  <img src="../visuals/agent-streaming-answer-correction/three-gates.svg" alt="生成取消、正式提交校验、界面展示校验各有独立职责；已提交记录用于历史，临时预览按当前条件撤换" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
-  <figcaption style="text-align:center;color:var(--vp-c-text-2);font-size:.88rem;line-height:1.6">图 2｜取消只是第一道防线，提交和展示都需独立约束（设计示意） · <a href="../visuals/agent-streaming-answer-correction/three-gates.svg">放大查看</a></figcaption>
+  <img :src="withBase('/visuals/agent-streaming-answer-correction/three-gates.svg')" alt="生成取消、正式提交校验、界面展示校验各有独立职责；已提交记录用于历史，临时预览按当前条件撤换" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
+  <figcaption style="text-align:center;color:var(--vp-c-text-2);font-size:.88rem;line-height:1.6">图 2｜取消只是第一道防线，提交和展示都需独立约束（设计示意） · <a :href="withBase('/visuals/agent-streaming-answer-correction/three-gates.svg')">放大查看</a></figcaption>
 </figure>
 
 这里有两个容易混淆的编号。**条件版本回答“按哪套要求写”，事件序号回答“先发生了什么”。** 同一个版本下可以有许多段文字。断线后，浏览器需要知道自己读到了哪一段。假设某次研究的第 41 条事件提交了三年判断（条件版本 1），第 42 条采用了未来一周（版本 2），第 43 条提交新分析。若重连先拿到第 43 条，不能因为它的版本最新就直接拼进正文：还缺第 42 条及其纠偏关系。先补齐缺口或取得同一序号的权威快照，再恢复事件投影。去重看事件身份，判断正文是否仍适用看条件版本。

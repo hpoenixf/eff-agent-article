@@ -10,6 +10,11 @@ readingBrief:
   notFor:
     - "A complete production protocol or investment advice."
 ---
+
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 # When the User Changes Course Mid-Sentence
 
 A research assistant asks me how to compare companies A and B. Am I looking for a short-term rebound or a long-term holding?
@@ -68,8 +73,8 @@ The first call finishes the obsolete sentence. The second leaves “Over” hang
 What would you do with the fragment? What about the complete comparison someone might already have read?
 
 <figure style="margin:1.6rem auto;max-width:440px">
-  <img src="../../visuals/en/agent-streaming-answer-correction/race.svg" alt="Two event orders: adoption wins and the old preview is withdrawn; publication wins and the original judgment remains with a correction" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
-  <figcaption style="text-align:center;color:var(--vp-c-text-2);font-size:.88rem;line-height:1.6">Figure 1 | Swap the order of adoption and publication, and history has two different correct outcomes (illustrative) · <a href="../../visuals/en/agent-streaming-answer-correction/race.svg">View full size</a></figcaption>
+  <img :src="withBase('/visuals/en/agent-streaming-answer-correction/race.svg')" alt="Two event orders: adoption wins and the old preview is withdrawn; publication wins and the original judgment remains with a correction" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
+  <figcaption style="text-align:center;color:var(--vp-c-text-2);font-size:.88rem;line-height:1.6">Figure 1 | Swap the order of adoption and publication, and history has two different correct outcomes (illustrative) · <a :href="withBase('/visuals/en/agent-streaming-answer-correction/race.svg')">View full size</a></figcaption>
 </figure>
 
 Keep those screens in mind. A complete sentence on screen is not automatically published text. If it is clearly labeled as a provisional preview, it can still be withdrawn. The second branch in the figure deliberately commits the judgment before adopting the new condition. String length cannot tell these cases apart.
@@ -125,8 +130,8 @@ Check held parts again on release. A duplicate part ID must have only one effect
 These are three different problems. Cancellation during generation saves resources. The commit check decides which content can become an authoritative record. The display check decides what may still appear as the current conclusion. The browser’s [AbortController](https://dom.spec.whatwg.org/#interface-abortcontroller) can notify abort-aware asynchronous operations, but cannot undo business records that already exist or automatically clear an application’s typing queue.
 
 <figure style="margin:1.6rem auto;max-width:440px">
-  <img src="../../visuals/en/agent-streaming-answer-correction/three-gates.svg" alt="Generation cancellation, authoritative commit and display checks have independent responsibilities; committed records serve history while previews follow current conditions" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
-  <figcaption style="text-align:center;color:var(--vp-c-text-2);font-size:.88rem;line-height:1.6">Figure 2 | Cancellation is only the first defense; commit and display need separate constraints (design illustration) · <a href="../../visuals/en/agent-streaming-answer-correction/three-gates.svg">View full size</a></figcaption>
+  <img :src="withBase('/visuals/en/agent-streaming-answer-correction/three-gates.svg')" alt="Generation cancellation, authoritative commit and display checks have independent responsibilities; committed records serve history while previews follow current conditions" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px" />
+  <figcaption style="text-align:center;color:var(--vp-c-text-2);font-size:.88rem;line-height:1.6">Figure 2 | Cancellation is only the first defense; commit and display need separate constraints (design illustration) · <a :href="withBase('/visuals/en/agent-streaming-answer-correction/three-gates.svg')">View full size</a></figcaption>
 </figure>
 
 **The condition version tells us which question a draft answers. The event sequence tells us what happened first.** Many parts can share a version. After a disconnect the browser needs a position within that stream. Suppose event 41 commits the three-year judgment (condition version 1), event 42 adopts one week (version 2), and event 43 commits the new analysis. If the reconnect delivers event 43 first, do not append it merely because its version is newest: event 42 and its correction relation are still missing. Fill the gap or fetch an authoritative snapshot with a consistent sequence cursor before projecting events again. Deduplicate by event identity; assess applicability by condition version.
