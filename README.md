@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2026-12-25 · 新增 · [改了盯盘任务，昨天的报告和待发提醒归谁？](articles/editing-recurring-task-identity.md)
-- 2026-12-25 · 更新 · [日报生成了，为什么不能直接再发一次？](articles/open-etf-agent-daily-mail-unknown.md)
-- 2026-12-25 · 新增 · [当用户改口时，Agent 已经写出的半句话怎么办？](articles/agent-streaming-answer-correction.md)
+- 2026-12-25 · 更新 · [研究报告要配三张图，为什么不该让模型画三次？](articles/agent-app-image-generation.md)
+- 2026-12-25 · 更新 · [研究提醒发到 Lark：什么时候该从群 Webhook 换成应用机器人？](articles/agent-app-lark-notifications.md)
+- 2026-12-25 · 更新 · [从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景](articles/fundlix-operations-panorama.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
@@ -65,9 +65,9 @@
 <a id="最近三个版本入口"></a>
 ### 最近三个正式发布
 
+- [v2.2.2 · 同一 Owner 的记忆导入、家庭账本与更清晰的工作台证据](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.2)
 - [v2.2.1 · 自然使用研究工具、同一 Owner 记忆、授权链接原文及更清晰的定时意图](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.1)
 - [v2.2.0 · 家庭现金流规划、研究恢复与原始证据](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.0)
-- [v2.1.2 · 预发前冻结验收题包：按风险选 10、20 或 30 题](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.2)
 
 这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/fundlix-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 

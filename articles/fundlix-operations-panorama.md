@@ -619,8 +619,8 @@ v2.1.2 没有数据库迁移。换一个能说明取舍的例子。假设晨报�
 - **主机交接**　[接收器升级](/articles/who-upgrades-the-deployment-receiver) · [启动回执](/articles/github-issue-start-service-receipt) · [进程恢复](/articles/recover-web-worker-without-duplicate-jobs) · [连接排障](/articles/agent-app-connection-diagnostics)
 - **任务与数据**　[持久队列](/articles/agent-app-durable-job-queue) · [数据库锁](/articles/agent-postgres-locks-and-async-boundaries) · [版本化写回](/articles/agent-app-versioned-ai-writeback) · [冷恢复](/articles/agent-app-postgres-cold-restore)
 - **身份与权限**　[服务凭证](/articles/fundlix-credential-lifecycle-panorama) · [登录迁移](/articles/agent-app-identity-provider-migration) · [账号找回](/articles/agent-app-password-recovery)
-- **通知渠道**　[事务 Outbox](/articles/agent-app-transactional-notification-outbox) · [邮件投递](/articles/agent-app-email-delivery) · [Lark](/articles/agent-app-lark-notifications) · [企业微信](/articles/agent-app-wecom-notifications) · [群订阅](/articles/agent-app-lark-identity-subscriptions)
-- **图片交付**　[研究配图](/articles/agent-app-image-generation) · [局部恢复](/articles/agent-app-image-partial-recovery)
+- **通知渠道**　[事务 Outbox](/articles/agent-app-transactional-notification-outbox) · [邮件投递](/articles/agent-app-email-delivery) · [Lark 群通知与个人订阅](/articles/agent-app-lark-notifications) · [企业微信](/articles/agent-app-wecom-notifications)
+- **图片交付**　[研究配图与局部恢复](/articles/agent-app-image-generation)
 
 ---
 
