@@ -78,6 +78,8 @@ export const collections = [
           ["agent-deterministic-fund-allocation", "确定性基金计算：从持仓事实到金额建议"],
           ["agent-atomic-portfolio-report-production", "一份组合报告，为什么不能边算边写？"],
           ["portfolio-mcp-readonly-investment-data", "把个人持仓接入 Agent：从可核对的组合账本到只读研究"],
+          ["fundlix-household-ledger-cashflow", "家庭账本不是流水相加：怎样让 Agent 做可信的现金流盘点"],
+          ["fundlix-life-wealth-planning-constraints", "财富与人生双入口：为什么家办要计算约束，而不是替人选方案"],
           ["agent-knowledge-retrieval-end-to-end", "RAG 全链路：从文档入库到可引用回答"],
           ["mcp-host-from-discovery-to-consumption", "从接上 MCP 到真正用上工具：Agent 的接入链路怎样构建"],
           ["agent-research-assets-identity-version-lifecycle", "一份研究报告，为什么需要先变成「资产」？"],

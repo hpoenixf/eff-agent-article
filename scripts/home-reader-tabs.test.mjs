@@ -166,3 +166,24 @@ test('every actual released module has one distinct current bilingual primary ar
   }
  }
 });
+
+
+test('public domain editorial extensions add independent module reading without changing the release inventory', () => {
+ const {manifest,sourceCommit}=JSON.parse(readFileSync('data/fundlix/module-map.json','utf8'));
+ const primary=JSON.parse(readFileSync('data/fundlix/module-primary-reading.json','utf8'));
+ const ext=JSON.parse(readFileSync('data/fundlix/module-editorial-extensions.json','utf8'));
+ const canonical=new Set(collections.flatMap(g=>g.chapters.flatMap(c=>c.items.map(([slug])=>slug))));
+ assert.deepEqual(ext.map(c=>c.id),['household-ledger','life-wealth-planning']);
+ assert.equal(new Set([...Object.values(primary),...ext.map(c=>c.slug)]).size,Object.keys(primary).length+ext.length);
+ for(const module of ext){
+  assert.ok(!manifest.cards.some(c=>c.id===module.id));assert.equal(module.layer,'L4');assert.equal(module.sourceCommit,sourceCommit);assert.ok(canonical.has(module.slug));
+  for(const pre of ['','en/']){
+   const page=readFileSync(pre+'open-etf-agent.md','utf8'),body=readFileSync(pre+'articles/'+module.slug+'.md','utf8');
+   const code='https://github.com/hpoenixf/fundlix/blob/'+module.sourceCommit+'/';
+   assert.ok(page.includes('class="editorial-module-card" href="https://hpoenixf.com/fundlix-article/'+pre+'articles/'+module.slug+'"'));
+   assert.ok(page.includes(code+module.source)&&page.includes(code+module.test));
+   assert.ok(body.includes(code+module.source)&&body.includes(code+module.test));
+  }
+ }
+ for(const suffix of ['', '.zh-CN'])assert.equal([...readFileSync('visuals/fundlix/module-map'+suffix+'.svg','utf8').matchAll(/<a href=/g)].length,manifest.cards.length);
+});

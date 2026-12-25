@@ -29,8 +29,20 @@ description: "Fundlix是面向财富管理与投资研究的开源工作台。�
 
 [在独立页面打开图](https://hpoenixf.com/fundlix-article/visuals/fundlix/module-map.zh-CN.svg)
 
+<section aria-label="公开业务模块扩展" style="margin: 24px 0; padding: 16px; border: 1px solid var(--vp-c-divider); border-radius: 12px;">
+
+### L4 · 业务模块扩展（站点编辑映射）
+
+下列 2 个独立主读主题在固定正式源码中已有对应实现，原发布地图没有单列这两项。它们是文集编辑扩展，不修改原 41 模块 + 8 调用位置图，也不宣称下一版本开发增量已上线。当前阅读地图共 43 个不同模块主文。
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr));gap:12px;">
+<article style="padding:16px;border:1px solid var(--vp-c-divider);border-radius:10px;background:var(--vp-c-bg-soft);"><a class="editorial-module-card" href="https://hpoenixf.com/fundlix-article/articles/fundlix-household-ledger-cashflow" style="font-weight:650;">家庭账本与现金流 ↗</a><p style="font-size:0.9rem;margin:8px 0;">正式版已有月收支、账本修订与家庭权限；多月现金流/保单增强属开发增量，未发布。</p><a href="https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/household/workspace.mts">固定源码</a> · <a href="https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/household.test.mjs">对应测试</a></article>
+<article style="padding:16px;border:1px solid var(--vp-c-divider);border-radius:10px;background:var(--vp-c-bg-soft);"><a class="editorial-module-card" href="https://hpoenixf.com/fundlix-article/articles/fundlix-life-wealth-planning-constraints" style="font-weight:650;">人生与财富规划 ↗</a><p style="font-size:0.9rem;margin:8px 0;">现金下限、退休/职业间隔与合成方案比较；限定假设，不是现实收益或决策承诺。</p><a href="https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/finance/planning/career-break.mts">固定源码</a> · <a href="https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/planning-comparison.test.mjs">对应测试</a></article>
+</div>
+</section>
+
 <details>
-<summary>逐模块文章入口（与图内链接一致）</summary>
+<summary>原图逐模块文章入口（与图内链接一致）</summary>
 
 ### L1 · 任务输入与触发
 

@@ -29,8 +29,20 @@ Formal source releases, this fixed module map, and production deployment are sep
 
 [Open the interactive SVG directly](https://hpoenixf.com/fundlix-article/visuals/fundlix/module-map.svg)
 
+<section aria-label="Public business module extension" style="margin: 24px 0; padding: 16px; border: 1px solid var(--vp-c-divider); border-radius: 12px;">
+
+### L4 · Domain module extension (editorial map)
+
+The following 2 independent reading topics have corresponding public implementation in a fixed formal release but were not drawn in the original map. They are editorial additions, leaving the original 41 modules + 8 call-sites unchanged, not unreleased development claims. The reading map now has 43 distinct module articles.
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr));gap:12px;">
+<article style="padding:16px;border:1px solid var(--vp-c-divider);border-radius:10px;background:var(--vp-c-bg-soft);"><a class="editorial-module-card" href="https://hpoenixf.com/fundlix-article/en/articles/fundlix-household-ledger-cashflow" style="font-weight:650;">Household Ledger and Cash Flow ↗</a><p style="font-size:0.9rem;margin:8px 0;">Monthly flows, ledger revisions and household authorization are in the formal release; multi-month cash flow and policy enhancements are development work, not released.</p><a href="https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/household/workspace.mts">Fixed source</a> · <a href="https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/household.test.mjs">Related test</a></article>
+<article style="padding:16px;border:1px solid var(--vp-c-divider);border-radius:10px;background:var(--vp-c-bg-soft);"><a class="editorial-module-card" href="https://hpoenixf.com/fundlix-article/en/articles/fundlix-life-wealth-planning-constraints" style="font-weight:650;">Life and Wealth Planning ↗</a><p style="font-size:0.9rem;margin:8px 0;">Cash floors, retirement/career-break constraints and synthetic scenario comparisons; bounded assumptions, not a return or decision promise.</p><a href="https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/finance/planning/career-break.mts">Fixed source</a> · <a href="https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/planning-comparison.test.mjs">Related test</a></article>
+</div>
+</section>
+
 <details>
-<summary>Article links by module (same destinations as the map)</summary>
+<summary>Original map article links by module (same destinations)</summary>
 
 ### L1 · Inputs & triggers
 

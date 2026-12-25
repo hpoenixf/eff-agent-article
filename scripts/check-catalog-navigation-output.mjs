@@ -60,8 +60,10 @@ try {
     await page.setViewport({ width: 1440, height: 1000 })
 
     await go('modules')
-    assert.match(await page.$eval('.catalog-headline', n => n.textContent), /41/)
-    assert.equal(await page.$$eval('.chapter-card > ol > li', nodes => nodes.length), 41)
+    const moduleCount=collections.find(c=>c.id==='modules').chapters.reduce((n,c)=>n+c.items.length,0)
+    assert.match(await page.$eval('.catalog-headline', n => n.textContent),new RegExp(String(moduleCount)))
+    assert.equal(await page.$$eval('.chapter-card > ol > li', nodes => nodes.length),moduleCount)
+    for(const slug of ['fundlix-household-ledger-cashflow','fundlix-life-wealth-planning-constraints']) assert.ok(await page.$('.chapter-card a[href="/fundlix-article/'+prefix+'articles/'+slug+'"]'),slug)
     // Expand the actual native sidebar groups and inspect their visible associated links.
     await page.$$eval('.VPSidebarItem.collapsed > .item', nodes => nodes.forEach(n => n.click()))
     const side = await page.$eval('.VPSidebar', n => n.innerText)

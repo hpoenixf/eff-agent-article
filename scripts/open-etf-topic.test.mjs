@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { topicGroups, topicPath, versions, qualification, catalogCount } from '../open-etf-topic.mjs'
 import { localizedSitePath } from '../language-routing.mjs'
+import { collections } from '../book.mjs'
 const coverage=JSON.parse(readFileSync(new URL('../data/open-etf-agent/article-coverage.json',import.meta.url),'utf8'))
 const root = fileURLToPath(new URL('../',import.meta.url))
 test('one module catalog, independent coverage qualification',()=>{
@@ -192,9 +193,11 @@ test('v0.23/v0.24 navigation preserves exact lineage without upgrading old artic
 test('module reclassification preserves qualified topic evidence in explicit related groups', () => {
  for (const lang of ['zh','en']) {
   const groups = topicGroups(lang), rows = groups.flatMap(g=>g.articles)
-  assert.equal(groups.filter(g=>!g.relatedReading).flatMap(g=>g.articles).length,41)
+  const moduleCount=collections.find(c=>c.id==='modules').chapters.reduce((n,c)=>n+c.items.length,0)
+  assert.equal(groups.filter(g=>!g.relatedReading).flatMap(g=>g.articles).length,moduleCount)
   assert.equal(new Set(rows.map(r=>r.slug)).size, rows.length)
-  assert.equal(rows.length,50)
+  assert.equal(rows.length,moduleCount+9)
+  for(const slug of ['fundlix-household-ledger-cashflow','fundlix-life-wealth-planning-constraints']){const row=rows.find(r=>r.slug===slug);assert.ok(row,slug);assert.notEqual(row.status,'limited','New editorial module reading is not historical qualification');assert.equal(row.evidence,null);}
   const related = groups.filter(g=>g.relatedReading).flatMap(g=>g.articles)
   for (const slug of ['agent-subagent-context-specialization','027-rag-revocation-publish-replay','agent-runtime-constraint-governance-v2','agent-tool-lifecycle-and-model-input']) assert.ok(related.some(r=>r.slug===slug))
  }

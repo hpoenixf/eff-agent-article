@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
+- 2026-12-25 · New · [A Household Ledger Is Not a Sum of Transactions: Reliable Cash-Flow Review for Agents](en/articles/fundlix-household-ledger-cashflow.md)
+- 2026-12-25 · New · [Wealth and Life: A Personal Family Office Calculates Constraints, Not Decisions](en/articles/fundlix-life-wealth-planning-constraints.md)
 - 2026-12-25 · Updated · [Models Understand; Code Authorizes: Run-Scoped Authorization Through Recovery](en/articles/011-model-understands-code-authorizes.md)
-- 2026-12-25 · Updated · [Publication: Why Answers Need Their Own Delivery System](en/articles/019-agent-answer-publication.md)
-- 2026-12-25 · Updated · [Extension Host: From Feature Phone to Smartphone](en/articles/020-agent-extension-host-smartphone.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
