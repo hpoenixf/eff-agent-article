@@ -20,11 +20,38 @@ for(const [locale,book,label,path]of[['zh-CN',collections,'查看全部文章','
 test('catalogue counting excludes related-only entries and deduplicates primary IDs',()=>{const book=[{id:'a',chapters:[{items:[['one','One'],['one','Again']],related:[['draft','Not published in the catalogue']]}]}];assert.equal(catalogView(book).articleCount,1);book[0].chapters[0].items.push(['two','Two']);assert.equal(catalogView(book).articleCount,2)})
 test('hero placement and mobile/keyboard affordances',()=>{assert.match(readFileSync(resolve(theme,'index.ts'),'utf8'),/'home-hero-info-after': \(\) => h\(HomeCatalogAction\)/);assert.match(descriptor.styles[0].content,/focus-visible/);assert.match(descriptor.styles[0].content,/max-width: 639px/);assert.match(descriptor.styles[0].content,/min-height: 48px/)})
 
-test('both hero locales include a direct deployment and operations link', async () => {
-  for (const [locale, label, path] of [['zh-CN','部署运维','/application'],['en-US','Deployment & Operations','/en/application']]) {
+test('both hero locales include a direct recommended reading link', async () => {
+  for (const [locale, label, path] of [['zh-CN','必读推荐','/recommended'],['en-US','Recommended reading','/en/recommended']]) {
     globalThis.__homeCatalogLang = ref(locale)
     const html = await renderToString(createSSRApp(component))
-    assert.match(html, new RegExp('class="home-catalog-action__deployment" href="/fundlix-article'+path+'"'))
+    assert.match(html, new RegExp('class="home-catalog-action__recommended" href="/fundlix-article'+path+'"'))
     assert.ok(html.includes(label.replace('&', '&amp;')))
+  }
+})
+
+import { recommendedReading, featuredReading } from '../recommended-reading.mjs'
+import { chapters, mergedArticles, historicalEditions } from '../book.mjs'
+import { englishArticleSlugs } from '../book.en.mjs'
+import { existsSync } from 'node:fs'
+test('the recommendation route is a current, distinct, bilingual editorial selection',()=>{
+  const zh=recommendedReading('zh'), en=recommendedReading('en')
+  assert.deepEqual(zh.map(g=>g.id),en.map(g=>g.id))
+  const zhArticles=zh.flatMap(g=>g.articles), enArticles=en.flatMap(g=>g.articles)
+  assert.ok(zhArticles.length>=10&&zhArticles.length<=15)
+  assert.equal(new Set(zhArticles.map(a=>a.slug)).size,zhArticles.length)
+  assert.deepEqual(zhArticles.map(a=>a.slug),enArticles.map(a=>a.slug))
+  assert.deepEqual(zhArticles.map(a=>a.position),Array.from({length:zhArticles.length},(_,i)=>i+1))
+  const current=new Set(chapters.flatMap(ch=>ch.items.map(([slug])=>slug)))
+  for(const a of zhArticles){
+    assert.ok(current.has(a.slug)&&englishArticleSlugs.includes(a.slug))
+    assert.ok(!mergedArticles[a.slug]&&!historicalEditions[a.slug])
+    assert.ok(existsSync('articles/'+a.slug+'.md')&&existsSync('en/articles/'+a.slug+'.md'))
+    assert.equal(a.href,'/articles/'+a.slug)
+    assert.ok(a.reason.length>15&&a.title)
+  }
+  for(const locale of ['zh','en']) assert.ok(featuredReading(locale).every(a=>zhArticles.some(r=>r.slug===a.slug)))
+  for(const a of enArticles){
+    assert.equal(a.href,'/en/articles/'+a.slug)
+    assert.ok(a.reason.length>35&&a.title)
   }
 })

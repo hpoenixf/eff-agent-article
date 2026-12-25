@@ -6,6 +6,8 @@ const testCases = [
   ['modules', 'en', '/en/modules'],
   ['engineering', 'en', '/en/engineering'],
   ['application', 'en', '/en/application'],
+  ['recommended', 'en', '/en/recommended'],
+  ['en/recommended', 'zh', '/recommended'],
   ['en/application', 'zh', '/application'],
   ['en/engineering', 'zh', '/engineering'],
   ['en/articles/tool-results-outside-model-context', 'zh', '/articles/tool-results-outside-model-context'],

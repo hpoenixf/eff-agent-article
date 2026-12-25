@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, extname } from 'node:path'
 import puppeteer from 'puppeteer'
+import { recommendedReading } from '../recommended-reading.mjs'
 
 const root = resolve('.vitepress/dist'), output = resolve('test-output/home-illustrations')
 mkdirSync(output, { recursive: true })
@@ -47,8 +48,8 @@ try {
     }))
     assert.equal(layout.document > layout.viewport + 1, false, `${language} ${width}: overflow ${JSON.stringify(layout)}`)
     assert.deepEqual(errors, [])
-    const entry = '/fundlix-article/' + (language === 'en' ? 'en/' : '') + 'application'
-    assert.equal(await page.$eval('.home-catalog-action__deployment', node => node.getAttribute('href')), entry)
+    const entry = '/fundlix-article/' + (language === 'en' ? 'en/' : '') + 'recommended'
+    assert.equal(await page.$eval('.home-catalog-action__recommended', node => node.getAttribute('href')), entry)
     const id = `${language}-${width}-${dark ? 'dark' : 'light'}`
     await page.screenshot({ path: output + '/' + id + '.png', fullPage: true })
     const prefix = '/fundlix-article/' + (language === 'en' ? 'en/' : '')
@@ -107,7 +108,20 @@ try {
     assert.equal(await page.$eval('.reader-tab-slider', node => getComputedStyle(node).transitionDuration), '0s')
     assert.equal(await page.$eval('#reader-panel-catalog', node => getComputedStyle(node).animationName), 'none')
     assert.deepEqual(errors, [])
-    results.push({ id, images: 5, overflow: false, tabs: 'six curated links visible, secondary directories expandable; all six tabs clicked; Home/End/ArrowRight focus and selection passed' })
+    // Click the actual new hero CTA and check every recommended article in the built locale.
+    await page.click('.home-catalog-action__recommended')
+    await page.waitForSelector('.recommended-reader')
+    assert.equal(new URL(page.url()).pathname.replace(/\.html$/,''), entry)
+    const recommended = recommendedReading(language).flatMap(g => g.articles)
+    const links = await page.$$eval('.recommended-card', nodes => nodes.map(n => n.getAttribute('href')))
+    assert.deepEqual(links, recommended.map(a => '/fundlix-article' + a.href))
+    for (const link of links) assert.ok(existsSync(resolve(root, link.replace('/fundlix-article/', '') + '.html')), 'Missing recommended article: ' + link)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, id + ': recommended page overflow')
+    await page.focus('.recommended-card')
+    assert.equal(await page.$eval('.recommended-card', node => node === document.activeElement), true)
+    assert.deepEqual(errors, [])
+    await page.screenshot({path: output + '/' + id + '-recommended.png', fullPage: true})
+    results.push({ id, images: 5, overflow: false, recommended: links.length, tabs: 'six curated links visible, secondary directories expandable; all six tabs clicked; Home/End/ArrowRight focus and selection passed' })
     await page.close()
   }
   writeFileSync(output + '/results.json', JSON.stringify(results, null, 2))

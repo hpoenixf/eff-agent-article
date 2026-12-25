@@ -14,6 +14,7 @@ preserves that DOM order in one column. All complete topic pages retain original
   categories, not title-keyword guesses. Their existing category pages are the complete topics.
 - Finance uses the exact same tag data as `FinanceTopic`, including authored finance tags.
 - `home-reading-routes.mjs`: labels, topic destinations and five-item previews only.
+- `recommended-reading.mjs`: one explicit bilingual editorial shortlist with reading themes and reasons, distinct from the automatically derived topic previews. The six homepage teasers are marked in the same data source and keep their order. The hero links to `/recommended` and `/en/recommended`; deployment and operations stays in the existing topic navigation.
 
 Publishing new articles in those authoritative sources updates the previews automatically.
 Preview order is canonical editorial order, not a separate manual shortlist. Recent updates

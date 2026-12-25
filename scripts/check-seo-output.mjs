@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chapters, mergedArticles, historicalEditions } from '../book.mjs'
 import { SITE_URL, canonicalUrl } from '../seo-routes.mjs'
+import { recommendedReading } from '../recommended-reading.mjs'
 import { recentPublishedReleases } from '../open-etf-topic.mjs'
 import { createContentLoader, resolveConfig } from 'vitepress'
 import { articleStructuredData, breadcrumbStructuredData, landingStructuredData, seoDescription } from '../seo-content.mjs'
@@ -200,7 +201,7 @@ let authoredSchemas = 0
 let illustratedSchemas = 0
 // Reuse VitePress's content loader and YAML parser, without rendering body code.
 globalThis.VITEPRESS_CONFIG = await resolveConfig(process.cwd())
-const landingPaths = ['index', 'catalog', 'principles', 'open-etf-agent', 'panorama']
+const landingPaths = ['index', 'catalog', 'recommended', 'principles', 'open-etf-agent', 'panorama']
   .flatMap(page => [page + '.md', 'en/' + page + '.md'])
 const landingPages = await createContentLoader(landingPaths).load()
 assert.equal(landingPages.length, landingPaths.length)
@@ -350,4 +351,14 @@ for (const prefix of ['', 'en/']) {
   const other = prefix ? 'getting-started' : 'en/getting-started'
   assert.ok(html.includes('href="/fundlix-article/' + other + '"'), 'Missing language switch: ' + route)
   for (const cmd of ['--case T1', '--case retrieve-reread', '--case skill-mcp', '--case compact-and-reread', 'src/specialist-cli.mjs run', 'src/research-cli.mjs run inspect']) assert.ok(html.includes(cmd), 'Missing runnable command: ' + route)
+}
+
+// Curated routes remain bilingual, indexable and SSR-readable without JavaScript.
+for (const prefix of ['', 'en/']) {
+  const route = prefix + 'recommended';
+  assert.ok(listed.has(SITE_URL + route), 'Recommended page missing from sitemap: ' + route);
+  const html = readFileSync(resolve(output, route + '.html'), 'utf8');
+  assert.ok(html.includes('hreflang="zh-CN"') && html.includes('hreflang="en"'), route);
+  const links = [...html.matchAll(/<a\b[^>]*class="recommended-card"[^>]*href="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(links, recommendedReading(prefix ? 'en' : 'zh').flatMap(g => g.articles).map(a => '/fundlix-article' + a.href));
 }
