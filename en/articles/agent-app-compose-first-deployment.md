@@ -18,6 +18,25 @@ Before deploying a persistent personal research Agent, I would deploy a tiny ser
 
 This standalone teaching project has not been run on a cloud host in this task. Use a new empty directory and an authorized test host. Tencent Cloud or another Linux VM is suitable; size it for actual memory, disk, concurrency and recovery requirements rather than treating example settings as capacity evidence.
 
+<span id="deploying-a-personal-ai-agent-without-building-a-platform"></span>
+
+## Complete one useful path with minimal infrastructure
+
+Start with three things the deployment must leave behind: a report ID that works again tomorrow, a job record with a meaningful outcome, and a receipt identifying what actually ran. Send notifications only after the report is saved. A model response, an HTTP 200, and a line saying “finished” in a process log are all useful signals; none can reopen the original report.
+
+| First choice | When it is enough | What should make you reconsider |
+| --- | --- | --- |
+| One Linux instance | Planned downtime is acceptable and you can recover both the web app and database together | Sustained contention or a host recovery time you can no longer tolerate |
+| PostgreSQL on the host | Web and worker processes need coordinated transactions | Independent scaling, cross-host writes, separate maintenance, or finer recovery points |
+| Compose or native service supervision | You can explain how each component starts, receives config, and preserves state | You need to coordinate multiple hosts or failure domains, not just unify a few commands |
+| One protected HTTPS entry point | The proxy exposes the application and the database remains private | Separate identity boundaries, domains, or traffic policies are actual requirements |
+
+When comparing a Tencent Cloud bundled instance with a general-purpose VM, start with the region, network paths, disk growth, backup location, and maintenance window instead of a promotional price. A bundle is less work when its limits match your needs; use the more configurable option when independent networking, storage, or firewall controls matter. Measure reachability and latency from the people who will use it, and check the model-provider path separately. A responsive page says little about the upstream model connection. Consult the provider's current terms for price, bandwidth, and local requirements.
+
+Size from a representative synthetic overlap: one browser reads history, one job parses a PDF, and the database writes a delivery record. Measure idle operation, the first request after restart, and overlap; watch memory, CPU, disk and response times. Two sample briefs per day, at 8 MB each including text, charts and source documents, come to roughly 1.44 GB for 90 days before indexes, logs, image layers, temporary backup space, and headroom. That is not an instance recommendation. It illustrates why retained documents and charts can matter more than visitor counts. The host also needs room to create a backup before that backup can leave it.
+
+The earlier guide compared SQLite and PostgreSQL. SQLite is retired and appears only as a historical choice; no Fundlix SQLite compatibility is promised here.
+
 ## Why deploy only one static research record on day one?
 
 Fix the sample ID to `sample-001`. There is no model, mail provider, or external data source in the exercise: a bad response narrows the investigation to the network, runtime configuration, database, or permissions. Add the actual research service only after this works and keep the same readback rule. A paragraph in the UI could just be an old cached result.
@@ -170,6 +189,22 @@ From an external client, check the certificate, /health, /ready and /report sepa
 2. **Briefly stop PostgreSQL in the disposable stack.** `/health` should still respond, while `/ready` and `/report` should fail. Check the report again after the database accepts connections. This example bounds connection acquisition, not the duration of every query; separately limit queries and upstream requests in a real app.
 3. **Try the external and local paths.** A local report that works alongside an external 502 sends you to DNS, certificates, or proxy-to-upstream routing. A broken local report sends you to the app and database first. Never copy real data into the unauthenticated sample service, even once it has a domain.
 
-These are exercises for a test host, not a new claim of cloud execution. The single host also puts the web app, database and proxy in one failure domain. Use the [series introduction](/en/articles/agent-app-deployment-recovery) to decide when to split it, then take the same report into [cold recovery](/en/articles/agent-app-postgres-cold-restore).
+These exercises do not verify any existing cloud deployment. A single host puts the web app, database and proxy in one failure domain. Take the same ID into [cold recovery](/en/articles/agent-app-postgres-cold-restore).
 
 For supported Fundlix installation, see its [deployment recovery documentation](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md); this Node 22 example is not its Runtime. Further self-hosting work is in the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md).
+
+## What did staging actually verify?
+
+Delivery crosses three boundaries: source becomes an artifact, an artifact becomes a running service, and a running service produces a result someone can reopen. Staging earns its keep by proving the last boundary in isolation, not by getting a subdomain. A stage that shares production data, identity, or mail recipients is unsafe for freely testing restarts, migrations, and retries.
+
+The [release identity guide](/en/articles/agent-app-fixed-preview-release) separates source SHA, artifact digest, and environment binding. Promote the verified artifact where possible; if the platform rebuilds, record the second artifact and repeat the short user-path check against the live entry point. Byte equality does not establish which database or outbound settings production uses.
+
+## Recover more than Git
+
+“Yesterday's report disappeared” has two very different answers. If the app points at the wrong database, correct the binding and reopen the original ID. If the original storage is gone, restore the original version from backup. Neither calls for rerunning the model. A rerun may change the conclusion, create a second job, and cost more; it cannot tell you whether the earlier email already went out.
+
+Carry one sample through four gates: read it after the first deployment; read it in a new process after promotion; deliberately connect to the wrong database and prove the app notices; recover it in isolation without making model calls or sending messages. Fix the first failed gate before buying a more elaborate platform.
+
+**Choose the next guide by the question you face.** Use [database readiness](/en/articles/agent-app-database-readiness) for a connection that is not enough; [background jobs](/en/articles/agent-app-durable-job-queue) for schedules and execution; [connection diagnostics](/en/articles/agent-app-connection-diagnostics) for a broken path; and [cold recovery](/en/articles/agent-app-postgres-cold-restore) for bringing reports, attachments and delivery records to another environment. For supported Fundlix installation, use its [public deployment documentation](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md). The [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md) distinguishes current support from planned work.
+
+[Full earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c8115bbb77f780309401a2de43edfdb1c2b5059d/en/articles/agent-app-deployment-recovery.md)

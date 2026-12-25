@@ -32,7 +32,7 @@ test('five bilingual routes keep canonical article identities and all introducto
     assert.ok(home.includes('<HomeReaderTabs />'))
     const deployment = routes.find(route => route.id === 'application')
     assert.equal(deployment.href, locale === 'en' ? '/en/application' : '/application')
-    assert.equal(deployment.articles[0].slug, 'agent-app-deployment-recovery')
+    assert.equal(deployment.articles[0].slug, 'agent-app-compose-first-deployment')
   }
 })
 test('tabs render six accessible controls, ordered links, locale base paths and responsive styles', async () => {

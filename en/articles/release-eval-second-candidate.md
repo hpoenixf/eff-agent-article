@@ -69,7 +69,7 @@ It would be tempting to claim a twenty-percentage-point gain from improving the 
 
 We solved a narrower problem. A team can repair its questions, change the software and evaluate a new candidate while retaining the full reason it held the first one back.
 
-[How ten questions inform a release decision](/en/articles/fundlix-eval-release-evidence-panorama) · [Retrieving the same batch after execution](/en/articles/async-eval-without-idle-runners)
+[How ten questions inform a release decision](/en/articles/fundlix-eval-release-evidence-panorama) · [Retrieving the same batch after execution](/en/articles/github-actions-release-costs#can-github-actions-exit-while-a-live-evaluation-is-running)
 
 The [application roadmap](https://github.com/hpoenixf/fundlix/blob/v2.0.8/docs/plan/application-integration-roadmap.md) covers future work. Check the release record for what shipped.
 

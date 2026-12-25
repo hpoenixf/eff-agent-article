@@ -96,16 +96,20 @@ test('sitemap hook filters only compatibility and historical entries, preserving
 })
 
 
-test('renamed origin essay has one canonical bilingual body and redirect-only old routes', () => {
+test('origin history has one canonical bilingual body and both old routes remain readable', () => {
   const oldSlug = '001-one-week-4-billion-tokens-etf-investment-agent'
-  const slug = 'etf-assistant-engineering-origins'
+  const origin = 'etf-assistant-engineering-origins'
+  const slug = 'open-etf-agent-v01-first-readable-report'
   const indexed = chapters.flatMap(chapter => chapter.items.map(([id]) => id))
   assert.equal(indexed.filter(id => id === slug).length, 1)
   assert.equal(indexed.includes(oldSlug), false)
   assert.equal(mergedArticles[oldSlug], slug)
+  assert.equal(mergedArticles[origin], slug)
+  assert.ok(!indexed.includes(origin))
+  assert.ok(!englishArticleSlugs.includes(origin))
   assert.equal(englishArticleSlugs.filter(id => id === slug).length, 1)
   assert.equal(englishArticleSlugs.includes(oldSlug), false)
-  assert.equal(englishTitles[slug], 'Why a Small ETF Investment Assistant Became an Engineering Problem')
+  assert.ok(englishTitles[slug])
   for (const language of ['', 'en/']) {
     const oldPath = language + 'articles/' + oldSlug + '.md'
     const target = SITE_URL + language + 'articles/' + slug
@@ -114,12 +118,18 @@ test('renamed origin essay has one canonical bilingual body and redirect-only ol
     assert.equal(isLegacyArticleRoute(oldPath), true)
     assert.ok(pointer.includes('search: false'))
     assert.ok(pointer.includes('http-equiv: refresh'))
-    assert.ok(pointer.includes('content: "0;url=' + target + '"'))
+    assert.ok(pointer.includes('content: "0;url=' + target + '#'))
     assert.ok(pointer.includes('href: ' + target))
     assert.ok(pointer.includes('](' + slug + '.md)'))
     assert.ok(pointer.length < 1000, 'The old route must not retain a second full essay')
     const body = readFileSync(new URL('../' + language + 'articles/' + slug + '.md', import.meta.url), 'utf8')
-    assert.ok(body.includes(language ? '# Why a Small ETF Investment Assistant Became an Engineering Problem' : '# 一个 ETF 投资助手，为什么先变成了工程问题'))
+    assert.ok(body.includes(language ? 'Project origins: historical notes' : '项目起点：2026年9月首周历史笔记'))
+    const formerPath = language + 'articles/' + origin + '.md'
+    assert.equal(canonicalUrl(formerPath), target)
+    const former = readFileSync(new URL('../' + formerPath, import.meta.url), 'utf8')
+    assert.ok(former.includes('search: false'))
+    assert.ok(former.includes('](' + slug + '.md#'))
+    assert.ok(former.includes('/blob/c8115bbb77f780309401a2de43edfdb1c2b5059d/'))
     assert.equal(/billing|计费|4[ -]*billion|40\s*亿/i.test(body), false)
   }
 })

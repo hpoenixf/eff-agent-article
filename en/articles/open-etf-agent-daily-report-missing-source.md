@@ -57,4 +57,4 @@ The test uses no paid model and fetches no real financial report. It checks the 
 
 The next time a brief lists a dozen sources, pick its strongest causal claim. Open the reference next to it. Does the source establish what happened, or does it also explain why? If it establishes only the former, the best edit may be to stop the sentence halfway.
 
-Further reading: [From web search to reading the source](./021-agent-web-research-from-search-to-deep-reading.md) and [Why a finished brief is not an invitation to resend the email](./open-etf-agent-daily-mail-unknown.md).
+Further reading: [From web search to reading the source](./021-agent-web-research-from-search-to-deep-reading.md) and [Why a finished brief is not an invitation to resend the email](./agent-app-email-delivery.md#the-daily-brief-is-ready-why-not-just-send-the-email-again).

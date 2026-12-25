@@ -11,7 +11,7 @@ description: 个人 Agent 应用的部署、后端、数据库、异步任务、
 
 | 正在解决的问题 | 推荐阅读 |
 | --- | --- |
-| 第一台机器怎么选，什么程度才值得加组件？ | [选机器与体系取舍](/articles/agent-app-deployment-recovery) → [跑通 Compose、PostgreSQL 和 HTTPS](/articles/agent-app-compose-first-deployment) |
+| 第一台机器怎么选，什么程度才值得加组件？ | [选型并跑通 Compose、PostgreSQL 和 HTTPS](/articles/agent-app-compose-first-deployment) |
 | 网页有了，为什么还不能放心跑后台任务？ | [识别错库与迁移缺口](/articles/agent-app-database-readiness) → [定时触发、任务领取与失败重试](/articles/agent-app-durable-job-queue) |
 | 怎样确认发布的是刚刚验证过的版本？ | [核对预发、制品与正式绑定](/articles/agent-app-fixed-preview-release) |
 | 出故障先查哪里，原来的报告要怎么找回？ | [按症状排查访问链](/articles/agent-app-connection-diagnostics) → [在隔离库里恢复原样本](/articles/agent-app-postgres-cold-restore) |

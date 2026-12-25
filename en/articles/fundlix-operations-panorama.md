@@ -604,12 +604,12 @@ See the public [application integration roadmap](https://github.com/hpoenixf/fun
 
 ## Further reading by task
 
-- **First installation**　[Minimal deployment](/en/articles/agent-app-deployment-recovery) · [Compose and HTTPS](/en/articles/agent-app-compose-first-deployment) · [Database readiness](/en/articles/agent-app-database-readiness) · [Stable staging](/en/articles/agent-app-fixed-preview-release)
-- **Release and evaluation**　[Original answers](/en/articles/fundlix-eval-release-evidence-panorama) · [Replacement candidates](/en/articles/release-eval-second-candidate) · [Async collection](/en/articles/async-eval-without-idle-runners) · [Workflow costs](/en/articles/github-actions-release-costs)
+- **First installation**　[Minimal deployment](/en/articles/agent-app-compose-first-deployment#deploying-a-personal-ai-agent-without-building-a-platform) · [Compose and HTTPS](/en/articles/agent-app-compose-first-deployment) · [Database readiness](/en/articles/agent-app-database-readiness) · [Stable staging](/en/articles/agent-app-fixed-preview-release)
+- **Release and evaluation**　[Original answers](/en/articles/fundlix-eval-release-evidence-panorama) · [Replacement candidates](/en/articles/release-eval-second-candidate) · [Async collection](/en/articles/github-actions-release-costs#can-github-actions-exit-while-a-live-evaluation-is-running) · [Workflow costs](/en/articles/github-actions-release-costs)
 - **Host operations**　[Receiver upgrades](/en/articles/who-upgrades-the-deployment-receiver) · [Startup receipts](/en/articles/github-issue-start-service-receipt) · [Process recovery](/en/articles/recover-web-worker-without-duplicate-jobs) · [Connection failures](/en/articles/agent-app-connection-diagnostics)
 - **Jobs and data**　[Durable jobs](/en/articles/agent-app-durable-job-queue) · [Database locks](/en/articles/agent-postgres-locks-and-async-boundaries) · [Revision checks](/en/articles/agent-app-versioned-ai-writeback) · [Cold restore](/en/articles/agent-app-postgres-cold-restore)
 - **Identity and access**　[Service credentials](/en/articles/fundlix-credential-lifecycle-panorama) · [Login migration](/en/articles/agent-app-identity-provider-migration) · [Account recovery](/en/articles/agent-app-password-recovery)
-- **Notifications**　[Outbox](/en/articles/agent-app-transactional-notification-outbox) · [Email](/en/articles/agent-app-email-delivery) · [Lark groups and individual subscriptions](/en/articles/agent-app-lark-notifications) · [WeCom](/en/articles/agent-app-wecom-notifications)
+- **Notifications**　[Outbox](/en/articles/agent-app-transactional-notification-outbox) · [Email](/en/articles/agent-app-email-delivery) · [Lark groups and individual subscriptions](/en/articles/agent-app-lark-notifications) · [WeCom](/en/articles/agent-app-lark-notifications#connecting-a-personal-agent-to-wecom-research-alerts)
 - **Illustrations**　[Report artwork and partial recovery](/en/articles/agent-app-image-generation)
 
 ---

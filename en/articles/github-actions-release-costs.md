@@ -19,7 +19,7 @@ At 15:52:22 Beijing time, the GitHub job responsible for staging turned green. T
 
 For those 96 seconds, if someone had asked me whether the new version was running, all I could have said was that we had the request and the server had yet to pick it up.
 
-I used to keep a machine on GitHub waiting for the answer. Then the private repository behind Fundlix exhausted its included Actions minutes. One of our independent installation checks never even got to start. I set a hard cap of $2 a month on additional Actions spending and went looking for what those machines were doing.
+I used to keep a machine on GitHub waiting for the answer. Then the private repository behind Fundlix exhausted its included Actions minutes. One of our independent installation checks never even got to start. At the time I set a hard cap of $2 a month on additional Actions spending and went looking for what those machines were doing.
 
 The first useful clue came from a staging job that had succeeded.
 
@@ -74,7 +74,60 @@ The order of operations accounts for the 285.15-minute difference. Imagine an 11
 
 That's why I haven't given every slow operation its own pair of registration and collection jobs. Staging reports completion on the original issue. The evaluation preflight already needs a recent observation, so it can read the receipt once as part of that job. If a night has passed, the system may have changed. A fresh read-only check is enough to find out whether the package is still running.
 
-Live evaluation has another consideration. Submitting one question to a model can incur a charge. A lost connection must leave us a way to retrieve that exact answer. Separate registration and collection operations earn their keep here. I wrote about the trade-off in [our account of asynchronous evaluation](/en/articles/async-eval-without-idle-runners).
+A separate observation of a ten-question live evaluation shows what changes when registration, waiting and collection are separated. It is not the 191-second deployment above.
+
+<span id="can-github-actions-exit-while-a-live-evaluation-is-running"></span>
+
+## Live evaluation: a separate timing sample for registration and collection
+
+### Put three clocks on one scale
+
+Set the start of the Fundlix v2.0.8 registration job to zero. The job exited at 14 seconds. Staging recorded its result at 121 seconds. Retrieval started at 182 seconds and took 15 seconds.
+
+![The two runner intervals total 29 seconds. The elapsed time from registration job start to retrieval job end was 197 seconds.](../../visuals/async-eval-without-idle-runners/en-1.svg)
+
+The operator waited 3 minutes and 17 seconds. The two jobs occupied runners for a combined 29 seconds. The 168-second gap included host work and a further 61 seconds during which the result was ready but nobody had requested it.
+
+This observation cannot establish a 168-second speedup. Two short jobs have separate startup costs and may be rounded separately for billing. Preflight, inference, hosting and publication have their own costs. To evaluate the change I would track runner occupancy alongside the time a user spent waiting.
+
+### Leave the second job something it can verify
+
+Consider a simplified example. Request 41 selected package A and question set P. Registration fixed a run for each question. A later package B might carry the same version number. A lookup for the latest result by version can return a genuine report for the wrong build.
+
+The record must identify who approved execution, exactly what they selected and the unique request. Start retrieval from that record. Check the source, package and question set, then match each original response to its assigned run. Only then does a total mean anything.
+
+![Two reads can exit cleanly. The first sees pending work. Only the second creates the terminal archive for the original request.](../../visuals/async-eval-without-idle-runners/en-2.svg)
+
+The first reader contacts the service successfully, gets a pending response and exits normally. The next reader succeeds too, this time writing a final record. An operator checks the record again. Picking the latest green job selects the reread. Picking the first selects the pending observation.
+
+**Which read created this particular archive?** Find the change that introduced the record, then check the receipt for the job that made it. Conflicting writers or a missing piece of required evidence leave the publisher without a basis to proceed. Searching deeper in history cannot recreate a receipt that was never saved.
+
+### What can we retry after losing the connection?
+
+| Observation | First move | Condition for proceeding |
+| --- | --- | --- |
+| Connection dropped during submission | Look for the original registration | Consider submission only after confirming it was never accepted |
+| Host is still working | Read the same request later | A verifiable terminal result arrives |
+| Nine originals for ten questions | Preserve the nine and trace the missing run | Resolve the original attempt without splicing in a replacement |
+| Perfect score for a different build | Set it aside and trace the request | Both the original package and question set match |
+
+The third row makes a good drill. Disconnect the reader while the executor continues. When the network recovers, see whether the system looks up the old request or submits another batch. Fixed synthetic answers suffice to test that recovery decision. They carry no weight in a live quality score.
+
+### Could the server wake the next job?
+
+There is a useful comparison in the [anonymous installation after publication](https://github.com/hpoenixf/fundlix/actions/runs/50986352166). GitHub emits a [workflow_run event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run) for the upstream run. It knows which workflow ended and its conclusion. The downstream job still checks the repository, event and successful outcome, then resolves the exact version from the upstream commit.
+
+An external host writing a result file does not generate that GitHub event. A narrowly authorized notification channel can wake a reader. An authorized operator can also initiate a single read, which is what happened here. A future notification need only identify the request worth checking. The reader would still obtain the score from its trusted source.
+
+If a report has to arrive within a minute, those 61 seconds deserve attention. If releases happen once a day and someone already needs to inspect the result, a single read may be enough. Put all three clocks on the table before deciding.
+
+The [application roadmap](https://github.com/hpoenixf/fundlix/blob/v2.0.8/docs/plan/application-integration-roadmap.md) describes planned work. Continue with [From 8/10 to 10/10: Why One Release Keeps Both Scores](/en/articles/release-eval-second-candidate).
+
+---
+
+[Fundlix on GitHub](https://github.com/hpoenixf/fundlix) · If you found this useful, a star helps other readers find the project.
+
+[Full earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c8115bbb77f780309401a2de43edfdb1c2b5059d/en/articles/async-eval-without-idle-runners.md)
 
 ## The longest tests stayed on GitHub
 
@@ -92,7 +145,7 @@ I now assign the work according to what each step needs.
 
 ## How much of the two dollars did I save?
 
-Two dollars was my monthly ceiling for additional charges. Pricing the historical sample at the applicable overage rates gave roughly $2.93 before included minutes. Subtracting one number from the other tells me nothing about savings. In a month when I would have stayed within my allowance anyway, using four fewer minutes saves no cash at all.
+Two dollars was the historical monthly ceiling for additional charges, not a claim about current pricing or account limits. Pricing the historical sample at the applicable overage rates gave roughly $2.93 before included minutes. Subtracting one number from the other tells me nothing about savings. In a month when I would have stayed within my allowance anyway, using four fewer minutes saves no cash at all.
 
 I also found a tempting 760 seconds in v2.0.7. The private publication job ran for 813 seconds, overlapping the [public release](https://github.com/hpoenixf/fundlix/actions/runs/50943112215) for 760 of them. Overlap alone can't establish idle time. I'd want to locate the final action that required the private job, see when it exited and count any follow-up verification jobs.
 

@@ -614,12 +614,12 @@ v2.1.2 没有数据库迁移。换一个能说明取舍的例子。假设晨报�
 
 ## 需要动手时，再按问题查专题
 
-- **第一次自托管**　[最小部署](/articles/agent-app-deployment-recovery) · [Compose 与 HTTPS](/articles/agent-app-compose-first-deployment) · [数据库就绪](/articles/agent-app-database-readiness) · [固定预发](/articles/agent-app-fixed-preview-release)
-- **发行与评测**　[原答与评分](/articles/fundlix-eval-release-evidence-panorama) · [同版换包](/articles/release-eval-second-candidate) · [异步收取](/articles/async-eval-without-idle-runners) · [流水线费用](/articles/github-actions-release-costs)
+- **第一次自托管**　[最小部署](/articles/agent-app-compose-first-deployment#一个人如何低成本部署自己的-ai-agent) · [Compose 与 HTTPS](/articles/agent-app-compose-first-deployment) · [数据库就绪](/articles/agent-app-database-readiness) · [固定预发](/articles/agent-app-fixed-preview-release)
+- **发行与评测**　[原答与评分](/articles/fundlix-eval-release-evidence-panorama) · [同版换包](/articles/release-eval-second-candidate) · [异步收取](/articles/github-actions-release-costs#真测还在跑-github-actions-可以先退出吗) · [流水线费用](/articles/github-actions-release-costs)
 - **主机交接**　[接收器升级](/articles/who-upgrades-the-deployment-receiver) · [启动回执](/articles/github-issue-start-service-receipt) · [进程恢复](/articles/recover-web-worker-without-duplicate-jobs) · [连接排障](/articles/agent-app-connection-diagnostics)
 - **任务与数据**　[持久队列](/articles/agent-app-durable-job-queue) · [数据库锁](/articles/agent-postgres-locks-and-async-boundaries) · [版本化写回](/articles/agent-app-versioned-ai-writeback) · [冷恢复](/articles/agent-app-postgres-cold-restore)
 - **身份与权限**　[服务凭证](/articles/fundlix-credential-lifecycle-panorama) · [登录迁移](/articles/agent-app-identity-provider-migration) · [账号找回](/articles/agent-app-password-recovery)
-- **通知渠道**　[事务 Outbox](/articles/agent-app-transactional-notification-outbox) · [邮件投递](/articles/agent-app-email-delivery) · [Lark 群通知与个人订阅](/articles/agent-app-lark-notifications) · [企业微信](/articles/agent-app-wecom-notifications)
+- **通知渠道**　[事务 Outbox](/articles/agent-app-transactional-notification-outbox) · [邮件投递](/articles/agent-app-email-delivery) · [Lark 群通知与个人订阅](/articles/agent-app-lark-notifications) · [企业微信](/articles/agent-app-lark-notifications#为个人-agent-接入企业微信-用群机器人交付研究提醒)
 - **图片交付**　[研究配图与局部恢复](/articles/agent-app-image-generation)
 
 ---

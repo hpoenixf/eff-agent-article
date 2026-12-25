@@ -157,4 +157,4 @@ They are not two agent features bundled for convenience. Together they enforce t
 
 That brings an agent closer to the kind of research users can question, revise and compare over time—more than simply adding another integration.
 
-Continue with [From the Command Line to a Research Workspace: How to Pick Up Where You Left Off](open-etf-agent-research-workbench.md) for conversation follow-ups, daily comparisons and independent workspaces. This article focuses on evidence eligibility and historical integrity.
+Continue with [From the Command Line to a Research Workspace: How to Pick Up Where You Left Off](open-etf-agent-verify-and-reopen-research.md#from-the-command-line-to-a-research-workspace-how-to-pick-up-where-you-left-off) for conversation follow-ups, daily comparisons and independent workspaces. This article focuses on evidence eligibility and historical integrity.
