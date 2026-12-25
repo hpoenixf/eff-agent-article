@@ -97,7 +97,7 @@ export function articleStructuredData({ title, description, canonical, english =
     url: canonical,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
     inLanguage: english ? READER_LANGUAGES.en : READER_LANGUAGES.zh,
-    isPartOf: { '@type': 'WebSite', name: 'Fundlix · Engineering Notes', url: 'https://hpoenixf.com/fundlix-article/' },
+    isPartOf: { '@type': 'WebSite', name: 'Fundlix · Engineering Notes', url: SITE_URL },
     ...editorialMetadata(metadata)
   }
 }

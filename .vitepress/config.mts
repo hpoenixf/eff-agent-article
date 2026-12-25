@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { ARTICLE_BASE, PRODUCT_SITE_URL, PUBLICATION_PROFILE, publicationLinks, migratePublicationHead } from '../publication-profile.mjs'
 import { handbookDownloadLinks } from '../handbook-download-links.mjs'
 import { openEtfSidebar } from '../open-etf-sidebar.mjs'
 import { projectRepo } from '../open-etf-topic.mjs'
@@ -28,7 +29,7 @@ export default defineConfig({
       title: 'Fundlix · Engineering Notes',
       description: 'Engineering notes on AI agent mechanisms, architecture and development.',
       themeConfig: {
-        nav: [{ text: 'All articles', link: '/en/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: 'https://hpoenixf.com/fundlix/' }],
+        nav: [{ text: 'All articles', link: '/en/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: PRODUCT_SITE_URL }],
         sidebar: {
           '/en/fundlix': openEtfSidebar('en'),
           '/en/': [
@@ -64,7 +65,8 @@ export default defineConfig({
   title: 'Fundlix · 工程手记',
   description: '从真实工程问题出发，沿模块机制、架构判断和 AI 研发实践连续阅读，并以金融专题串联领域案例。',
   lang: READER_LANGUAGES.zh,
-  base: '/fundlix-article/',
+  base: ARTICLE_BASE,
+  vite: { define: { __FUNDLIX_PUBLICATION_PROFILE__: JSON.stringify(PUBLICATION_PROFILE) } },
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {
@@ -78,6 +80,7 @@ export default defineConfig({
     const legacy = isLegacyArticleRoute(relativePath)
     const noindex = legacy || isNonReaderRoute(relativePath)
     const heads = (pageData.frontmatter.head ??= [])
+    migratePublicationHead(heads)
     const english = relativePath.startsWith('en/')
     const description = seoDescription({
       title: pageData.title,
@@ -137,12 +140,13 @@ export default defineConfig({
   head: [
     ['meta', { name: 'theme-color', content: '#f8f8f4' }],
     ['meta', { name: 'referrer', content: 'strict-origin-when-cross-origin' }],
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/fundlix-article/brand.svg' }]
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: ARTICLE_BASE + 'brand.svg' }]
   ],
   markdown: {
     lineNumbers: true,
     config(md) {
       md.use(articleReadingBriefPlugin)
+      md.use(publicationLinks)
       md.use(handbookDownloadLinks, SITE_URL)
       const fallback = md.renderer.rules.fence
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
@@ -184,7 +188,7 @@ export default defineConfig({
   themeConfig: {
     logo: '/brand.svg',
     siteTitle: 'Fundlix / Notes',
-    nav: [{ text: '全部文章', link: '/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: 'https://hpoenixf.com/fundlix/zh-CN/' }],
+    nav: [{ text: '全部文章', link: '/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: PRODUCT_SITE_URL + 'zh-CN/' }],
     sidebar: {
       '/fundlix': openEtfSidebar('zh'),
       '/': [

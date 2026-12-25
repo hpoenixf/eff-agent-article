@@ -1,0 +1,93 @@
+name: Independent brand profile · checks only
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - publication-profile.mjs
+      - seo-routes.mjs
+      - seo-content.mjs
+      - static-mermaid.mjs
+      - .vitepress/config.mts
+      - .vitepress/theme/ArticleStar.vue
+      - scripts/publication-profile.test.mjs
+      - scripts/publication-receipt.mjs
+      - scripts/publication-receipt.test.mjs
+      - scripts/check-publication-receipt-output.mjs
+      - scripts/build-legacy-redirects.mjs
+      - .github/workflows/brand-profile.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brand-profile-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-brand:
+    runs-on: ubuntu-latest
+    env:
+      FUNDLIX_PUBLICATION_PROFILE: brand
+      PUPPETEER_SKIP_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check publication profile and receipt contracts
+        run: node --test scripts/publication-profile.test.mjs scripts/publication-receipt.test.mjs
+      - name: Install measured CJK diagram fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk fontconfig
+          fc-match -f '%{family}\n' 'Noto Sans CJK SC:lang=zh-cn'
+      - name: Build actual new-domain reader
+        run: npm run docs:build
+      - name: Include original portable visual collection
+        run: |
+          mkdir -p .vitepress/dist/visuals
+          cp -R visuals/. .vitepress/dist/visuals/
+      - name: Verify exact brand publication receipt
+        run: node scripts/check-publication-receipt-output.mjs
+      - name: Verify complete real browser navigation
+        run: |
+          node scripts/check-catalog-navigation-output.mjs
+          node scripts/check-gallery-output.mjs
+          node scripts/check-deep-research-output.mjs
+          node scripts/check-cleanup-owner-output.mjs
+          node scripts/check-home-illustrations-output.mjs
+      - name: Verify legacy relative portable entrances redirect explicitly to brand
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { readFile } from 'node:fs/promises'
+          import { buildRedirects } from './scripts/build-legacy-redirects.mjs'
+          const root = '.vitepress/brand-legacy-alias'
+          assert.ok(await buildRedirects('.vitepress/dist', root, {targetBase:'https://fundlix.net/article/'}) > 0)
+          for(const path of ['index.html','en/index.html','catalog.html','visuals/owner-architecture/index.html']) {
+            const html=await readFile(root+'/'+path,'utf8')
+            assert.ok(html.includes('https://fundlix.net/article/'))
+            assert.ok(html.includes('location.search+location.hash') && html.includes('noindex,follow'))
+          }
+          NODE
+      - name: Retain new-domain QA receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brand-profile-qa
+          path: |
+            .vitepress/dist/reader-release.json
+            test-output/gallery-navigation/
+            test-output/catalog-navigation/
+            test-output/deep-research/
+            test-output/cleanup-owner/
+            test-output/independent-evolution/
+            test-output/home-illustrations/
+          retention-days: 7
+          if-no-files-found: ignore

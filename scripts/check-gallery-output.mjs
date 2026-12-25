@@ -1,3 +1,4 @@
+import { ARTICLE_BASE, ARTICLE_SITE_URL, PRODUCT_SITE_URL } from '../publication-profile.mjs'
 // Real-browser regression for the built bilingual gallery and primary navigation.
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
@@ -11,7 +12,7 @@ mkdirSync(output, { recursive: true })
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2' }
 const server = createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost')
-  const relative = decodeURIComponent(url.pathname).replace(/^\/fundlix-article\//, '')
+  const relative = decodeURIComponent(url.pathname).replace(new RegExp('^'+ARTICLE_BASE), '')
   let file = resolve(root, relative || 'index.html')
   if (!file.startsWith(root + '/') && file !== root) { response.writeHead(403).end(); return }
   if (file.endsWith('/')) file += 'index.html'
@@ -21,7 +22,7 @@ const server = createServer((request, response) => {
   response.end(readFileSync(file))
 })
 await new Promise(done => server.listen(0, '127.0.0.1', done))
-const base = `http://127.0.0.1:${server.address().port}/fundlix-article/`
+const base = `http://127.0.0.1:${server.address().port}${ARTICLE_BASE}`
 const chrome = process.env.MERMAID_CHROME_PATH || ['/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync)
 let browser
 const observations = []
@@ -64,16 +65,16 @@ try {
     await svgPage.close()
     await page.focus('#gallery-tab-workshop'); await page.keyboard.press('ArrowRight')
     await page.waitForSelector('#gallery-tab-panorama[aria-selected="true"]')
-    const currentMap = '/fundlix-article/visuals/fundlix/module-map' + (language === 'zh' ? '.zh-CN' : '') + '.svg'
+    const currentMap = ARTICLE_BASE + 'visuals/fundlix/module-map' + (language === 'zh' ? '.zh-CN' : '') + '.svg'
     await page.waitForFunction(expected => {
       const object = document.querySelector('object.gallery-stage-map')
       return object?.getAttribute('data') === expected && object?.contentDocument?.querySelectorAll('a')?.length === 49
     }, {}, currentMap)
-    assert.ok(await page.$eval('.gallery-links a[href="/fundlix-article/' + prefix + 'fundlix#module-map"]', node => node.getBoundingClientRect().width > 0))
+    assert.ok(await page.$eval('.gallery-links a[href="' + ARTICLE_BASE + prefix + 'fundlix#module-map"]', node => node.getBoundingClientRect().width > 0))
     await page.focus('#gallery-tab-panorama'); await page.keyboard.press('ArrowLeft')
     await page.waitForSelector('#gallery-tab-workshop[aria-selected="true"]')
     await page.waitForFunction(() => document.querySelector('.gallery-workshop-map img')?.complete)
-    const target = '/fundlix-article/' + prefix + 'catalog'
+    const target = ARTICLE_BASE + prefix + 'catalog'
     if (width > 959) {
       assert.equal(await page.$eval('.VPNavBarMenu a', node => node.getAttribute('href')), target)
       assert.ok(await page.$eval('.VPNavBarMenu', node => node.getBoundingClientRect().width > 0))
@@ -85,7 +86,7 @@ try {
     for (let attempt = 0; attempt < 2; attempt++) {
       await page.click('.panorama-toolbar button[aria-haspopup="dialog"]')
       await page.waitForSelector('dialog[open]')
-      assert.equal(await page.$eval('dialog[open] object', node => node.getAttribute('data')), '/fundlix-article/diagrams/open-workshop/six-layers-' + language + '.svg')
+      assert.equal(await page.$eval('dialog[open] object', node => node.getAttribute('data')), ARTICLE_BASE + 'diagrams/open-workshop/six-layers-' + language + '.svg')
       await page.keyboard.press('Escape')
       await page.waitForFunction(() => !document.querySelector('dialog[open]'))
       assert.notEqual(await page.evaluate(() => document.documentElement.style.overflow), 'hidden')
