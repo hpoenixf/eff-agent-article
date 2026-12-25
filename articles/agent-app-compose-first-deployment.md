@@ -191,7 +191,7 @@ research.example.com {
 
 这些练习没有验证任何现有云端部署。单主机也让 Web、数据库与代理处于同一故障域。下一步用同一 ID 做[冷恢复演练](/articles/agent-app-postgres-cold-restore)。
 
-Fundlix 的受支持安装方式见[项目文档](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md)，不是把本例的 Node 22 服务直接当成其 Runtime。后续简化自托管见[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。
+Fundlix 的受支持安装方式见[项目文档](https://github.com/hpoenixf/fundlix/blob/main/docs/deployment-recovery.md)，不是把本例的 Node 22 服务直接当成其 Runtime。后续简化自托管见[应用路线图](https://github.com/hpoenixf/fundlix/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。
 
 ## 预发究竟验证了什么
 

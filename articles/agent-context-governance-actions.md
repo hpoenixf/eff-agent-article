@@ -444,4 +444,4 @@ ETF Agent 的同 Run Main 压缩选择有原始依据的已结算旧工作组，
 
 两篇均可独立阅读：[原则篇](/articles/agent-context-governance-principles)侧重整体判断，[行动篇](/articles/agent-context-governance-actions)展示具体做法。
 
-开源工程实践见 [Fundlix](https://github.com/hpoenixf/open-etf-agent)。若这些文章对你有帮助，欢迎 Star 关注；公开实现的实际范围以仓库说明为准。
+开源工程实践见 [Fundlix](https://github.com/hpoenixf/fundlix)。若这些文章对你有帮助，欢迎 Star 关注；公开实现的实际范围以仓库说明为准。

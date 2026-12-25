@@ -172,4 +172,4 @@ npm run -s eval -- compare-replay "$d/baseline.json" "$d/candidate.json"
 
 换一个场景：[用本地样例读一张发布回执](https://hpoenixf.com/fundlix/zh-CN/suite/#suite-commands)。先找它具体指哪份产物，再判断它有没有证明生产已经切换；示例成功不等于完成了一次真实发布。
 
-接着读：[从零上线 Fundlix](./open-etf-agent-staged-deployment.md)。 · [喜欢这个项目，欢迎在 GitHub 点 Star](https://github.com/hpoenixf/open-etf-agent)。
+接着读：[从零上线 Fundlix](./open-etf-agent-staged-deployment.md)。 · [喜欢这个项目，欢迎在 GitHub 点 Star](https://github.com/hpoenixf/fundlix)。

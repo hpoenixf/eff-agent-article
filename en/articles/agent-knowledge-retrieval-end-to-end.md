@@ -363,7 +363,7 @@ An engineering starting point can be small: connect finding material, reading th
 
 Matched task comparisons establish the value of optional components. Unstable reranking gains may justify returning to RRF; a vector route that fills no observed gap may be omitted in favor of lexical search; a user-specified two-page notice can simply be read. Source rights, account separation, versions and actual read coverage remain in place.
 
-The public teaching repository [Fundlix](https://github.com/hpoenixf/open-etf-agent) provides an approachable slice. In the [fixed v0.15.0 lexical implementation](https://github.com/hpoenixf/open-etf-agent/blob/v0.15.0/src/retrieval.mjs), `searchPages` accepts a query, documents and an allowed-document list. It counts query-term matches on allowed pages and returns document IDs, page numbers and scores. Candidates drive subsequent original-page reads and a source-linked report.
+The public teaching repository [Fundlix](https://github.com/hpoenixf/fundlix) provides an approachable slice. In the [fixed v0.15.0 lexical implementation](https://github.com/hpoenixf/open-etf-agent/blob/v0.15.0/src/retrieval.mjs), `searchPages` accepts a query, documents and an allowed-document list. It counts query-term matches on allowed pages and returns document IDs, page numbers and scores. Candidates drive subsequent original-page reads and a source-linked report.
 
 After following that version's installation and build instructions, use the example in its [module guide](https://github.com/hpoenixf/open-etf-agent/blob/v0.15.0/docs/module-guide.md):
 

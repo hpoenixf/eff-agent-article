@@ -457,4 +457,4 @@ This is how system prompts, memory, retrieval, references, working notes, compac
 
 Both essays stand on their own. [Principles](/en/articles/agent-context-governance-principles) develops the overall model; [Practice](/en/articles/agent-context-governance-actions) explains implementation.
 
-Explore the public engineering examples in [Fundlix](https://github.com/hpoenixf/open-etf-agent). If the series helps your work, a Star is welcome. The repository documents the actual scope of its public implementation.
+Explore the public engineering examples in [Fundlix](https://github.com/hpoenixf/fundlix). If the series helps your work, a Star is welcome. The repository documents the actual scope of its public implementation.

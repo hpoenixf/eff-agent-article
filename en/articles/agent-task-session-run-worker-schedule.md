@@ -346,7 +346,7 @@ node src/research-cli.mjs run work --project PROJECT --run RUN_ID
 node src/research-cli.mjs run report --project PROJECT --run RUN_ID
 ```
 
-These are interface examples for the v0.28.0 source workspace, not a claim that this article executed a real research task for the reader. See the [fixed-version project guide](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/research-project.zh-CN.md) for environment, initialization, and cost prerequisites; use the [current project entry point](https://github.com/hpoenixf/open-etf-agent) for later versions.
+These are interface examples for the v0.28.0 source workspace, not a claim that this article executed a real research task for the reader. See the [fixed-version project guide](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/research-project.zh-CN.md) for environment, initialization, and cost prerequisites; use the [current project entry point](https://github.com/hpoenixf/fundlix) for later versions.
 
 The public Session, Worker, ordinary blocking interaction, and one-time schedule are different slices of these ideas, not an arbitrarily composable chat product. In particular, this version's one-time schedules cannot be combined with capabilities such as Response or Child. The panorama explains relationships; it does not imply that every illustrated scenario is connected through one public entry point.
 

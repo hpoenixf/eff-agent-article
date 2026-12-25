@@ -235,7 +235,7 @@ Engineers can delegate much of the implementation and execution to AI while reta
 
 ## Implementations and further reading
 
-[Agent Engineering Suite](https://github.com/hpoenixf/agent-engineering-suite) provides the task organization, review, and evidence maintenance methods discussed here. [Fundlix](https://github.com/hpoenixf/open-etf-agent) provides the corresponding public designs, implementations, and checks. The two projects respectively supply development methods and runnable examples.
+[Agent Engineering Suite](https://github.com/hpoenixf/agent-engineering-suite) provides the task organization, review, and evidence maintenance methods discussed here. [Fundlix](https://github.com/hpoenixf/fundlix) provides the corresponding public designs, implementations, and checks. The two projects respectively supply development methods and runnable examples.
 
 Readers who want hands-on practice can use the <a href="/fundlix-article/downloads/ai-coding-quality-panorama/practice-guide.en.md" download>experiment guide</a> and <a href="/fundlix-article/downloads/ai-coding-quality-panorama/readback-result-consumption.mjs" download>readback script</a> to run the synthetic-data example, inspect the actual report and CSV, and examine historical task records. Follow the primary-source links in each section for the industry approaches; there is no need to adopt every tool at once.
 

@@ -365,5 +365,5 @@ For deeper exploration, continue with the [Six-Layer Invocation Panorama](https:
 
 For the further question of why adding safeguards can make a local failure more likely to halt the whole task, read the [Fragility and Antifragility Panorama](/en/articles/agent-fragility-and-antifragility). It connects termination authority and engineering history to failure propagation and later design decisions.
 
-[Chinese edition](/articles/agent-vs-backend-development-panorama) · [Panorama Series](https://hpoenixf.com/fundlix-article/en/panorama). If these articles and runnable examples help you, consider starring [Fundlix](https://github.com/hpoenixf/open-etf-agent) or the [engineering collection](https://github.com/hpoenixf/fundlix-article). Specific scenarios are welcome as a starting point for discussing different engineering choices.
+[Chinese edition](/articles/agent-vs-backend-development-panorama) · [Panorama Series](https://hpoenixf.com/fundlix-article/en/panorama). If these articles and runnable examples help you, consider starring [Fundlix](https://github.com/hpoenixf/fundlix) or the [engineering collection](https://github.com/hpoenixf/fundlix-article). Specific scenarios are welcome as a starting point for discussing different engineering choices.
 <!-- agent-article-sync:guidance:end -->

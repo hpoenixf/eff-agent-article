@@ -111,7 +111,7 @@ flowchart TD
 
 ## 六、一个能自己跑通的公开实验
 
-[Fundlix](https://github.com/hpoenixf/open-etf-agent) 的固定教学快照把其中一段做成了可运行的实验：合成资料在显式字节压力下生成派生便笺，后继请求先消费便笺，再用原 `resultRef` 读取原页面并保存报告。它展示的是**工作便笺被采用，原件却仍保留原身份**，不是私有 Main Recovery 的全量开源实现。
+[Fundlix](https://github.com/hpoenixf/fundlix) 的固定教学快照把其中一段做成了可运行的实验：合成资料在显式字节压力下生成派生便笺，后继请求先消费便笺，再用原 `resultRef` 读取原页面并保存报告。它展示的是**工作便笺被采用，原件却仍保留原身份**，不是私有 Main Recovery 的全量开源实现。
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git open-etf-agent-compaction-demo

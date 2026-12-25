@@ -44,7 +44,7 @@ readingBrief:
 
 > **“帮我对比 A、B 两版产品指南：免费版支持哪些导出格式？两版有什么共同限制？”**
 
-这是 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 开源项目里的合成教学案例，产品叫 *Atlas Notes*。两份文档里的信息很简单：
+这是 [Fundlix](https://github.com/hpoenixf/fundlix) 开源项目里的合成教学案例，产品叫 *Atlas Notes*。两份文档里的信息很简单：
 
 - **A 版：** 免费版支持 CSV 导出。
 - **B 版：** 免费版支持 CSV 和 Markdown 导出。
@@ -138,7 +138,7 @@ npm run demo -- --case T1
 
 现在你已经碰到了[六层职责地图](./017-prompt-to-answer-six-layer-panorama-v3.md)中的三个动作：**L1 收到任务、L3 决定下一步、L4 使用工具**。L4 指“工具与领域能力”：模型提出动作后，由工具真正读取资料、计算或保存，而不是靠一句回答宣告完成。进阶篇会补上“任务属于谁、资料如何进入上下文（L2）”，深入篇再回答“答案怎样被保存和真正交给用户（L5/L6）”。此处不必背编号，先记住这条任务链即可。
 
-[Fundlix 源码与示例](https://github.com/hpoenixf/open-etf-agent) · [English version](/en/articles/agent-in-15-minutes) · [工程文集（欢迎 Star）](https://github.com/hpoenixf/fundlix-article)
+[Fundlix 源码与示例](https://github.com/hpoenixf/fundlix) · [English version](/en/articles/agent-in-15-minutes) · [工程文集（欢迎 Star）](https://github.com/hpoenixf/fundlix-article)
 
 
 <!-- introductory-series-links:start -->

@@ -96,4 +96,4 @@ RETURNING j.*;
 
 模拟两个 worker 竞争、提交后唤醒失败、领取后进程退出、租约过期的旧执行迟到，以及外部模拟器执行后丢响应。检查任务没有丢、过期执行不能发布、未知效果不被无条件重做。真实第三方仍需单独验收。
 
-Fundlix 已有[定时研究和交付合同](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md)，上述 SQL 不代表它的现有实现。未来外部事件与消息接入见[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。
+Fundlix 已有[定时研究和交付合同](https://github.com/hpoenixf/fundlix/blob/main/docs/schedule-delivery.md)，上述 SQL 不代表它的现有实现。未来外部事件与消息接入见[应用路线图](https://github.com/hpoenixf/fundlix/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。

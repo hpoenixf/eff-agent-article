@@ -28,7 +28,7 @@ readingBrief:
 
 于是我们开始研究 Agent Plugins、Claude、Pi、Codex 等生态。但我们给自己定了一个约束：尽量让原插件运行在自己的 Agent Host 里，而不是再启动一个 Claude、Pi 或 Codex Agent 帮我们做任务。只有这样，扩展出来的仍是我们的 Agent，而不是几个 Agent 的拼接。
 
-本文主体保留原系统接入第三方生态的设计与历史；现在还可以用 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 的公开 v0.7 切片，运行一次“选择可信本地包—发布能力—读取材料—保存报告—释放资源”的最小流程。它实现的是下面讨论的一部分生命周期，不是把原系统的 Claude、Pi、Codex 兼容层整体开源出来。
+本文主体保留原系统接入第三方生态的设计与历史；现在还可以用 [Fundlix](https://github.com/hpoenixf/fundlix) 的公开 v0.7 切片，运行一次“选择可信本地包—发布能力—读取材料—保存报告—释放资源”的最小流程。它实现的是下面讨论的一部分生命周期，不是把原系统的 Claude、Pi、Codex 兼容层整体开源出来。
 
 ## 一、插件不是一个 Markdown 文件
 
@@ -168,7 +168,7 @@ report_view
 
 ### 运行两个包，读回它们真正产生的结果
 
-[当前 main 的 README](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)是持续使用入口。下面则固定到已公开的 v0.7 提交，避免后来版本改变接口；本地资格记录使用 Node.js 26.11.1，包声明支持 26.8.1–26.x，但不是每个补丁版本都已在同一环境实测。
+[当前 main 的 README](https://github.com/hpoenixf/fundlix/blob/main/README.md)是持续使用入口。下面则固定到已公开的 v0.7 提交，避免后来版本改变接口；本地资格记录使用 Node.js 26.11.1，包声明支持 26.8.1–26.x，但不是每个补丁版本都已在同一环境实测。
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git open-etf-agent-plugin-demo

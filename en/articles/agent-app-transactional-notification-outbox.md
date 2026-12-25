@@ -56,4 +56,4 @@ Suppose 12 records are due when a wakeup begins and each round claims at most 10
 
 Use synthetic reports, two fake channels and a controllable clock to verify immediate wakeup, recovery after a failed wakeup, independent channel failure, fixed-cutoff continuation and no unconditional resend when an accepted external effect loses its response.
 
-Fundlix has [scheduled research and email delivery](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md). Multi-channel delivery is in the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md). This is an extension design, not proof that this SQL, these receipts or latency have been verified with a real service.
+Fundlix has [scheduled research and email delivery](https://github.com/hpoenixf/fundlix/blob/main/docs/schedule-delivery.md). Multi-channel delivery is in the [application roadmap](https://github.com/hpoenixf/fundlix/blob/main/docs/plan/application-integration-roadmap.md). This is an extension design, not proof that this SQL, these receipts or latency have been verified with a real service.

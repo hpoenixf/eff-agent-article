@@ -175,7 +175,7 @@ npm run demo -- --case skill-mcp
 
 它按需读取比较 Skill，通过实际启动的标准输入输出 MCP 示例进程取得合成页面，最后保存报告。终端返回本次目录，其中的 `report.md` 可以检查比较内容，`run.jsonl` 可以查看行动记录。
 
-本次示例采用预设模型动作，MCP 示例进程也使用合成文档。它让读者观察真实的程序连接与结果交接，模型能否自行选择正确方法仍需另外检验。[固定 MCP 实现](https://github.com/hpoenixf/open-etf-agent/blob/bcc12995c83abfbd5b37b9792f5a86ab74aa788e/src/mcp.mjs) · [当前项目入口](https://github.com/hpoenixf/open-etf-agent)
+本次示例采用预设模型动作，MCP 示例进程也使用合成文档。它让读者观察真实的程序连接与结果交接，模型能否自行选择正确方法仍需另外检验。[固定 MCP 实现](https://github.com/hpoenixf/open-etf-agent/blob/bcc12995c83abfbd5b37b9792f5a86ab74aa788e/src/mcp.mjs) · [当前项目入口](https://github.com/hpoenixf/fundlix)
 
 运行时可以特别留意三个问题。方法在什么时候读入，真正的页面通过哪个工具取得，报告的保存有没有实际回执。这三个观察点，能帮助你把四个名词连接到具体行为。
 

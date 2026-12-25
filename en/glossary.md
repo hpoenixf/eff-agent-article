@@ -47,4 +47,4 @@ Owner, Publication, and Grant are **terms in this engineering discussion**; not 
 - [ReAct paper](https://arxiv.org/abs/2210.03629): an early research framing for interleaving reasoning and actions.
 - [W3C PROV Overview](https://www.w3.org/TR/prov-overview/): provenance concepts for entities and activities.
 
-[Start with the six-layer map](/en/articles/017-prompt-to-answer-six-layer-panorama-v3) · [Runnable teaching project](https://github.com/hpoenixf/open-etf-agent) · [Article catalog](/en/catalog)
+[Start with the six-layer map](/en/articles/017-prompt-to-answer-six-layer-panorama-v3) · [Runnable teaching project](https://github.com/hpoenixf/fundlix) · [Article catalog](/en/catalog)

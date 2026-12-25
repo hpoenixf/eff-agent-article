@@ -47,4 +47,4 @@ description: 解释本站常用的 Owner、Run、Harness、Grant、HIL、Publica
 - [ReAct 论文](https://arxiv.org/abs/2210.03629)：对照推理与动作交替的早期研究模型。
 - [W3C PROV Overview](https://www.w3.org/TR/prov-overview/)：追溯来源、活动与结果的标准化表述。
 
-[从六层全景开始](/articles/017-prompt-to-answer-six-layer-panorama-v3) · [查看可运行的独立教学项目](https://github.com/hpoenixf/open-etf-agent) · [返回文章目录](/catalog)
+[从六层全景开始](/articles/017-prompt-to-answer-six-layer-panorama-v3) · [查看可运行的独立教学项目](https://github.com/hpoenixf/fundlix) · [返回文章目录](/catalog)

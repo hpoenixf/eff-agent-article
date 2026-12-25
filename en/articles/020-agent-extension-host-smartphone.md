@@ -30,7 +30,7 @@ We studied Agent Plugins and the Claude, Pi, and Codex ecosystems with one firm 
 
 The result should remain *one Agent with extensions*, not a chain of loosely connected Agents.
 
-The main article retains the original system's third-party integration design and history. A public v0.7 slice in [Fundlix](https://github.com/hpoenixf/open-etf-agent) now makes a smaller lifecycle runnable: select trusted local packages, expose their contributions, read materials, save a report and release owned resources. It implements part of the lifecycle discussed below, not the original system's complete Claude, Pi or Codex compatibility layer.
+The main article retains the original system's third-party integration design and history. A public v0.7 slice in [Fundlix](https://github.com/hpoenixf/fundlix) now makes a smaller lifecycle runnable: select trusted local packages, expose their contributions, read materials, save a report and release owned resources. It implements part of the lifecycle discussed below, not the original system's complete Claude, Pi or Codex compatibility layer.
 
 ## 1. A Plugin Is More Than a Markdown File
 
@@ -170,7 +170,7 @@ If failure occurs later—after the first package acquired resources but while t
 
 ### Run two packages and inspect their actual results
 
-The [current main README](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md) is the continuing entry point. The commands below pin the published v0.7 commit so later interface changes do not alter this example. Local qualification used Node.js 26.11.1. Package metadata supports 26.8.1–26.x, which is not a claim that every patch version was tested in the same environment.
+The [current main README](https://github.com/hpoenixf/fundlix/blob/main/README.md) is the continuing entry point. The commands below pin the published v0.7 commit so later interface changes do not alter this example. Local qualification used Node.js 26.11.1. Package metadata supports 26.8.1–26.x, which is not a claim that every patch version was tested in the same environment.
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git open-etf-agent-plugin-demo

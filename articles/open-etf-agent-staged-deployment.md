@@ -241,4 +241,4 @@ sudo systemctl restart open-etf-agent.service
 
 第一次上线做到三件事就够了：**端口没有裸露，报告重启后还能打开，模型密钥不出现在浏览器、源码或日志里。** 浏览器只是入口；知道是谁在执行、结果写到哪、下一次升级会改动什么，才是这套工作台可以长期留在服务器上的原因。
 
-接着读：[从一次提问到答案可见：六层 Agent 调用全景](017-prompt-to-answer-six-layer-panorama-v3.md)。 · [喜欢这个项目，欢迎在 GitHub 点 Star](https://github.com/hpoenixf/open-etf-agent)
+接着读：[从一次提问到答案可见：六层 Agent 调用全景](017-prompt-to-answer-six-layer-panorama-v3.md)。 · [喜欢这个项目，欢迎在 GitHub 点 Star](https://github.com/hpoenixf/fundlix)

@@ -57,7 +57,7 @@ Revocation cancels undispatched notifications; an external service may not be ab
 
 First send a synthetic message and check domain configuration, TLS, provider response and inbox visibility. Then commit a synthetic report, deliver its original ID and open the link as the recipient. Use a fake transport to cover temporary and permanent failures, lost responses and duplicate triggers. Verify that the model is not rerun and unknown sends are not blindly repeated.
 
-Fundlix already documents [scheduled research and email delivery](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md). Shared multi-channel delivery is in the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md). Email, [Lark](/en/articles/agent-app-lark-notifications) and [WeCom](/en/articles/agent-app-lark-notifications#connecting-a-personal-agent-to-wecom-research-alerts) can share report identity while keeping channel-specific evidence.
+Fundlix already documents [scheduled research and email delivery](https://github.com/hpoenixf/fundlix/blob/main/docs/schedule-delivery.md). Shared multi-channel delivery is in the [application roadmap](https://github.com/hpoenixf/fundlix/blob/main/docs/plan/application-integration-roadmap.md). Email, [Lark](/en/articles/agent-app-lark-notifications) and [WeCom](/en/articles/agent-app-lark-notifications#connecting-a-personal-agent-to-wecom-research-alerts) can share report identity while keeping channel-specific evidence.
 
 <span id="the-daily-brief-is-ready-why-not-just-send-the-email-again"></span>
 

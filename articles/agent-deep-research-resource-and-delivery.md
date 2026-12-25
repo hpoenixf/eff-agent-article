@@ -256,7 +256,7 @@ ETF Agent 已经有工具循环、Child、资源与收尾阶段、进度事件�
 
 **实现与证据**：本文按 2026 年 11 月 10 日核实的 ETF Agent 工程实现撰写；配对结果来自此前 A/B 两题及当日四组研究的保存答案、来源视图和独立评审记录。完整原始输入与评审材料未公开，本文保留能核查的结果口径、反例和未知项。这些合成实验不包含真实个人持仓或交易。
 
-**延伸阅读**：[研究什么时候该停](./agent-research-decisions-evidence-synthesis.md)解释模型如何选择下一步，[长研究全景](./agent-long-horizon-research-panorama.md)讨论跨时间持续执行。本文只聚焦 Deep 的资源模式、交付节奏与对照效果。公开的 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 可用于了解基础 Agent 项目，**不要将本文工程版 Deep 能力直接等同于该公开版本的已发布功能**；如果项目对你有帮助，欢迎为公开仓库 Star。
+**延伸阅读**：[研究什么时候该停](./agent-research-decisions-evidence-synthesis.md)解释模型如何选择下一步，[长研究全景](./agent-long-horizon-research-panorama.md)讨论跨时间持续执行。本文只聚焦 Deep 的资源模式、交付节奏与对照效果。公开的 [Fundlix](https://github.com/hpoenixf/fundlix) 可用于了解基础 Agent 项目，**不要将本文工程版 Deep 能力直接等同于该公开版本的已发布功能**；如果项目对你有帮助，欢迎为公开仓库 Star。
 
 <style scoped>
 .deep-research-figure { margin: 28px 0; }

@@ -350,7 +350,7 @@ node src/research-cli.mjs run work --project PROJECT --run RUN_ID
 node src/research-cli.mjs run report --project PROJECT --run RUN_ID
 ```
 
-这些是 v0.28.0 源码工作区的接口示例，不是本文替读者执行过的真实研究。运行环境、项目初始化与费用前提见[固定版本项目指南](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/research-project.zh-CN.md)；后续版本以[当前项目入口](https://github.com/hpoenixf/open-etf-agent)为准。
+这些是 v0.28.0 源码工作区的接口示例，不是本文替读者执行过的真实研究。运行环境、项目初始化与费用前提见[固定版本项目指南](https://github.com/hpoenixf/open-etf-agent/blob/b34750d1515982dbaaaf4c1aa4da4c380173d753/docs/research-project.zh-CN.md)；后续版本以[当前项目入口](https://github.com/hpoenixf/fundlix)为准。
 
 公开版的 Session、Worker、普通阻塞问答和一次性计划，是上述思想的不同切片，不是一套任意组合的完整聊天产品。尤其该版本的一次性计划尚不能与 Response、Child 等能力组合。前文的全景用于理解关系，不应据此推断全部场景已经在同一个公开入口接通。
 
