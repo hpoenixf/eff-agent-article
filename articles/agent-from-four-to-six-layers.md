@@ -127,4 +127,4 @@ readingBrief:
 
 如果只能先做一件事，我会把**任务、报告、投递尝试**分成三个能单独核对的身份。不用先拆成六个服务；从一个本地工作台和两份公开资料起步也可以。先能证明断线后还是原任务、点击引用还能找到原页、已保存的报告不会因为换了渠道重新生成。这才是六层图要帮我们守住的东西。
 
-已经准备切换，参见[不换模型，怎么给 Agent 换底座？](/articles/agent-dependency-evolution)。更多可运行示例见 [Fundlix](https://github.com/hpoenixf/open-etf-agent)。如果有帮助，欢迎在 GitHub 点个 Star。
+已经准备切换，参见[不换模型，怎么给 Agent 换底座？](/articles/agent-differentiated-evolution-contracts#不换模型-怎么给-agent-换底座)。更多可运行示例见 [Fundlix](https://github.com/hpoenixf/open-etf-agent)。如果有帮助，欢迎在 GitHub 点个 Star。

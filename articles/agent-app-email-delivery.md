@@ -57,4 +57,49 @@ Message-ID 有助于对账，不是 SMTP 的全局幂等键。提交前生成稳
 
 先用合成邮件验证发信域、TLS、平台回执与实际收件箱。然后保存合成报告并从同一 ID 投递；点击链接确认权限。最后用模拟传输覆盖临时错误、永久错误、发出后断开及重复触发，确认不会重新生成报告或盲目补发。
 
-Fundlix 已有[定时研究与邮件投递合同](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md)。多渠道统一投递是[后续路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)的一部分。邮件、[Lark](/articles/agent-app-lark-notifications)与[企业微信](/articles/agent-app-wecom-notifications)共用稳定报告身份，但保留各自的送达证据。
+Fundlix 已有[定时研究与邮件投递合同](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md)。多渠道统一投递是[后续路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)的一部分。邮件、[Lark](/articles/agent-app-lark-notifications)与[企业微信](/articles/agent-app-lark-notifications#为个人-agent-接入企业微信-用群机器人交付研究提醒)共用稳定报告身份，但保留各自的送达证据。
+
+<span id="日报生成了-为什么不能直接再发一次"></span>
+
+<span id="两个看起来一样的故障"></span>
+
+## 早晚报：缺确认时不要重跑
+
+| 同一次早报能确认什么 | 不能据此说什么 | 眼下怎样读到日报 |
+| --- | --- | --- |
+| 正文已保存，这一次未开启邮件 | 邮件系统坏了 | 直接打开站内正文；需要时为之后的任务开启邮件 |
+| 中继已确认接受 | 已进主收件箱、读者已阅读 | 先看收件箱、分类与垃圾邮件，仍可读站内原文 |
+| 提交后的确认丢失，投递结果未知 | 一定没有发出、一定可以安全重试 | 提供同一份站内原文；投递记录保留「未知」，不要自动重放 |
+
+这里的「同一次」很关键。今天 09:00 的早报和 20:00 的晚报不是同一次；明天的早报也不是今天的重试。要拦的是**同一个时段被重复提交**，不是不让系统继续送下一份新报告。
+
+## 邮件里的日报，应该是哪一份？
+
+假设站内早报说「比较的是本季度与上年同期」。为邮件再叫模型「写一份简短版」，它可能把这句话缩成「较上季增长」。即使每个数字都原样保留，比较对象也已经变了。用户以为打开了两种版式，其实拿到的是两个结论。
+
+[Fundlix v1.0.10 的邮件说明](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.10/docs/local-gui-daily-watch.md)区分链接摘要、完整正文等配置；不是每封邮件都默认附全文。**选择逐次发送完整报告时**，纯文本部分保留该次的 Markdown 正文，HTML 部分把同一份内容排成适合邮件阅读的标题、段落和列表。收件人应能认出同一份报告，而不是期待邮件和网页像素一样。
+
+这个设计也给了排查顺序：先核对日期、早晚档和原始正文，再看这一档的邮件记录。别用「晚报收到了」解释早报，也别靠重新生成一份看起来差不多的内容证明刚才那份没丢。
+
+## 自己试：制造一次“寄出后断线”
+
+在 [v1.0.10 的本地测试](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.10/test/scheduled-smtp-daily.test.mjs)里，假邮件服务器就运行在本机。它能在收到正文后故意断开连接，而测试程序能数清它实际收到了几封。这是现实中发件方通常没有的视角。
+
+在 v1.0.10 的检出目录里，使用 Node 26.8.1 至 26.x、OpenSSL 和位于 `/usr/bin/python3` 的 Python 3；测试会用 Python 读取邮件的两个组成部分。若已安装依赖，直接运行第二行：
+
+```sh
+npm ci
+node --test --test-name-pattern='two native Watch slots' test/scheduled-smtp-daily.test.mjs
+```
+
+不需要收件人的真实地址、SMTP 密码或模型额度。读这个用例时，跟三件事就够了：
+
+1. 正常的一天，早报和晚报各产生一封邮件。即使对同一时段同时检查两次，也不是四封。
+2. 测试拆开邮件：纯文本与对应报告的原文相符，HTML 保留标题和列表，早晚报的标识不同。
+3. 次日早报的模拟中继收到了第三封，随后断开。应用看到的是「未知」；重启并再次检查后，模拟中继仍然只有三封。
+
+这没有承诺现实世界的「每封必达」。它证明的是更小也更有用的一件事：**即便系统暂时不能确定邮件去了哪里，读者还有原文可读，系统也不会靠再寄一封来掩盖不确定。**
+
+[翻修前的完整原稿](https://github.com/hpoenixf/fundlix-article/blob/0bc129ceef3c5577ce895ff539fa8c82bd6d500e/articles/open-etf-agent-daily-mail-unknown.md)
+
+如果邮件还在队列里，用户却换了盯盘对象呢？可以接着看[换了两次对象，第一封提醒还该不该发](./editing-recurring-task-identity.md)。

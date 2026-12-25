@@ -183,3 +183,56 @@ The aim is to leave readers with a concrete path: run an example, understand the
 Read the [complete Chinese version](../../articles/open-etf-agent-v01-first-readable-report.md?lang=zh). More articles are available in the [reading catalog](../catalog.md) and the [public collection](https://github.com/hpoenixf/fundlix-article). A Star is welcome if you would like to follow the connections between module articles and runnable code.
 <!-- agent-article-sync:guidance:end -->
 
+<span id="why-a-small-etf-investment-assistant-became-an-engineering-problem"></span>
+
+## Project origins: historical notes from the first week
+
+The project’s opening week, 26 August–2 September 2026, not a current Fundlix capability list. The initial request was to ask about holdings, market events and confirming proposed actions.
+
+### Act One: The Chat Window Started with a Timeout
+
+On 26 August, a full chat timed out while the minimal model probe returned probe-ok in about 5.9 seconds. Investigate data, tools, persistence and the UI separately rather than blaming the model for the whole chain.
+
+### Act Two: An Answer Does Not Mean It Knows
+
+Holdings start with fund units; a present valuation needs current NAV. Missing current records cannot establish an absence of gold exposure. A search that failed to carry the 2026 time range once returned the 2025 Fed meeting calendar.
+
+### Act Three: The Scariest Failures Looked Successful
+
+On 30 August a finished tool returned NOT_FOUND: a cleanup script removed the dated JSON report, leaving old HTML. Another report was overwritten by a lightweight one. On 2 September a root check passed while the page returned HTTP 500; restoring 200 did not establish full browser behavior. Verify actual bytes, identity and readback.
+
+### Act Four: A Confirmation Button Is Far from an Actual Trade
+
+The confirmation button submitted only proposal identity and a request identifier. The server still had to check authorization, version, freshness and limits. It was far from trading: no real ledger was written in that first-week flow.
+
+### Context Grew Before the Codebase
+
+Repeatedly supplying project context, records and generated files made the input grow. Materials were separated into always-read, read-on-demand and archived.
+
+### Rough Architecture: The Model Above, the Facts Below
+
+This was the earlier conceptual diagram of the model, facts and protected actions. It is historical, not the current architecture.
+
+~~~mermaid
+flowchart LR
+  subgraph Facts["Readable facts"]
+    Ledger["Portfolio ledger"]
+    Market["Market data"]
+    Research["Investment research"]
+  end
+  User["User question"] --> Model["Dialogue and model"]
+  Model --> Access["Validate authorization and freshness"]
+  Facts --> Access
+  Access --> Draft["Draft analysis or recommendation"]
+  Draft --> Confirm["User confirmation"]
+  Rules["Fixed execution rules"] --> Gate["Backend revalidation"]
+  Confirm --> Gate
+~~~
+
+### What Had We Built After One Week?
+
+The first week produced a cautious assistant with source material and explicit gaps, not an automatic investor. Local tests, reachability and actual delivery were distinct.
+
+### Lessons from That First Week
+
+Timeouts, a wrong year, deleted and overwritten reports taught the same lesson: secure facts, permission and execution before expanding the model. See [Full earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c8115bbb77f780309401a2de43edfdb1c2b5059d/en/articles/etf-assistant-engineering-origins.md).

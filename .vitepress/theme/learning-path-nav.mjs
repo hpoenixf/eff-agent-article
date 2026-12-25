@@ -146,13 +146,9 @@ const presentation = {
       "description": "Use an ETF report to see what happens when an optional source fails, then reopen the original record."
     }
   },
-  "open-etf-agent-research-workbench": {
-    "zh": { "label": "研究工作台", "title": "接着上一次研究做", "description": "练习重开报告、继续追问、每日对照和分开账户。" },
-    "en": { "label": "Research workspace", "title": "Pick Up Where You Left Off", "description": "Reopen reports, ask follow-ups, compare daily results and keep accounts separate." }
-  },
   "open-etf-agent-verify-and-reopen-research": {
-    "zh": { "label": "查证与回读", "title": "核对来源，再重开原回答", "description": "用一轮 ETF 问答练习选择模式、辨认原文和找回保存的正文。" },
-    "en": { "label": "Evidence and readback", "title": "Check the Source, Then Reopen the Answer", "description": "Use one ETF question to choose a mode, identify source text, and recover the saved answer." }
+    "zh": { "label": "查证与回读", "title": "核对来源，再重开原回答", "description": "一轮研究从选择模式、辨认原文，到回读、追问、每日对照和账户隔离。" },
+    "en": { "label": "Evidence and readback", "title": "Check the Source, Then Reopen the Answer", "description": "Use one ETF question to choose a mode, check sources, recover an answer, compare days and keep accounts separate." }
   },
   "open-etf-agent-prove-delivery": {
     "zh": { "label": "交付测评", "title": "证明报告真的交付了", "description": "离线重开同一份报告，再故意改坏一张回执，区分交付、观测和内容问题。" },

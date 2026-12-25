@@ -57,4 +57,49 @@ Revocation cancels undispatched notifications; an external service may not be ab
 
 First send a synthetic message and check domain configuration, TLS, provider response and inbox visibility. Then commit a synthetic report, deliver its original ID and open the link as the recipient. Use a fake transport to cover temporary and permanent failures, lost responses and duplicate triggers. Verify that the model is not rerun and unknown sends are not blindly repeated.
 
-Fundlix already documents [scheduled research and email delivery](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md). Shared multi-channel delivery is in the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md). Email, [Lark](/en/articles/agent-app-lark-notifications) and [WeCom](/en/articles/agent-app-wecom-notifications) can share report identity while keeping channel-specific evidence.
+Fundlix already documents [scheduled research and email delivery](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/schedule-delivery.md). Shared multi-channel delivery is in the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md). Email, [Lark](/en/articles/agent-app-lark-notifications) and [WeCom](/en/articles/agent-app-lark-notifications#connecting-a-personal-agent-to-wecom-research-alerts) can share report identity while keeping channel-specific evidence.
+
+<span id="the-daily-brief-is-ready-why-not-just-send-the-email-again"></span>
+
+<span id="two-failures-that-look-identical-to-the-sender"></span>
+
+## Morning and evening briefs: do not rerun on missing confirmation
+
+| What the sender can establish for this brief | What that does not establish | How to serve the reader |
+| --- | --- | --- |
+| The report exists; email was off for this occurrence | The mail system is broken | Open the saved report; opt in for future runs if wanted |
+| The relay acknowledged acceptance | It landed in the primary inbox or was read | Check inbox categories and spam; keep the original accessible |
+| The acknowledgement was lost after submission | Nothing was sent, or another send is safe | Link the same report, retain the unknown status and do not replay automatically |
+
+The phrase *this brief* matters. Today’s 9 a.m. brief is not tonight’s 8 p.m. brief. Tomorrow morning is not a retry of today. Prevent a duplicate attempt for the same slot; don’t suppress the next legitimate report.
+
+## Which brief belongs in the email?
+
+Suppose the saved brief compares this quarter with the same quarter last year. Ask the model to “write a shorter email version” and it might call the change quarter-on-quarter. Every number can survive intact while the comparison becomes false. Readers thought they were looking at two formats. They got two different claims.
+
+[Fundlix’s documentation at v1.0.10](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.10/docs/local-gui-daily-watch.md) distinguishes link digests from full-text delivery. Not every message includes the full report by default. **When full-report delivery is selected for each watch**, the plain-text part carries that occurrence’s Markdown body; the HTML part formats the same material for mail, including headings and lists. The goal is the same research, not a pixel-for-pixel copy of the webpage.
+
+That suggests a short diagnostic sequence: identify the date and slot, reopen its report, then check its mail record. Receiving the evening brief is no evidence that the morning one arrived. Generating a substitute is no proof that the original survived.
+
+## Exercise: disconnect after the relay receives the body
+
+In [the test pinned to v1.0.10](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.10/test/scheduled-smtp-daily.test.mjs), the mail server runs locally. It can accept the message body and then drop the connection. The test can count how many messages it actually received, a view a real sender normally does not have.
+
+In a checkout of v1.0.10, use Node 26 (26.8.1 or later within that major release), OpenSSL and Python 3 at `/usr/bin/python3`. Python is used to read the two parts of the captured messages. If dependencies are already installed, skip the first command:
+
+```sh
+npm ci
+node --test --test-name-pattern='two native Watch slots' test/scheduled-smtp-daily.test.mjs
+```
+
+No real recipient, SMTP password or paid model is needed. Follow just three observations:
+
+1. On a normal day, the morning and evening slots submit one email each. Checking each slot twice concurrently does not turn two emails into four.
+2. The test opens both messages. The plain text matches the corresponding report. The HTML retains its heading and list. The two slots have different message IDs.
+3. For the following morning, the test server receives a third email and drops the acknowledgement. The app records “unknown.” Restart and check again: the server still has three messages, not four.
+
+This does not promise that every real email arrives. It proves something smaller and more useful: **when delivery is uncertain, the reader still has the original and the system does not send a duplicate just to make the uncertainty go away.**
+
+[Full earlier edition](https://github.com/hpoenixf/fundlix-article/blob/0bc129ceef3c5577ce895ff539fa8c82bd6d500e/en/articles/open-etf-agent-daily-mail-unknown.md)
+
+What if the user changes the watch before the email leaves the queue? [Follow a pending alert through two target changes](./editing-recurring-task-identity.md).

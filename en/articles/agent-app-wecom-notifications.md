@@ -1,50 +1,34 @@
 ---
-title: "Connecting a Personal Agent to WeCom Research Alerts"
-description: "Start with authorized one-way WeCom group push and isolate provider-specific protocols, secrets and delivery outcomes."
-readingBrief:
-  takeaways:
-    - "Adding a channel does not require duplicating research tasks."
-    - "Each adapter owns provider payloads and business receipts."
-    - "Notification permission is not research execution permission."
-  appliesTo:
-    - "Personal application developers with an authorized WeCom test group."
-  notFor:
-    - "Live rollout, personal WeChat direct messages or bidirectional chat claims."
+title: "Connecting a Personal Agent to WeCom Research Alerts (consolidated)"
+search: false
+outline: false
 ---
 
-# Connecting a Personal Agent to WeCom Research Alerts
+<script setup>
+import { onMounted } from 'vue'
+import { withBase } from 'vitepress'
 
-If a personal Agent already sends email, adding WeCom should not duplicate scheduled research. Research runs once; authorized channels deliver independently.
+onMounted(() => {
+  window.location.replace(withBase('/en/articles/agent-app-lark-notifications') + (window.location.hash || '#connecting-a-personal-agent-to-wecom-research-alerts'))
+})
+</script>
 
-This is a planned design. See [Tencent Cloud's public integration guide](https://cloud.tencent.com.cn/document/product/1759/128391) for group bot setup. Actual account scope, provider message formats and business responses still need verification in WeCom developer documentation and an authorized test group. No live integration is claimed.
+# Connecting a Personal Agent to WeCom Research Alerts (consolidated)
 
-## Start with one-way push
+This essay has been consolidated into the main guide. Old bookmarks go to the relevant section; use these links if redirection is unavailable.
 
-Create a custom push bot in an authorized test group. Store the group webhook in protected server-side configuration. Neither models nor requesters may specify arbitrary outbound URLs; staging uses test targets only. WeCom is not a personal WeChat direct-message API.
+[Lark Research Alerts: When Should a Group Webhook Become an App Bot?](agent-app-lark-notifications.md)
 
-A shared internal delivery object could be:
+<span id="connecting-a-personal-agent-to-wecom-research-alerts"></span>
 
-```js
-const delivery = {
-  eventId: 'synthetic-report-ready-001',
-  channel: 'wecom',
-  targetRef: 'test-group',
-  reportRevision: 'sample-v1',
-  text: 'Synthetic research briefing ready: sample-001'
-}
-```
+[Connecting a Personal Agent to WeCom Research Alerts](agent-app-lark-notifications.md#connecting-a-personal-agent-to-wecom-research-alerts)
 
-This is internal data, not a provider payload. The adapter resolves an approved targetRef, builds the actual platform message and checks HTTP and business responses. Lark and email can share the internal contract without sharing provider-specific failure states.
+<span id="start-with-one-way-push"></span>
 
-| Outcome | Handling |
-| --- | --- |
-| Explicit rejection | Record cause, correct configuration or retry within policy |
-| Explicit acceptance | Preserve receipt, verify group separately |
-| Lost response after dispatch | Mark unknown and reconcile before resending |
-| Revoked target | Cancel undispatched records |
+[Start with one-way push](agent-app-lark-notifications.md#start-with-one-way-push)
 
-## Separate notification and research authorization
+<span id="separate-notification-and-research-authorization"></span>
 
-A group may have many members. Send only authorized public summaries by default; protect private report links with application authorization on every access. If group messages later trigger research, independently verify sender, event identity, replay and allowed operations. An outbound webhook is not authentication.
+[Separate notification and research authorization](agent-app-lark-notifications.md#separate-notification-and-research-authorization)
 
-Test synthetic text in the authorized group, then simulate rejection, timeouts and revocation. Verify message retries do not rerun models. WeCom and shared delivery are [Planned](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md) for Fundlix; compare the [Lark design](/en/articles/agent-app-lark-notifications).
+[Full earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c8115bbb77f780309401a2de43edfdb1c2b5059d/en/articles/agent-app-wecom-notifications.md)

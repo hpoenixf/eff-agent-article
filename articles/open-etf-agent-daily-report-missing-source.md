@@ -57,4 +57,4 @@ node --test --test-name-pattern='Daily Watch keeps settled' test/daily-web-url-r
 
 下次看到一篇日报列十几个来源，不妨只挑因果最强的那句话：点开旁边的出处，它证明的是「发生了什么」，还是也证明了「为什么」？如果只能证明前者，最好的修改往往是少写半句。
 
-延伸阅读：[搜索结果与原文阅读有什么不同](./021-agent-web-research-from-search-to-deep-reading.md)；[正文确认以后，为什么不能随手重发邮件](./open-etf-agent-daily-mail-unknown.md)。
+延伸阅读：[搜索结果与原文阅读有什么不同](./021-agent-web-research-from-search-to-deep-reading.md)；[正文确认以后，为什么不能随手重发邮件](./agent-app-email-delivery.md#日报生成了-为什么不能直接再发一次)。

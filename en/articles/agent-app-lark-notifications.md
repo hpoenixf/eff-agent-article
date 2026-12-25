@@ -46,3 +46,44 @@ Use the [event subscription guide](https://open.larksuite.com/document/home/deve
 Use authorized test accounts and a synthetic report. Check a successful platform business response, visible delivery in the intended group or direct message, and access to the link **as the recipient**, not as the developer. Then remove and re-add the group and replay an old pending notice. It must not appear under the new subscription. This counterexample tests something repeated successful sends cannot.
 
 The [Fundlix application integration roadmap](https://github.com/hpoenixf/fundlix/blob/d8d4b5d83cad6183878da3ccf01ea866fe8cf101/docs/plan/application-integration-roadmap.md) describes the planned scope, not the result of a live deployment.
+
+<span id="connecting-a-personal-agent-to-wecom-research-alerts"></span>
+
+## Another channel: WeCom group bots (integration plan)
+
+WeCom is another delivery channel, not another research task. The following is an unverified integration plan, not a live integration. If a personal Agent already sends email, adding WeCom should not duplicate scheduled research. Research runs once; authorized channels deliver independently.
+
+This is a planned design. See [Tencent Cloud's public integration guide](https://cloud.tencent.com.cn/document/product/1759/128391) for group bot setup. Actual account scope, provider message formats and business responses still need verification in WeCom developer documentation and an authorized test group. No live integration is claimed.
+
+### Start with one-way push
+
+Create a custom push bot in an authorized test group. Store the group webhook in protected server-side configuration. Neither models nor requesters may specify arbitrary outbound URLs; staging uses test targets only. WeCom is not a personal WeChat direct-message API.
+
+A shared internal delivery object could be:
+
+```js
+const delivery = {
+  eventId: 'synthetic-report-ready-001',
+  channel: 'wecom',
+  targetRef: 'test-group',
+  reportRevision: 'sample-v1',
+  text: 'Synthetic research briefing ready: sample-001'
+}
+```
+
+This is internal data, not a provider payload. The adapter resolves an approved targetRef, builds the actual platform message and checks HTTP and business responses. Lark and email can share the internal contract without sharing provider-specific failure states.
+
+| Outcome | Handling |
+| --- | --- |
+| Explicit rejection | Record cause, correct configuration or retry within policy |
+| Explicit acceptance | Preserve receipt, verify group separately |
+| Lost response after dispatch | Mark unknown and reconcile before resending |
+| Revoked target | Cancel undispatched records |
+
+### Separate notification and research authorization
+
+A group may have many members. Send only authorized public summaries by default; protect private report links with application authorization on every access. If group messages later trigger research, independently verify sender, event identity, replay and allowed operations. An outbound webhook is not authentication.
+
+Test synthetic text in the authorized group, then simulate rejection, timeouts and revocation. Verify message retries do not rerun models. WeCom and shared delivery are [Planned](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md) for Fundlix.
+
+[Full earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c8115bbb77f780309401a2de43edfdb1c2b5059d/en/articles/agent-app-wecom-notifications.md)

@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-25 · Updated · [Three Research Cards Don’t Have to Mean Three Image Generations](en/articles/agent-app-image-generation.md)
-- 2026-12-25 · Updated · [Lark Research Alerts: When Should a Group Webhook Become an App Bot?](en/articles/agent-app-lark-notifications.md)
-- 2026-12-25 · Updated · [From Pull Request to Production: AI-Assisted Deployment and Operations at Fundlix](en/articles/fundlix-operations-panorama.md)
+- 2026-12-25 · Updated · [First Personal Agent Deployment with Docker Compose, PostgreSQL and HTTPS](en/articles/agent-app-compose-first-deployment.md)
+- 2026-12-25 · Updated · [After an Agent Sends Email: What Counts as Delivery?](en/articles/agent-app-email-delivery.md)
+- 2026-12-25 · Updated · [Fixed Preview and Production Releases: Prove Which Version Is Actually Running](en/articles/agent-app-fixed-preview-release.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

@@ -196,17 +196,14 @@ export const collections = [
           ["open-etf-agent-report-review-workshop", "报告写完以后：让 Agent 查证、协作，再独立复核"],
           ["open-etf-agent-material-version-workshop", "资料更新以后：让 Agent 用新版继续研究，旧报告还能查证"],
           ["open-etf-agent-evidence-and-history-workshop", "从能回答到可信任：研究 Agent 必须保存结论成立的条件"],
-          ["open-etf-agent-research-workbench", "从命令行到研究工作台：让一份研究下次还能接着做"],
           ["open-etf-agent-verify-and-reopen-research", "从第一次提问到重新打开：用 Fundlix 做一次可回看的研究"],
           ["open-etf-agent-prove-delivery", "Agent 回答了，怎么证明它真的交付了？"],
           ["open-etf-agent-staged-deployment", "从零上线 Fundlix：把研究工作台部署到自己的服务器"],
           ["017-prompt-to-answer-six-layer-panorama-v3", "从一次提问到答案可见：ETF Agent 六层调用全景"],
           ["open-etf-agent-four-offline-cli-workshops", "不用模型密钥，先跑通 Fundlix 的四个练习"],
           ["open-etf-agent-daily-report-missing-source", "网页打不开，Agent 的日报还怎么写？"],
-          ["open-etf-agent-daily-mail-unknown", "日报生成了，为什么不能直接再发一次？"],
           ["editing-recurring-task-identity", "改了盯盘任务，昨天的报告和待发提醒归谁？"],
           ["open-etf-agent-recompute-financial-chart-workshop", "从两份财报到一张能复算的图"],
-          ["open-etf-agent-missing-answer-replay-workshop", "Agent 回答不见了，先别点重跑"],
           ["open-etf-agent-wind-fund-workshop", "让 Agent 查基金：为什么不能只接一个行情接口？"],
           ["agent-context-governance-principles", "Agent 上下文治理全景·原则篇：让每一步判断围绕目标展开"],
           ["agent-context-governance-actions", "Agent 上下文治理全景·行动篇：从首轮输入到长期记忆，怎样真正落地"]
@@ -236,7 +233,6 @@ export const collections = [
           ["code-cheaper-systems-harder-to-evolve", "代码越来越便宜，为什么系统却越来越难升级？"],
           ["agent-differentiated-evolution-contracts", "Agent 架构如何做到该稳定的稳定，该变化的变化？"],
           ["agent-independent-evolution-panorama", "当模型、Agent 框架和服务都在变化，业务如何持续演进？"],
-          ["agent-dependency-evolution", "不换模型，怎么给 Agent 换底座？"],
           ["agent-from-four-to-six-layers", "一份日报背后的六层：Agent 产品怎样独立演进？"],
           ["agent-role-transition-across-six-layers", "前端程序员与后端开发转型做agent的区别在哪里？"],
           ["private-to-open-agent-rebuild-retrospective","从私有投研到开源：当我们把 Agent 产品重做一遍"],
@@ -294,7 +290,6 @@ export const collections = [
           ["rag-retrieval-evaluation-evidence", "RAG 召回率很好看，为什么仍不能证明 Agent 找对了金融证据？"],
           ["agent-runtime-refactor-one-day-blocked", "一个 Subagent 改动，为什么拖住了我们整整一天？"],
           ["032-ai-development-from-bug-loop-to-task-convergence", "从 Bug 循环到完整任务收敛"],
-          ["etf-assistant-engineering-origins", "一个 ETF 投资助手的工程起点"],
           ["ai-coding-judgment-and-verification", "AI Coding 最贵的不是写代码，而是决定什么值得验证"],
           ["027-rag-revocation-publish-replay", "RAG：文档撤权与历史回放"],
           ["unavailable-is-correct", "数据过期后的受控刷新"],
@@ -314,8 +309,8 @@ export const collections = [
         "desc": "从最小自托管到后台任务与可靠恢复。",
         "items": [
           [
-            "agent-app-deployment-recovery",
-            "一个人如何低成本部署自己的 AI Agent"
+            "agent-app-compose-first-deployment",
+            "从零部署个人 Agent：用 Docker Compose、PostgreSQL 和 HTTPS 跑通第一条链路"
           ],
           [
             "agent-app-durable-job-queue",
@@ -324,10 +319,6 @@ export const collections = [
           [
             "agent-app-database-readiness",
             "Agent 的数据库选型：连得上，为什么还不能开始研究？"
-          ],
-          [
-            "agent-app-compose-first-deployment",
-            "从零部署个人 Agent：用 Docker Compose、PostgreSQL 和 HTTPS 跑通第一条链路"
           ],
           [
             "agent-app-connection-diagnostics",
@@ -339,7 +330,6 @@ export const collections = [
           ],
           ["fundlix-operations-panorama", "从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景"],
           ["github-actions-release-costs", "GitHub Actions 额度用完后，我重新设计了整条发布流水线"],
-          ["async-eval-without-idle-runners", "真测还在跑，GitHub Actions 可以先退出吗？"],
           ["release-eval-second-candidate", "从 8/10 到 10/10，同一个版本为什么保留两份成绩？"],
           ["who-upgrades-the-deployment-receiver", "部署程序也要升级，谁来更新它？"],
           ["github-issue-start-service-receipt", "用 GitHub Issue 启动服务，怎么知道服务器真的执行了？"],
@@ -358,10 +348,6 @@ export const collections = [
           [
             "agent-app-lark-notifications",
             "研究提醒发到 Lark：什么时候该从群 Webhook 换成应用机器人？"
-          ],
-          [
-            "agent-app-wecom-notifications",
-            "为个人 Agent 接入企业微信：用群机器人交付研究提醒"
           ],
           [
             "agent-app-image-generation",
@@ -448,7 +434,6 @@ export const learningPathSlugs = [
   "open-etf-agent-report-review-workshop",
   "open-etf-agent-material-version-workshop",
   "open-etf-agent-evidence-and-history-workshop",
-  "open-etf-agent-research-workbench",
   "open-etf-agent-verify-and-reopen-research",
   "open-etf-agent-prove-delivery",
   "open-etf-agent-staged-deployment",
@@ -458,19 +443,27 @@ export const learningPathSlugs = [
 // Optional workshops extend the beginner page without changing the guided path.
 export const introWorkshopSlugs = [
   "open-etf-agent-daily-report-missing-source",
-  "open-etf-agent-daily-mail-unknown",
   "open-etf-agent-recompute-financial-chart-workshop",
-  "open-etf-agent-missing-answer-replay-workshop",
+  "agent-app-email-delivery",
 ];
 
 // Previously published URLs remain readable, without duplicating essays in search/navigation.
 export const mergedArticles = {
+  "open-etf-agent-research-workbench": "open-etf-agent-verify-and-reopen-research",
+  "async-eval-without-idle-runners": "github-actions-release-costs",
+  "agent-dependency-evolution": "agent-differentiated-evolution-contracts",
+  "agent-app-deployment-recovery": "agent-app-compose-first-deployment",
+  "agent-app-wecom-notifications": "agent-app-lark-notifications",
+  "open-etf-agent-daily-mail-unknown": "agent-app-email-delivery",
+  "open-etf-agent-missing-answer-replay-workshop": "open-etf-agent-prove-delivery",
+  "etf-assistant-engineering-origins": "open-etf-agent-v01-first-readable-report",
+
   "agent-app-image-partial-recovery": "agent-app-image-generation",
   "agent-app-lark-identity-subscriptions": "agent-app-lark-notifications",
   "fundlix-pr-to-production": "fundlix-operations-panorama",
   "rag-end-to-end-system-panorama": "agent-knowledge-retrieval-end-to-end",
   "agent-loop-to-application": "open-etf-agent-v010-system-design",
-  "001-one-week-4-billion-tokens-etf-investment-agent": "etf-assistant-engineering-origins",
+  "001-one-week-4-billion-tokens-etf-investment-agent": "open-etf-agent-v01-first-readable-report",
   "023-agent-publication-governance-retrospective": "019-agent-answer-publication",
   "runtime-natural-language-boundary-article-v2": "runtime-model-protocol-boundary-agent-article-v2",
   "028-agent-feedback-system-without-false-learning": "agent-failure-is-a-boundary-problem",

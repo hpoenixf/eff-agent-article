@@ -112,6 +112,48 @@ cat "$RUN_DIR/comparison.json"
 
 结果只有 T4 可比：从 `passed` 变成 `failed`，标为 `regression`。T1 到 T3 都是 `not-comparable`。比较命令只是比较两份已存结果，不会重新读取报告，更不会重新运行模型。不要只看退出码：比较没有发现回归，不等于有覆盖。比如双方跑的根本不是同一道题，退出码可以是 0，可比数仍然是 0。
 
+<span id="agent-回答不见了-先别点重跑"></span>
+
+## 第二个离线实验：报告文件真的不见了
+
+## 先弄清你想做的是哪一件事
+
+| 眼前看到什么 | 先做什么 | 为什么不是重问 |
+| --- | --- | --- |
+| 页面刷新后没有文字 | 按原任务打开已保存正文 | 交付可能已经成功，只是当前界面没读到 |
+| 第一段还在，后续工作中断 | 走原任务的恢复入口，保留已提交段落和原预算 | 新任务不继承原来的交付和处理进度 |
+| 已发出的模型请求没有完整回执 | 保留「结果未知」，先核对那一次处理记录 | 供应商可能已执行，超时不证明请求没到 |
+| 运行记录是完成，报告文件却缺了 | 拿原报告和证据做读回检查 | 再生成一篇只会换掉现场，不能修复旧产物 |
+
+分段也不是把流式输出切成几块。边生成边显示的字，可能还没成为可恢复的结果；可靠的分段先保存正文，再绑定这段实际用到的证据与已生成的图，之后才让页面显示。本练习使用已发布 Open 代码：[可恢复交付](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.25/docs/research-recovery.md)需要按项目启用；[模型回退说明](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.25/docs/provider-failover-design.md)区分明确拒绝和未知，不能当成通用的重试开关。
+
+## 做一个小实验：只弄坏一份报告副本
+
+从 [v1.0.25](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.25) 仓库根目录执行，先安装锁定依赖并使用 Node 26。命令生成一组公开合成样本。先回放原件，再复制产物并隐藏 T1 的报告文件；不会碰真实会话。
+
+```bash
+mkdir -p runs
+d=$(mktemp -d "$(pwd)/runs/intro-replay.XXXXXXXX")
+npm run -s demo -- --case document-compare --output "$d/artifacts" > "$d/run.json"
+npm run -s eval -- replay "$d/run.json" > "$d/baseline.json"
+
+cp -a "$d/artifacts" "$d/broken"
+first=$(node -e 'const p=require("node:path");const f=require(process.argv[1]);process.stdout.write(p.basename(f.cases[0].directory));' "$d/run.json")
+mv "$d/broken/$first/report.md" "$d/broken/$first/report.hidden"
+npm run -s eval -- replay "$d/run.json" --artifact-root "$d/broken" > "$d/candidate.json"
+npm run -s eval -- compare-replay "$d/baseline.json" "$d/candidate.json"
+```
+
+比较命令应以状态码 1 退出，这是练习期望的退化信号。找到 T1：原结果可读，副本正文缺失，另外三题未受破坏。回放和比较没有再调用模型。这个实验故意让“原来跑完了”和“现在能读到”给出不同答案。若日常排查时只问「任务成功了吗」，就会漏掉真正影响读者的那一项。[离线回放命令与字段](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.25/docs/evaluation-cli.md)
+
+## 知道什么时候该看日志，什么时候该看原件
+
+[OpenTelemetry 的 trace](https://opentelemetry.io/docs/concepts/signals/traces/)能帮你串起请求经过的环节，适合查哪里等得最久、哪个服务先报错。它和产物回放并不互相替代：有执行轨迹，不代表用户现在能从保存位置读出报告；报告能读，也不代表结论正确。回放只给前一个问题可重复的证据。要检验财务准确性或比较模型，应另设题目和判定标准，不把本课的四个合成任务当成绩榜。
+
+实际遇到事故时，可以记一句话：**保存原件，先读回；需要继续时恢复原任务；要证明改动，拿同一组样本做比较。** 重问可以是用户最后的选择，但别把它当第一步排查。
+
+[翻修前的完整原稿](https://github.com/hpoenixf/fundlix-article/blob/c8115bbb77f780309401a2de43edfdb1c2b5059d/articles/open-etf-agent-missing-answer-replay-workshop.md)
+
 ## 把这个顺序用回自己的 Agent
 
 如果用户说「看不到正文」，先找这一次的运行和它的交付回执，再从读者真正走的入口重查。证据不同，下一步也不同：

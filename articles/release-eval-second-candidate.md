@@ -69,7 +69,7 @@ node --test test/daily-brief-scheduler-diagnostics.test.mjs
 
 这次我们解决了一个范围更明确的问题。面对一份没有过线的记录，团队终于能修题、修程序、再验收，同时保留当初说“不发”的全部理由。
 
-延伸阅读：[十道题怎样进入发布判断](/articles/fundlix-eval-release-evidence-panorama) · [真测结束后怎样取回同一批原答](/articles/async-eval-without-idle-runners)
+延伸阅读：[十道题怎样进入发布判断](/articles/fundlix-eval-release-evidence-panorama) · [真测结束后怎样取回同一批原答](/articles/github-actions-release-costs#真测还在跑-github-actions-可以先退出吗)
 
 [应用路线图](https://github.com/hpoenixf/fundlix/blob/v2.0.8/docs/plan/application-integration-roadmap.zh-CN.md)列出后续方向，具体交付以相应版本的发布记录为准。
 

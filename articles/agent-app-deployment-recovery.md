@@ -1,48 +1,38 @@
 ---
-title: "一个人如何低成本部署自己的 AI Agent"
-description: "从选机器到验证旧报告能读回，用同一份合成早报串起首次部署、数据库选型、后台执行、发布和恢复。"
-readingBrief:
-  takeaways:
-    - "先定义怎样才算交付，再决定服务器、数据库和后台进程要做到哪一步。"
-    - "用冷启动峰值、磁盘增长和停机约束选基础设施，不用访问人数替代实测。"
-    - "把发布回退、数据恢复和外部消息对账当作三个不同动作。"
-  appliesTo:
-    - "准备自托管个人 Agent 的开发者。"
-  notFor:
-    - "云厂商价格比较或高可用性能认证。"
+title: "一个人如何低成本部署自己的 AI Agent（已合并）"
+search: false
+outline: false
 ---
 
-# 一个人如何低成本部署自己的 AI Agent
+<script setup>
+import { onMounted } from 'vue'
+import { withBase } from 'vitepress'
 
-我会给第一台服务器出一道题：让它生成一份合成早报，关掉笔记本以后照常运行；再重启服务，昨天那份报告仍可用原来的链接打开。如果升级版本，今天的任务不应凭空消失；如果换机器，不能靠重跑模型拼出一份看起来相像的报告。本文用这道教学题组织整套部署练习，不描述任何真实主机或生产事故。
+onMounted(() => {
+  window.location.replace(withBase('/articles/agent-app-compose-first-deployment') + (window.location.hash || '#一个人如何低成本部署自己的-ai-agent'))
+})
+</script>
 
-## 用最短路径完成一次真实业务
+# 一个人如何低成本部署自己的 AI Agent（已合并）
 
-先写下这次部署必须留下的三件东西：一个能重新打开的报告 ID、一条有明确结果的任务记录、一个能定位到实际版本的发布回执。报告保存后才考虑发通知。只显示模型输出、只返回 HTTP 200，或者只在进程日志里写「已完成」，都不能让读者隔天打开原文。
+本文已并入主文；旧书签跳到对应章节。若未自动跳转，可从下方继续。
 
-| 先选什么 | 什么条件下够用 | 什么迹象说明该换 |
-| --- | --- | --- |
-| 一个 Linux 实例 | 允许计划内停机，能承担同时丢失 Web 和数据库的时间 | Web 与后台持续争用内存，或单机故障的恢复时间不再可接受 |
-| SQLite 或同机 PostgreSQL | 前者适合低写入竞争且能管好本地文件；后者适合 Web 与 worker 需要共同协调事务 | 需要独立扩容、跨主机写入、独立数据库维护窗口或更细的恢复点 |
-| Compose 或宿主服务管理 | 操作者能说明每个组件如何启动、获取配置、保留数据 | 需要协调多台主机或跨故障域调度，而不是单纯想统一命令 |
-| 一个受保护的 HTTPS 入口 | 浏览器经代理访问应用，数据库不直接暴露给公网 | 认证边界、独立域名或流量治理已有实际需求 |
+[从零部署个人 Agent：用 Docker Compose、PostgreSQL 和 HTTPS 跑通第一条链路](agent-app-compose-first-deployment.md)
 
-选腾讯云轻量应用服务器还是更通用的云虚拟机，不应从促销价开始。先写清需要的地域、访问方向、磁盘增长、备份位置和维护时间。若平台给定套餐已满足网络与容量需求，选套餐节省操作；需要独立的私有网络、磁盘和安全组编排时，再选可配置程度更高的形态。地域先按实际客户端验证延迟与可达性；模型请求的网络路径另测，网页打开快并不代表调用模型快。报价、带宽与地区要求以购买时的官方说明为准。
+<span id="一个人如何低成本部署自己的-ai-agent"></span>
 
-容量从一个合成负载出发：一个 Web 页面读历史、一个后台任务解析 PDF、同一时刻数据库写通知记录。分别测空载、重启后首次访问和任务重叠时的内存、CPU、磁盘及响应。每天两份合成报告时，如果每份正文、图表和原始材料合计 8 MB，保留 90 天约 1.44 GB，还要加数据库索引、日志、构建层、备份临时空间与余量。这个数字不是推荐规格；它说明经常被忽略的是保存的原始材料和图，不是页面访问次数。不要等到磁盘满了才发现同机备份还要额外占一份空间。
+[一个人如何低成本部署自己的 AI Agent](agent-app-compose-first-deployment.md#一个人如何低成本部署自己的-ai-agent)
 
-最小实现见[第一次部署：Compose、PostgreSQL 与 HTTPS](/articles/agent-app-compose-first-deployment)。先证明一条报告真的从磁盘读回，然后再谈接入耗时更长的模型、报告导出和定时任务。
+<span id="用最短路径完成一次真实业务"></span>
 
-## 预发究竟验证了什么
+[用最短路径完成一次真实业务](agent-app-compose-first-deployment.md#用最短路径完成一次真实业务)
 
-把交付分成三个跃迁：从源码变成制品，从制品变成实际运行版本，从运行版本变成可重新读取的用户结果。预发有价值，是因为它在隔离条件下证明第三步，而不是因为它有个独立子域名。只要预发共用正式数据库、用户身份或邮件目标，就不能用它随意试重启、迁移和补跑。
+<span id="预发究竟验证了什么"></span>
 
-在 [固定预发与正式发布](/articles/agent-app-fixed-preview-release) 里，把源码 SHA、制品摘要和环境绑定分别核对。优先提升同一份已验证制品；若平台必须重建，则承认是第二份制品，并在正式入口重新跑最短业务路径。即使两个归档的摘要一致，预发选用的目标库和发信开关也不能自动证明生产正确。
+[预发究竟验证了什么](agent-app-compose-first-deployment.md#预发究竟验证了什么)
 
-## Git 之外还需要恢复什么
+<span id="git-之外还需要恢复什么"></span>
 
-同一个「昨日报告不见了」有两种完全不同的处理方式：如果服务连到了另一份数据库，修正绑定并打开原 ID；如果原库真的不可用，从备份中找原来的版本。它们都不是重跑模型。重跑不仅可能改结论，还会产生新的任务和费用；上一次邮件是否已经发送，重跑也回答不了。
+[Git 之外还需要恢复什么](agent-app-compose-first-deployment.md#git-之外还需要恢复什么)
 
-建议把同一条样本带过四关：首次部署读回它；发布后用新进程读回它；排障故意连到错库，确认服务能区分；隔离恢复后不调用模型、也不发送消息，仍按原 ID 读回它。任一关做不到就先修那一关，不急着买更复杂的基础设施。
-
-**按问题继续读。** 在[数据库就绪](/articles/agent-app-database-readiness)看为什么连接成功还不够；在[后台任务](/articles/agent-app-durable-job-queue)看定时触发与执行分工；在[连接排查](/articles/agent-app-connection-diagnostics)定位哪一段失效；在[冷恢复演练](/articles/agent-app-postgres-cold-restore)把报告、附件与投递状态真正带到第二个环境。Fundlix 的实际安装方式另见[公开部署文档](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md)。 [应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)区分当前实现与后续计划。
+[翻修前的完整原稿](https://github.com/hpoenixf/fundlix-article/blob/c8115bbb77f780309401a2de43edfdb1c2b5059d/articles/agent-app-deployment-recovery.md)

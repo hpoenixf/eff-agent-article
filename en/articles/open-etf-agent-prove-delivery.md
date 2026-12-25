@@ -112,6 +112,48 @@ cat "$RUN_DIR/comparison.json"
 
 Only T4 is comparable. It moves from `passed` to `failed`, so the comparison marks it `regression`. T1 through T3 are `not-comparable`. The command compares saved results; it does not fetch the report again or run a model. Read the coverage alongside the exit code. Two runs that never executed the same case can exit 0 with zero comparable cases, not a clean bill of health.
 
+<span id="the-agent-s-answer-disappeared-don-t-rerun-it-yet"></span>
+
+## A second offline exercise: the saved report file is missing
+
+## Decide which action you actually need
+
+| What you see | What to try first | Why starting over is different |
+| --- | --- | --- |
+| Nothing after a page refresh | Reopen the saved body for the original run | The delivery may already exist even if the page did not load it |
+| The first section is present, but later work stopped | Resume the original run with its existing sections and budget | A new run does not inherit that delivery or progress |
+| No complete receipt from a dispatched model request | Keep the outcome unknown and check that attempt | A timeout does not prove the provider never received it |
+| The run says completed but the report file is missing | Check the original recording and its artifacts | A newly generated report replaces the evidence rather than fixing the old one |
+
+A stream is not the same as recoverable delivery. Tokens displayed during generation may not be recoverable. A committed section saves its body and binds the evidence and any generated charts it used before displaying them. The published Fundlix code makes [ordered delivery](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.25/docs/research-recovery.md) a project opt-in. Its [provider diagnostics](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.25/docs/provider-failover-design.md) distinguish a confirmed rejection from an unknown outcome; they are not a blanket retry switch.
+
+## Break one copy of a report
+
+From the [v1.0.25](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.0.25) repository root, use the supported Node 26 version and install the locked dependencies. The commands generate public synthetic fixtures. Replay the original first, then copy the artifacts and hide T1’s report. No real conversations are involved.
+
+```bash
+mkdir -p runs
+d=$(mktemp -d "$(pwd)/runs/intro-replay.XXXXXXXX")
+npm run -s demo -- --case document-compare --output "$d/artifacts" > "$d/run.json"
+npm run -s eval -- replay "$d/run.json" > "$d/baseline.json"
+
+cp -a "$d/artifacts" "$d/broken"
+first=$(node -e 'const p=require("node:path");const f=require(process.argv[1]);process.stdout.write(p.basename(f.cases[0].directory));' "$d/run.json")
+mv "$d/broken/$first/report.md" "$d/broken/$first/report.hidden"
+npm run -s eval -- replay "$d/run.json" --artifact-root "$d/broken" > "$d/candidate.json"
+npm run -s eval -- compare-replay "$d/baseline.json" "$d/candidate.json"
+```
+
+Expect the comparator to return exit code 1: that is the regression you introduced. Find T1. Its original body verified, its copied body is missing, and the three untouched cases still pass. Neither replay nor comparison called a model. You deliberately made “finished before” and “readable now” disagree. Asking only whether the run succeeded would miss what the reader actually lost. See the [replay command and field reference](https://github.com/hpoenixf/open-etf-agent/blob/v1.0.25/docs/evaluation-cli.md).
+
+## Know when to inspect a trace and when to inspect the artifact
+
+An [OpenTelemetry trace](https://opentelemetry.io/docs/concepts/signals/traces/) can help show where a request waited or which service first returned an error. A trace and a replay are not interchangeable. An execution trace does not prove the report can still be read from storage; a readable report does not prove its conclusions are correct. Replay lets you test readback on the same recording. For factual accuracy or model quality, use separate cases and criteria rather than treating these four fixtures as a leaderboard.
+
+The first steps in a real incident are simple: **preserve the original, try reading it back, resume the same work if it needs to continue, and compare the same cases when testing a fix.** Starting a new run can still make sense, but it is not a diagnosis.
+
+[Full earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c8115bbb77f780309401a2de43edfdb1c2b5059d/en/articles/open-etf-agent-missing-answer-replay-workshop.md)
+
 ## Use the same order on your own agent
 
 If a user says “I can't see the report,” find that run and its delivery receipt, then check through the reader's actual entry point. Different evidence leads to different work:
