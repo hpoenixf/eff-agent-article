@@ -99,3 +99,91 @@ test('real VitePress Markdown renderer applies the brand base exactly once',()=>
  `],{env:{...process.env,FUNDLIX_PUBLICATION_PROFILE:'brand'},encoding:'utf8'})
  assert.equal(r.status,0,r.stderr)
 })
+
+test('only object data URLs are migrated while unrelated data and quoted text remain intact',()=>{
+ const old='/fundlix-article/visuals/fundlix/module-map.svg'
+ const next='/article/visuals/fundlix/module-map.svg'
+ const raw=[
+   '<object type="image/svg+xml" data = "'+old+'" data-note="'+old+'" data-href="'+old+'" title=\'literal data="'+old+'"\'>',
+   '<OBJECT DATA=\''+old+'?v=1#map\'>',
+   '<object data='+old+'>',
+   '<object data="https://hpoenixf.com'+old+'">',
+   '<object data="https://example.org'+old+'">',
+   '<object data="data:image/svg+xml;base64,PHN2Zy8+">',
+   '<a href="'+old+'"><img src="'+old+'"></a>',
+   '<div data="'+old+'" data-src="'+old+'" data-src-id="'+old+'" title=\'<object data="'+old+'">\'></div>',
+   '<!-- <object data="'+old+'"> -->',
+   '<script>const literal = \'<object data="'+old+'">\';</script>',
+   '<textarea><object data="'+old+'"></textarea>'
+ ].join('\n')
+ const expected=[
+   '<object type="image/svg+xml" data = "'+next+'" data-note="'+old+'" data-href="'+old+'" title=\'literal data="'+old+'"\'>',
+   '<OBJECT DATA=\''+next+'?v=1#map\'>',
+   '<object data='+next+'>',
+   '<object data="https://fundlix.net'+next+'">',
+   '<object data="https://example.org'+old+'">',
+   '<object data="data:image/svg+xml;base64,PHN2Zy8+">',
+   '<a href="'+next+'"><img src="'+next+'"></a>',
+   '<div data="'+old+'" data-src="'+old+'" data-src-id="'+old+'" title=\'<object data="'+old+'">\'></div>',
+   '<!-- <object data="'+old+'"> -->',
+   '<script>const literal = \'<object data="'+old+'">\';</script>',
+   '<textarea><object data="'+old+'"></textarea>'
+ ].join('\n')
+ for(const profile of ['legacy','brand']){
+   const r=spawnSync(process.execPath,['--input-type=module','-e',`
+   import assert from 'node:assert/strict'
+   import {publicationLinks} from './publication-profile.mjs'
+   let apply
+   publicationLinks({core:{ruler:{after(a,b,c){apply=c}}}})
+   const token={type:'html_block',content:${JSON.stringify(raw)}}
+   const fenced={type:'fence',content:${JSON.stringify(raw)}}
+   const text={type:'text',content:${JSON.stringify(raw)}}
+   if(apply)apply({tokens:[token,fenced,text]})
+   assert.equal(token.content,${JSON.stringify(profile==='brand'?expected:raw)})
+   assert.equal(fenced.content,${JSON.stringify(raw)})
+   assert.equal(text.content,${JSON.stringify(raw)})
+   `],{env:{...process.env,FUNDLIX_PUBLICATION_PROFILE:profile},encoding:'utf8'})
+   assert.equal(r.status,0,r.stderr)
+ }
+})
+
+test('real bilingual topic and learning article objects render the correct base and retain fallback links',()=>{
+ // The two topic slots and the four bilingual introduction/architecture
+ // articles each embed an original portable SVG.
+ const fixtures=[
+   ['fundlix.md','fundlix/module-map.zh-CN.svg'],
+   ['en/fundlix.md','fundlix/module-map.svg'],
+   ['articles/agent-in-15-minutes.md','learning-stage-maps/intro-zh.svg'],
+   ['en/articles/agent-in-15-minutes.md','learning-stage-maps/intro-en.svg'],
+   ['articles/agent-ten-modules.md','learning-stage-maps/intermediate-zh.svg'],
+   ['en/articles/agent-ten-modules.md','learning-stage-maps/intermediate-en.svg'],
+   ['articles/017-prompt-to-answer-six-layer-panorama-v3.md','fundlix/module-map.zh-CN.svg'],
+   ['en/articles/017-prompt-to-answer-six-layer-panorama-v3.md','fundlix/module-map.svg'],
+   ['articles/open-etf-agent-v010-system-design.md','learning-stage-maps/deep-zh.svg'],
+   ['en/articles/open-etf-agent-v010-system-design.md','learning-stage-maps/deep-en.svg']
+ ]
+ for(const profile of ['legacy','brand']){
+   const r=spawnSync(process.execPath,['--input-type=module','-e',`
+   import assert from 'node:assert/strict'
+   import {readFileSync,existsSync} from 'node:fs'
+   import {createMarkdownRenderer} from 'vitepress'
+   import {publicationLinks,ARTICLE_BASE,ARTICLE_SITE_URL} from './publication-profile.mjs'
+   const md=await createMarkdownRenderer(process.cwd(),{config(u){u.use(publicationLinks)}},ARTICLE_BASE)
+   for(const [path,asset] of ${JSON.stringify(fixtures)}){
+     const source=readFileSync(path,'utf8')
+     assert.ok(source.includes('data="/fundlix-article/visuals/'+asset+'"'),path+' source object')
+     assert.ok(existsSync('visuals/'+asset),path+' portable SVG exists')
+     const rendered=md.render(source,{path:process.cwd()+'/'+path,relativePath:path})
+     const objects=[...rendered.matchAll(/<object\\b[^>]*?\\sdata="([^"]+)"[^>]*>/g)].map(m=>m[1])
+     assert.deepEqual(objects,[ARTICLE_BASE+'visuals/'+asset],path+' correct object data')
+     const localFallback='/fundlix-article/visuals/'+asset
+     const absoluteFallback='https://hpoenixf.com'+localFallback
+     const fromAbsolute=source.includes('href="'+absoluteFallback+'"')
+     assert.ok(fromAbsolute||source.includes('href="'+localFallback+'"'),path+' source fallback link')
+     assert.ok(rendered.includes('href="'+(fromAbsolute?ARTICLE_SITE_URL:ARTICLE_BASE)+'visuals/'+asset+'"'),path+' preserves migrated fallback link')
+     assert.ok(!rendered.includes('data="'+ARTICLE_BASE+ARTICLE_BASE.slice(1)),path+' no double base')
+   }
+   `],{env:{...process.env,FUNDLIX_PUBLICATION_PROFILE:profile},encoding:'utf8'})
+   assert.equal(r.status,0,r.stderr)
+ }
+})

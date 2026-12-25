@@ -45,6 +45,21 @@ export function stripArticleBase(path) {
  }
  return path
 }
+// Raw links and assets use href/src; only <object> uses data as an asset URL.
+// Consume whole tags and quoted attributes first, so ordinary data-* or text
+// that only looks like an attribute must not be rewritten.
+function migrateRawHtmlUrls(html) {
+ return html.replace(/<!--[\s\S]*?-->|<(script|style|textarea|title)(?=[\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<[a-z][\w:.-]*(?:[^<>"']|"[^"]*"|'[^']*')*>/gi,tag=>{
+   const object=/^<object(?=[\s/>])/i.test(tag)
+   return tag.replace(/(\s+)([^\s"'<>/=]+)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'<>\x60=]+))/g,
+     (attr,space,name,equals,double,single,unquoted)=>{
+       const key=name.toLowerCase()
+       if(key!=='href'&&key!=='src'&&!(object&&key==='data'))return attr
+       const quote=double!==undefined?'"':single!==undefined?"'":''
+       return space+name+equals+quote+migrateOwnedUrl(double??single??unquoted)+quote
+     })
+ })
+}
 // Link/asset tokens only. A code sample, quoted URL, GitHub link or article body
 // must not be changed by a routing concern.
 export function publicationLinks(md){
@@ -61,7 +76,7 @@ export function publicationLinks(md){
        }
      }
      if(['html_inline','html_block'].includes(token.type)){
-       token.content=token.content.replace(/\b(href|src)\s*=\s*(["'])([^"']+)\2/g,(all,name,q,url)=>name+'='+q+migrateOwnedUrl(url)+q)
+       token.content=migrateRawHtmlUrls(token.content)
      }
      if(token.children)walk(token.children)
    }

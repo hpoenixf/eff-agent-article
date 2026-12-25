@@ -45,3 +45,21 @@ test('homepage requires live localized topic, recommended and About links',()=>{
 test('receipt rejects wrong source identity before any public read',async()=>{
  await assert.rejects(verifySourceLock({schemaVersion:1,repository:'hpoenixf/fundlix-article',profile:'unknown',baseUrl:ARTICLE_SITE_URL}),/unknown/)
 })
+
+test('publication receipt rejects stale owned object data without treating ordinary fields as asset URLs',()=>{
+ const path='fundlix.md'
+ const asset='visuals/fundlix/module-map.zh-CN.svg'
+ const current=ARTICLE_BASE+asset
+ const legacy='/fundlix-article/'+asset
+ const object=data=>'<object type="image/svg+xml" data="'+data+'"><a href="'+current+'">map</a></object>'
+ const ordinary='<div data="'+legacy+'" data-object="'+legacy+'">ordinary data</div>'
+ checkPublicationPage(page(path,object(current)+ordinary),path)
+ checkPublicationPage(page(path,object('https://example.org/map.svg')+ordinary),path)
+ checkPublicationPage(page(path,'<template>'+object(legacy)+'</template>'+ordinary),path)
+ if(ARTICLE_BASE!=='/fundlix-article/'){
+   assert.throws(()=>checkPublicationPage(page(path,object(legacy)+ordinary),path),/Stale owned object data URL/)
+   assert.throws(()=>checkPublicationPage(page(path,object('https://hpoenixf.com'+legacy)),path),/Stale owned object data URL/)
+ }else{
+   checkPublicationPage(page(path,object(legacy)+ordinary),path)
+ }
+})

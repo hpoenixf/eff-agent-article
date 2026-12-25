@@ -12,7 +12,7 @@ import { fromHtmlIsomorphic } from 'hast-util-from-html-isomorphic'
 import { collections, historicalEditions } from '../book.mjs'
 import { englishArticleSlugs, historicalEnglishArticleSlugs } from '../book.en.mjs'
 import { canonicalUrl, languageAlternates } from '../seo-routes.mjs'
-import { PUBLICATION_PROFILE, ARTICLE_BASE, ARTICLE_SITE_URL } from '../publication-profile.mjs'
+import { PUBLICATION_PROFILE, ARTICLE_BASE, ARTICLE_SITE_URL, migrateOwnedUrl } from '../publication-profile.mjs'
 
 const sourceRoot = fileURLToPath(new URL('../', import.meta.url))
 const repository = 'hpoenixf/fundlix-article'
@@ -142,6 +142,14 @@ function checkHomepage(html,path){
 function checkBody(html,path){
   checkCanonical(html,path)
   if(path.endsWith('index.md'))checkHomepage(html,path)
+  // Embedded maps are active assets, not ordinary application data-* fields.
+  // A brand receipt must not certify a page that still requests the legacy
+  // article mount, even if canonical and fallback anchor links are correct.
+  for(const object of activeElements(html,'object')){
+    if(typeof object.data==='string'){
+      assert.equal(object.data,migrateOwnedUrl(object.data),'Stale owned object data URL: '+path)
+    }
+  }
 }
 export function checkPublicationPage(html,path){checkBody(html,path)}
 
