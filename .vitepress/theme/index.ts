@@ -1,5 +1,6 @@
 import EnglishEdition from './EnglishEdition.vue'
 import HomeCatalogAction from './HomeCatalogAction.vue'
+import RecommendedReading from './RecommendedReading.vue'
 import GettingStartedTopic from './GettingStartedTopic.vue'
 import ArchitectureGallery from './ArchitectureGallery.vue'
 import ArticleReadingBrief from './ArticleReadingBrief.vue'
@@ -60,6 +61,7 @@ export default {
     app.component('HomeOverview', HomeOverview)
     app.component('HomeReaderTabs', HomeReaderTabs)
     app.component('HomeCuratedReading', HomeCuratedReading)
+    app.component('RecommendedReading', RecommendedReading)
     app.component('PanoramaSeries', PanoramaSeries)
     app.component('FinanceTopic', FinanceTopic)
     app.component('OpenSourceBridge', OpenSourceBridge)

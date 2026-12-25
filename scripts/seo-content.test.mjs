@@ -41,7 +41,7 @@ test('both language homes describe one bilingual website, not invented provenanc
 })
 
 test('catalogue and existing curated topics share localized collection semantics', () => {
-  for (const page of ['catalog', 'principles', 'open-etf-agent', 'panorama']) for (const prefix of ['', 'en/']) {
+  for (const page of ['catalog', 'recommended', 'principles', 'open-etf-agent', 'panorama']) for (const prefix of ['', 'en/']) {
     const relativePath = prefix + page + '.md', canonical = canonicalUrl(relativePath)
     const data = landingStructuredData({ relativePath, title: 'Visible title', description: 'Visible description.', canonical })
     assert.deepEqual(data, {
