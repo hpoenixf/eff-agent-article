@@ -65,7 +65,7 @@ The agent coordinating this work can change. Authority stays with the system tha
 
 GitHub Actions already covered building, testing and publishing. Adding Jenkins would still have left us needing a decision on the machine that can inspect live database state.
 
-**The host initiates the connection.** The public repository neither contacts production nor triggers the private repository. The latter holds no cloud control key. Each environment pulls its registration with read-only access. A preinstalled program interprets the record. Issue bodies and downloaded scripts cannot supply shell commands. We also kept public PR jobs off the production machine.
+In the earlier managed release path, **the host initiated the connection.** The public repository neither contacts production nor triggers the private repository. The latter holds no cloud control key. Each environment pulls its registration with read-only access. A preinstalled program interprets the record. Issue bodies and downloaded scripts cannot supply shell commands. We also kept public PR jobs off the production machine.
 
 ![An operator sets the scope. Public CI builds and publishes, a managed entry verifies eligibility and the host decides whether it can act.](../../visuals/fundlix-operations-panorama/en-1.svg)
 
@@ -75,7 +75,7 @@ For a personal morning report I start with one self-hosting test. **Generate a r
 
 For a first deployment with Docker Compose, keep the database on the internal network and give the app a restricted account. Write and read a report locally before enabling HTTPS. A browser padlock says little about the app’s permission to read that report.
 
-Choosing a database depends on concurrent writers, durable storage and recovery. SQLite can serve a single machine with light writes. When Web and several workers compete to write, weigh PostgreSQL concurrency against its backup and maintenance costs. Run the same report test either way.
+Current managed Fundlix deployment uses PostgreSQL for multiprocess writes, backup, and recovery. SQLite is part of earlier fixed local exercises, not a recommended new managed deployment or a commitment to future legacy support. Regardless of host, acceptance follows the same original report and durable receipts.
 
 ### The site works. Where did yesterday’s report go?
 
@@ -157,7 +157,7 @@ Here the host observation is valid for 900 seconds. Prepare questions earlier wh
 
 Before a new version exists on a machine, what installs it? Putting download, signature verification and activation entirely inside the application being replaced risks losing the repair path when startup breaks.
 
-A host puller accepts registered requests. The receiver knows a limited set of operations and checks the environment, target, signature and current state. Web and Worker serve the application. This separation allows an operator to service the receiver while leaving the application running.
+In the historical managed operations path, a host puller accepted registered requests. The receiver knows a limited set of operations and checks the environment, target, signature and current state. Web and Worker serve the application. This separation allows an operator to service the receiver while leaving the application running.
 
 ![Application A keeps serving on the top track. On the lower track only the selection for the next handoff moves from R1 to R2.](../../visuals/who-upgrades-the-deployment-receiver/en-1.svg)
 
@@ -180,6 +180,22 @@ A completion notice can prompt a single read of the corresponding receipt. A los
 Polling more frequently can reduce latency and repeatedly transfer the same files. Measure idle transfers first. Where little changes, compare a small manifest before retrieving a controlled archive. Verify identity and digest before using cached bytes. A few seconds of latency would hardly justify giving a production machine the ability to run arbitrary pull requests.
 
 The R1/R2 example tells us who can take the next order. The application still has to take over live traffic.
+
+<span id="who-updates-the-software-that-deploys-your-software"></span>
+<span id="write-down-both-versions"></span>
+<span id="give-the-maintenance-channel-a-small-job"></span>
+<span id="how-to-prove-a-switch"></span>
+<span id="does-ops-deserve-another-repository"></span>
+
+## Historical exercise: selection does not prove loading
+
+A/R1/R2 below is a paper exercise of the earlier design, not a production maintenance receipt. Application A may keep serving while old handoff program R1 and new R2 have separate identities. Preparing a directory, reading back a selected version and observing the next execution's loaded digest are different facts. If the selection is restored to R1, say so; if readback times out, keep the state unknown rather than overwrite it. This principle does not require running a separate receiver permanently.
+
+![Historical design: preparation, selection, actual loading and rollback](../../visuals/who-upgrades-the-deployment-receiver/en-3.svg)
+
+The historical design distinguishes product version, stable deployment/authorization infrastructure, and environment credentials and runtime state. Formal v2.2.2 evidence belongs to its own release record. The next architecture direction is stable reusable deploy for different applications, shipping Fundlix's frequently changing self-tests, checks and versioned code with the product, while environment-specific configuration and credentials stay with the trusted host. This is not a claim that a subsequent version has deployed; reuse should not require each application to copy private server logic. Staging and production authorization and receipts remain independent.
+
+The [fixed historical article](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/who-upgrades-the-deployment-receiver.md) retains the original A/R1/R2 diagrams, switch semantics, synthetic negative authorization exercise and design tradeoffs.
 
 ### Install beside the running version
 
@@ -606,9 +622,9 @@ See the public [application integration roadmap](https://github.com/hpoenixf/fun
 
 - **First installation**　[Minimal deployment](/en/articles/agent-app-compose-first-deployment#deploying-a-personal-ai-agent-without-building-a-platform) · [Compose and HTTPS](/en/articles/agent-app-compose-first-deployment) · [Database readiness](/en/articles/agent-app-database-readiness) · [Stable staging](/en/articles/agent-app-fixed-preview-release)
 - **Release and evaluation**　[Original answers](/en/articles/fundlix-eval-release-evidence-panorama) · [Replacement candidates](/en/articles/release-eval-second-candidate) · [Async collection](/en/articles/github-actions-release-costs#can-github-actions-exit-while-a-live-evaluation-is-running) · [Workflow costs](/en/articles/github-actions-release-costs)
-- **Host operations**　[Receiver upgrades](/en/articles/who-upgrades-the-deployment-receiver) · [Startup receipts](/en/articles/github-issue-start-service-receipt) · [Process recovery](/en/articles/recover-web-worker-without-duplicate-jobs) · [Connection failures](/en/articles/agent-app-connection-diagnostics)
+- **Host operations**　[Receiver upgrades](#who-updates-the-software-that-deploys-your-software) · [Startup receipts](/en/articles/github-issue-start-service-receipt) · [Process recovery](/en/articles/agent-app-durable-job-queue#when-the-web-app-fails-why-keep-the-worker-running) · [Connection failures](/en/articles/agent-app-connection-diagnostics)
 - **Jobs and data**　[Durable jobs](/en/articles/agent-app-durable-job-queue) · [Database locks](/en/articles/agent-postgres-locks-and-async-boundaries) · [Revision checks](/en/articles/agent-app-versioned-ai-writeback) · [Cold restore](/en/articles/agent-app-postgres-cold-restore)
-- **Identity and access**　[Service credentials](/en/articles/fundlix-credential-lifecycle-panorama) · [Login migration](/en/articles/agent-app-identity-provider-migration) · [Account recovery](/en/articles/agent-app-password-recovery)
+- **Identity and access**　[Service credentials](/en/articles/fundlix-credential-lifecycle-panorama) · [Login migration](/en/articles/agent-app-identity-provider-migration) · [Account recovery](/en/articles/agent-app-identity-provider-migration#account-recovery-for-a-personal-agent-more-than-sending-a-reset-email)
 - **Notifications**　[Outbox](/en/articles/agent-app-transactional-notification-outbox) · [Email](/en/articles/agent-app-email-delivery) · [Lark groups and individual subscriptions](/en/articles/agent-app-lark-notifications) · [WeCom](/en/articles/agent-app-lark-notifications#connecting-a-personal-agent-to-wecom-research-alerts)
 - **Illustrations**　[Report artwork and partial recovery](/en/articles/agent-app-image-generation)
 

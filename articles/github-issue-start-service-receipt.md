@@ -161,4 +161,4 @@ python3 -I -B test_verify.py -v
 
 我最愿意在按钮旁边保留的状态，恰好是「还不知道」。主机可能已经拉起了 Worker，只是回执还没送到。此时界面应保留原请求编号，允许继续查结果。自动补发一次 restart，反而会打断刚刚恢复的任务。
 
-下一步还有个更棘手的问题。就算主机确实启动了 Worker，[怎么知道今天的简报只生成了一次](/articles/recover-web-worker-without-duplicate-jobs)？
+下一步还有个更棘手的问题。就算主机确实启动了 Worker，[怎么知道今天的简报只生成了一次](/articles/agent-app-durable-job-queue#web-挂了-为什么要让-worker-继续跑)？

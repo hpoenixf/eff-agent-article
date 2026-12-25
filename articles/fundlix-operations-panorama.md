@@ -6,7 +6,7 @@ readingBrief:
   takeaways:
     - "候选提交标识代码，压缩包摘要标识文件，主机回执说明运行现场。三者要连在一起核对。"
     - "GitHub 可以先退出。主机回传提醒值班人查原单，现场过期时优先做只读核验。"
-    - "接收器升级、应用交接、真实评测、公开发行和生产切换各有完成条件。"
+    - "历史接收器选择、应用交接、真实评测、公开发行和生产切换各有完成条件；未来部署应以通用稳定接口与应用自验证分界。"
   appliesTo:
     - "维护开源软件和自托管服务，准备让 AI 接手一部分部署和交班工作的团队。"
   notFor:
@@ -18,7 +18,7 @@ readingBrief:
 <span id="合上电脑之后-谁在替我发版-fundlix-运维全景"></span>
 <span id="从合并-pr-到生产上线-我们怎样让-agent-发布-fundlix"></span>
 
-我现在可以让 Agent 把一次合并送到预发，跑完真实评测，把验过的包交给下载者。只要给了单独的生产授权，它还可以让线上服务接手这份包。中途我能合上电脑，换一位值班人也能继续。**这套自动化最有用的地方，是有人能说清楚现在做到哪儿了，哪些事再做一次会出问题。**
+在 v2.1.2 至 v2.2.2 的已有运维实践中，可以让 Agent 把一次合并送到预发，跑完真实评测，把验过的包交给下载者。只要给了单独的生产授权，它还可以让线上服务接手这份包。中途我能合上电脑，换一位值班人也能继续。**这套自动化最有用的地方，是有人能说清楚现在做到哪儿了，哪些事再做一次会出问题。**
 
 拿 [Fundlix v2.1.2](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.2) 来验收这句话。这个版本只改交付流程，产品源码和数据库迁移都没有变化。因此可以单独观察交付流程解决了什么问题。
 
@@ -65,7 +65,7 @@ readingBrief:
 
 在这里，再搭一套 Jenkins 能解决多少问题？已有的 GitHub Actions 可以完成构建、测试、归档和发布。真正缺少的那一步，是让一台握有运行身份、知道数据库现状的机器，判断眼下能否安全接手。
 
-我们在 GitHub 上发出请求，**建立部署连接的是目标主机**。公开仓不会调用生产机器，也不负责触发私仓。私仓没有腾讯云控制密钥。目标环境用独立只读身份拉取登记，执行程序预先装在本机，拉下来的 Issue 正文和脚本不会被当作命令运行。
+历史受管路径曾在 GitHub 登记请求，**建立部署连接的是目标主机**。公开仓不会调用生产机器，也不负责触发私仓。私仓没有腾讯云控制密钥。目标环境用独立只读身份拉取登记，执行程序预先装在本机，拉下来的 Issue 正文和脚本不会被当作命令运行。
 
 为什么在意这一点？因为我们还希望外部贡献者能提交 PR，修改测试、构建脚本，甚至改进工作流。让这些改动接受公开 CI 检查，和让它们有机会在一台长期运行的业务机器上执行，后果完全不同。我们没有把生产机器挂成公开 PR 共用的自托管 Runner。
 
@@ -77,7 +77,7 @@ readingBrief:
 
 在这个自托管例子里，第一次用 Docker Compose 部署时，数据库留在内部网络，应用用受限账号。先在本机写入并读回报告，再开放 HTTPS。浏览器里那把小锁能说明连接加了密，却回答不了应用有没有权限读这份报告。
 
-数据库怎么选，我看谁要同时写、数据盘跟着谁走、出了故障要怎样恢复。单机少量写入可以从 SQLite 起步。Web 和多个后台进程频繁争用写入时，再权衡 PostgreSQL 带来的并发能力与备份维护成本。无论选哪个，验收都回到同一份报告。
+现行 Fundlix 托管部署以 PostgreSQL 承担多进程写入、备份和恢复。SQLite 属早期本地练习的历史实现边界，不是新部署的另一个推荐方案，也不承诺后续继续兼容。无论宿主如何更换，验收仍沿同一份原报告与持久化回执。
 
 ### 页面能开，为什么昨天的报告没了
 
@@ -159,7 +159,7 @@ git diff --stat v2.1.1 "$candidate"
 
 每次说“让服务器拉一下”，我都得补上一个主语。新包还没有安装，谁有能力把它装上？如果下载、验签、换版都写在准备替换的应用里，一次启动失败就可能让修复它的入口也跟着消失。
 
-在 Fundlix 里，常驻的拉取程序只认受管入口登记的请求。接收器理解有限的动作，核对请求的环境、目标、签名和当前状态。应用自己的 Web 和 Worker 负责用户请求与后台工作。这样，升级接收器的时候有办法让当前应用继续服务，也可以单独确认接收器出了什么问题。
+历史受管运维路径中，常驻的拉取程序只认受管入口登记的请求。接收器理解有限的动作，核对请求的环境、目标、签名和当前状态。应用自己的 Web 和 Worker 负责用户请求与后台工作。这样，升级接收器的时候有办法让当前应用继续服务，也可以单独确认接收器出了什么问题。
 
 ![上轨是持续运行的应用 A。下轨只移动交接程序的选择，从 R1 改为 R2，应用版本和进程保持原样。](../visuals/who-upgrades-the-deployment-receiver/zh-1.svg)
 
@@ -182,6 +182,22 @@ git diff --stat v2.1.1 "$candidate"
 还有一个现实取舍。让拉取器频繁查有没有新活，响应会更快，也可能不断下载同一批文件。先看一次空闲检查究竟传了多少字节、花了多少时间。若大部分请求毫无变化，优先只比较小清单的版本，发现新目标再取受控归档。即便复用了缓存，装载前仍要核对目标身份与摘要。为了省几秒给生产机增加一套能执行任意 PR 的服务，我不愿意做这个交换。
 
 看到接收器新版本成功，只能回答“现在谁负责接单”。下面才是应用怎样接过用户流量。
+
+<span id="部署程序也要升级-谁来更新它"></span>
+<span id="把服务器上的两个版本号写在纸上"></span>
+<span id="给维护入口一道足够小的题"></span>
+<span id="怎样证明它真的换过"></span>
+<span id="ops-值得再建一个仓库吗"></span>
+
+## 历史演练：选择成功不等于实际加载
+
+下面的 A/R1/R2 是旧方法的纸面演练，不是一次真实生产升级回执。原应用 A 可以继续服务，旧交接程序 R1 与新 R2 有各自身份。准备好新目录、选择记录成功与下一次实际加载的代码摘要是三个不同事实；失败后读回 R1 可说选择已恢复，读回超时则必须保留未知，不能继续覆盖。本次原理不依赖长期独立部署一套接收器。
+
+![准备、选择、实际加载与回退的历史设计图](../visuals/who-upgrades-the-deployment-receiver/zh-3.svg)
+
+这张旧图仍说明了三个责任：实际应用版本、稳定的部署/授权设施、环境内的凭据与运行状态。对正式 v2.2.2 的证据使用当时发布记录；新架构的方向是稳定通用 deploy 支持不同应用，把随 Fundlix 功能变化的自测、自验证和可版本化程序随产品一同发行，环境独立配置和凭据仍由可信宿主管理。不得把这一方向写成后续版本已上线；也不应因为想要复用部署代码就为每个项目复制一套服务器私有逻辑。预发与生产的授权和回执仍须独立。
+
+[固定旧专题](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/who-upgrades-the-deployment-receiver.md)保留 A/R1/R2 三图、切换语义、合成反向授权演练及原始工程取舍。
 
 ### 先把新包装在旁边
 
@@ -616,9 +632,9 @@ v2.1.2 没有数据库迁移。换一个能说明取舍的例子。假设晨报�
 
 - **第一次自托管**　[最小部署](/articles/agent-app-compose-first-deployment#一个人如何低成本部署自己的-ai-agent) · [Compose 与 HTTPS](/articles/agent-app-compose-first-deployment) · [数据库就绪](/articles/agent-app-database-readiness) · [固定预发](/articles/agent-app-fixed-preview-release)
 - **发行与评测**　[原答与评分](/articles/fundlix-eval-release-evidence-panorama) · [同版换包](/articles/release-eval-second-candidate) · [异步收取](/articles/github-actions-release-costs#真测还在跑-github-actions-可以先退出吗) · [流水线费用](/articles/github-actions-release-costs)
-- **主机交接**　[接收器升级](/articles/who-upgrades-the-deployment-receiver) · [启动回执](/articles/github-issue-start-service-receipt) · [进程恢复](/articles/recover-web-worker-without-duplicate-jobs) · [连接排障](/articles/agent-app-connection-diagnostics)
+- **主机交接**　[历史交接组件演练](#部署程序也要升级-谁来更新它) · [启动回执](/articles/github-issue-start-service-receipt) · [进程恢复](/articles/agent-app-durable-job-queue#web-挂了-为什么要让-worker-继续跑) · [连接排障](/articles/agent-app-connection-diagnostics)
 - **任务与数据**　[持久队列](/articles/agent-app-durable-job-queue) · [数据库锁](/articles/agent-postgres-locks-and-async-boundaries) · [版本化写回](/articles/agent-app-versioned-ai-writeback) · [冷恢复](/articles/agent-app-postgres-cold-restore)
-- **身份与权限**　[服务凭证](/articles/fundlix-credential-lifecycle-panorama) · [登录迁移](/articles/agent-app-identity-provider-migration) · [账号找回](/articles/agent-app-password-recovery)
+- **身份与权限**　[服务凭证](/articles/fundlix-credential-lifecycle-panorama) · [登录迁移](/articles/agent-app-identity-provider-migration) · [账号找回](/articles/agent-app-identity-provider-migration#个人-agent-的账户恢复-忘记密码不只是发一封邮件)
 - **通知渠道**　[事务 Outbox](/articles/agent-app-transactional-notification-outbox) · [邮件投递](/articles/agent-app-email-delivery) · [Lark 群通知与个人订阅](/articles/agent-app-lark-notifications) · [企业微信](/articles/agent-app-lark-notifications#为个人-agent-接入企业微信-用群机器人交付研究提醒)
 - **图片交付**　[研究配图与局部恢复](/articles/agent-app-image-generation)
 

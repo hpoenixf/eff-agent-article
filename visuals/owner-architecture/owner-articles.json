@@ -56,10 +56,8 @@
     "agent-feedback-facts-not-automatic-learning": "用户点了踩，Agent 就该学习吗？",
     "025-agent-langfuse-from-trace-to-trustworthy-observability": "Agent 可观测全景：从一次模型请求到可回查的研究事实",
     "agent-subagent-contribution-evidence": "多专家 Agent：怎么证明专家的结论真的被主 Agent 用到了？",
-    "agent-report-cost-attribution": "Agent 生成一份报告，到底应该怎么算成本？",
     "agent-stream-tool-call-null-continuation": "一个 null 如何让 Agent 工具调用失败：流式协议兼容性实战",
     "agent-long-horizon-research-panorama": "超长研究全景：让 Agent 跨越上下文、中断与时间继续交付",
-    "agent-research-workspace-goal-continuity": "Workspace：从一次性对话到长期研究",
     "agent-action-reminder-coordination": "行动提醒：从生成建议到真正送达模型",
     "agent-research-assets-identity-version-lifecycle": "一份研究报告，为什么需要先变成「资产」？",
     "agent-skill-from-markdown-to-callable-research": "Skill 与普通 Prompt 有什么不同？从按需加载到脚本执行",
@@ -72,7 +70,8 @@
     "agent-personalized-daily-research-cache": "每天一份个性化研究：生成、去重与回读",
     "agent-checkpoint-ownership-and-recovery": "Checkpoint 系统设计：Agent 保存什么，又凭什么继续？",
     "agent-cleanup-result-ownership": "失败已经确定，为什么还返回不了？清理与结果结算的责任边界",
-    "agent-deep-research-resource-and-delivery": "Deep Research：从资源升级到研究交付，我们怎么实现，又测出了什么？"
+    "agent-deep-research-resource-and-delivery": "Deep Research：从资源升级到研究交付，我们怎么实现，又测出了什么？",
+    "open-etf-agent-research-project-workshop": "把自己的资料交给 Agent：从第一份报告到可恢复的研究项目"
   },
   "owners": {
     "A01": {
@@ -89,7 +88,7 @@
         "agent-background-research-collaborative-experience",
         "agent-durable-human-interaction-response-adoption",
         "agent-long-horizon-research-panorama",
-        "agent-research-workspace-goal-continuity"
+        "open-etf-agent-research-project-workshop"
       ]
     },
     "A03": {
@@ -224,7 +223,7 @@
       "primary": "019-agent-answer-publication",
       "related": [
         "agent-html-evolution-challenges",
-        "agent-report-cost-attribution",
+        "agent-personal-credits-shadow-accounting",
         "agent-deep-research-resource-and-delivery"
       ]
     },
@@ -324,8 +323,7 @@
       "related": [
         "agent-tool-lifecycle-and-model-input",
         "agent-personal-credits-shadow-accounting",
-        "025-agent-langfuse-from-trace-to-trustworthy-observability",
-        "agent-report-cost-attribution"
+        "025-agent-langfuse-from-trace-to-trustworthy-observability"
       ]
     },
     "A35": {
@@ -371,8 +369,7 @@
     "A38": {
       "primary": "agent-personal-credits-shadow-accounting",
       "related": [
-        "agent-provider-architecture-and-admission",
-        "agent-report-cost-attribution"
+        "agent-provider-architecture-and-admission"
       ]
     },
     "A39": {

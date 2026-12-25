@@ -278,6 +278,27 @@ This exercise cannot guarantee that every interruption leaves a point from which
 
 Do not enable every capability merely to make the exercise look complete. Response with Child, Schedule with Child, an actual PDF with Child, and trusted plugins with Child are unsupported combinations. This exercise does not add user-response or scheduling features. When you explore those separately, retain the original task identity and authorization boundaries.
 
+<span id="why-agents-need-a-workspace-from-one-off-conversations-to-long-term-research"></span>
+<span id="_1-why-aren-t-conversation-history-and-memory-enough"></span>
+<span id="_2-an-independent-module-not-a-second-agent"></span>
+<span id="_3-finding-an-earlier-report-is-not-the-same-as-using-it"></span>
+<span id="a-concrete-example"></span>
+<span id="_4-why-persist-research-progress"></span>
+<span id="_5-long-lived-state-requires-a-clear-lifecycle"></span>
+<span id="changing-a-goal-must-not-rewrite-an-in-flight-run"></span>
+<span id="archiving-is-not-stopping-the-original-run"></span>
+<span id="removing-a-workspace-is-not-deleting-research-results"></span>
+<span id="artifact-retention-follows-the-same-rule"></span>
+<span id="_6-what-has-actually-been-verified"></span>
+<span id="_7-when-is-a-workspace-worth-adding"></span>
+<span id="conclusion"></span>
+
+## Long-term goals, project material and one Run are different things
+
+A synthetic multiweek investigation: report A@v1 assessed a fund's liquidity in week one, B@v1 in week two, and a new announcement in week four changes the judgment. A fresh Run must explicitly choose its eligible originals and versions. Saving A does not prove the next Run consumed it; consumption does not prove correct use. A user's durable goal should not be replaced by a model progress note. The current public Project fixes material, task identity and configuration; that does not establish a cross-Run goal/Checkpoint feature or automated historical version consumption.
+
+The earlier private Workspace P0 had a bounded zero-live-model engineering acceptance on November 3, 2026 and was then disabled by default. It proposed retaining user goals, exact report relations and optional progress notes without copying reports; CAS updates should not silently remove unresolved questions, and archiving/deleting an organization should not cancel an original Run, delete Publication or grant original-file access. This is historical design, not evidence that formal v2.2.2 exposes `goalVersion` or a Research Workspace Checkpoint. Start with the fixed public project exercise in this article; add separate goal organization only in response to a demonstrated need. The [fixed historical edition](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-research-workspace-goal-continuity.md) retains the original diagram, full multiweek case and observation scope.
+
 ## What to carry into the next project
 
 The exercise follows one path: explicit import → Main finds originals → Child checks a narrow scope → Main consumes and saves → independent readback. You should be able to distinguish changed questions or evidence from the original task, and actual retrieval or collaboration from merely wishing they occurred.

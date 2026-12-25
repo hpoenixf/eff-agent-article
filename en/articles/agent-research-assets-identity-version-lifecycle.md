@@ -191,4 +191,4 @@ Answering them does not make the investment judgment correct. Failing to answer 
 
 ---
 
-Further reading: [PDF, from text to evidence](/en/articles/024-agent-pdf-from-text-to-evidence) · [Why Agents Need a Workspace](/en/articles/agent-research-workspace-goal-continuity) · [Why tool results do not all belong in model context](/en/articles/tool-results-outside-model-context). If you find these engineering examples useful, consider starring the independent teaching project [Fundlix](https://github.com/hpoenixf/open-etf-agent).
+Further reading: [PDF, from text to evidence](/en/articles/024-agent-pdf-from-text-to-evidence) · [Why Agents Need a Workspace](/en/articles/open-etf-agent-research-project-workshop#why-agents-need-a-workspace-from-one-off-conversations-to-long-term-research) · [Why tool results do not all belong in model context](/en/articles/tool-results-outside-model-context). If you find these engineering examples useful, consider starring the independent teaching project [Fundlix](https://github.com/hpoenixf/open-etf-agent).

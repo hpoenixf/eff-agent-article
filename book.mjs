@@ -27,7 +27,6 @@ export const collections = [
           ["020-agent-extension-host-smartphone", "Extension Host：从功能机到智能机"],
           ["agent-main-run-context-compaction", "Main 压缩：摘要不改写原始事实"],
           ["agent-conversation-history-compaction-source-boundaries", "跨 Run 会话压缩：旧助手摘要不能替代用户原文"],
-          ["agent-research-workspace-goal-continuity", "Workspace：从一次性对话到长期研究"],
           ["026-agent-memory-forget-durable-effects", "Memory：从保存、召回到安全遗忘"],
           ["agent-content-trust-prompt-injection", "内容信任：Prompt Injection 不只是恶意文本"],
           ["agent-control-events-durable-owner-adoption", "Agent 收到控制指令后，为什么不能立刻执行"],
@@ -241,7 +240,6 @@ export const collections = [
           ["agent-failure-is-a-boundary-problem", "别把每个失败都算给模型"],
           ["local-improvement-is-not-system-progress", "局部改善不等于整体进步：怎样判断 Agent 真的变好了？"],
           ["025-agent-langfuse-from-trace-to-trustworthy-observability", "Agent 可观测全景：从一次模型请求到可回查的研究事实"],
-          ["agent-report-cost-attribution", "Agent 生成一份报告，到底应该怎么算成本？"],
           ["agent-tool-lifecycle-and-model-input", "工具调用到模型输入的观测链"]
         ]
       }
@@ -333,9 +331,7 @@ export const collections = [
           ["fundlix-operations-panorama", "从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景"],
           ["github-actions-release-costs", "GitHub Actions 额度用完后，我重新设计了整条发布流水线"],
           ["release-eval-second-candidate", "从 8/10 到 10/10，同一个版本为什么保留两份成绩？"],
-          ["who-upgrades-the-deployment-receiver", "部署程序也要升级，谁来更新它？"],
           ["github-issue-start-service-receipt", "用 GitHub Issue 启动服务，怎么知道服务器真的执行了？"],
-          ["recover-web-worker-without-duplicate-jobs", "Web 挂了，为什么要让 Worker 继续跑？"],
           ["agent-postgres-locks-and-async-boundaries", "一个数据库锁，为什么能卡住整个 Agent？"],
           [
             "agent-app-postgres-cold-restore",
@@ -376,10 +372,6 @@ export const collections = [
           [
             "fundlix-credential-lifecycle-panorama",
             "把模型 Key 收到一个入口，不是让所有环境共用一把 Key"
-          ],
-          [
-            "agent-app-password-recovery",
-            "个人 Agent 的账户恢复：忘记密码不只是发一封邮件"
           ],
           [
             "agent-app-versioned-ai-writeback",
@@ -451,6 +443,12 @@ export const introWorkshopSlugs = [
 
 // Previously published URLs remain readable, without duplicating essays in search/navigation.
 export const mergedArticles = {
+  "agent-app-password-recovery": "agent-app-identity-provider-migration",
+  "recover-web-worker-without-duplicate-jobs": "agent-app-durable-job-queue",
+  "who-upgrades-the-deployment-receiver": "fundlix-operations-panorama",
+  "agent-report-cost-attribution": "agent-personal-credits-shadow-accounting",
+  "agent-research-workspace-goal-continuity": "open-etf-agent-research-project-workshop",
+
   "open-etf-agent-research-workbench": "open-etf-agent-verify-and-reopen-research",
   "async-eval-without-idle-runners": "github-actions-release-costs",
   "agent-dependency-evolution": "agent-differentiated-evolution-contracts",
