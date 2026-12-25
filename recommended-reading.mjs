@@ -45,7 +45,7 @@ const groups = [
       ['development-harness-vs-agent-harness', '区分开发软件的 Harness 和运行用户任务的 Harness，明确一次失败应该回到哪一层修复。', 'Separate the harness for engineering software from the harness for running user tasks, and locate the right layer for a fix.'],
       ['agent-evaluation-environment-design', '用两版本、两环境的对照区分系统增量与资料变化，避免把分数上涨直接当作能力提升。', 'Use a two-version, two-environment comparison to distinguish system gains from changing source material.'],
       ['fundlix-eval-score-is-not-verdict', '保留原答、独立复核红线并抽查通过题，理解为什么满分不能直接替代发布判断。', 'Preserve original answers, independently review critical constraints, and sample passed cases to see why a perfect score is not a release verdict.', [4, ['评测','题目拿了满分，为什么还没通过？','辨别任务得分、关键红线与真实验收。'], ['Evaluation','Full marks. Still blocked.','Distinguish task scores, critical constraints, and release acceptance.']]],
-      ['github-issue-start-service-receipt', '用一次真实历史排障理解为什么请求获准、主机执行和最终回执必须独立验证。', 'Use a historical troubleshooting case to understand why an accepted request, host execution, and the final receipt require separate verification.', [6, ['交付','点了一次部署，怎么确认服务器真执行了？','区分提交、执行和可核验的运行回执。'], ['Delivery','Did the server act on my GitHub issue?','Distinguish a request, its execution, and a verifiable receipt.']]]
+      ['fundlix-operations-panorama', '从一次真实 Issue→主机的回执反例走到发布、预发、生产和恢复，理解为什么请求、执行、服务健康与交付各需自己的证据。', 'Follow a real historical issue-to-host receipt failure into release, staging, production, and recovery; a request, execution, service health, and delivery require distinct evidence.', [6, ['交付','点了一次部署，怎么确认服务真执行了？','从请求回执到真实服务验证和可恢复交付。'], ['Delivery','Did the service really act on my deployment request?','From request receipts to service verification and recoverable delivery.']]]
     ]
   }
 ]

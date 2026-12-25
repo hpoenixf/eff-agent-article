@@ -1,73 +1,41 @@
 ---
-title: "Agent 服务器连不上：怎样区分云控制台、SSH、Git 和应用故障"
-description: "用逐层证据缩小超时、拒绝、502 和空报告的范围，给出两条能在测试环境复现的排查路径。"
-readingBrief:
-  takeaways:
-    - "控制台、SSH 和 Git 的身份与权限不同。"
-    - "超时、拒绝和公钥认证失败不能按同一个原因修复。"
-    - "应用可读回与代码已备份是两个独立状态。"
-  appliesTo:
-    - "在单机云主机维护个人 Agent 的开发者。"
-  notFor:
-    - "绕过身份认证、安全组或仓库权限的操作指南。"
+title: "Agent 服务器连不上：怎样区分云控制台、SSH、Git 和应用故障（已合并）"
+search: false
+outline: false
 ---
 
-# Agent 服务器连不上：怎样区分云控制台、SSH、Git 和应用故障
+<script setup>
+import { onMounted } from 'vue'
+import { withBase } from 'vitepress'
+onMounted(() => {
+  window.location.replace(withBase("/articles/fundlix-operations-panorama") + (window.location.hash || "#agent-服务器连不上-怎样区分云控制台、ssh、git-和应用故障"))
+})
+</script>
 
-假设个人研究助手的页面突然打不开，我还发现 SSH 失败。最容易做的是重配密钥、重新部署、放宽防火墙，然而这些动作可能针对完全不同的故障。先只读定位哪一条链真的失败。
+# Agent 服务器连不上：怎样区分云控制台、SSH、Git 和应用故障（已合并）
 
-| 现象 | 优先核对 | 不应推出的结论 |
-| --- | --- | --- |
-| 云控制台要求重新验证 | 当前云账号及管理面权限 | 应用已停止 |
-| SSH 连接超时 | 实例状态、实际公网入口、来源与防火墙 | 密钥必然错误 |
-| SSH connection refused | 端口、监听服务、主动拒绝规则 | Git 仓库故障 |
-| Permission denied (publickey) | SSH 用户、选用身份及实例绑定 | 需要放开公网端口 |
-| SSH 成功但 git fetch/push 失败 | 仓库 remote、独立 Git 身份和分支权限 | 主机密钥无效 |
-| HTTPS 正常但报告读不到 | 应用数据源、迁移和任务状态 | 应重新调用模型 |
+本文已并入现行主文；旧书签仍可到达对应章节。禁用自动跳转时，也可从下面直接阅读。
 
-**先做一个两点对照，不要同时改三样东西。** 记录报错时的客户端、目标域名、端口和时间；再从另一个获准客户端看是否相同。只有一处失败，优先看本地 DNS、代理、出口和客户端配置；两处同时失败，也要考虑它们是否共用网络路径。测试环境可以暂时停掉自己的 App 作为已知故障：预期 SSH 正常、目标端口不再监听、代理返回上游错误。恢复 App 后如果数据库仍停着，外部响应可能变成 503，而不是马上恢复报告。关键是让每个观察都排除一种假设。
+[继续读主文](fundlix-operations-panorama.md)
 
-## 第一组证据：客户端到底连向哪里
+<span id="agent-服务器连不上-怎样区分云控制台、ssh、git-和应用故障"></span>
 
-假设 research-demo 是自己配置并核实过的测试主机别名：
+[Agent 服务器连不上：怎样区分云控制台、SSH、Git 和应用故障](fundlix-operations-panorama.md#agent-服务器连不上-怎样区分云控制台、ssh、git-和应用故障)
 
-```sh
-ssh -G research-demo | awk '$1=="hostname" || $1=="user" || $1=="port"'
-ssh -o BatchMode=yes -o ConnectTimeout=8 research-demo 'printf "ssh-ok\\n"'
-```
+<span id="第一组证据-客户端到底连向哪里"></span>
 
-第一条查看最终配置，第二条只尝试已授权的非交互连接。保留正常的主机密钥校验；遇到 host key 变化时通过可信控制台核实，不能删除检查或接受未知身份来绕开问题。
+[第一组证据：客户端到底连向哪里](fundlix-operations-panorama.md#第一组证据-客户端到底连向哪里)
 
-若 SSH 不通，可以通过有权限的云厂商控制台查看实例状态，使用其受控应急登录方式核对服务。腾讯云用户可参考[云服务器 SSH 登录指南](https://cloud.tencent.com/document/product/213/35700)，其他云厂商使用对应文档。
+<span id="第二组证据-主机和仓库是否指向预期对象"></span>
 
-## 第二组证据：主机和仓库是否指向预期对象
+[第二组证据：主机和仓库是否指向预期对象](fundlix-operations-panorama.md#第二组证据-主机和仓库是否指向预期对象)
 
-在成功登录的正确主机和项目目录中，只读检查：
+<span id="两次看起来一样的「站打不开」"></span>
 
-```sh
-# On the authorized host
-ss -lnt
-docker compose ps
-docker compose logs --tail=60 app
-curl -fsS http://127.0.0.1:8080/health
-git rev-parse HEAD
-git remote get-url origin
-```
+[两次看起来一样的「站打不开」](fundlix-operations-panorama.md#两次看起来一样的「站打不开」)
 
-应用日志可能包含敏感内容，不应原样复制到公开 issue。检查服务是否监听预期端口、实际启动目录及远端仓库身份。SSH 登录账号与 Git 的凭据彼此独立；私有仓库的只读权限不能代替推送授权。
+<span id="恢复访问之后-仍然要检查应用"></span>
 
-如果还没有把本地工作提交到任务分支，先在可访问的独立工作区保存并正常推送已获准的代码。不要为了修复服务器连接而覆盖远端历史或把生产运行目录复制回源码仓库。
+[恢复访问之后，仍然要检查应用](fundlix-operations-panorama.md#恢复访问之后-仍然要检查应用)
 
-### 两次看起来一样的「站打不开」
-
-第一条路径：控制台进不去，外部检测到域名仍能完成 TLS，从浏览器也能打开原报告。这里暂时没有用户业务故障。处理运营访问时，不顺手重启应用，也不因为进不了管理面就扩大 SSH 来源范围。
-
-第二条路径：控制台可用、SSH 超时、正式网页 502。先独立证明 DNS 是否指向正在调查的代理。若从主机应急入口看见本机报告可读，调查代理的上游设置、监听地址和日志；若回环直接请求也失败，调查应用进程是否加载正确的配置。若应用健康却业务接口返回 503，确认运行身份实际使用的环境库、预期 schema 与报告权限，不要在未确定目标库时执行迁移。两条路径都用最小权限的只读观察，不需要重新登录所有系统。
-
-## 恢复访问之后，仍然要检查应用
-
-本机 /health 正常、外部 HTTPS 失败，先排查代理和 DNS；进程活着但 /ready 失败，则检查数据库和迁移。若两个接口均正常但报告丢失，按原 ID 验证业务读回。只有在明确恢复策略和旧任务状态后才考虑重新执行。
-
-如果故障与刚完成的发版同一时段出现，还要比较实际运行的制品与上一份健康回执；仓库的 HEAD 不是进程当前加载的代码。回退制品只处理版本问题，库或附件丢失走[冷恢复](/articles/agent-app-postgres-cold-restore)。
-
-本例没有操作真实主机。它是[个人部署练习](/articles/agent-app-compose-first-deployment)的排障补充，与 Fundlix [自托管和交付观测路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)对应。
+[固定原始历史全文](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/agent-app-connection-diagnostics.md)

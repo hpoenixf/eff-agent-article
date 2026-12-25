@@ -312,16 +312,11 @@ export const collections = [
             "Agent 的数据库选型：连得上，为什么还不能开始研究？"
           ],
           [
-            "agent-app-connection-diagnostics",
-            "Agent 服务器连不上：怎样区分云控制台、SSH、Git 和应用故障"
-          ],
-          [
             "agent-app-fixed-preview-release",
             "固定预发与正式发版：怎样证明正在运行的是刚刚验证过的版本"
           ],
           ["fundlix-operations-panorama", "从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景"],
           ["github-actions-release-costs", "GitHub Actions 额度用完后，我重新设计了整条发布流水线"],
-          ["github-issue-start-service-receipt", "用 GitHub Issue 启动服务，怎么知道服务器真的执行了？"],
           ["agent-postgres-locks-and-async-boundaries", "一个数据库锁，为什么能卡住整个 Agent？"],
           [
             "agent-app-postgres-cold-restore",
@@ -432,6 +427,9 @@ export const introWorkshopSlugs = [
 
 // Previously published URLs remain readable, without duplicating essays in search/navigation.
 export const mergedArticles = {
+  "github-issue-start-service-receipt": "fundlix-operations-panorama",
+  "agent-app-connection-diagnostics": "fundlix-operations-panorama",
+
   "release-eval-second-candidate": "fundlix-eval-release-evidence-panorama",
   "agent-runtime-refactor-one-day-blocked": "agent-refactor-with-stable-contracts",
   "agent-weekly-review-staged-delivery": "032-ai-development-from-bug-loop-to-task-convergence",

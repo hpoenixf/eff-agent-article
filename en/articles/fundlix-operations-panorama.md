@@ -197,6 +197,36 @@ The historical design distinguishes product version, stable deployment/authoriza
 
 The [fixed historical article](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/who-upgrades-the-deployment-receiver.md) retains the original A/R1/R2 diagrams, switch semantics, synthetic negative authorization exercise and design tradeoffs.
 
+
+
+<span id="did-the-server-act-on-my-github-issue"></span>
+<span id="what-confirms-completion-of-an-issue"></span>
+<span id="give-the-issue-one-job"></span>
+<span id="a-failure-before-the-first-network-call"></span>
+<span id="try-yesterday-s-correct-answer-on-today-s-request"></span>
+<span id="did-the-host-claim-the-request-before-the-window-closed"></span>
+<span id="replay-a-timeout-locally"></span>
+<span id="what-if-every-line-is-green-but-the-handoff-is-missing"></span>
+<span id="change-one-value"></span>
+
+## An earlier Issue-receipt case: registration, claim, execution and running state are independent
+
+The earlier GitHub Issue-polling path offers a durable lesson, not a reason to maintain another receiver. One staging preflight appeared registered but no result arrived by the claim deadline; the original host logs later showed delivery after 59 seconds followed by input rejection. Another actual read-only staging check on December 21, 2026 recorded (Beijing time) 14:59:17 QUEUED, 14:59:29 CLAIMED and RUNNING, 14:59:36 SUCCEEDED. Both roles were running, exactly one scheduler lease existed and the restart list was empty: a completed check, not a service start. Different clocks cannot establish exact network latency from these rows.
+
+A nonce correlates the receipt to one request, not the host's identity: anyone who can read the request could calculate its hash. Retrieve the original receipt via an authenticated channel and independently verify environment, request, age, roles and artifact digests. A timeout after claim remains unknown on that original request; neither resend automatically nor silently turn start into restart. A historical entrypoint also failed to import an adjacent helper under `python -I -B` from another directory; test the real process entry and arguments rather than a function imported by tests.
+
+**Read-only teaching exercise (fixed historical version, not a current start endpoint):** use an empty practice directory and Node.js 26.15.1. Installing the historical pinned package requires network access; the command itself only reads a synthetic record. It does not use a key, database or model, and does not start a service.
+
+```sh
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/suite@0.5.1
+./node_modules/.bin/agent-engineering-suite ops status node_modules/@fundlix/suite/skills/aes-ops/example.json --issue 17
+```
+
+The original exercise expects issue `17`, historical `SUCCEEDED`, and `source: saved-events`. These are synthetic saved observations, not a production execution receipt.
+
+The [fixed historical edition](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/github-issue-start-service-receipt.md) retains the Suite 0.4.0/0.5.1 synthetic offline records, missing handoff and nonce mismatch counterexamples, original figure and commands. They start no production service and do not establish current dependence on Issues or a separately managed receiver. The same request and outcome evidence applies to a generic deployment boundary and application-owned validation.
+
 ### Install beside the running version
 
 The host retrieves the registered archive, checks its digest, internal receipt and installer, then binds settings for the target environment in a separate directory. The old service can carry on during a slow download, a corrupt transfer or a missing permission. Two installations on disk make recovery easier. Two active schedulers present a very different risk.
@@ -583,6 +613,20 @@ Preserve the original error class and where it occurred. A timeout means no resp
 
 If users can retrieve existing reports but a package fetch fails, keep the service running and inspect repository access. If local reads work but external users cannot open the site, trace DNS, certificates, the reverse proxy and the listener. If only old reports fail, check ownership, permissions and database connections. These observations help decide whether a process change is warranted.
 
+
+
+<span id="when-an-agent-server-is-unreachable-separate-console-ssh-git-and-application-failures"></span>
+<span id="first-evidence-where-does-the-client-connect"></span>
+<span id="second-evidence-are-the-host-and-repository-the-intended-objects"></span>
+<span id="two-different-versions-of-the-site-is-down"></span>
+<span id="after-recovering-access-verify-the-application"></span>
+
+## Two read-only comparisons isolate a service that cannot be reached
+
+A cloud-console login failure with healthy external TLS and the same historical report still readable does not establish user-facing failure: restore authorized administrative access without restarting the service. Another case has a usable console, SSH timeout and external 502. First check that DNS points to the proxy under investigation; from a trusted authorized host entry, distinguish a report readable locally but not externally (proxy, certificate or listener) from local failure (startup or configuration). If health is good but business requests return 503 or old reports disappear, check the actual database, schema, resource permission and original report ID before migrating an uncertain target.
+
+Retain the exact timeout, refusal or key-authentication error and verify selected target, port and identity. On-host observations remain read-only: listener, container state, health/readiness, source/artifact identity. Git remote/branch authority differs from host access; normal host-key verification remains necessary. This is an isolated teaching case with no live host operations; the [fixed historical full text](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-app-connection-diagnostics.md) retains its complete diagnostic commands and error matrix. The point is what a two-point comparison excludes, not the name of the tool.
+
 ### When is another attempt safe?
 
 | Known state | Next step |
@@ -644,7 +688,7 @@ See the public [application integration roadmap](https://github.com/hpoenixf/fun
 
 - **First installation**　[Minimal deployment](/en/articles/agent-app-compose-first-deployment#deploying-a-personal-ai-agent-without-building-a-platform) · [Compose and HTTPS](/en/articles/agent-app-compose-first-deployment) · [Database readiness](/en/articles/agent-app-database-readiness) · [Stable staging](/en/articles/agent-app-fixed-preview-release)
 - **Release and evaluation**　[Original answers](/en/articles/fundlix-eval-release-evidence-panorama) · [Replacement candidates](/en/articles/fundlix-eval-release-evidence-panorama#from-8-10-to-10-10-why-one-release-keeps-both-scores) · [Async collection](/en/articles/github-actions-release-costs#can-github-actions-exit-while-a-live-evaluation-is-running) · [Workflow costs](/en/articles/github-actions-release-costs)
-- **Host operations**　[Receiver upgrades](#who-updates-the-software-that-deploys-your-software) · [Startup receipts](/en/articles/github-issue-start-service-receipt) · [Process recovery](/en/articles/agent-app-durable-job-queue#when-the-web-app-fails-why-keep-the-worker-running) · [Connection failures](/en/articles/agent-app-connection-diagnostics)
+- **Host operations**　[Receiver upgrades](#who-updates-the-software-that-deploys-your-software) · [Startup receipts](#did-the-server-act-on-my-github-issue) · [Process recovery](/en/articles/agent-app-durable-job-queue#when-the-web-app-fails-why-keep-the-worker-running) · [Connection failures](#when-an-agent-server-is-unreachable-separate-console-ssh-git-and-application-failures)
 - **Jobs and data**　[Durable jobs](/en/articles/agent-app-durable-job-queue) · [Database locks](/en/articles/agent-postgres-locks-and-async-boundaries) · [Revision checks](/en/articles/agent-app-versioned-ai-writeback) · [Cold restore](/en/articles/agent-app-postgres-cold-restore)
 - **Identity and access**　[Service credentials](/en/articles/fundlix-credential-lifecycle-panorama) · [Login migration](/en/articles/agent-app-identity-provider-migration) · [Account recovery](/en/articles/agent-app-identity-provider-migration#account-recovery-for-a-personal-agent-more-than-sending-a-reset-email)
 - **Notifications**　[Outbox](/en/articles/agent-app-transactional-notification-outbox) · [Email](/en/articles/agent-app-email-delivery) · [Lark groups and individual subscriptions](/en/articles/agent-app-lark-notifications) · [WeCom](/en/articles/agent-app-lark-notifications#connecting-a-personal-agent-to-wecom-research-alerts)

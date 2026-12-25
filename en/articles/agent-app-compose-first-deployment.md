@@ -191,7 +191,7 @@ From an external client, check the certificate, /health, /ready and /report sepa
 
 These exercises do not verify any existing cloud deployment. A single host puts the web app, database and proxy in one failure domain. Take the same ID into [cold recovery](/en/articles/agent-app-postgres-cold-restore).
 
-For supported Fundlix installation, see its [deployment recovery documentation](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md); this Node 22 example is not its Runtime. Further self-hosting work is in the [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md).
+For supported Fundlix installation, see its [deployment recovery documentation](https://github.com/hpoenixf/fundlix/blob/main/docs/deployment-recovery.md); this Node 22 example is not its Runtime. Further self-hosting work is in the [application roadmap](https://github.com/hpoenixf/fundlix/blob/main/docs/plan/application-integration-roadmap.md).
 
 ## What did staging actually verify?
 
@@ -205,6 +205,6 @@ The [release identity guide](/en/articles/agent-app-fixed-preview-release) separ
 
 Carry one sample through four gates: read it after the first deployment; read it in a new process after promotion; deliberately connect to the wrong database and prove the app notices; recover it in isolation without making model calls or sending messages. Fix the first failed gate before buying a more elaborate platform.
 
-**Choose the next guide by the question you face.** Use [database readiness](/en/articles/agent-app-database-readiness) for a connection that is not enough; [background jobs](/en/articles/agent-app-durable-job-queue) for schedules and execution; [connection diagnostics](/en/articles/agent-app-connection-diagnostics) for a broken path; and [cold recovery](/en/articles/agent-app-postgres-cold-restore) for bringing reports, attachments and delivery records to another environment. For supported Fundlix installation, use its [public deployment documentation](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md). The [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md) distinguishes current support from planned work.
+**Choose the next guide by the question you face.** Use [database readiness](/en/articles/agent-app-database-readiness) for a connection that is not enough; [background jobs](/en/articles/agent-app-durable-job-queue) for schedules and execution; [connection diagnostics](/en/articles/fundlix-operations-panorama#when-an-agent-server-is-unreachable-separate-console-ssh-git-and-application-failures) for a broken path; and [cold recovery](/en/articles/agent-app-postgres-cold-restore) for bringing reports, attachments and delivery records to another environment. For supported Fundlix installation, use its [public deployment documentation](https://github.com/hpoenixf/fundlix/blob/main/docs/deployment-recovery.md). The [application roadmap](https://github.com/hpoenixf/fundlix/blob/main/docs/plan/application-integration-roadmap.md) distinguishes current support from planned work.
 
 [Full earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c8115bbb77f780309401a2de43edfdb1c2b5059d/en/articles/agent-app-deployment-recovery.md)
