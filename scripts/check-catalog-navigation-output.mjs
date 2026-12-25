@@ -95,6 +95,9 @@ try {
     await page.goBack({ waitUntil: 'networkidle0' })
     assert.ok(page.url().includes('modules'))
     // Only canonical categories count in the independent catalogue, even when related chapters match.
+    await go('catalog?sort=category&tags=intro')
+    await page.waitForFunction(expected => JSON.stringify([...document.querySelectorAll('.catalog-all-links a')].map(a => a.getAttribute('href').split('/').at(-1))) === JSON.stringify(expected), {}, [...learningPathSlugs,...introWorkshopSlugs])
+    assert.equal(await page.$eval('.catalog-article-list [data-article]', node => node.dataset.article), learningPathSlugs[0])
     await go('catalog?tags=panorama,open-source')
     await page.waitForSelector('.catalog-tag-filter button[aria-pressed="true"]')
     const allLinks = await page.$$eval('.catalog-all-links a', nodes => nodes.map(n => n.getAttribute('href').split('/').at(-1)))

@@ -22,7 +22,7 @@ readingBrief:
 
 <LearningPathNav />
 
-**The six stages are useful because they separate handoffs—not because they force the model through a fixed pipeline.** Who requested the work, who chooses the next step, who performs an effect, and which result can the user actually read? This article follows the current implementation. The stages are a reading map, not six processes, and participation across stages does not transfer authority over permissions, facts or effects.
+**The six stages are useful because they separate handoffs—not because they force the model through a fixed pipeline.** Who requested the work, who chooses the next step, who performs an effect, and which result can the user actually read? The mechanism discussion follows an earlier design; the current public implementation is separately pinned in the map below. The stages are a reading map, not six processes, and participation across stages does not transfer authority over permissions, facts or effects.
 
 ## 1. One user question, six processing concerns
 
@@ -47,21 +47,17 @@ Imagine a teammate asking: “Compare these two fund reports, tell me what chang
 
 If the second report cannot be read, the assistant may explain the verified part but must not present an incomplete comparison as complete. Saving a report, conversely, does not prove the UI displayed it.
 
-**The large diagram below is a reference, not an entrance exam.** You can skip its 47 module names at first and follow these six questions through the article. Open the detailed map only when you need to inspect a particular handoff. The six stages are not a mandatory approval pipeline for every question.
+**Start with the current public map.** It is a reference, not an entrance exam: the fixed v2.2.2 release draws 41 public modules and eight call sites; the [current reading map](/en/fundlix#module-map) adds two business-module readings as an editorial extension, making 43 distinct module articles. The drawing and the reading assignment are not production qualification. Follow the six questions first; open a module only when it helps explain a handoff.
 
-<PanoramaViewer src="/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-en.svg" :canvas-width="2960" :canvas-height="1824" label="ETF Agent six-layer map: 47 clickable capability owners">
-<div class="v3-owner-map-scroll">
-  <object class="v3-owner-map" style="height: 924px" type="image/svg+xml" data="/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-en.svg" role="img" aria-label="ETF Agent six-layer map: 47 clickable capability owners">
-    <a href="https://hpoenixf.com/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-en.svg">Open the interactive SVG owner map</a>
-  </object>
+<PanoramaViewer src="/fundlix-article/visuals/fundlix/module-map.svg" :canvas-width="2240" :canvas-height="2650" label="Fundlix v2.2.2 public six-layer map: 41 modules and 8 call sites">
+<div style="overflow: auto; max-width: 100%;">
+<object type="image/svg+xml" data="/fundlix-article/visuals/fundlix/module-map.svg" style="display:block;width:1320px;max-width:none;height:1562px;" aria-label="Fundlix v2.2.2 public six-layer map: 41 modules and 8 call sites">
+<a href="/fundlix-article/visuals/fundlix/module-map.svg">Open the current public SVG</a>
+</object>
 </div>
 </PanoramaViewer>
 
-**Interactive navigation:** Select any solid Owner chip to open its dedicated article, or its Owner detail when no dedicated article exists. Dashed notes are not standalone modules. Select “Expand fullscreen” above the map to fit it to the screen, zoom in, or scroll at actual size. Press Esc or “Close” to return to the article; the [owner index](#capability-owner-links) offers the same destinations.
-
-[Open the scalable SVG map](../../visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-en.svg): nine reading groups with 47 distinct Owner tags; research/financial tools and identity/authorization share grouped columns.
-
-The figure contains six horizontal request-processing bands and vertical capability bars. **Each solid chip is a real Owner; its name is primary and its ID is an index. Every dashed workflow note names the Owner(s) it derives from. Dashed column headings are reading groups, not modules.** The labels show actual capability names, not cryptic Owner IDs. Reuse across layers does not duplicate authority.
+**Historical design, not the current module inventory:** the remainder of this article explains the earlier 47-Owner design and its handoffs. Its [original interactive Owner map](../../visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-en.svg) and [historical Owner details](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html) remain available; they are not the current public module map. The [historical owner index](#capability-owner-links) gives the same reading links. The original figure groups nine capability columns and six request bands; solid chips are historical Owners, dashed notes identify their derived actions rather than new modules. Cross-layer reuse did not duplicate authority.
 
 | Stage | Core question | Hand-off |
 | --- | --- | --- |

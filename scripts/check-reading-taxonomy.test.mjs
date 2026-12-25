@@ -597,3 +597,211 @@ test('consolidated account, operations and cost readings retain legacy fragments
   }
  }
 });
+
+
+test('consolidated material, review, provider and research readings retain legacy fragments', async () => {
+ const {mergedArticles}=await import('../book.mjs');
+ const rows={
+  "open-etf-agent-material-version-workshop": {
+    "target": "agent-research-assets-identity-version-lifecycle",
+    "zh": [
+      "资料更新以后-让-agent-用新版继续研究-旧报告还能查证",
+      "一、先把资料和研究任务分开",
+      "二、给上周的任务选定第一版",
+      "三、更新资料-再交一份新任务",
+      "四、别只看「最新版」-回查两次任务",
+      "在工作台里-把选定资料与开始研究分开",
+      "带走一个习惯-更新不等于改写"
+    ],
+    "en": [
+      "after-the-source-changes-let-the-agent-use-the-new-version-without-losing-the-evidence-behind-old-reports",
+      "_1-separate-research-material-from-the-task",
+      "_2-select-version-1-for-last-week-s-task",
+      "_3-update-the-material-then-submit-a-new-task",
+      "_4-read-back-both-tasks-not-just-the-latest-version",
+      "in-the-workspace-choosing-sources-is-not-starting-research",
+      "take-this-habit-with-you-updating-does-not-rewrite-history"
+    ]
+  },
+  "open-etf-agent-evidence-and-history-workshop": {
+    "target": "open-etf-agent-report-review-workshop",
+    "zh": [
+      "从能回答到可信任-研究-agent-必须保存结论成立的条件",
+      "一、用户需要的是有边界的判断-不是完整感的文字",
+      "二、证据是否-可选-由问题决定-不由工具决定",
+      "三、真正的降级-是主动缩小自己声称知道的范围",
+      "四、历史保存的是当时的认识-不是下一次重新生成的答案",
+      "五、用一次练习-把-证据-和-历史-放到同一张验收表",
+      "结语-可靠研究不要求没有缺口-而要求缺口不会消失"
+    ],
+    "en": [
+      "from-answers-to-trust-preserve-the-conditions-behind-a-research-claim",
+      "_1-users-need-bounded-judgments-not-the-appearance-of-completeness",
+      "_2-the-question—not-the-tool—decides-whether-evidence-is-optional",
+      "_3-graceful-degradation-must-narrow-the-claim",
+      "_4-history-must-preserve-what-was-known-then—not-regenerate-it",
+      "_5-turn-evidence-and-history-into-one-acceptance-exercise",
+      "conclusion-reliable-research-does-not-eliminate-gaps-it-keeps-them-visible"
+    ]
+  },
+  "agent-provider-failover-without-resetting-the-run": {
+    "target": "agent-provider-architecture-and-admission",
+    "zh": [
+      "模型失败之后-agent-怎么继续-一次故障域感知的安全切换设计",
+      "一、首先明确-我们想恢复的是哪一层",
+      "二、为什么三条路线-不是一条固定的三级重试链",
+      "为什么先采用静态顺序-而不是智能路由",
+      "三、什么样的失败事实-才足以改变路线",
+      "组状态只负责排除候选-不能直接授予容量",
+      "四、为什么不把-fallback-写进-gateway",
+      "五、换供应商之前-为什么必须重新检查整个请求",
+      "同意接收方-不等于覆盖本次-payload",
+      "一个关键例子-前一轮模型生成的内容-还是需要授权的数据",
+      "六、任务身份不变-为什么请求身份必须变化",
+      "恢复为什么不能直接使用-最新配置",
+      "七、已有结果和部分输出-应该怎么保留",
+      "八、child-可以继承什么-哪些角色不应该自动继承",
+      "九、三个故障场景-决定是否真正值得切换",
+      "十、为什么不另建一个万能-router",
+      "结语-备选模型可用-不等于这次研究可以切换",
+      "当前实现与验证边界"
+    ],
+    "en": [
+      "how-does-an-agent-continue-after-a-model-failure-designing-failure-domain-aware-failover",
+      "_1-first-decide-which-layer-needs-recovery",
+      "_2-why-are-three-routes-not-simply-a-fixed-three-step-retry-chain",
+      "why-start-with-a-static-order-rather-than-intelligent-routing",
+      "_3-which-failure-facts-justify-changing-routes",
+      "group-observations-eliminate-candidates-they-do-not-grant-capacity",
+      "_4-why-not-implement-fallback-inside-the-gateway",
+      "_5-why-must-the-entire-request-be-checked-before-changing-providers",
+      "recipient-consent-does-not-establish-coverage-of-this-payload",
+      "a-key-example-earlier-model-output-is-still-data-that-needs-authorization",
+      "_6-why-must-request-identity-change-when-task-identity-stays-the-same",
+      "why-can-t-recovery-simply-use-the-latest-configuration",
+      "_7-how-should-existing-results-and-partial-output-be-preserved",
+      "_8-what-may-a-child-inherit-and-which-roles-should-not-inherit-automatically",
+      "_9-three-cases-that-actually-determine-whether-a-switch-helps",
+      "_10-why-not-add-a-universal-router",
+      "conclusion-an-available-backup-is-not-necessarily-an-eligible-recovery-route",
+      "current-implementation-and-verification-scope"
+    ]
+  },
+  "agent-background-research-collaborative-experience": {
+    "target": "agent-client-interaction-panorama",
+    "zh": [
+      "想聊就聊-没收-ai-对话框的中止按钮-一天让你的-agent-支持异步后台深度研究",
+      "一、把研究交出去-聊天框就不应该变成进度条",
+      "二、用户新说的一句话-到底是在问问题-还是修改研究",
+      "三、-已收到调整-和-研究真的采用了调整-不是一回事",
+      "四、真正的并发-不是同时出现几个转圈动画",
+      "五、一次-取消-差点让整项研究提前收尾",
+      "六、交互做成了-不等于每份研究都已经做对",
+      "七、最值得复制的-不是后台面板-而是任务关系",
+      "延伸阅读与交流"
+    ],
+    "en": [
+      "keep-chatting-taking-the-stop-button-out-of-the-way—adding-async-background-research-to-an-agent-in-a-day",
+      "_1-delegated-research-should-not-turn-the-chat-box-into-a-progress-indicator",
+      "_2-is-the-next-message-a-new-question-or-a-change-to-existing-research",
+      "_3-adjustment-received-is-not-research-adopted-the-adjustment",
+      "_4-real-concurrency-is-not-several-spinners-on-the-same-screen",
+      "_5-one-cancelled-request-nearly-terminated-the-entire-research",
+      "_6-a-better-conversation-experience-is-not-proof-of-better-financial-research",
+      "_7-copy-the-task-relationships-not-just-the-background-panel",
+      "further-reading-and-discussion"
+    ]
+  },
+  "agent-half-hour-research-engineering-practice": {
+    "target": "agent-long-horizon-research-panorama",
+    "zh": [
+      "让-agent-持续研究半小时-从普通研究到可靠交付的设计",
+      "一、超长研究与普通研究-区别在哪里",
+      "二、先确定交付物-再搭建整体架构",
+      "实施时-先找到三个已有接缝",
+      "三、研究循环怎样持续推进-又怎样发现该收尾",
+      "把下一步写成可修订的研究问题",
+      "新要求到来时-怎样交接正在执行的请求",
+      "子代理用于独立问题-主模型保留综合职责",
+      "四、用明确预算和收尾预留保护交付机会",
+      "实施顺序-先接资源账-再验证收尾",
+      "五、管理材料与过程-让长研究保持任务方向",
+      "材料外置-保留可以工作的桌面",
+      "工作摘要压缩过程-原记录保留事实",
+      "六、中断后保住已有工作-避免从头再来",
+      "把保存位置和中断出口分别接清楚",
+      "同时控制历史处理成本",
+      "七、把进度、报告和异常收尾设计成一条交付路径",
+      "实施时-给模型看当前正文-再按身份更新",
+      "把可选观测从正文提交的等待链中移开",
+      "出问题时-系统具体保护什么",
+      "八、落地顺序-先跑通回答-再扩大持续研究能力",
+      "用版本修订检查研究判断-别只检查数字",
+      "让-agent-持续研究半小时-从执行预算到完整报告的工程实践",
+      "一、先给研究空间-也给它留下结束的机会",
+      "探索额度不能吃掉成稿机会",
+      "批准升档之后-正在运行的循环也得用上它",
+      "三、把结果搬出上下文以后-仍要留够工作的桌面",
+      "一次压得太小的尝试",
+      "四、摘要要真正接到后续工作中",
+      "给摘要机会-再检查真实收益",
+      "怎样确认它真的起作用",
+      "五、让长任务继续围绕同一个问题工作",
+      "二、研究越长-服务自身的计算也会累积",
+      "六、研究能持续了-报告还需要收敛",
+      "更正要回到原章节",
+      "临近边界时-结束也属于研究工作",
+      "七、给自己的-agent-增加长研究能力-先观察什么"
+    ],
+    "en": [
+      "designing-half-hour-agent-research-from-ordinary-research-to-reliable-delivery",
+      "_1-what-changes-from-ordinary-to-long-running-research",
+      "_2-define-the-deliverable-then-assemble-the-architecture",
+      "begin-with-three-existing-integration-seams",
+      "_3-how-does-the-loop-advance—and-recognize-an-opportunity-to-finish",
+      "represent-next-steps-as-revisable-research-questions",
+      "hand-off-a-new-requirement-while-a-request-is-running",
+      "delegate-independent-questions-retain-synthesis-in-the-main-model",
+      "_4-protect-delivery-with-explicit-budgets-and-finalization-reserves",
+      "integrate-accounting-first-then-exercise-finalization",
+      "_5-manage-material-and-process-history-to-preserve-direction",
+      "externalize-material-without-emptying-the-working-desk",
+      "summarize-the-process-preserve-original-facts",
+      "_6-preserve-work-across-interruptions",
+      "connect-save-boundaries-and-interruption-exits-separately",
+      "keep-history-processing-affordable",
+      "_7-connect-progress-reports-and-limited-finalization",
+      "show-current-text-to-the-model-then-revise-by-identity",
+      "keep-optional-observation-off-the-answer-commit-wait-chain",
+      "what-does-the-system-protect-when-something-goes-wrong",
+      "_8-implement-the-answer-path-first-then-extend-sustained-research",
+      "check-revised-reasoning-not-only-revised-numbers",
+      "engineering-half-hour-agent-research-from-execution-budgets-to-a-complete-report",
+      "_1-give-research-room-to-work—and-room-to-finish",
+      "exploration-must-leave-an-opportunity-to-write",
+      "a-running-loop-must-actually-adopt-an-approved-upgrade",
+      "_3-externalize-results-without-emptying-the-working-desk",
+      "an-attempt-that-made-the-working-set-too-small",
+      "_4-a-summary-must-reach-the-subsequent-work",
+      "allow-a-possible-improvement-then-measure-the-actual-one",
+      "how-do-we-know-it-was-used",
+      "_5-keep-the-extended-task-working-on-the-same-question",
+      "_2-longer-research-also-accumulates-service-side-computation",
+      "_6-sustained-research-still-needs-a-coherent-report",
+      "apply-corrections-to-the-section-they-change",
+      "finishing-is-part-of-the-research",
+      "_7-what-should-you-inspect-in-your-own-agent-first"
+    ]
+  }
+};
+ for(const [old,row] of Object.entries(rows)){
+  assert.equal(mergedArticles[old],row.target);
+  for(const [prefix,ids] of [['',row.zh],['en/',row.en]]){
+   const page=text(prefix+'articles/'+old+'.md'), receiving=text(prefix+'articles/'+row.target+'.md');
+   assert.ok(page.includes('search: false'));
+   assert.ok(page.includes(']('+row.target+'.md)'));
+   for(const id of ids){assert.ok(page.includes('id="'+id+'"'));assert.ok(receiving.includes('id="'+id+'"'));}
+   assert.ok(receiving.includes('https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/'+prefix+'articles/'+old+'.md'));
+  }
+ }
+});

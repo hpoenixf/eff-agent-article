@@ -354,7 +354,7 @@ These observations support identity, ordering, readback and presentation within 
 
 ### What the public teaching code demonstrates
 
-The fixed Fundlix v0.21 cited here provides local, single-user, ordinary sequential human interaction: questions and answers remain associated with the original task, the user explicitly continues the same Run, and the persisted report can be read back. It is not the private product's complete Web client and does not expose the Progress timeline or SSE delivery path described here. Readers can inspect the [public README](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md) and [fixed v0.21 source](https://github.com/hpoenixf/open-etf-agent/tree/427315b5554b1c9af8fa50b8ab622747045e691a) for that public version’s scope. The [ordinary human-interaction contract](https://github.com/hpoenixf/open-etf-agent/blob/427315b5554b1c9af8fa50b8ab622747045e691a/docs/human-interaction.md) demonstrates how another cross-cutting capability reuses the original task rather than creating a second executor.
+The fixed Fundlix v0.21 cited here provides local, single-user, ordinary sequential human interaction: questions and answers remain associated with the original task, the user explicitly continues the same Run, and the persisted report can be read back. It is not the private product's complete Web client and does not expose the Progress timeline or SSE delivery path described here. Readers can inspect the [public README](https://github.com/hpoenixf/fundlix/blob/main/README.md) and [fixed v0.21 source](https://github.com/hpoenixf/open-etf-agent/tree/427315b5554b1c9af8fa50b8ab622747045e691a) for that public version’s scope. The [ordinary human-interaction contract](https://github.com/hpoenixf/open-etf-agent/blob/427315b5554b1c9af8fa50b8ab622747045e691a/docs/human-interaction.md) demonstrates how another cross-cutting capability reuses the original task rather than creating a second executor.
 
 ## 9. If We Started Again, We Would Begin with Less
 
@@ -375,7 +375,7 @@ Return to the fund comparison. The short answer appears under its own question. 
 ## Further Reading
 
 - [Agent Client Interaction Panorama: From Asking a Question to Understanding Results and Continuing Research](./agent-client-interaction-panorama.md) explains the user journey of asking, waiting, intervening, reading and reopening.
-- [Background Research and Concurrent Foreground Interaction](./agent-background-research-collaborative-experience.md) discusses continued conversation, amendments and targeted controls during long research.
+- [Background Research and Concurrent Foreground Interaction](./agent-client-interaction-panorama.md#keep-chatting-taking-the-stop-button-out-of-the-way—adding-async-background-research-to-an-agent-in-a-day) discusses continued conversation, amendments and targeted controls during long research.
 - [Research Is Still Running, but the User Has Left: Delivering Real Results on Time](./agent-asynchronous-research-time-bound-delivery.md) separates research execution, publication and notification time.
 - [After an Agent Asks: Durable Human Response Adoption](./agent-durable-human-interaction-response-adoption.md) explains response receipt, adoption and resuming the original task.
 - [Agent Citation System Design: Source Issuance, Version Binding and Independent Review](./ai-citations-do-not-prove-reliability.md) distinguishes source identity from support for a conclusion.

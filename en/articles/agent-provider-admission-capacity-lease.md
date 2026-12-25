@@ -151,7 +151,7 @@ The goal is not a system where no model call ever waits. It is to make the waiti
 
 ## Further reading
 
-[Provider configuration and route identity](https://hpoenixf.com/fundlix-article/en/articles/agent-provider-architecture-and-admission) explains the broader model-catalog and invocation layer. [Run budget and constraint governance](https://hpoenixf.com/fundlix-article/en/articles/agent-runtime-constraint-governance-v2) covers the separate per-task resource allowance. [Failover and original Run identity](https://hpoenixf.com/fundlix-article/en/articles/agent-provider-failover-without-resetting-the-run) shows why retry still belongs to the original Run.
+[Provider configuration and route identity](https://hpoenixf.com/fundlix-article/en/articles/agent-provider-architecture-and-admission) explains the broader model-catalog and invocation layer. [Run budget and constraint governance](https://hpoenixf.com/fundlix-article/en/articles/agent-runtime-constraint-governance-v2) covers the separate per-task resource allowance. [Failover and original Run identity](https://hpoenixf.com/fundlix-article/en/articles/agent-provider-architecture-and-admission#how-does-an-agent-continue-after-a-model-failure-designing-failure-domain-aware-failover) shows why retry still belongs to the original Run.
 
 Find more case studies at [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article); Star the repository to follow the series.
 

@@ -6,8 +6,8 @@ import { descriptionForArticle } from '../../article-description.mjs'
 import { data as tagData } from './article-tags.data'
 import { data as chronologyData } from './article-chronology.data'
 import { withBase } from 'vitepress'
-import { collections } from '../../book.mjs'
-import { catalogView, chronologicalCatalog, primaryCatalogEntries, paginateCatalogEntries } from './catalog-view.mjs'
+import { collections, learningPathSlugs, introWorkshopSlugs } from '../../book.mjs'
+import { catalogView, chronologicalCatalog, primaryCatalogEntries, paginateCatalogEntries, readingPathCatalogEntries } from './catalog-view.mjs'
 import { DEFAULT_CATALOG_SORT, readCatalogLocation, writeCatalogLocation } from './catalog-location.mjs'
 import { englishCollections, englishArticlePath } from '../../book.en.mjs'
 import { useData } from 'vitepress'
@@ -35,12 +35,15 @@ const currentPage = ref(1)
 const resultsRegion = ref<HTMLElement | null>(null)
 const focusResults = () => { resultsRegion.value?.focus({ preventScroll: true }) }
 const isChronological = computed(() => canSort.value && sortOrder.value !== 'category')
+const isGuidedOrder = computed(() => canSort.value && !isChronological.value && selectedTags.value.includes('intro'))
 const entryOptions = computed(() => ({ chronology: chronologyData.articles,
   sourcePath: (slug: string) => pathFor(slug).slice(1) + '.md'
 }))
 const allEntries = computed(() => isChronological.value
   ? chronologicalCatalog(selectedCollections.value, { ...entryOptions.value, order: sortOrder.value })
-  : primaryCatalogEntries(selectedCollections.value, entryOptions.value))
+  : isGuidedOrder.value
+    ? readingPathCatalogEntries(selectedCollections.value, [...learningPathSlugs, ...introWorkshopSlugs], entryOptions.value)
+    : primaryCatalogEntries(selectedCollections.value, entryOptions.value))
 const pagination = computed(() => paginateCatalogEntries(allEntries.value, { page: currentPage.value }))
 const goToPage = (page: number) => { currentPage.value = paginateCatalogEntries(allEntries.value, { page }).page; pushLocation() }
 const changeSort = (event: Event) => { sortOrder.value = (event.target as HTMLSelectElement).value; currentPage.value = 1; pushLocation() }
@@ -132,7 +135,7 @@ onUnmounted(() => { if (mounted) window.removeEventListener('popstate', restoreL
   </div>
   <div ref="resultsRegion" :id="canSort ? 'catalog-results' : undefined" :role="canSort ? 'region' : undefined" :tabindex="canSort ? -1 : undefined" :aria-label="canSort ? (isEnglish ? 'Article results' : '文章结果') : undefined">
   <p v-if="!selectedCollections.length" role="status">{{ isEnglish ? 'No articles match these tags. Clear a filter to see more.' : '暂无同时符合这些标签的文章，可取消部分筛选。' }}</p>
-  <CatalogArticleCards v-if="canSort && pagination.items.length" :entries="pagination.items" :label="isChronological ? (isEnglish ? 'Articles in date order' : '按日期排序的文章') : (isEnglish ? 'Articles in catalogue order' : '按目录顺序排列的文章')" />
+  <CatalogArticleCards v-if="canSort && pagination.items.length" :entries="pagination.items" :label="isChronological ? (isEnglish ? 'Articles in date order' : '按日期排序的文章') : isGuidedOrder ? (isEnglish ? 'Articles in guided reading order' : '按入门路线排列的文章') : (isEnglish ? 'Articles in catalogue order' : '按目录顺序排列的文章')" />
   <template v-if="!canSort">
   <section v-for="(collection, collectionIndex) in selectedCollections" :key="collection.id" class="collection-block">
     <div v-if="!category" class="collection-header">

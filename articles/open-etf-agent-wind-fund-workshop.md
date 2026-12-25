@@ -50,4 +50,4 @@ npm run wind:fund -- 588200.SH 2026-06-01 2026-06-05
 
 接入下一个金融数据源时，我会沿这三层分别检查：**工具先独立取到正确口径，研究流程再验证确实消费它，最后用新进程读回报告并核查出处。** 第一层出问题，不急着改提示词；最后一层不成立，也不能靠生成一份看起来完整的文本补上。
 
-继续读：[从接上 MCP 到真正用上工具](./mcp-host-from-discovery-to-consumption) · [资料更新以后怎样查证旧报告](./open-etf-agent-material-version-workshop) · [Fundlix 源码](https://github.com/hpoenixf/open-etf-agent)
+继续读：[从接上 MCP 到真正用上工具](./mcp-host-from-discovery-to-consumption) · [资料更新以后怎样查证旧报告](./agent-research-assets-identity-version-lifecycle#资料更新以后-让-agent-用新版继续研究-旧报告还能查证) · [Fundlix 源码](https://github.com/hpoenixf/fundlix)

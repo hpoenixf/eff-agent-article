@@ -83,12 +83,13 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', restoreHash))
       </PanoramaViewer>
       <div class="gallery-links">
         <a :href="withBase(selected.src)">{{ english ? 'Open original SVG ↗' : '查看原尺寸 SVG ↗' }}</a>
-        <a :href="withBase('/visuals/owner-architecture/index.html')">{{ english ? 'Owner details (Chinese) ↗' : '查找 Owner ↗' }}</a>
+        <a :href="withBase((english ? '/en' : '') + '/fundlix') + '#module-map'">{{ english ? 'Current public module readings ↗' : '现行公开模块主读 ↗' }}</a>
+        <a :href="withBase('/visuals/owner-architecture/index.html')">{{ english ? 'Historical Owner details (Chinese) ↗' : '历史 Owner 详情 ↗' }}</a>
       </div>
     </section>
     <details id="owner-inventory" ref="inventory" class="gallery-inventory">
-      <summary>{{ english ? 'Browse the registered Owner index' : '按阅读分组查找 Owner' }}</summary>
-      <p class="gallery-scope">{{ english ? 'A reading index of registered nodes, not a release or acceptance checklist. Owner detail pages use Chinese labels.' : '图示是已登记节点的阅读索引，不是上线或验收清单。' }}</p>
+      <summary>{{ english ? 'Browse the historical 47-Owner index' : '按阅读分组查找历史 47 Owner' }}</summary>
+      <p class="gallery-scope">{{ english ? 'An index of earlier design nodes, not the current module count or a release checklist. Owner detail pages use Chinese labels.' : '这是早期设计节点的阅读索引，不是现行模块清单，也不是上线或验收清单。' }}</p>
       <slot />
     </details>
   </div>

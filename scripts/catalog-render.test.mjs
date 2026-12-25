@@ -379,6 +379,18 @@ test('actual language switch and preference redirect preserve catalogue and Fund
   } finally { if (originalWindow === undefined) delete globalThis.window; else globalThis.window = originalWindow }
 })
 
+test('actual intro filter uses the guided order across canonical categories', async () => {
+  const old=globalThis.__catalogTags.articles, order=[...learningPathSlugs,...introWorkshopSlugs];
+  try {
+    globalThis.__catalogTags.articles={...old,...Object.fromEntries(order.map(slug=>[slug,[{id:'intro'}]]))};
+    for(const english of [false,true]) {
+      const html=await render({english,order:'category',tags:['intro']});
+      assert.deepEqual(orderedSlugs(html),order);
+      assert.ok(html.includes(english?'Articles in guided reading order':'按入门路线排列的文章'));
+    }
+  } finally { globalThis.__catalogTags.articles=old; }
+});
+
 test('missing history keeps all articles and stable order rather than fabricating dates', async () => {
   globalThis.__catalogChronology.available = false; globalThis.__catalogChronology.articles = {}
   try {

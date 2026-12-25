@@ -129,8 +129,15 @@ export function checkPanoramaOwnerLinks() {
     }
     assert.equal(matches.length, 47, 'SVG chips count ' + lang)
     assert.equal(discovered.size, owners.length, 'SVG owner coverage ' + lang)
-    assert(doc.includes('<object class="v3-owner-map"'), 'SVG must be interactive object in ' + markdownPath)
-    assert(doc.includes('data="/fundlix-article/' + svgPath + '"'), 'incorrect SVG object source')
+    // The old 47-Owner SVG remains interactive as a historical standalone link;
+    // its original geometry and links above remain independently verified. The
+    // article's primary interactive object is now the formal public module map.
+    const historyLink = (lang === 'en' ? '../../' : '../') + svgPath
+    assert(doc.includes('](' + historyLink + ')'), 'missing historical interactive SVG link in ' + markdownPath)
+    assert(!doc.includes('data="/fundlix-article/' + svgPath + '"'), 'old private inventory must not be the current embedded diagram')
+    const currentPath = 'visuals/fundlix/module-map' + (lang === 'zh' ? '.zh-CN' : '') + '.svg'
+    assert(doc.includes('<object type="image/svg+xml" data="/fundlix-article/' + currentPath + '"'), 'current public SVG must be interactive object in ' + markdownPath)
+    assert.equal([...readFileSync(currentPath, 'utf8').matchAll(/<a\b/g)].length, 49, 'formal module and call-site cards')
     assert(doc.includes('{#capability-owner-links}'), 'owner index anchor missing')
 
     const rows = [...doc.matchAll(/^\| ([ABE]\d{2}) \| (.+) \| (.+) \|$/gm)]

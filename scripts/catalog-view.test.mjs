@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { catalogView, chronologicalCatalog, primaryCatalogEntries, paginateCatalogEntries } from '../.vitepress/theme/catalog-view.mjs'
+import { catalogView, chronologicalCatalog, primaryCatalogEntries, paginateCatalogEntries, readingPathCatalogEntries } from '../.vitepress/theme/catalog-view.mjs'
 import { collections } from '../book.mjs'
 import { englishCollections } from '../book.en.mjs'
 import { DEFAULT_CATALOG_SORT, CATALOG_SORT_ORDERS, readCatalogLocation, writeCatalogLocation } from '../.vitepress/theme/catalog-location.mjs'
@@ -158,3 +158,15 @@ test('related-only chapters survive AND filters without entering canonical total
     assert.equal(JSON.stringify(source), before)
   }
 })
+
+
+test('guided reading order can cross categories without changing primary category or ordinary date order', () => {
+  const source = [{ id: 'modules', title: 'Modules', chapters: [{ items: [['material','Material']] }] }, { id: 'thinking', title: 'Thinking', chapters: [{ items: [['intro','Intro'],['review','Review']] }] }];
+  const before = JSON.stringify(source);
+  assert.deepEqual(primaryCatalogEntries(source).map(x=>x.slug), ['material','intro','review']);
+  const guided = readingPathCatalogEntries(source,['intro','review','material']);
+  assert.deepEqual(guided.map(x=>x.slug), ['intro','review','material']);
+  assert.equal(guided.at(-1).categoryId,'modules');
+  assert.equal(JSON.stringify(source),before);
+  assert.deepEqual(readingPathCatalogEntries(catalogView(source,{category:'modules'}).collections,['intro','review','material']).map(x=>x.slug),['material']);
+});

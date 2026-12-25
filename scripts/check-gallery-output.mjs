@@ -62,6 +62,17 @@ try {
     assert.ok(geometry.layers.every((layer, index) => !index || layer.top > geometry.layers[index - 1].top))
     assert.deepEqual(geometry.overflow, [], 'Actual SVG text must fit the canvas')
     await svgPage.close()
+    await page.focus('#gallery-tab-workshop'); await page.keyboard.press('ArrowRight')
+    await page.waitForSelector('#gallery-tab-panorama[aria-selected="true"]')
+    const currentMap = '/fundlix-article/visuals/fundlix/module-map' + (language === 'zh' ? '.zh-CN' : '') + '.svg'
+    await page.waitForFunction(expected => {
+      const object = document.querySelector('object.gallery-stage-map')
+      return object?.getAttribute('data') === expected && object?.contentDocument?.querySelectorAll('a')?.length === 49
+    }, {}, currentMap)
+    assert.ok(await page.$eval('.gallery-links a[href="/fundlix-article/' + prefix + 'fundlix#module-map"]', node => node.getBoundingClientRect().width > 0))
+    await page.focus('#gallery-tab-panorama'); await page.keyboard.press('ArrowLeft')
+    await page.waitForSelector('#gallery-tab-workshop[aria-selected="true"]')
+    await page.waitForFunction(() => document.querySelector('.gallery-workshop-map img')?.complete)
     const target = '/fundlix-article/' + prefix + 'catalog'
     if (width > 959) {
       assert.equal(await page.$eval('.VPNavBarMenu a', node => node.getAttribute('href')), target)

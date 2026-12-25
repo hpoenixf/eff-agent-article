@@ -30,7 +30,7 @@ readingBrief:
 
 > “比较我选的两只基金，重点看持仓重合和费用，先给我关键差异。我可能会离开一会儿，回来继续看。”
 
-这里不使用真实基金数据，也不推导投资结论。ETF Agent 已有的并发对话、渐进回答、引用阅读和异步交付实践提供工程背景；本文进一步讨论交互取舍。示例文案与布局是设计表达，不代表每个细节都已在产品中实现。
+这里不使用真实基金数据，也不推导投资结论。早期研究系统的并发对话、渐进回答、引用阅读和异步交付历史实践提供工程背景；本文进一步讨论交互取舍。示例文案与布局是设计表达，不代表这些历史交互或每个设计细节都已在当前公开 Fundlix 中实现、部署或验收。当前公开职责以正式六层模块图为准。
 
 整条使用路径可以概括为：**提出需求 → 确认范围 → 研究与阶段阅读 → 必要时补充或停止 → 核查与取得结果 → 离开后重开 → 继续追问。** 这些环节允许交错发生，用户不必等到最后一步才获得价值。
 
@@ -125,6 +125,24 @@ ETF Agent 的既有并发实践采用了相近的分工：独立短问单独回�
 *交互分流示意：目标明确时直接携带目标，不让用户每次重新解释自己正在修改什么。*
 
 [放大查看完整矢量图](../visuals/a25-client/p-intents.svg)
+
+<span id="想聊就聊-没收-ai-对话框的中止按钮-一天让你的-agent-支持异步后台深度研究"></span>
+<span id="一、把研究交出去-聊天框就不应该变成进度条"></span>
+<span id="二、用户新说的一句话-到底是在问问题-还是修改研究"></span>
+<span id="三、-已收到调整-和-研究真的采用了调整-不是一回事"></span>
+<span id="四、真正的并发-不是同时出现几个转圈动画"></span>
+<span id="五、一次-取消-差点让整项研究提前收尾"></span>
+<span id="六、交互做成了-不等于每份研究都已经做对"></span>
+<span id="七、最值得复制的-不是后台面板-而是任务关系"></span>
+<span id="延伸阅读与交流"></span>
+
+## 真实案例提醒：任务纠偏不是把整项研究停掉
+
+2026-10 一次历史交互，后台研究“纳斯达克大跌”、前台独立问黄金与美债、再把 A 股对比原话交给目标研究。交接发生不证明数据足够，报告一度只能给出有缺口的分析框架；另一次正常完成的研究仍出现根据措辞推断“跟踪约束严一倍”的错误，随后回到一手材料更正，原报告和更正分别保存。
+
+更重要的两个工程反例值得验收：临时回答行被正式历史替换，流仍向旧消息 ID 更新；会话 A 的未送达草稿被迟到回执写进 B。应按原 Run/消息承载者和当前 Conversation/Scope 保存，旧响应不能清空用户后来输入的内容。请求级纠偏是为新要求让位，不能压成“停止整个 Run”的通用取消码；原预算、已结算效果和未知消耗必须复用。前台能继续说话，后台继续取证，最终回答满足要求，是三件须分别核对的事实。
+
+[历史原文](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/agent-background-research-collaborative-experience.md)保留四张原示意或历史截图、条件与受控/真实验收分界。旧“一天”、当时并发数及布局不是现行产品承诺。本篇使用自己的可解释布局图，不将旧截图当最新 GUI。
 
 ## 五、结果开始出现时，先让人读懂，再考虑动画
 
@@ -262,7 +280,7 @@ ETF Agent 的既有并发实践采用了相近的分工：独立短问单独回�
 
 [1] ETF Agent，[Agent 的渐进式回答：怎样保持研究过程连贯](https://hpoenixf.com/fundlix-article/articles/agent-progressive-answer-coherence)。
 
-[2] ETF Agent，[异步后台研究与前台并发交互实践](https://hpoenixf.com/fundlix-article/articles/agent-background-research-collaborative-experience)。
+[2] ETF Agent，[异步后台研究与前台并发交互实践](https://hpoenixf.com/fundlix-article/articles/agent-client-interaction-panorama#想聊就聊-没收-ai-对话框的中止按钮-一天让你的-agent-支持异步后台深度研究)。
 
 [3] ETF Agent，[Agent 引用系统设计：从来源签发、版本绑定到独立复核](https://hpoenixf.com/fundlix-article/articles/ai-citations-do-not-prove-reliability)。
 

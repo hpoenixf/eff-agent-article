@@ -40,7 +40,7 @@ readingBrief:
 
 > **Architecture snapshot: October 24, 2026.** A self-contained explanation of six architectural layers, more than forty capability owners and twenty-six core responsibility handoffs. It incorporates concurrent research, accurate tool presentation, evidence, computation, durable human interaction and recovery.
 
-[Essay catalogue](/en/catalog) · [Capability architecture gallery](/en/gallery) · [Background research experience](/en/articles/agent-background-research-collaborative-experience)
+[Essay catalogue](/en/catalog) · [Capability architecture gallery](/en/gallery) · [Background research experience](/en/articles/agent-client-interaction-panorama#keep-chatting-taking-the-stop-button-out-of-the-way—adding-async-background-research-to-an-agent-in-a-day)
 
 Consider a **synthetic** request: “Which industries dominate my funds, and how much do their holdings overlap? Use fund documents, and identify the evidence you could not obtain.” To the user, it is a sentence. To the system, the sentence starts a chain of authenticated work, model input, tool actions, evidence consumption, calculation, publication, and later questions. A correct answer depends less on the number of features than on whether each responsibility hands off the right facts.
 
@@ -288,7 +288,7 @@ One long background Run can analyze the funds while a short foreground Run answe
 
 <span id="layer-2"></span>
 
-**Go deeper · Entry and multi-run research:** [Entry decisions](/en/articles/022-agent-entry-from-intent-to-direct-research) · [Root-owned subagents](/en/articles/agent-subagent-context-specialization) · [Chat alongside background research](/en/articles/agent-background-research-collaborative-experience) · [Model and Runtime responsibilities (Chinese original)](/articles/agent-model-runtime-mcp-skill-boundaries)
+**Go deeper · Entry and multi-run research:** [Entry decisions](/en/articles/022-agent-entry-from-intent-to-direct-research) · [Root-owned subagents](/en/articles/agent-subagent-context-specialization) · [Chat alongside background research](/en/articles/agent-client-interaction-panorama#keep-chatting-taking-the-stop-button-out-of-the-way—adding-async-background-research-to-an-agent-in-a-day) · [Model and Runtime responsibilities (Chinese original)](/articles/agent-model-runtime-mcp-skill-boundaries)
 
 ## Layer two: context and reusable methods
 
@@ -647,7 +647,7 @@ As of October 24, 2026, HIO Stages A–D have completed their stated local provi
 
 <span id="layer-6"></span>
 
-**Go deeper · Publication and recovery:** [Publication](/en/articles/019-agent-answer-publication) · [Progressive answer coherence](/en/articles/agent-progressive-answer-coherence) · [Background delivery by deadline](/en/articles/agent-asynchronous-research-time-bound-delivery) · [Collaborative background research](/en/articles/agent-background-research-collaborative-experience)
+**Go deeper · Publication and recovery:** [Publication](/en/articles/019-agent-answer-publication) · [Progressive answer coherence](/en/articles/agent-progressive-answer-coherence) · [Background delivery by deadline](/en/articles/agent-asynchronous-research-time-bound-delivery) · [Collaborative background research](/en/articles/agent-client-interaction-panorama#keep-chatting-taking-the-stop-button-out-of-the-way—adding-async-background-research-to-an-agent-in-a-day)
 
 ## Layer six: observing facts and evaluating answers
 

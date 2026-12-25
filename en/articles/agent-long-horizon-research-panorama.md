@@ -13,9 +13,13 @@ readingBrief:
     - "Using bounded engineering checks as proof of real financial research quality; the full task walkthrough uses a synthetic example."
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 # Long-Horizon Research Panorama: Continuing Across Context, Interruptions and Time
 
-For the engineering investigations behind sustained execution, see [Engineering Half-Hour Agent Research](./agent-half-hour-research-engineering-practice.md): accumulated CPU work, context rereads, summary adoption, and report convergence.
+For the historical engineering investigations behind sustained execution, see [Engineering Half-Hour Agent Research](#designing-half-hour-agent-research-from-ordinary-research-to-reliable-delivery): accumulated CPU work, context rereads, summary adoption, and report convergence.
 
 ![Long-horizon research: contexts change while facts and deliverables remain connected](../../visuals/en/panorama-long-research/cover.svg)
 
@@ -25,7 +29,7 @@ The model may not be failing for lack of effort. It might not have read the esse
 
 “Long-horizon” has no universal duration or token threshold here. It means **the research task outlives what one request, one context window or one uninterrupted process can carry**. Larger windows and longer timeouts postpone some constraints. They do not tell us whether research is advancing, whether it is time to deliver, or what justifies continuing after an interruption.
 
-We follow one teaching task throughout. The fund example, its numbers and the walkthrough explain mechanisms; actual engineering observations are identified separately. They are not assembled into a claim that one end-to-end investment study has been completed. The relationship we want to establish is simple: **new evidence changes research judgments, original records retain what happened, and supported work products reach the user as they become useful.**
+We follow one teaching task throughout. The early research-loop design and half-hour troubleshooting observations below are historical private design evidence, not qualification of current public Fundlix. The formal module map gives current implementation boundaries. The fund example, its numbers and the walkthrough explain mechanisms; actual engineering observations are identified separately. They are not assembled into a claim that one end-to-end investment study has been completed. The relationship we want to establish is simple: **new evidence changes research judgments, original records retain what happened, and supported work products reach the user as they become useful.**
 
 ## 1. Separate Four Objects Often Called a Session
 
@@ -232,9 +236,60 @@ Let the original synthetic task experience several changes, and ask whether each
 
 This is a design exercise, not an acceptance record claiming every combination was executed. Its purpose is to expose what each handoff retains, what it changes and who is responsible.
 
+<span id="designing-half-hour-agent-research-from-ordinary-research-to-reliable-delivery"></span>
+<span id="_1-what-changes-from-ordinary-to-long-running-research"></span>
+<span id="_2-define-the-deliverable-then-assemble-the-architecture"></span>
+<span id="begin-with-three-existing-integration-seams"></span>
+<span id="_3-how-does-the-loop-advance—and-recognize-an-opportunity-to-finish"></span>
+<span id="represent-next-steps-as-revisable-research-questions"></span>
+<span id="hand-off-a-new-requirement-while-a-request-is-running"></span>
+<span id="delegate-independent-questions-retain-synthesis-in-the-main-model"></span>
+<span id="_4-protect-delivery-with-explicit-budgets-and-finalization-reserves"></span>
+<span id="integrate-accounting-first-then-exercise-finalization"></span>
+<span id="_5-manage-material-and-process-history-to-preserve-direction"></span>
+<span id="externalize-material-without-emptying-the-working-desk"></span>
+<span id="summarize-the-process-preserve-original-facts"></span>
+<span id="_6-preserve-work-across-interruptions"></span>
+<span id="connect-save-boundaries-and-interruption-exits-separately"></span>
+<span id="keep-history-processing-affordable"></span>
+<span id="_7-connect-progress-reports-and-limited-finalization"></span>
+<span id="show-current-text-to-the-model-then-revise-by-identity"></span>
+<span id="keep-optional-observation-off-the-answer-commit-wait-chain"></span>
+<span id="what-does-the-system-protect-when-something-goes-wrong"></span>
+<span id="_8-implement-the-answer-path-first-then-extend-sustained-research"></span>
+<span id="check-revised-reasoning-not-only-revised-numbers"></span>
+<span id="engineering-half-hour-agent-research-from-execution-budgets-to-a-complete-report"></span>
+<span id="_1-give-research-room-to-work—and-room-to-finish"></span>
+<span id="exploration-must-leave-an-opportunity-to-write"></span>
+<span id="a-running-loop-must-actually-adopt-an-approved-upgrade"></span>
+<span id="_3-externalize-results-without-emptying-the-working-desk"></span>
+<span id="an-attempt-that-made-the-working-set-too-small"></span>
+<span id="_4-a-summary-must-reach-the-subsequent-work"></span>
+<span id="allow-a-possible-improvement-then-measure-the-actual-one"></span>
+<span id="how-do-we-know-it-was-used"></span>
+<span id="_5-keep-the-extended-task-working-on-the-same-question"></span>
+<span id="_2-longer-research-also-accumulates-service-side-computation"></span>
+<span id="_6-sustained-research-still-needs-a-coherent-report"></span>
+<span id="apply-corrections-to-the-section-they-change"></span>
+<span id="finishing-is-part-of-the-research"></span>
+<span id="_7-what-should-you-inspect-in-your-own-agent-first"></span>
+
+## Minimal engineering path: verify three seams, then test a changed judgment
+
+Do not build another execution loop merely to support length. First connect three existing seams: actual request assembly containing the original task, adjustments and current context; tool proposals, real receipts and rereadable result identity; durable publication and independent readback of its exact revision. Prove a short synthetic fund comparison, then apply pressures: an old result leaves context and is reread by reference; exploration is exhausted while the original budget retains a closing opportunity; network/worker failure requires original readback rather than replaying unknown effects. The earlier 96KiB working-set sample caused repeated reads; a 192KiB sample processed eight documents with references. These separate observations illustrate measurement, not the current default or a universal optimum.
+
+A better quality experiment is **a genuine change of judgment**. Synthetic corrected evidence moves a return difference from −0.5 to −0.9 percentage points. The model may change the number while still making an unsupported claim about the fee contribution or treating the quoted fee as an attribution bound. Freeze the original material and question, wait until the first substantive conclusion is actually saved, then release the correction. Compare revisions for the updated value, reevaluated dependent explanation and preservation of unknown attribution. Releasing it before a substantive original conclusion tests later consumption, not correction. This is an evaluation criterion, not a production keyword gate.
+
+<figure>
+<picture><source media="(max-width: 700px)" :srcset="withBase('/diagrams/half-hour-research/evidence-revision-en-mobile.svg')" /><img :src="withBase('/diagrams/half-hour-research/evidence-revision-en.svg')" alt="Synthetic correction experiment: freeze the original conclusion, release evidence and evaluate number, explanation and unknown" loading="lazy" /></picture>
+<figcaption>Historical synthetic correction experiment, not measured current release quality. <a :href="withBase('/diagrams/half-hour-research/evidence-revision-en.svg')">Open full diagram</a></figcaption>
+</figure>
+
+The [fixed historical engineering article](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-half-hour-research-engineering-practice.md) preserves the seven desktop/mobile illustration sets and older budget, summary, and lock observations. Earlier private 60/90/120-minute settings and specific context handoffs belong to historical examples, not current public configuration promises.
+
 ## 11. What Existing Practice Establishes—and Where to Start
 
-The current private implementation has mechanisms for native research loops, result readback, Main context compaction, staged answers, same-Run recovery and explicit continuation. Actual interaction observations also cover overlapping background research and short questions, targeted corrections entering subsequent input, and report/history readback. Concurrent conversation remains disabled by default; these observations do not establish production enablement.
+The historical private implementation had mechanisms for native research loops, result readback, Main context compaction, staged answers, same-Run recovery and explicit continuation. Actual interaction observations also cover overlapping background research and short questions, targeted corrections entering subsequent input, and report/history readback. Concurrent conversation remains disabled by default; these observations do not establish production enablement.
 
 The recent native-output consumer repair connected a synthetic portfolio input, disclosure read, calculation and artifact-readback path. It resolved a real implementation gap, but the personal financial research enhancement remains unfinished overall. Autonomous model choices, complete business judgment and recovery combinations cannot be qualified by this bounded check. The “twice as strict” error also shows why research quality needs separate verification even after execution becomes coherent. Public teaching-project capabilities must be checked against their published releases, not inferred from this private-system panorama.
 
@@ -250,6 +305,6 @@ Long research is not meant to run forever. Every continuation should have a reas
 
 [Panorama series](/en/panorama) · [中文原文](/articles/agent-long-horizon-research-panorama)
 
-Further reading: [Background research and foreground interaction](agent-background-research-collaborative-experience.md) gives actual interaction cases; [Same-Run context compaction](agent-main-run-context-compaction.md) develops working-set reduction; [Disconnection and recovery](agent-disconnect-is-not-crash-recovery-contract.md) examines execution lifecycles; [Time-bounded asynchronous research](agent-asynchronous-research-time-bound-delivery.md) explains deadlines and staged delivery.
+Further reading: [Background research and foreground interaction](agent-client-interaction-panorama.md#keep-chatting-taking-the-stop-button-out-of-the-way—adding-async-background-research-to-an-agent-in-a-day) gives actual interaction cases; [Same-Run context compaction](agent-main-run-context-compaction.md) develops working-set reduction; [Disconnection and recovery](agent-disconnect-is-not-crash-recovery-contract.md) examines execution lifecycles; [Time-bounded asynchronous research](agent-asynchronous-research-time-bound-delivery.md) explains deadlines and staged delivery.
 
 More engineering practice is available in [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article). Star the repository to keep it handy.

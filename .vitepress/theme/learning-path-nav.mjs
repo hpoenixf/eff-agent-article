@@ -2,16 +2,16 @@ import { learningPathSlugs } from '../../book.mjs'
 
 // Presentation only. Article identity and reading order belong to book.mjs.
 const presentation = {
-  "open-etf-agent-material-version-workshop": {
+  "agent-research-assets-identity-version-lifecycle": {
     "zh": {
       "label": "资料换版实作",
       "title": "更新资料，保留旧依据",
-      "description": "登记两个版本，读回各次任务绑定的来源。"
+      "description": "理解资料身份与版本，登记两份合成费率表并核对原任务依据。"
     },
     "en": {
       "label": "Source version workshop",
       "title": "Update Sources Without Rewriting History",
-      "description": "Register two versions and check the source bound to each task."
+      "description": "Distinguish material identity and version using two synthetic fee sheets and frozen task sources."
     }
   },
   "agent-task-session-run-worker-schedule": {
@@ -134,18 +134,6 @@ const presentation = {
       "description": "Import documents, inspect a report and continue your research."
     }
   },
-  "open-etf-agent-evidence-and-history-workshop": {
-    "zh": {
-      "label": "证据与回读",
-      "title": "缺资料时收窄结论，保留研究历史",
-      "description": "用 ETF 周报看外部来源如何降级，并重开原报告核对证据。"
-    },
-    "en": {
-      "label": "Evidence and readback",
-      "title": "Narrow the Claim, Keep the Research Record",
-      "description": "Use an ETF report to see what happens when an optional source fails, then reopen the original record."
-    }
-  },
   "open-etf-agent-verify-and-reopen-research": {
     "zh": { "label": "查证与回读", "title": "核对来源，再重开原回答", "description": "一轮研究从选择模式、辨认原文，到回读、追问、每日对照和账户隔离。" },
     "en": { "label": "Evidence and readback", "title": "Check the Source, Then Reopen the Answer", "description": "Use one ETF question to choose a mode, check sources, recover an answer, compare days and keep accounts separate." }
@@ -201,9 +189,9 @@ const stageViews = [
   { key: 'workshop', slug: 'open-etf-agent-research-project-workshop', width: 1280, height: 840,
     zh: '带入自己的资料，沿 v0.20 本地练习检查任务、报告和可回查来源。',
     en: 'Bring your own materials and inspect the task, saved report and sources in the v0.20 local workshop.' },
-  { key: 'panorama', slug: '017-prompt-to-answer-six-layer-panorama-v3', width: 2960, height: 1824,
-    zh: '回到更广的六层系统设计，查看职责与交接；不等于公开实现的功能清单。',
-    en: 'See responsibilities and handoffs across the broader six-layer design—not a public implementation feature checklist.' }
+  { key: 'panorama', slug: '017-prompt-to-answer-six-layer-panorama-v3', width: 2240, height: 2650,
+    zh: '正式 v2.2.2 公开图：41 个模块、8 个调用点；43 篇独立主读见现行专题。历史 47 Owner 另留索引。',
+    en: 'Formal v2.2.2 public map: 41 modules and 8 call sites. The guide has 43 primary readings; the historical 47-Owner index is separate.' }
 ]
 
 export function learningPathStages(english = false) {
@@ -214,7 +202,7 @@ export function learningPathStages(english = false) {
       key: view.key, slug, label: presentation[slug][language].label, description: view[language],
       href: `${english ? '/en' : ''}/articles/${slug}`,
       src: view.key === 'panorama'
-        ? `/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-${language}.svg`
+        ? `/visuals/fundlix/module-map${english ? '' : '.zh-CN'}.svg`
         : view.key === 'workshop'
           ? `/diagrams/open-workshop/six-layers-${language}.svg`
           : `/visuals/learning-stage-maps/${view.key}-${language}.svg`,

@@ -261,6 +261,20 @@ node src/etf-compare-cli.mjs \
 
 这次练习的判断可以用在任何报告里：**能回查原文，解决的是数字从哪来；能复算，解决的是数字怎么得出；两边口径一致，才解决要不要放在一起比。** 遇到日期不一致，应该先换成同日快照，而不是请模型替缺失的数字找一个解释。参见[固定版本的离线比较说明](https://github.com/hpoenixf/open-etf-agent/blob/cc5342888054fe439984903d98bfa5b45a46d69e/docs/etf-comparison-report.md)。
 
+<span id="从能回答到可信任-研究-agent-必须保存结论成立的条件"></span>
+<span id="一、用户需要的是有边界的判断-不是完整感的文字"></span>
+<span id="二、证据是否-可选-由问题决定-不由工具决定"></span>
+<span id="三、真正的降级-是主动缩小自己声称知道的范围"></span>
+<span id="四、历史保存的是当时的认识-不是下一次重新生成的答案"></span>
+<span id="五、用一次练习-把-证据-和-历史-放到同一张验收表"></span>
+<span id="结语-可靠研究不要求没有缺口-而要求缺口不会消失"></span>
+
+## 缺的是工具，还是结论成立的证据？
+
+假设一份 ETF 周报要求说明书条款、本周场内价格变化、基金公司的解释。说明书原文已读，行情取不到，另一篇只有搜索摘要。合理结果是引用条款、价格留未知、公司解释标记未核实。**工具可选，不代表结论所需的证据可省**。原文支持该指标、日期和范围才允许发表；不把外部摘要当指定原文，也不因为一个来源缺失抹掉其他已核实部分。
+
+固定公开 v0.38 可选 Wind 路径曾取场内 ETF 交易所未复权日收盘价，不是净值或含分红再投资总收益；三者不能互相代替。[v0.38 发布记录](https://github.com/hpoenixf/fundlix/releases/tag/v0.38.0)及 [v0.39 本机离线 GUI](https://github.com/hpoenixf/fundlix/blob/v0.39.0/docs/local-gui.md)提供各自有界观察点。后者用合成材料生成报告、退出服务再读回原问题/原正文/原来源，不联网取行情，不证明真实模型投研质量。重新研究新证据须新 Run，不能把确认丢失后的新草稿悄悄塞进原提交。完整流程图、旧 GUI 练习和五类负例见[固定历史稿](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/open-etf-agent-evidence-and-history-workshop.md)。
+
 ## 完成这一篇以后，应该学会什么
 
 你可以做一个很小的练习：在教学报告中分别放入费用周期错误、引用错位和缺条件三种问题。先自己写下检查依据，再观察复核模型能否定位它们。不要只数它说中了几项，也要看它有没有新增错误指控。
@@ -278,6 +292,6 @@ node src/etf-compare-cli.mjs \
 
 上一篇：[专家、Subagent、Review、Judge：都是另一个模型，为什么不是同一回事？](agent-expert-subagent-review-judge.md)。
 
-下一篇：[资料更新以后：让 Agent 用新版继续研究，旧报告还能查证](open-etf-agent-material-version-workshop.md)。
+下一篇：[一份研究报告，为什么需要先变成「资产」？](agent-research-assets-identity-version-lifecycle.md)。
 
 <!-- introductory-series-links:end -->
