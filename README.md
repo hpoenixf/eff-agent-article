@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2026-12-26 · 更新 · [BABA 和 09988 都是阿里，为什么要重建任务？](articles/editing-recurring-task-identity.md)
 - 2026-12-25 · 更新 · [Publication：为什么需要独立发布系统](articles/019-agent-answer-publication.md)
 - 2026-12-25 · 更新 · [Extension Host：从功能机到智能机](articles/020-agent-extension-host-smartphone.md)
-- 2026-12-25 · 更新 · [Memory：从保存、召回到安全遗忘](articles/026-agent-memory-forget-durable-effects.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
