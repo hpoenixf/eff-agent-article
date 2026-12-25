@@ -58,3 +58,5 @@ node --test --test-name-pattern='two native Watch slots' test/scheduled-smtp-dai
 这没有承诺现实世界的「每封必达」。它证明的是更小也更有用的一件事：**即便系统暂时不能确定邮件去了哪里，读者还有原文可读，系统也不会靠再寄一封来掩盖不确定。**
 
 延伸阅读：[怎样证明报告本身已经交付](./open-etf-agent-prove-delivery.md)；[网页没读全时，原文该怎么写](./open-etf-agent-daily-report-missing-source.md)。
+
+如果邮件还在队列里，用户却换了盯盘对象呢？可以接着看[换了两次对象，第一封提醒还该不该发](./editing-recurring-task-identity.md)。
