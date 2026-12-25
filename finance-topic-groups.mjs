@@ -13,6 +13,7 @@ export const financeTopicGroups = {
     "agent-atomic-portfolio-report-production"
   ],
   "b2": [
+    "agent-evaluation-environment-design",
     "financial-agent-trustworthy-evidence-chain",
     "financial-agent-python-result-consumption",
     "rag-retrieval-evaluation-evidence"
