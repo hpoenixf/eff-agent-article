@@ -356,7 +356,7 @@ cli=./node_modules/.bin/agent-engineering-suite
 "$cli" doctor --require ops --json
 ```
 
-The third line prints `/preflight stage release/1.2.3` and `submitted: false`. You have a title. The next line previews the files to install, and `--apply` writes Ops into the project. The last command checks that installation. To inspect a host claim, run `"$cli" ops doctor job.log` on the exported job log. [Try an offline replay](/en/articles/github-issue-start-service-receipt).
+The third line prints `/preflight stage release/1.2.3` and `submitted: false`. You have a title. The next line previews the files to install, and `--apply` writes Ops into the project. The last command checks that installation. To inspect a host claim, run `"$cli" ops doctor job.log` on the exported job log. [Try an offline replay](/en/articles/fundlix-operations-panorama#did-the-server-act-on-my-github-issue).
 
 ### One Issue, three requests
 

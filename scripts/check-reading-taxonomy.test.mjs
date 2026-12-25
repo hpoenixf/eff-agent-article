@@ -433,7 +433,7 @@ test('execution identity panorama keeps its learning route, localized figures an
 
 test('application engineering has one canonical identity and complete bilingual essays', () => {
   const app = collection('application')
-  const expected = ["agent-app-compose-first-deployment","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-connection-diagnostics","agent-app-fixed-preview-release","fundlix-operations-panorama","github-actions-release-costs","github-issue-start-service-receipt","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-transactional-notification-outbox","agent-app-identity-provider-migration","fundlix-credential-lifecycle-panorama","agent-app-versioned-ai-writeback"]
+  const expected = ["agent-app-compose-first-deployment","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-fixed-preview-release","fundlix-operations-panorama","github-actions-release-costs","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-transactional-notification-outbox","agent-app-identity-provider-migration","fundlix-credential-lifecycle-panorama","agent-app-versioned-ai-writeback"]
   assert.deepEqual(slugs(app), expected)
   for (const slug of expected) {
     assert.ok(englishArticleSlugs.includes(slug))
@@ -953,6 +953,65 @@ test('consolidated release, engineering and lifecycle readings retain legacy fra
    assert.ok(page.includes('search: false'));
    assert.ok(page.includes(']('+row.target+'.md)'));
    for(const id of ids){assert.ok(page.includes('id="'+id+'"'));assert.ok(receiving.includes('id="'+id+'"') || (old==='agent-disconnect-is-not-crash-recovery-contract' && ((id==='延伸阅读'&&receiving.includes('## 延伸阅读'))||(id==='further-reading'&&receiving.includes('## Further reading')))));}
+   assert.ok(receiving.includes('https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/'+prefix+'articles/'+old+'.md'));
+  }
+ }
+});
+
+
+test('consolidated historical operation entry and diagnostic readings retain legacy fragments', async () => {
+ const {mergedArticles}=await import('../book.mjs');
+ const rows={
+  "github-issue-start-service-receipt": {
+    "target": "fundlix-operations-panorama",
+    "zh": [
+      "用-github-issue-启动服务-怎么知道服务器真的执行了",
+      "谁确认工单完成",
+      "让-issue-只表达一个动作",
+      "在第一步就可能踩坑",
+      "用昨天的正确答案考今天的请求",
+      "等了十五分钟-主机到底领没领",
+      "在自己电脑上重放一次超时",
+      "日志里全是成功-为什么还不能说换版完成",
+      "试着只改一个值"
+    ],
+    "en": [
+      "did-the-server-act-on-my-github-issue",
+      "what-confirms-completion-of-an-issue",
+      "give-the-issue-one-job",
+      "a-failure-before-the-first-network-call",
+      "try-yesterday-s-correct-answer-on-today-s-request",
+      "did-the-host-claim-the-request-before-the-window-closed",
+      "replay-a-timeout-locally",
+      "what-if-every-line-is-green-but-the-handoff-is-missing",
+      "change-one-value"
+    ]
+  },
+  "agent-app-connection-diagnostics": {
+    "target": "fundlix-operations-panorama",
+    "zh": [
+      "agent-服务器连不上-怎样区分云控制台、ssh、git-和应用故障",
+      "第一组证据-客户端到底连向哪里",
+      "第二组证据-主机和仓库是否指向预期对象",
+      "两次看起来一样的「站打不开」",
+      "恢复访问之后-仍然要检查应用"
+    ],
+    "en": [
+      "when-an-agent-server-is-unreachable-separate-console-ssh-git-and-application-failures",
+      "first-evidence-where-does-the-client-connect",
+      "second-evidence-are-the-host-and-repository-the-intended-objects",
+      "two-different-versions-of-the-site-is-down",
+      "after-recovering-access-verify-the-application"
+    ]
+  }
+};
+ for(const [old,row] of Object.entries(rows)){
+  assert.equal(mergedArticles[old],row.target);
+  for(const [prefix,ids] of [['',row.zh],['en/',row.en]]){
+   const page=text(prefix+'articles/'+old+'.md'), receiving=text(prefix+'articles/'+row.target+'.md');
+   assert.ok(page.includes('search: false'));
+   assert.ok(page.includes(']('+row.target+'.md)'));
+   for(const id of ids){assert.ok(page.includes('id="'+id+'"'));assert.ok(receiving.includes('id="'+id+'"'));}
    assert.ok(receiving.includes('https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/'+prefix+'articles/'+old+'.md'));
   }
  }

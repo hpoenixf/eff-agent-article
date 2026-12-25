@@ -199,6 +199,36 @@ git diff --stat v2.1.1 "$candidate"
 
 [固定旧专题](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/who-upgrades-the-deployment-receiver.md)保留 A/R1/R2 三图、切换语义、合成反向授权演练及原始工程取舍。
 
+
+
+<span id="用-github-issue-启动服务-怎么知道服务器真的执行了"></span>
+<span id="谁确认工单完成"></span>
+<span id="让-issue-只表达一个动作"></span>
+<span id="在第一步就可能踩坑"></span>
+<span id="用昨天的正确答案考今天的请求"></span>
+<span id="等了十五分钟-主机到底领没领"></span>
+<span id="在自己电脑上重放一次超时"></span>
+<span id="日志里全是成功-为什么还不能说换版完成"></span>
+<span id="试着只改一个值"></span>
+
+## 旧工单回执案例：登记、领取、执行和运行现场必须独立
+
+早期 GitHub Issue 轮询方式的经验值得保留，不是建议再维护独立接收器。一次预发预检只看到登记，超过领取窗口没有回执；后来按原日志关联，发现请求 59 秒已到主机，随后是输入拒绝。2026-12-21 另一条只读预检实际记录（北京时间）14:59:17 QUEUED、14:59:29 CLAIMED 与 RUNNING、14:59:36 SUCCEEDED；两角色在运行、唯一调度租约、重启列表空，证明检查而非启动了进程。两端时钟不同，不能据此精算网络延迟。
+
+每个请求随机值只让回执配对，不能认证主机（读到请求的人也能计算摘要）；从可信受认证渠道读原回执，独立核对环境、请求、时效、角色和制品摘要。领取后超时保留原请求未知状态，不能擅自重发或把 start 升级为 restart。历史入口曾有不同工作目录下 `python -I -B` 导入失败的问题，真正测试应使用同样入口与参数，不只检查能 import 的函数。
+
+**只读教学练习（固定旧版，不是现行启动入口）：** 在空练习目录、Node.js 26.15.1 上，安装历史固定包需要联网；以下命令只读合成记录，不使用密钥、数据库或模型，也不启动服务。
+
+```sh
+npm init -y
+npm install --save-exact --ignore-scripts --no-audit --no-fund @fundlix/suite@0.5.1
+./node_modules/.bin/agent-engineering-suite ops status node_modules/@fundlix/suite/skills/aes-ops/example.json --issue 17
+```
+
+原练习预期工单 `17`、历史状态 `SUCCEEDED` 和 `source: saved-events`；它说明观察证据来自合成已存事件，不是生产执行回执。
+
+[固定历史全文](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/github-issue-start-service-receipt.md)保留 Suite 0.4.0/0.5.1 合成离线记录、删 handoff 的反例、旧随机值错配、完整教学图与命令；它们不执行任何生产动作，也不证明现行部署仍依赖 Issue 或独立服务器逻辑。新的通用部署入口与产品自验证仍需对原请求和实际结果讲同样的证据链。
+
 ### 先把新包装在旁边
 
 主机把已登记的包取到独立目录，核对摘要、包内收据和安装器，绑定本环境的配置。下载慢、文件坏了或缺一项授权，都可以在旧服务还在工作时处理。磁盘上同时有两套程序很有用，尤其是需要回退的时候。让两套程序同时接管任务，风险就完全不同了。
@@ -591,6 +621,20 @@ v2.1.2 没有数据库迁移。换一个能说明取舍的例子。假设晨报�
 
 若正常用户能打开旧报告，只有新代码取不下来，就先保住当前服务，核对仓库访问和制品来源。若管理入口可用，本机能读报告，外部用户却连页面都打不开，就沿域名解析、证书、反向代理和应用监听逐层定位。若只有旧报告打不开，回到数据归属、读取权限和数据库连接。做完这几项，通常已经能决定是否需要动应用进程。
 
+
+
+<span id="agent-服务器连不上-怎样区分云控制台、ssh、git-和应用故障"></span>
+<span id="第一组证据-客户端到底连向哪里"></span>
+<span id="第二组证据-主机和仓库是否指向预期对象"></span>
+<span id="两次看起来一样的「站打不开」"></span>
+<span id="恢复访问之后-仍然要检查应用"></span>
+
+## 用两个只读对照定位站点打不开
+
+管理员进不了云控制台，但外部 TLS 和同一历史报告仍可读，意味着尚未证明用户业务故障；先恢复管理权限，不重启应用。另一种情况是控制台可用、SSH 超时、网页 502：先确认外部 DNS 指向被调查的代理，再从可信、已授权的主机入口区分本机报告可读但外部失败（代理/证书/监听）与本机也失败（应用启动或配置）。若健康正常而业务 503/旧报告不可读，核对应用实际使用的库、schema、权限和原报告 ID，不在目标不明时迁移。
+
+常用先验检查是保留原超时/拒绝/公钥认证错误，仅核对最终目标、端口与身份；本机只读监听、容器状态、健康/就绪与源码制品身份。Git remote/分支授权不同于主机登录身份；SSH host key 必须正常核验。本例是隔离教学、没有操作真实主机，[固定旧全文](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/agent-app-connection-diagnostics.md)保留完整命令与错误分流表。重点不在工具名，而在两点对照能排除什么原因。
+
 ### 什么情况下可以再试一次
 
 | 已知事实 | 合理的下一步 |
@@ -654,7 +698,7 @@ v2.1.2 没有数据库迁移。换一个能说明取舍的例子。假设晨报�
 
 - **第一次自托管**　[最小部署](/articles/agent-app-compose-first-deployment#一个人如何低成本部署自己的-ai-agent) · [Compose 与 HTTPS](/articles/agent-app-compose-first-deployment) · [数据库就绪](/articles/agent-app-database-readiness) · [固定预发](/articles/agent-app-fixed-preview-release)
 - **发行与评测**　[原答与评分](/articles/fundlix-eval-release-evidence-panorama) · [同版换包](/articles/fundlix-eval-release-evidence-panorama#从-8-10-到-10-10-同一个版本为什么保留两份成绩) · [异步收取](/articles/github-actions-release-costs#真测还在跑-github-actions-可以先退出吗) · [流水线费用](/articles/github-actions-release-costs)
-- **主机交接**　[历史交接组件演练](#部署程序也要升级-谁来更新它) · [启动回执](/articles/github-issue-start-service-receipt) · [进程恢复](/articles/agent-app-durable-job-queue#web-挂了-为什么要让-worker-继续跑) · [连接排障](/articles/agent-app-connection-diagnostics)
+- **主机交接**　[历史交接组件演练](#部署程序也要升级-谁来更新它) · [启动回执](#用-github-issue-启动服务-怎么知道服务器真的执行了) · [进程恢复](/articles/agent-app-durable-job-queue#web-挂了-为什么要让-worker-继续跑) · [连接排障](#agent-服务器连不上-怎样区分云控制台、ssh、git-和应用故障)
 - **任务与数据**　[持久队列](/articles/agent-app-durable-job-queue) · [数据库锁](/articles/agent-postgres-locks-and-async-boundaries) · [版本化写回](/articles/agent-app-versioned-ai-writeback) · [冷恢复](/articles/agent-app-postgres-cold-restore)
 - **身份与权限**　[服务凭证](/articles/fundlix-credential-lifecycle-panorama) · [登录迁移](/articles/agent-app-identity-provider-migration) · [账号找回](/articles/agent-app-identity-provider-migration#个人-agent-的账户恢复-忘记密码不只是发一封邮件)
 - **通知渠道**　[事务 Outbox](/articles/agent-app-transactional-notification-outbox) · [邮件投递](/articles/agent-app-email-delivery) · [Lark 群通知与个人订阅](/articles/agent-app-lark-notifications) · [企业微信](/articles/agent-app-lark-notifications#为个人-agent-接入企业微信-用群机器人交付研究提醒)
