@@ -8,7 +8,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parse, NodeTypes } from '@vue/compiler-dom'
+import { fromHtmlIsomorphic } from 'hast-util-from-html-isomorphic'
 import { collections, historicalEditions } from '../book.mjs'
 import { englishArticleSlugs, historicalEnglishArticleSlugs } from '../book.en.mjs'
 import { canonicalUrl, languageAlternates } from '../seo-routes.mjs'
@@ -108,27 +108,27 @@ export async function verifySourceLock(lock){
 }
 
 function activeElements(html,tag){
-  const root=parse(html,{comments:false})
+  // Use the same browser-compatible HTML parsing contract as the existing
+  // legacy host. SSR markup can contain duplicate presentation attributes;
+  // parser normalization must not hide duplicate active link elements.
   const found=[]
   function walk(node){
-    if(node.type===NodeTypes.ELEMENT){
-      if(['script','style','noscript','template'].includes(node.tag))return
-      if(node.tag===tag){
-        found.push(Object.fromEntries(node.props.filter(p=>p.type===NodeTypes.ATTRIBUTE).map(p=>[p.name,p.value?.content??''])))
-      }
+    if(node.type==='element'){
+      if(['script','style','noscript','template'].includes(node.tagName))return
+      if(node.tagName===tag)found.push(node.properties??{})
     }
     for(const child of node.children??[])walk(child)
   }
-  walk(root)
+  walk(fromHtmlIsomorphic(html))
   return found
 }
-function hasRel(link,rel){return (link.rel??'').split(/\s+/).includes(rel)}
+function hasRel(link,rel){return Array.isArray(link.rel)&&link.rel.includes(rel)}
 function checkCanonical(html,path){
   const links=activeElements(html,'link')
   const canonical=links.filter(l=>hasRel(l,'canonical'))
   assert.equal(canonical.length,1,'Expected one active canonical: '+path)
   assert.equal(canonical[0].href,canonicalUrl(path),'Wrong canonical: '+path)
-  const alternates=links.filter(l=>hasRel(l,'alternate')&&l.hreflang).map(l=>[l.hreflang,l.href]).sort()
+  const alternates=links.filter(l=>hasRel(l,'alternate')&&l.hrefLang).map(l=>[l.hrefLang,l.href]).sort()
   const expected=languageAlternates(path,p=>existsSync(resolve(sourceRoot,p))).map(([,attrs])=>[attrs.hreflang,attrs.href]).sort()
   assert.deepEqual(alternates,expected,'Wrong language alternates: '+path)
 }

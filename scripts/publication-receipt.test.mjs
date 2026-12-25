@@ -24,6 +24,10 @@ test('active canonical and alternate hrefs, not inert lookalikes, are required',
  const path='articles/agent-in-15-minutes.md'
  const html=page(path)
  checkPublicationPage(html,path)
+ // Existing generated SSR pages contain repeated presentation-class attributes.
+ // Browser-compatible parsing must accept those, but never duplicate canonical links.
+ checkPublicationPage(page(path,'<div class="one" class="two">real SSR-like content</div>'),path)
+ assert.throws(()=>checkPublicationPage(html.replace('</head>','<link rel="canonical" href="'+canonicalUrl(path)+'"></head>'),path),/canonical/)
  assert.throws(()=>checkPublicationPage(html.replace('rel="canonical"','data-rel="canonical"'),path),/canonical/)
  assert.throws(()=>checkPublicationPage(html.replace('hreflang="zh-CN"','hreflang="wrong"'),path),/alternates/)
  assert.throws(()=>checkPublicationPage(html.replace(/<head>(.*?)<\/head>/s,'<head><template>$1</template></head>'),path),/canonical/)
