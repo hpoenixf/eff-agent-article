@@ -169,6 +169,8 @@ export const englishTitles = {
   "agent-personal-credits-shadow-accounting": "Agent Usage: Requests, Tokens and Shadow Credits"
 }
 export const englishArticleSlugs = [
+  "fund-account-returns",
+  "agent-counterfactual-replay",
   "agent-role-transition-across-six-layers",
   "agent-refactor-with-stable-contracts",
   "agent-app-transactional-notification-outbox",
