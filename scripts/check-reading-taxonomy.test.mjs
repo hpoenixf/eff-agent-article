@@ -139,7 +139,8 @@ test('one bilingual directory shares canonical order, collapsed groups and retir
   const source = text('.vitepress/config.mts').replace(/^import .*$/gm, '')
     .replace('export default defineConfig(', 'globalThis.config = defineConfig(')
     .replaceAll('import.meta.url', JSON.stringify(import.meta.url))
-  const context = { buildReadingSidebar, collections, englishCollections, englishArticlePath, openEtfSidebar, projectRepo, defineConfig: value => value,
+  const publication = await import('../publication-profile.mjs')
+  const context = { ...publication, buildReadingSidebar, collections, englishCollections, englishArticlePath, openEtfSidebar, projectRepo, defineConfig: value => value,
     SITE_URL: '', READER_LANGUAGES, filterSitemapItems, socialHead: () => [] }
   runInNewContext(source, context)
   const flatten = items => items.flatMap(item => item.items ? flatten(item.items) : [item.link])

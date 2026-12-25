@@ -1,3 +1,4 @@
+import { ARTICLE_BASE, ARTICLE_SITE_URL, PRODUCT_SITE_URL } from '../publication-profile.mjs'
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -14,7 +15,7 @@ const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match)
 
 // Backlink tests intentionally leave controlled markdown fixtures in test-output.
 // They must be excluded from published HTML, discovery metadata, and page/search assets.
-const fixtureRoute = /\/fundlix-article\/(?:en\/|public\/)?test-output(?:\/|#|$)/
+const fixtureRoute = new RegExp(ARTICLE_BASE + '(?:en/|public/)?test-output(?:/|#|$)')
 assert.ok([...listed].every(url=>!fixtureRoute.test(url)), 'Local test fixture entered the public sitemap')
 for (const pre of ['', 'en/', 'public/']) {
   assert.ok(!existsSync(resolve(output,pre+'test-output')), 'No built fixture HTML: '+pre+'test-output')
@@ -149,7 +150,7 @@ for (const htmlName of socialPages) {
   assert.equal(metaUrl.length, 1, 'One OG canonical URL required: ' + htmlName)
   assert.equal(metaTitle.length, 1, 'One OG title required: ' + htmlName)
   assert.equal(twitter.length, 1, 'Twitter summary card missing: ' + htmlName)
-  assert.ok(metaUrl[0].includes('https://hpoenixf.com/fundlix-article/'), 'Wrong social canonical: ' + htmlName)
+  assert.ok(metaUrl[0].includes(ARTICLE_SITE_URL), 'Wrong social canonical: ' + htmlName)
   const previous = descriptions.get(descriptionValue)
   // All current articles need distinct substantive descriptions; duplicates
   // mean the site-level fallback leaked back into the search index.
@@ -159,13 +160,13 @@ for (const htmlName of socialPages) {
 for (const filename of ['feed.xml', 'en/feed.xml']) {
   const rss = readFileSync(resolve(output, filename), 'utf8')
   assert.ok(rss.includes('<rss version="2.0">') && rss.includes('<item>'), 'Empty feed: ' + filename)
-  assert.ok(rss.includes('https://hpoenixf.com/fundlix-article/'), 'Wrong RSS host: ' + filename)
+  assert.ok(rss.includes(ARTICLE_SITE_URL), 'Wrong RSS host: ' + filename)
 }
 for (const home of ['index.html', 'en/index.html']) {
   const html = readFileSync(resolve(output, home), 'utf8')
   assert.ok(html.includes('github.com/hpoenixf/open-etf-agent'),
     'Runnable source entry must be visible in SSR homepage: ' + home)
-  const productUrl = 'https://hpoenixf.com/fundlix/' + (home.startsWith('en/') ? '' : 'zh-CN/')
+  const productUrl = PRODUCT_SITE_URL + (home.startsWith('en/') ? '' : 'zh-CN/')
   const productLinks = [...html.matchAll(/<a\b([^>]+)>([\s\S]*?)<\/a>/g)]
     .filter(([, attributes, label]) =>
       /VPNav(?:Bar|Screen)MenuLink/.test(attributes) && label.replace(/<[^>]*>/g, '').trim() === 'Fundlix')
@@ -363,9 +364,9 @@ for (const prefix of ['', 'en/']) {
   const html = readFileSync(resolve(output, route + '.html'), 'utf8')
   const slugs = [...html.matchAll(/data-exercise="([^"]+)"/g)].map(match => match[1])
   assert.deepEqual(slugs, ['agent-in-15-minutes', 'prompt-context-rag-memory', 'agent-ten-modules', 'tools-function-calling-mcp-skill', 'conversation-context-memory-checkpoints', 'agent-task-session-run-worker-schedule', 'open-etf-agent-v010-system-design', 'open-etf-agent-research-project-workshop'], 'Exercise order: ' + route)
-  for (const slug of slugs) assert.ok(html.includes('href="/fundlix-article/' + prefix + 'articles/' + slug + '"'), 'Missing localized lesson: ' + slug)
+  for (const slug of slugs) assert.ok(html.includes('href="' + ARTICLE_BASE + prefix + 'articles/' + slug + '"'), 'Missing localized lesson: ' + slug)
   const other = prefix ? 'getting-started' : 'en/getting-started'
-  assert.ok(html.includes('href="/fundlix-article/' + other + '"'), 'Missing language switch: ' + route)
+  assert.ok(html.includes('href="' + ARTICLE_BASE + other + '"'), 'Missing language switch: ' + route)
   for (const cmd of ['--case T1', '--case retrieve-reread', '--case skill-mcp', '--case compact-and-reread', 'src/specialist-cli.mjs run', 'src/research-cli.mjs run inspect']) assert.ok(html.includes(cmd), 'Missing runnable command: ' + route)
 }
 
@@ -376,7 +377,7 @@ for (const prefix of ['', 'en/']) {
   const html = readFileSync(resolve(output, route + '.html'), 'utf8');
   assert.ok(html.includes('hreflang="zh-CN"') && html.includes('hreflang="en"'), route);
   const links = [...html.matchAll(/<a\b[^>]*class="recommended-card"[^>]*href="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(links, recommendedReading(prefix ? 'en' : 'zh').flatMap(g => g.articles).map(a => '/fundlix-article' + a.href));
+  assert.deepEqual(links, recommendedReading(prefix ? 'en' : 'zh').flatMap(g => g.articles).map(a => ARTICLE_BASE.slice(0,-1) + a.href));
 }
 
 for (const pre of ['', 'en/']) {

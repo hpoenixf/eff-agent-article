@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { ARTICLE_BASE, PRODUCT_SITE_URL, publicationLinks } from '../publication-profile.mjs'
+import { ARTICLE_BASE, PRODUCT_SITE_URL, PUBLICATION_PROFILE, publicationLinks, migratePublicationHead } from '../publication-profile.mjs'
 import { handbookDownloadLinks } from '../handbook-download-links.mjs'
 import { openEtfSidebar } from '../open-etf-sidebar.mjs'
 import { projectRepo } from '../open-etf-topic.mjs'
@@ -66,6 +66,7 @@ export default defineConfig({
   description: '从真实工程问题出发，沿模块机制、架构判断和 AI 研发实践连续阅读，并以金融专题串联领域案例。',
   lang: READER_LANGUAGES.zh,
   base: ARTICLE_BASE,
+  vite: { define: { __FUNDLIX_PUBLICATION_PROFILE__: JSON.stringify(PUBLICATION_PROFILE) } },
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {
@@ -79,6 +80,7 @@ export default defineConfig({
     const legacy = isLegacyArticleRoute(relativePath)
     const noindex = legacy || isNonReaderRoute(relativePath)
     const heads = (pageData.frontmatter.head ??= [])
+    migratePublicationHead(heads)
     const english = relativePath.startsWith('en/')
     const description = seoDescription({
       title: pageData.title,

@@ -1,3 +1,4 @@
+import { ARTICLE_BASE, ARTICLE_SITE_URL, PRODUCT_SITE_URL } from '../publication-profile.mjs'
 // Real-browser regression for the built bilingual gallery and primary navigation.
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
@@ -11,7 +12,7 @@ mkdirSync(output, { recursive: true })
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2' }
 const server = createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost')
-  const relative = decodeURIComponent(url.pathname).replace(/^\/fundlix-article\//, '')
+  const relative = decodeURIComponent(url.pathname).replace(new RegExp('^'+ARTICLE_BASE), '')
   let file = resolve(root, relative || 'index.html')
   if (!file.startsWith(root + '/') && file !== root) { response.writeHead(403).end(); return }
   if (file.endsWith('/')) file += 'index.html'
@@ -21,7 +22,7 @@ const server = createServer((request, response) => {
   response.end(readFileSync(file))
 })
 await new Promise(done => server.listen(0, '127.0.0.1', done))
-const base = `http://127.0.0.1:${server.address().port}/fundlix-article/`
+const base = `http://127.0.0.1:${server.address().port}${ARTICLE_BASE}`
 const chrome = process.env.MERMAID_CHROME_PATH || ['/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync)
 let browser
 const observations = []
@@ -63,12 +64,12 @@ try {
     const moduleCount=collections.find(c=>c.id==='modules').chapters.reduce((n,c)=>n+c.items.length,0)
     assert.match(await page.$eval('.catalog-headline', n => n.textContent),new RegExp(String(moduleCount)))
     assert.equal(await page.$$eval('.chapter-card > ol > li', nodes => nodes.length),moduleCount)
-    for(const slug of ['fundlix-household-ledger-cashflow','fundlix-life-wealth-planning-constraints']) assert.ok(await page.$('.chapter-card a[href="/fundlix-article/'+prefix+'articles/'+slug+'"]'),slug)
+    for(const slug of ['fundlix-household-ledger-cashflow','fundlix-life-wealth-planning-constraints']) assert.ok(await page.$('.chapter-card a[href="' + ARTICLE_BASE+prefix+'articles/'+slug+'"]'),slug)
     // Expand the actual native sidebar groups and inspect their visible associated links.
     await page.$$eval('.VPSidebarItem.collapsed > .item', nodes => nodes.forEach(n => n.click()))
     const side = await page.$eval('.VPSidebar', n => n.innerText)
     assert.ok(side.includes(en ? 'Related reading' : '关联阅读'))
-    const sidebarDeep = await page.$('.VPSidebar a[href="/fundlix-article/' + prefix + 'articles/agent-deep-research-resource-and-delivery"]')
+    const sidebarDeep = await page.$('.VPSidebar a[href="' + ARTICLE_BASE + prefix + 'articles/agent-deep-research-resource-and-delivery"]')
     assert.ok(sidebarDeep && await sidebarDeep.isVisible())
     const clippedLabels = await page.$eval('.VPSidebar', sidebar => {
       const right = sidebar.getBoundingClientRect().right
@@ -89,7 +90,7 @@ try {
     await tag(en ? 'Open source' : '开源')
     assert.ok((await page.$eval('.chapter-grid', n => n.innerHTML)).includes('agent-subagent-context-specialization'), 'AND intersection retains the actual related match')
     await page.screenshot({ path: output + '/' + language + '-related-only.png', fullPage: true })
-    const relatedLink = await page.$('.chapter-related a[href="/fundlix-article/' + prefix + 'articles/agent-subagent-context-specialization"]')
+    const relatedLink = await page.$('.chapter-related a[href="' + ARTICLE_BASE + prefix + 'articles/agent-subagent-context-specialization"]')
     await relatedLink.click()
     await page.waitForFunction(() => location.pathname.includes('agent-subagent-context-specialization'))
     await page.goBack({ waitUntil: 'networkidle0' })
@@ -134,7 +135,7 @@ try {
       }).map(node => node.textContent)
     })
     assert.deepEqual(mobileClipping, [], '390px native sidebar labels fit horizontally; vertical scrolling remains allowed')
-    await page.$eval('.VPSidebar a[href="/fundlix-article/' + prefix + 'articles/agent-deep-research-resource-and-delivery"]', node => node.scrollIntoView({ block: 'center' }))
+    await page.$eval('.VPSidebar a[href="' + ARTICLE_BASE + prefix + 'articles/agent-deep-research-resource-and-delivery"]', node => node.scrollIntoView({ block: 'center' }))
     await page.screenshot({ path: output + '/' + language + '-sidebar-390.png' })
     assert.deepEqual(errors, [])
     observations.push({ language, canonicalModules: 41, total: articleCount, sidebarRelated: true, relatedOnlyAndFilter: true, uniqueResults: true, paginationAndBack: true, desktopAndMobileLabelsFit: true })

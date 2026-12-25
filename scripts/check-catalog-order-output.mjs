@@ -1,3 +1,4 @@
+import { ARTICLE_BASE, ARTICLE_SITE_URL, PRODUCT_SITE_URL } from '../publication-profile.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -42,7 +43,7 @@ export function checkCatalogOrderHtml(html, { language, kind, chronology = {} })
     const allLinks = /<details class="catalog-all-links"[^>]*>([\s\S]*?)<\/details>/.exec(html)?.[1]
     assert.ok(allLinks, 'All matching links remain discoverable without JavaScript pagination')
     const links = [...allLinks.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1])
-    assert.deepEqual(links, slugs.map(slug => '/fundlix-article' + (english ? englishArticlePath(slug) : '/articles/' + slug)))
+    assert.deepEqual(links, slugs.map(slug => ARTICLE_BASE.slice(0,-1) + (english ? englishArticlePath(slug) : '/articles/' + slug)))
     assert.match(html, /aria-current="page"/)
     assert.ok(html.includes(english ? 'Page 1 of ' : '第 1 / '))
   } else {
@@ -56,8 +57,8 @@ export function checkCatalogOrderHtml(html, { language, kind, chronology = {} })
     assert.ok(category, 'Existing categories stay discoverable in the first tab')
     assert.ok(!topics, 'Duplicate homepage topic pills are intentionally hidden; topic pages remain available')
     const links = fragment => [...fragment.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1])
-    assert.deepEqual(links(category), categoryLinks(language).map(item => '/fundlix-article' + item.href))
-    const prefix = '/fundlix-article/' + (english ? 'en/' : '')
+    assert.deepEqual(links(category), categoryLinks(language).map(item => ARTICLE_BASE.slice(0,-1) + item.href))
+    const prefix = ARTICLE_BASE + (english ? 'en/' : '')
     assert.equal((html.match(/role="tab"/g) || []).length, 6)
     assert.equal((html.match(/role="tabpanel"/g) || []).length, 6)
     assert.match(html, /id="reader-tab-catalog"[^>]*aria-selected="true"/)

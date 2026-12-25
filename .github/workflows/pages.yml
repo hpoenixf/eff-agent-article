@@ -94,6 +94,8 @@ jobs:
           test -f .vitepress/dist/index.html
           test -f .vitepress/dist/articles/017-prompt-to-answer-six-layer-panorama.html
           test -f .vitepress/dist/visuals/017-prompt-to-answer-six-layer-panorama/index.html
+      - name: Verify exact legacy publication receipt
+        run: node scripts/check-publication-receipt-output.mjs
       - name: Verify module and related navigation in a real browser
         run: node scripts/check-catalog-navigation-output.mjs
       - name: Verify gallery and primary navigation in a real browser

@@ -1,3 +1,4 @@
+import { ARTICLE_BASE, ARTICLE_SITE_URL, PRODUCT_SITE_URL } from '../publication-profile.mjs'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -12,7 +13,7 @@ const names = ['01-change-map','02-exposure','03-layer-map','04-harness','05-del
 const types = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.json':'application/json', '.png':'image/png', '.woff2':'font/woff2' }
 mkdirSync(output, { recursive: true })
 const server = createServer((request, response) => {
-  const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname).replace(/^\/fundlix-article\//, '')
+  const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname).replace(new RegExp('^'+ARTICLE_BASE), '')
   let file = resolve(root, path || 'index.html')
   if (!file.startsWith(root + '/') && file !== root) { response.writeHead(403).end(); return }
   if (file.endsWith('/')) file += 'index.html'
@@ -22,7 +23,7 @@ const server = createServer((request, response) => {
   response.end(readFileSync(file))
 })
 await new Promise(done => server.listen(0, '127.0.0.1', done))
-const base = 'http://127.0.0.1:' + server.address().port + '/fundlix-article/'
+const base = 'http://127.0.0.1:' + server.address().port + ARTICLE_BASE
 const chrome = process.env.MERMAID_CHROME_PATH || ['/opt/google/chrome/chrome','/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync)
 const observations = []
 let browser
