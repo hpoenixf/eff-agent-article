@@ -1,5 +1,5 @@
 ---
-title: "ETF Agent 与 LangGraph 深度对比：概念映射、状态恢复与研究交付"
+title: "自有研究 Harness 与 LangGraph：概念、状态恢复和交付的历史对照"
 description: "从 ETF Agent 曾经采用、后来退役 LangGraph 的真实经历出发，把图、状态、检查点、人机交互和子图对应到当前模块，解释两种设计的联系、差异与组合边界。"
 readingBrief:
   takeaways:
@@ -13,7 +13,11 @@ readingBrief:
     - "寻找两者的性能排名，或把私有主工程的全部能力当作开源版现成功能。"
 ---
 
-# ETF Agent 与 LangGraph 深度对比：概念映射、状态恢复与研究交付
+<span id="etf-agent-与-langgraph-深度对比-概念映射、状态恢复与研究交付"></span>
+
+# 自有研究 Harness 与 LangGraph：概念、状态恢复和交付的历史对照
+
+> **阅读边界：** 本文保留早期架构设计与对应的历史案例。现行公开 Fundlix 的模块、源码和验证范围请从[六层模块图](/open-etf-agent#module-map)核对，不能把旧图中的责任或旧框架实验直接当作今天的已实现模块。需要原截面时，参见[固定历史原文](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/articles/etf-agent-vs-langgraph.md)。
 
 ETF Agent 和 LangGraph 有一段直接的技术关系：我们曾经使用 LangGraph.js 组织研究循环，后来又把这层移除了。
 

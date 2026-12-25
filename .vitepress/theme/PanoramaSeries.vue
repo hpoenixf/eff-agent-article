@@ -89,8 +89,8 @@ const descriptions: Record<string, { zh: [string, string]; en: [string, string] 
     en: ['FINANCIAL DOMAIN PRINCIPLES', 'Distinguish general agent execution, financial domain capabilities and business products, including when a custom runtime is justified.']
   },
   'etf-agent-framework-comparison-panorama': {
-    zh: ['金融架构对照', '沿同一基金研究任务对照 Pi、Claude Agent SDK、LangGraph 与 ETF Agent，判断应复用什么、保留什么。'],
-    en: ['FRAMEWORK COMPARISON', 'Compare Pi, Claude Agent SDK, LangGraph and ETF Agent along one fund-research task to identify what to reuse and preserve.']
+    zh: ['金融架构对照', '用同一基金研究任务回看早期四类架构设计，区分通用框架与领域责任；现行 Fundlix 模块另见公开地图。'],
+    en: ['FRAMEWORK COMPARISON', 'Revisit four historical designs through one fund-research task; separate reusable frameworks from domain ownership. See the current Fundlix map for public implementation.']
   },
   'agent-knowledge-retrieval-end-to-end': {
     zh: ['RAG 全链路全景', '用一份公告走完解析切块、混合检索、上下文与引用回答，对照主流框架和项目实现。'],

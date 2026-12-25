@@ -1,0 +1,1363 @@
+{
+  "schemaVersion": 1,
+  "repository": "hpoenixf/fundlix",
+  "sourceCommit": "3db704a74bb53e78c37a81c3f034fb5c7f88b7d4",
+  "manifest": {
+    "schemaVersion": 2,
+    "reviewedVersion": "2.2.2",
+    "reviewedSource": "6d8161d8e007b191c7cf573f59741ab39658c211",
+    "articleSource": "https://github.com/hpoenixf/fundlix-article/blob/249f0b866f9446f33b57f186fbc6d35b5d82c119/articles/open-etf-agent-v010-system-design.md",
+    "evidence": "docs/handoffs/v2.2.2-release-preflight.md",
+    "layers": [
+      {
+        "id": "L1",
+        "title": {
+          "en": "Inputs & triggers",
+          "zh": "任务输入与触发"
+        },
+        "guide": {
+          "en": "docs/scheduled-tasks.md",
+          "zh": "docs/scheduled-tasks.zh-CN.md"
+        }
+      },
+      {
+        "id": "L2",
+        "title": {
+          "en": "Identity, session & context",
+          "zh": "身份、会话与上下文"
+        },
+        "guide": {
+          "en": "docs/project-context.md",
+          "zh": "docs/project-context.zh-CN.md"
+        }
+      },
+      {
+        "id": "L3",
+        "title": {
+          "en": "Agent decisions & execution",
+          "zh": "Agent 决策与运行"
+        },
+        "guide": {
+          "en": "docs/child-lifecycle.md",
+          "zh": "docs/child-lifecycle.zh-CN.md"
+        }
+      },
+      {
+        "id": "L4",
+        "title": {
+          "en": "Tools & domain capabilities",
+          "zh": "工具与领域能力"
+        },
+        "guide": {
+          "en": "docs/local-knowledge.md",
+          "zh": "docs/local-knowledge.zh-CN.md"
+        }
+      },
+      {
+        "id": "L5",
+        "title": {
+          "en": "Publication & delivery",
+          "zh": "结果发布与交付"
+        },
+        "guide": {
+          "en": "docs/report-review.md",
+          "zh": "docs/report-review.zh-CN.md"
+        }
+      },
+      {
+        "id": "L6",
+        "title": {
+          "en": "User interfaces",
+          "zh": "用户界面"
+        },
+        "guide": {
+          "en": "docs/module-guide.md",
+          "zh": "docs/module-guide.zh-CN.md"
+        }
+      }
+    ],
+    "groups": [
+      {
+        "id": "task",
+        "title": {
+          "zh": "任务与 Session",
+          "en": "Tasks & Session"
+        }
+      },
+      {
+        "id": "loop",
+        "title": {
+          "zh": "Context / Loop",
+          "en": "Context / Loop"
+        }
+      },
+      {
+        "id": "main",
+        "title": {
+          "zh": "Main 决策",
+          "en": "Main decisions"
+        }
+      },
+      {
+        "id": "child",
+        "title": {
+          "zh": "Child 专家",
+          "en": "Child specialists"
+        }
+      },
+      {
+        "id": "tools",
+        "title": {
+          "zh": "工具与边界",
+          "en": "Tools & boundaries"
+        }
+      },
+      {
+        "id": "result",
+        "title": {
+          "zh": "结果与复算",
+          "en": "Results & calculation"
+        }
+      },
+      {
+        "id": "delivery",
+        "title": {
+          "zh": "报告与回读",
+          "en": "Reports & readback"
+        }
+      }
+    ],
+    "cards": [
+      {
+        "id": "cli",
+        "layer": "L1",
+        "group": "task",
+        "name": "CLI",
+        "summary": {
+          "zh": "接收任务",
+          "en": "Task entry"
+        },
+        "boundary": {
+          "zh": "离线演示 / 显式提交",
+          "en": "Offline demo / explicit submit"
+        },
+        "status": "bounded",
+        "source": "src/cli.mjs",
+        "kind": "module",
+        "article": {
+          "slug": "agent-in-15-minutes",
+          "kind": "overview",
+          "title": {
+            "zh": "十五分钟入门 Agent",
+            "en": "Agents in 15 Minutes"
+          }
+        }
+      },
+      {
+        "id": "project",
+        "layer": "L1",
+        "group": "task",
+        "name": "Research Project",
+        "summary": {
+          "en": "Opt-in key and original handoff",
+          "zh": "按需使用 CLI 凭据并交接原答"
+        },
+        "boundary": {
+          "en": "Explicit key, same Run, no judge",
+          "zh": "显式输入凭据、同 Run 交接；不调用评审模型"
+        },
+        "status": "bounded",
+        "source": "src/research-project/eval-handoff.mts",
+        "kind": "module",
+        "article": {
+          "slug": "open-etf-agent-research-project-workshop",
+          "kind": "workshop",
+          "title": {
+            "zh": "把自己的资料交给 Agent：从第一份报告到可恢复的研究项目",
+            "en": "Bring Your Own Documents to an Agent: From the First Report to a Resumable Research Project"
+          }
+        }
+      },
+      {
+        "id": "materials",
+        "layer": "L1",
+        "group": "result",
+        "name": "Research Materials",
+        "summary": {
+          "en": "Preview and freeze retained material",
+          "zh": "预览并冻结本次研究资料"
+        },
+        "boundary": {
+          "en": "Enabled local Owner Workspace only",
+          "zh": "仅显式启用的本地工作台"
+        },
+        "status": "bounded",
+        "source": "src/research-project/materials.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-research-assets-identity-version-lifecycle",
+          "kind": "module-article",
+          "title": {
+            "zh": "一份研究报告，为什么需要先变成「资产」？",
+            "en": "Why a Research Report Must Become an Asset Before an Agent Can Reuse It"
+          }
+        }
+      },
+      {
+        "id": "schedule",
+        "layer": "L1",
+        "group": "task",
+        "name": "Schedule",
+        "summary": {
+          "en": "Explicit Owner scheduled Worker",
+          "zh": "显式 Owner 定时 Worker"
+        },
+        "boundary": {
+          "en": "Separate start and single lease",
+          "zh": "独立启动；单租约"
+        },
+        "status": "bounded",
+        "source": "src/schedule/tasks.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-autonomous-scheduled-research",
+          "kind": "module-article",
+          "title": {
+            "zh": "Agent 不必一直在线思考：我们怎样让研究在对话结束后按时继续？",
+            "en": "Agents Don't Need to Think Continuously: How Research Continues on Schedule After a Conversation Ends"
+          }
+        }
+      },
+      {
+        "id": "dailywatch",
+        "layer": "L1",
+        "group": "task",
+        "name": "Daily Research Watch",
+        "summary": {
+          "en": "Opt-in Fed source hints",
+          "zh": "按需提供美联储来源提示"
+        },
+        "boundary": {
+          "en": "No live delivery qualification",
+          "zh": "没有真实早报投递资格"
+        },
+        "status": "bounded",
+        "source": "src/schedule/daily-watch.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-autonomous-scheduled-research",
+          "kind": "module-article",
+          "title": {
+            "zh": "Agent 不必一直在线思考：我们怎样让研究在对话结束后按时继续？",
+            "en": "Agents Don't Need to Think Continuously: How Research Continues on Schedule After a Conversation Ends"
+          }
+        }
+      },
+      {
+        "id": "session",
+        "layer": "L2",
+        "group": "task",
+        "name": "Session",
+        "summary": {
+          "en": "Checkpoint transition proof",
+          "zh": "检查点迁移证明"
+        },
+        "boundary": {
+          "en": "Session owns final fenced writes",
+          "zh": "最终落库权仍归 Session"
+        },
+        "status": "bounded",
+        "source": "src/session/checkpoint-transition.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-task-session-run-worker-schedule",
+          "kind": "overview",
+          "title": {
+            "zh": "Agent 运行身份全景：从一次聊天到 Model Turn，系统到底在继续什么？",
+            "en": "Agent Execution Identity Panorama: From a Conversation to Model Turns—What Actually Continues?"
+          }
+        }
+      },
+      {
+        "id": "conversation",
+        "layer": "L2",
+        "group": "task",
+        "name": "Conversation",
+        "summary": {
+          "zh": "沿同一任务回看进度",
+          "en": "Resume progress on the original run"
+        },
+        "boundary": {
+          "zh": "断线不取消，原成果不重做",
+          "en": "Disconnect does not cancel the run"
+        },
+        "status": "bounded",
+        "source": "src/conversation/progress.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-conversation-admission-task-continuation",
+          "kind": "module-article",
+          "title": {
+            "zh": "“接着聊”不等于“接着执行”：Agent 对话接纳与任务接续的设计",
+            "en": "Keep Chatting Is Not Keep Executing: Agent Conversation Admission and Task Continuation"
+          }
+        }
+      },
+      {
+        "id": "temporal",
+        "layer": "L2",
+        "group": "task",
+        "name": "Temporal",
+        "summary": {
+          "zh": "固定任务时间",
+          "en": "Pin task time"
+        },
+        "boundary": {
+          "zh": "时区锚点；非市场日历",
+          "en": "Zone anchor, not market calendar"
+        },
+        "status": "bounded",
+        "source": "src/runtime/temporal.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-temporal-semantics-market-calendar",
+          "kind": "module-article",
+          "title": {
+            "zh": "Agent 说“今天”时，到底是哪一天：任务时间、用户时间与市场交易日",
+            "en": "When an Agent Says “Today,” Which Day Does It Mean? Task Time, User Time, and Market Sessions"
+          }
+        }
+      },
+      {
+        "id": "context",
+        "layer": "L2",
+        "group": "loop",
+        "name": "Context",
+        "summary": {
+          "en": "Optional Owner history reference",
+          "zh": "按需附上 Owner 近期对话参考"
+        },
+        "boundary": {
+          "en": "No PDF or scheduled attachment",
+          "zh": "PDF 和定时任务不注入"
+        },
+        "status": "bounded",
+        "source": "src/recent-context/dispatch.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-context-governance-actions",
+          "kind": "overview",
+          "title": {
+            "zh": "Agent 上下文治理全景·行动篇：从首轮输入到长期记忆，怎样真正落地",
+            "en": "Agent Context Governance Panorama · Practice: From the First Request to Long-Term Memory"
+          }
+        }
+      },
+      {
+        "id": "compact",
+        "layer": "L2",
+        "group": "loop",
+        "name": "Compaction",
+        "summary": {
+          "en": "Typed context compaction",
+          "zh": "上下文压缩与断点类型化"
+        },
+        "boundary": {
+          "zh": "显式开启；保留原文和最后调用",
+          "en": "Opt in; keep originals and final slot"
+        },
+        "status": "bounded",
+        "source": "src/runtime/compaction.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-main-run-context-compaction",
+          "kind": "module-article",
+          "title": {
+            "zh": "上下文快满时，为什么不能直接把历史交给模型摘要？",
+            "en": "When Context Is Nearly Full, Why Can't We Simply Ask a Model to Summarize History?"
+          }
+        }
+      },
+      {
+        "id": "memory",
+        "layer": "L2",
+        "group": "loop",
+        "name": "Memory",
+        "summary": {
+          "zh": "固定、暂停、恢复与遗忘",
+          "en": "Pin, pause, restore or forget"
+        },
+        "boundary": {
+          "zh": "可限定修订或临时关闭",
+          "en": "Exact selection or temporary opt-out"
+        },
+        "status": "bounded",
+        "source": "src/memory/library.mts",
+        "kind": "module",
+        "article": {
+          "slug": "026-agent-memory-forget-durable-effects",
+          "kind": "module-article",
+          "title": {
+            "zh": "Agent Memory 的完整生命周期：从记住偏好到安全遗忘",
+            "en": "The Full Lifecycle of Agent Memory: From Remembering Preferences to Safe Forgetting"
+          }
+        }
+      },
+      {
+        "id": "hil",
+        "layer": "L2",
+        "group": "main",
+        "name": "Human Interaction",
+        "summary": {
+          "zh": "普通澄清：提问、回复、原任务继续",
+          "en": "Clarify, reply, resume the same Run"
+        },
+        "boundary": {
+          "zh": "仅合格的登录研究；非通用审批",
+          "en": "Eligible owner research, not approvals"
+        },
+        "status": "bounded",
+        "source": "src/human/response.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-durable-human-interaction-response-adoption",
+          "kind": "module-article",
+          "title": {
+            "zh": "Agent 问完用户之后：持久人机交互如何接回原研究",
+            "en": "After an Agent Asks the User: Returning a Durable Human Response to the Original Research"
+          }
+        }
+      },
+      {
+        "id": "profiles",
+        "layer": "L2",
+        "group": "child",
+        "name": "Specialist Profile",
+        "summary": {
+          "zh": "冻结专家配置",
+          "en": "Freeze specialist profiles"
+        },
+        "boundary": {
+          "zh": "继承原任务边界",
+          "en": "Inherit original task boundaries"
+        },
+        "status": "bounded",
+        "source": "src/child/specialist-profiles.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-custom-expert-from-prompt-to-recovery",
+          "kind": "module-article",
+          "title": {
+            "zh": "自定义专家，不应该只是一个 Prompt 输入框",
+            "en": "A Custom Expert Should Be More Than a Prompt Field"
+          }
+        }
+      },
+      {
+        "id": "skill",
+        "layer": "L2",
+        "group": "tools",
+        "name": "Skill",
+        "summary": {
+          "en": "Explicit or optional auto Skill",
+          "zh": "明确选择或按意图调用 Skill"
+        },
+        "boundary": {
+          "zh": "方法说明不扩大工具权",
+          "en": "Instructions add no authority"
+        },
+        "status": "bounded",
+        "source": "src/skills/catalog.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-skill-from-markdown-to-callable-research",
+          "kind": "module-article",
+          "title": {
+            "zh": "Skill 与普通 Prompt 有什么不同？从按需加载到脚本执行",
+            "en": "How Is a Skill Different from a Prompt? From Loading to Script Execution"
+          }
+        }
+      },
+      {
+        "id": "worker",
+        "layer": "L3",
+        "group": "task",
+        "name": "Worker",
+        "summary": {
+          "en": "Async leases and original readback",
+          "zh": "租约与原始结果均异步读回"
+        },
+        "boundary": {
+          "en": "Unknown outcomes never replay",
+          "zh": "结果未知时不重放原调用"
+        },
+        "status": "bounded",
+        "source": "src/runtime/worker.mts",
+        "kind": "module",
+        "article": {
+          "slug": "open-etf-agent-v010-system-design",
+          "kind": "open-walkthrough",
+          "title": {
+            "zh": "Agent 深入：从一份报告到持续执行与专家协作",
+            "en": "Agent Deep Dive: From One Report to Durable Execution and Specialist Collaboration"
+          }
+        }
+      },
+      {
+        "id": "admission",
+        "layer": "L3",
+        "group": "task",
+        "name": "Admission",
+        "summary": {
+          "zh": "持久准入与异步排队",
+          "en": "Durable admission and async queue"
+        },
+        "boundary": {
+          "zh": "保留旧事务路径",
+          "en": "Legacy transaction paths remain"
+        },
+        "status": "bounded",
+        "source": "src/admission/owner.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-provider-admission-capacity-lease",
+          "kind": "module-article",
+          "title": {
+            "zh": "模型返回了 HTTP 200，为什么下一次请求还得排队？Provider 容量准入的租约与未知占用",
+            "en": "Why the Next Model Request Still Queues After HTTP 200: Provider Admission, Leases and Unknown Occupancy"
+          }
+        }
+      },
+      {
+        "id": "gateway",
+        "layer": "L3",
+        "group": "loop",
+        "name": "Gateway",
+        "summary": {
+          "en": "Explicit Owner native Responses",
+          "zh": "显式 Owner 原生 Responses"
+        },
+        "boundary": {
+          "en": "Terra tools; no Go fallback",
+          "zh": "Terra 工具；不回退 Go"
+        },
+        "status": "bounded",
+        "source": "src/providers/openai-responses.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-provider-architecture-and-admission",
+          "kind": "module-article",
+          "title": {
+            "zh": "Agent 供应商模块精讲：为什么统一接口之后，还需要共享准入",
+            "en": "Inside an Agent’s Provider Layer: Why a Unified API Still Needs Shared Admission"
+          }
+        }
+      },
+      {
+        "id": "runtime",
+        "layer": "L3",
+        "group": "loop",
+        "name": "Runtime",
+        "summary": {
+          "en": "Original-Run recovery proof",
+          "zh": "按原 Run 复核恢复证据"
+        },
+        "boundary": {
+          "en": "Cold read cannot redispatch work",
+          "zh": "回读不能重新派发"
+        },
+        "status": "bounded",
+        "source": "src/runtime/recovered-history.mts",
+        "kind": "module",
+        "article": {
+          "slug": "etf-agent-model-harness-research-loop",
+          "kind": "overview",
+          "title": {
+            "zh": "投研 Agent 的关键不是多调用工具：从 Model、Harness 到会修正判断的 Loop",
+            "en": "A Research Agent Needs More Than Tools: How Model, Harness, and Loop Work Together"
+          }
+        }
+      },
+      {
+        "id": "hooks",
+        "layer": "L3",
+        "group": "loop",
+        "name": "Hooks",
+        "summary": {
+          "zh": "执行点扩展",
+          "en": "Execution hooks"
+        },
+        "boundary": {
+          "zh": "受原控制面约束",
+          "en": "Original control plane applies"
+        },
+        "status": "bounded",
+        "source": "src/tools/hooks.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-multi-ecosystem-hook-execution",
+          "kind": "module-article",
+          "title": {
+            "zh": "从 Claude、Pi 到 Codex：我们如何在自己的 Agent Runtime 中实现多生态 Hook？",
+            "en": "From Claude and Pi to Codex: Running Multi-Ecosystem Hooks Inside Our Agent Runtime"
+          }
+        }
+      },
+      {
+        "id": "control",
+        "layer": "L3",
+        "group": "main",
+        "name": "Run Control",
+        "summary": {
+          "en": "Typed cancellation proof and outcome",
+          "zh": "取消证明与结果类型化"
+        },
+        "boundary": {
+          "en": "Original import and authority retained",
+          "zh": "保留原有导入与权限边界"
+        },
+        "status": "bounded",
+        "source": "src/runtime/run-control.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-veto-authority-and-run-termination",
+          "kind": "module-article",
+          "title": {
+            "zh": "当每个模块都能说“不”：Agent 的终结权、阶段预算与安全恢复",
+            "en": "When Every Module Can Say No: Agent Run Termination, Stage Budgets, and Safe Recovery"
+          }
+        }
+      },
+      {
+        "id": "mainchild",
+        "layer": "L3",
+        "group": "main",
+        "name": "Main → Child",
+        "summary": {
+          "zh": "委派、观察与取消",
+          "en": "Delegate, inspect, cancel"
+        },
+        "boundary": {
+          "zh": "原 Session 与 Root 预算",
+          "en": "Original Session / Root budget"
+        },
+        "status": "bounded",
+        "source": "src/child/execution.mts",
+        "kind": "call-site",
+        "article": {
+          "slug": "agent-subagent-context-specialization",
+          "kind": "overview",
+          "title": {
+            "zh": "Subagent 全景：独立上下文、专业协作与真实成果交接",
+            "en": "Subagent Panorama: Independent Context, Specialist Work and Real Handoffs"
+          }
+        }
+      },
+      {
+        "id": "child",
+        "layer": "L3",
+        "group": "child",
+        "name": "Child Lifecycle",
+        "summary": {
+          "zh": "独立子执行生命周期",
+          "en": "Independent child lifecycle"
+        },
+        "boundary": {
+          "zh": "晚到结果隔离 / 冷恢复",
+          "en": "Late-result fence / cold recovery"
+        },
+        "status": "bounded",
+        "source": "src/child/execution.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-subagent-context-specialization",
+          "kind": "overview",
+          "title": {
+            "zh": "Subagent 全景：独立上下文、专业协作与真实成果交接",
+            "en": "Subagent Panorama: Independent Context, Specialist Work and Real Handoffs"
+          }
+        }
+      },
+      {
+        "id": "host",
+        "layer": "L4",
+        "group": "tools",
+        "name": "Tool Host",
+        "summary": {
+          "en": "Report lifecycle in one module",
+          "zh": "报告工具生命周期归一处"
+        },
+        "boundary": {
+          "en": "Host retains authorization and dispatch",
+          "zh": "Host 仍负责授权和派发"
+        },
+        "status": "bounded",
+        "source": "src/tools/host.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-tool-lifecycle-and-model-input",
+          "kind": "module-article",
+          "title": {
+            "zh": "从工具调用到模型输入：把 Agent 的观测链路接起来",
+            "en": "From Tool Invocation to Model Input: Connecting an Agent's Observability Chain"
+          }
+        }
+      },
+      {
+        "id": "mcp",
+        "layer": "L4",
+        "group": "tools",
+        "name": "MCP",
+        "summary": {
+          "zh": "失效工具表隔离到单个连接",
+          "en": "Retire stale tools per connection"
+        },
+        "boundary": {
+          "zh": "新任务复核授权，未知调用不重发",
+          "en": "New scope; no uncertain call replay"
+        },
+        "status": "bounded",
+        "source": "src/mcp/session.mts",
+        "kind": "module",
+        "article": {
+          "slug": "mcp-host-from-discovery-to-consumption",
+          "kind": "module-article",
+          "title": {
+            "zh": "从接上 MCP 到真正用上工具：Agent 的接入链路怎样构建",
+            "en": "From Connecting MCP to Actually Using Its Tools: Building an End-to-End Agent Integration Path"
+          }
+        }
+      },
+      {
+        "id": "plugin",
+        "layer": "L4",
+        "group": "tools",
+        "name": "Trusted Plugin",
+        "summary": {
+          "zh": "受信任本地扩展",
+          "en": "Trusted local extension"
+        },
+        "boundary": {
+          "zh": "不是 JavaScript 沙箱",
+          "en": "Not a JavaScript sandbox"
+        },
+        "status": "bounded",
+        "source": "src/tools/plugins.mts",
+        "kind": "module",
+        "article": {
+          "slug": "020-agent-extension-host-smartphone",
+          "kind": "module-article",
+          "title": {
+            "zh": "Agent 扩展如何接入 Host：插件生命周期与运行时边界",
+            "en": "How Agent Extensions Enter the Host: Plugin Lifecycle and Runtime Boundaries"
+          }
+        }
+      },
+      {
+        "id": "web",
+        "layer": "L4",
+        "group": "tools",
+        "name": "Web Acquisition",
+        "summary": {
+          "en": "Separate original reads and links",
+          "zh": "区分原文已读与仅有链接"
+        },
+        "boundary": {
+          "en": "Opt-in; existing access rules apply",
+          "zh": "需启用；遵循现有访问规则"
+        },
+        "status": "bounded",
+        "source": "src/web/acquisition.mts",
+        "kind": "module",
+        "article": {
+          "slug": "021-agent-web-research-from-search-to-deep-reading",
+          "kind": "module-article",
+          "title": {
+            "zh": "从“搜得到”到“读得下去”：我们怎样让 Agent 学会浏览网页",
+            "en": "From Finding Pages to Reading Further: How We Taught an Agent to Browse the Web"
+          }
+        }
+      },
+      {
+        "id": "pdf",
+        "layer": "L4",
+        "group": "tools",
+        "name": "PDF",
+        "summary": {
+          "en": "Local source-bound PDF research",
+          "zh": "本机按原页提取 PDF 证据"
+        },
+        "boundary": {
+          "en": "Explicit consent; text layer only",
+          "zh": "明确同意，只支持文字层"
+        },
+        "status": "bounded",
+        "source": "src/gui-host/live-config.mts",
+        "kind": "module",
+        "article": {
+          "slug": "024-agent-pdf-from-text-to-evidence",
+          "kind": "module-article",
+          "title": {
+            "zh": "从能读取到能研究：我们如何把 PDF 阅读升级为可追溯的多模态能力",
+            "en": "From Being Able to Read to Being Able to Research: Evolving PDF into Traceable Multimodal Evidence"
+          }
+        }
+      },
+      {
+        "id": "result",
+        "layer": "L4",
+        "group": "result",
+        "name": "Result / ResultRef",
+        "summary": {
+          "zh": "留存原文与精确引用",
+          "en": "Originals and exact references"
+        },
+        "boundary": {
+          "zh": "来源版本与选择不混同",
+          "en": "Source version ≠ selection"
+        },
+        "status": "bounded",
+        "source": "src/artifacts/result-store.mts",
+        "kind": "module",
+        "article": {
+          "slug": "tool-results-outside-model-context",
+          "kind": "module-article",
+          "title": {
+            "zh": "工具查到的数据，为什么不一定要给大模型看？",
+            "en": "Why Tool Results Should Not All Enter Model Context"
+          }
+        }
+      },
+      {
+        "id": "retrieval",
+        "layer": "L4",
+        "group": "result",
+        "name": "Retrieval",
+        "summary": {
+          "zh": "查找并回读来源",
+          "en": "Find and reread sources"
+        },
+        "boundary": {
+          "zh": "检索命中 ≠ 已取得原文",
+          "en": "Search hit ≠ acquired original"
+        },
+        "status": "bounded",
+        "source": "src/memory/retrieval.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-knowledge-retrieval-end-to-end",
+          "kind": "overview",
+          "title": {
+            "zh": "RAG 全链路：从文档入库到可引用回答",
+            "en": "The RAG Lifecycle: From Document Ingestion to Cited Answers"
+          }
+        }
+      },
+      {
+        "id": "knowledge",
+        "layer": "L4",
+        "group": "result",
+        "name": "Knowledge",
+        "summary": {
+          "en": "Versioned local sources & page reads",
+          "zh": "本地资料版本与原文页回读"
+        },
+        "boundary": {
+          "en": "Local index; no shared vector service",
+          "zh": "本地索引，不依赖共享向量服务"
+        },
+        "status": "bounded",
+        "source": "src/knowledge/current.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-knowledge-retrieval-end-to-end",
+          "kind": "module-article",
+          "title": {
+            "zh": "RAG 全链路：从文档入库到可引用回答",
+            "en": "The RAG Lifecycle: From Document Ingestion to Cited Answers"
+          }
+        }
+      },
+      {
+        "id": "calc",
+        "layer": "L4",
+        "group": "result",
+        "name": "Calculation",
+        "summary": {
+          "zh": "计算结果契约类型化",
+          "en": "Typed calculation result contract"
+        },
+        "boundary": {
+          "zh": "算法和输出字节不变",
+          "en": "Same arithmetic and output bytes"
+        },
+        "status": "bounded",
+        "source": "src/core/calculation.mts",
+        "kind": "module",
+        "article": {
+          "slug": "open-etf-agent-v010-system-design",
+          "kind": "open-walkthrough",
+          "title": {
+            "zh": "Agent 深入：从一份报告到持续执行与专家协作",
+            "en": "Agent Deep Dive: From One Report to Durable Execution and Specialist Collaboration"
+          }
+        }
+      },
+      {
+        "id": "childresult",
+        "layer": "L4",
+        "group": "child",
+        "name": "Child Results",
+        "summary": {
+          "zh": "交回原文与派生意见",
+          "en": "Return sources and advice"
+        },
+        "boundary": {
+          "zh": "建议不能冒充原证据",
+          "en": "Advice is not original evidence"
+        },
+        "status": "bounded",
+        "source": "src/artifacts/child-results.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-subagent-contribution-evidence",
+          "kind": "module-article",
+          "title": {
+            "zh": "多专家 Agent：怎么证明专家的结论真的被主 Agent 用到了？",
+            "en": "How Do We Know the Main Agent Actually Used a Specialist’s Findings?"
+          }
+        }
+      },
+      {
+        "id": "save",
+        "layer": "L5",
+        "group": "main",
+        "name": "Main → Report",
+        "summary": {
+          "zh": "接回来源后保存报告",
+          "en": "Consume sources, save report"
+        },
+        "boundary": {
+          "zh": "完成宣称要有回执",
+          "en": "Completion claims need receipts"
+        },
+        "status": "bounded",
+        "source": "src/artifacts/report.mts",
+        "kind": "call-site",
+        "article": {
+          "slug": "open-etf-agent-v01-first-readable-report",
+          "kind": "open-walkthrough",
+          "title": {
+            "zh": "从第一份可回读报告开始：Open ETF Agent v0.1",
+            "en": "Start with a Report You Can Read Back: Open ETF Agent v0.1"
+          }
+        }
+      },
+      {
+        "id": "report",
+        "layer": "L5",
+        "group": "delivery",
+        "name": "Report",
+        "summary": {
+          "en": "Immutable report readback",
+          "zh": "核验不可变报告原件"
+        },
+        "boundary": {
+          "en": "Bytes, manifest and original receipt",
+          "zh": "报告原件、清单和原回执"
+        },
+        "status": "bounded",
+        "source": "src/artifacts/report.mts",
+        "kind": "module",
+        "article": {
+          "slug": "open-etf-agent-v01-first-readable-report",
+          "kind": "open-walkthrough",
+          "title": {
+            "zh": "从第一份可回读报告开始：Open ETF Agent v0.1",
+            "en": "Start with a Report You Can Read Back: Open ETF Agent v0.1"
+          }
+        }
+      },
+      {
+        "id": "financial-report",
+        "layer": "L5",
+        "group": "delivery",
+        "name": "Financial Report",
+        "summary": {
+          "en": "Recompute a page-pinned report",
+          "zh": "复算锚定原始页的财报"
+        },
+        "boundary": {
+          "en": "CLI only; no model or OCR",
+          "zh": "仅 CLI，不调用模型或 OCR"
+        },
+        "status": "bounded",
+        "source": "src/finance/report/financial-report-report.mjs",
+        "kind": "module",
+        "article": {
+          "slug": "open-etf-agent-v01-first-readable-report",
+          "kind": "open-walkthrough",
+          "title": {
+            "zh": "从第一份可回读报告开始：Open ETF Agent v0.1",
+            "en": "Start with a Report You Can Read Back: Open ETF Agent v0.1"
+          }
+        }
+      },
+      {
+        "id": "artifact",
+        "layer": "L5",
+        "group": "delivery",
+        "name": "Artifact / Revision",
+        "summary": {
+          "zh": "保存不可变版本",
+          "en": "Save immutable revisions"
+        },
+        "boundary": {
+          "zh": "文件存在 ≠ 正式发布",
+          "en": "File exists ≠ published answer"
+        },
+        "status": "bounded",
+        "source": "src/artifacts/store.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-artifact-version-access-sharing",
+          "kind": "module-article",
+          "title": {
+            "zh": "报告已经生成，为什么还不能直接分享？",
+            "en": "A Report Is Generated: Why Can’t It Be Shared Yet?"
+          }
+        }
+      },
+      {
+        "id": "publication",
+        "layer": "L5",
+        "group": "delivery",
+        "name": "Publication",
+        "summary": {
+          "en": "Durable sections and revisions",
+          "zh": "持久化分段与回答版本"
+        },
+        "boundary": {
+          "en": "Ordered recovery is opt-in",
+          "zh": "有序分段与恢复需要显式启用"
+        },
+        "status": "bounded",
+        "source": "src/artifacts/publication.mts",
+        "kind": "module",
+        "article": {
+          "slug": "019-agent-answer-publication",
+          "kind": "module-article",
+          "title": {
+            "zh": "Agent 已经生成答案，为什么还需要一个独立的发布系统？",
+            "en": "The Agent Has Generated an Answer. Why Does It Still Need a Separate Publication System?"
+          }
+        }
+      },
+      {
+        "id": "review",
+        "layer": "L5",
+        "group": "result",
+        "name": "Report Review",
+        "summary": {
+          "zh": "对冻结正文提复核意见",
+          "en": "Review frozen report text"
+        },
+        "boundary": {
+          "zh": "建议性复核，不作认证",
+          "en": "Advisory review, not certification"
+        },
+        "status": "bounded",
+        "source": "src/artifacts/review.mts",
+        "kind": "module",
+        "article": {
+          "slug": "open-etf-agent-report-review-workshop",
+          "kind": "workshop",
+          "title": {
+            "zh": "报告写完以后：让 Agent 查证、协作，再独立复核",
+            "en": "After the report: source checks, specialist work, and independent review"
+          }
+        }
+      },
+      {
+        "id": "reader",
+        "layer": "L6",
+        "group": "delivery",
+        "name": "Loopback Reader",
+        "summary": {
+          "zh": "回读报告和附件",
+          "en": "Read reports and attachments"
+        },
+        "boundary": {
+          "zh": "本机 HTTP；非完整 Web UI",
+          "en": "Local HTTP, not full Web UI"
+        },
+        "status": "bounded",
+        "source": "src/reader/server.mts",
+        "kind": "module",
+        "article": {
+          "slug": "open-etf-agent-v010-system-design",
+          "kind": "open-walkthrough",
+          "title": {
+            "zh": "Agent 深入：从一份报告到持续执行与专家协作",
+            "en": "Agent Deep Dive: From One Report to Durable Execution and Specialist Collaboration"
+          }
+        }
+      },
+      {
+        "id": "localgui",
+        "layer": "L6",
+        "group": "delivery",
+        "name": "Local Research GUI",
+        "summary": {
+          "en": "Authenticated Owner OpenAI route",
+          "zh": "已认证 Owner 的 OpenAI 主路由"
+        },
+        "boundary": {
+          "en": "Existing Owner PostgreSQL only",
+          "zh": "仅绑定现有 Owner PostgreSQL"
+        },
+        "status": "bounded",
+        "source": "src/gui-host/server.mts",
+        "kind": "call-site",
+        "article": {
+          "slug": "agent-conversation-admission-task-continuation",
+          "kind": "module-article",
+          "title": {
+            "zh": "“接着聊”不等于“接着执行”：Agent 对话接纳与任务接续的设计",
+            "en": "Keep Chatting Is Not Keep Executing: Agent Conversation Admission and Task Continuation"
+          }
+        }
+      },
+      {
+        "id": "accountsite",
+        "layer": "L6",
+        "group": "delivery",
+        "name": "Account Site",
+        "summary": {
+          "en": "Opt-in locked Account carrier",
+          "zh": "可选锁定账户组件"
+        },
+        "boundary": {
+          "en": "No automatic Worker or migration",
+          "zh": "不自动启动 Worker 或迁移"
+        },
+        "status": "bounded",
+        "source": "src/account/postgres-workspace.mts",
+        "kind": "module",
+        "article": {
+          "slug": "open-etf-agent-v010-system-design",
+          "kind": "overview",
+          "title": {
+            "zh": "Agent 深入：从一份报告到持续执行与专家协作",
+            "en": "Agent Deep Dive: From One Report to Durable Execution and Specialist Collaboration"
+          }
+        }
+      },
+      {
+        "id": "readcli",
+        "layer": "L6",
+        "group": "task",
+        "name": "CLI Delivery Eval",
+        "summary": {
+          "en": "Offline compare and Markdown",
+          "zh": "离线对比与 Markdown"
+        },
+        "boundary": {
+          "en": "Offline; not answer-quality scoring",
+          "zh": "仅离线，不判断回答语义质量"
+        },
+        "status": "bounded",
+        "source": "src/public-eval-cli.mjs",
+        "kind": "call-site",
+        "article": {
+          "slug": "open-etf-agent-v01-first-readable-report",
+          "kind": "open-walkthrough",
+          "title": {
+            "zh": "从第一份可回读报告开始：Open ETF Agent v0.1",
+            "en": "Start with a Report You Can Read Back: Open ETF Agent v0.1"
+          }
+        }
+      },
+      {
+        "id": "report-bundle",
+        "layer": "L6",
+        "group": "task",
+        "name": "Portable Report Bundle",
+        "summary": {
+          "en": "Read the saved body offline",
+          "zh": "离线阅读已保存的正文"
+        },
+        "boundary": {
+          "en": "Public citations and checksums",
+          "zh": "公开引用与内容校验"
+        },
+        "status": "bounded",
+        "source": "src/report-bundle-cli.mjs",
+        "kind": "call-site",
+        "article": {
+          "slug": "open-etf-agent-v01-first-readable-report",
+          "kind": "open-walkthrough",
+          "title": {
+            "zh": "从第一份可回读报告开始：Open ETF Agent v0.1",
+            "en": "Start with a Report You Can Read Back: Open ETF Agent v0.1"
+          }
+        }
+      },
+      {
+        "id": "etf-compare",
+        "layer": "L6",
+        "group": "task",
+        "name": "ETF Snapshot Compare",
+        "summary": {
+          "en": "ETF comparison and HTML export",
+          "zh": "对比已校验的快照，导出 HTML"
+        },
+        "boundary": {
+          "en": "Local JSON/CSV; no fetching",
+          "zh": "仅本地 JSON/CSV，不自动取数"
+        },
+        "status": "bounded",
+        "source": "src/etf-compare-cli.mjs",
+        "kind": "call-site",
+        "article": {
+          "slug": "open-etf-agent-v01-first-readable-report",
+          "kind": "open-walkthrough",
+          "title": {
+            "zh": "从第一份可回读报告开始：Open ETF Agent v0.1",
+            "en": "Start with a Report You Can Read Back: Open ETF Agent v0.1"
+          }
+        }
+      },
+      {
+        "id": "skill-preflight",
+        "layer": "L6",
+        "group": "task",
+        "name": "Skill Author Preflight",
+        "summary": {
+          "en": "Preview the exact method text",
+          "zh": "预览实际加载的方法正文"
+        },
+        "boundary": {
+          "en": "Host authority stays separate",
+          "zh": "工具权限归调用方"
+        },
+        "status": "bounded",
+        "source": "src/skill-preflight-cli.mjs",
+        "kind": "call-site",
+        "article": {
+          "slug": "agent-skill-from-markdown-to-callable-research",
+          "kind": "module-article",
+          "title": {
+            "zh": "Skill 与普通 Prompt 有什么不同？从按需加载到脚本执行",
+            "en": "How Is a Skill Different from a Prompt? From Loading to Script Execution"
+          }
+        }
+      },
+      {
+        "id": "deploy-doctor",
+        "layer": "L6",
+        "group": "task",
+        "name": "Self-host Recovery",
+        "summary": {
+          "en": "Rehearse pinned release recovery",
+          "zh": "演练固定制品启动与回滚"
+        },
+        "boundary": {
+          "en": "Isolated fixtures; no hosted promotion",
+          "zh": "仅隔离样例，不切换托管流量"
+        },
+        "status": "bounded",
+        "source": "docs/deployment-recovery.md",
+        "kind": "call-site",
+        "article": {
+          "slug": "open-etf-agent-v010-system-design",
+          "kind": "open-walkthrough",
+          "title": {
+            "zh": "Agent 深入：从一份报告到持续执行与专家协作",
+            "en": "Agent Deep Dive: From One Report to Durable Execution and Specialist Collaboration"
+          }
+        }
+      },
+      {
+        "id": "guestsite",
+        "layer": "L6",
+        "group": "delivery",
+        "name": "Guest Session",
+        "summary": {
+          "zh": "短时访客会话与独立模型配置",
+          "en": "Transient guest chat and model route"
+        },
+        "boundary": {
+          "zh": "默认关闭；不读取 Owner 资料",
+          "en": "Off by default; no owner data"
+        },
+        "status": "bounded",
+        "source": "src/guest/site.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-account-identity-private-scope",
+          "kind": "module-article",
+          "title": {
+            "zh": "账户身份：如何隔离每个人的研究",
+            "en": "Account identity and private research scope"
+          }
+        }
+      },
+      {
+        "id": "owner-portfolio",
+        "layer": "L6",
+        "group": "task",
+        "name": "Owner Portfolio",
+        "summary": {
+          "en": "Local scenarios and export checks",
+          "zh": "本地情景与导出核验"
+        },
+        "boundary": {
+          "en": "Local input; no hosted GUI",
+          "zh": "仅本地输入；不含托管界面"
+        },
+        "status": "bounded",
+        "source": "src/portfolio-ledger/cli.mjs",
+        "kind": "module",
+        "article": {
+          "slug": "agent-account-identity-private-scope",
+          "kind": "module-article",
+          "title": {
+            "zh": "账户身份：如何隔离每个人的研究",
+            "en": "Account identity and private research scope"
+          }
+        }
+      },
+      {
+        "id": "action-confirmation",
+        "layer": "L3",
+        "group": "main",
+        "name": "Action Confirmation",
+        "summary": {
+          "en": "Review and confirm explicit actions",
+          "zh": "先预览，再明确确认执行"
+        },
+        "boundary": {
+          "en": "CLI reminders and one-time adapter",
+          "zh": "限 CLI 提醒与一次性调度适配"
+        },
+        "status": "bounded",
+        "source": "src/actions/confirmation.mts",
+        "kind": "module",
+        "article": {
+          "slug": "agent-durable-human-interaction-response-adoption",
+          "kind": "module-article",
+          "title": {
+            "zh": "Agent 问完用户之后：持久人机交互如何接回原研究",
+            "en": "After an Agent Asks the User: Returning a Durable Human Response to the Original Research"
+          }
+        }
+      }
+    ],
+    "articleNavigationSource": "1f92862826be6beac68ef9fc758171d3b52f54d8"
+  },
+  "assets": {
+    "data/fundlix/module-map-source.svg": "f65d680757c12f8ce776489c2ca75685bc8d157ac6d6fbcddb42cb08b36a7762",
+    "data/fundlix/module-map-source.zh-CN.svg": "492f02fffa30751943534e7ccc05b7d5c6acdb46baaeba9fc921a38631f36aad"
+  }
+}

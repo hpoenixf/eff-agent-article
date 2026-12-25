@@ -5,8 +5,8 @@ import { sixLayerNames } from './six-layer-names.mjs';
 const STAGES={
   "intro": {
     "title": {
-      "zh": "ETF Agent｜入门：六层最小 Agent Loop",
-      "en": "ETF Agent | Beginner: A Minimal Six-Layer Loop"
+      "zh": "Fundlix｜入门：六层最小 Agent Loop",
+      "en": "Fundlix | Beginner: A Minimal Six-Layer Loop"
     },
     "subtitle": {
       "zh": "从 T1 比较 A/B 文档开始，只画已经展示的输入、上下文、决策、工具和报告回读。",
@@ -220,8 +220,8 @@ const STAGES={
   },
   "intermediate": {
     "title": {
-      "zh": "ETF Agent｜进阶：十组模块落入六层",
-      "en": "ETF Agent | Intermediate: Ten Modules Across Six Layers"
+      "zh": "Fundlix｜进阶：十组模块落入六层",
+      "en": "Fundlix | Intermediate: Ten Modules Across Six Layers"
     },
     "subtitle": {
       "zh": "保留入门 Loop 主干；突出方法、MCP、资料与记忆、Session / Worker、Child 和产物回读。",
@@ -539,8 +539,8 @@ const STAGES={
   },
   "deep": {
     "title": {
-      "zh": "ETF Agent｜深入：证据、执行与专家交接",
-      "en": "ETF Agent | Deep Dive: Evidence, Execution, and Delegation"
+      "zh": "Fundlix｜深入：证据、执行与专家交接",
+      "en": "Fundlix | Deep Dive: Evidence, Execution, and Delegation"
     },
     "subtitle": {
       "zh": "重点画出源文与派生意见、Main/Child 边界、受限读页、Session/Worker，以及可验证的报告回读。",

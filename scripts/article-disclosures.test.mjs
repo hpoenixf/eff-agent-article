@@ -7,7 +7,7 @@ import { parse, compileScript, compileStyle } from '@vue/compiler-sfc'
 import { build } from 'esbuild'
 import { createSSRApp, createRenderer, nextTick, ref } from 'vue'
 import { renderToString } from '@vue/server-renderer'
-import { articleEvidence, articleTopicTags, openSourceExample } from '../.vitepress/theme/article-context.mjs'
+import { articleEvidence, articleTopicTags, openSourceExample, openSourceSnapshot } from '../.vitepress/theme/article-context.mjs'
 
 const theme = resolve('.vitepress/theme')
 const data = { page: ref({ relativePath: 'articles/019-agent-answer-publication.md' }), lang: ref('zh-CN'), frontmatter: ref({ evidence: { implementation: 'Implementation qualification.', scoped: 'Scoped qualification.', live: 'Live qualification.' } }) }
@@ -54,8 +54,8 @@ test('presentation helpers retain original evidence, tag qualifications and exac
   const evidence = { scoped: 'Not a production claim.' }
   assert.strictEqual(articleEvidence({ evidence }), evidence)
   assert.deepEqual(articleTopicTags('en/articles/019-agent-answer-publication.md', tags), [{ ...tags.definitions[0], ...tags.articles['019-agent-answer-publication'][0] }])
-  assert.equal(openSourceExample('articles/019-agent-answer-publication.md'), 'src/publication.mjs')
-  assert.equal(openSourceExample('en/articles/019-agent-answer-publication.md'), 'src/publication.mjs')
+  assert.equal(openSourceExample('articles/019-agent-answer-publication.md'), 'src/artifacts/publication.mts')
+  assert.equal(openSourceExample('en/articles/019-agent-answer-publication.md'), 'src/artifacts/publication.mts')
   for (const path of ['index.md', 'catalog.md', 'en/catalog.md', 'articles/other.md', 'articles/019-agent-answer-publication.md/extra']) assert.equal(openSourceExample(path), undefined)
 })
 
@@ -69,9 +69,9 @@ test('one default-closed native disclosure retains all three actual bilingual mo
     for (const qualification of Object.values(data.frontmatter.value.evidence)) assert.ok(html.includes(qualification))
     for (const css of ['article-evidence', 'article-topic-tags', 'open-source-bridge']) assert.ok(html.includes('class="' + css + '"'))
     assert.ok(html.includes('href="/reader/' + prefix + 'open-etf-agent"'))
-    assert.ok(html.includes('https://github.com/hpoenixf/open-etf-agent/blob/main/src/publication.mjs'))
+    assert.ok(html.includes('https://github.com/hpoenixf/fundlix/blob/' + openSourceSnapshot + '/src/artifacts/publication.mts'))
     assert.ok(html.includes(prefix ? 'Scoped verification' : '有限范围已验证'))
-    assert.ok(html.includes(prefix ? 'not the complete internal ETF Agent product or a live investing system.' : '不是内部完整 ETF Agent 产品源码，也不代表实时投研或生产就绪。'))
+    assert.ok(html.includes(prefix ? 'A current source link is not historical test evidence, nor proof of production readiness or investment quality.' : '当前源码链接不等于旧版实测证据，也不代表生产就绪或投资判断正确。'))
   }
 })
 
@@ -84,7 +84,7 @@ test('empty pages do not get empty disclosures; evidence-only, tags-only and sou
   assert.match(await renderToString(createSSRApp(ArticleContext)), /Associated · unverified/)
   data.page.value = { relativePath: 'articles/020-agent-extension-host-smartphone.md' }
   const sourceOnly = await renderToString(createSSRApp(ArticleContext))
-  assert.match(sourceOnly, /src\/extensions.mjs/); assert.doesNotMatch(sourceOnly, /class="article-topic-tags"/)
+  assert.match(sourceOnly, /src\/tools\/plugins.mts/); assert.doesNotMatch(sourceOnly, /class="article-topic-tags"/)
 })
 
 test('route and language edition changes replace opened native details rather than leaking expanded state', async () => {

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData } from 'vitepress'
-import { openSourceExample } from './article-context.mjs'
+import { openSourceExample, openSourceSnapshot } from './article-context.mjs'
 
 const { page, lang } = useData()
-const repo = 'https://github.com/hpoenixf/open-etf-agent'
+const repo = 'https://github.com/hpoenixf/fundlix'
 const example = computed(() => openSourceExample(page.value.relativePath))
 const visible = computed(() => Boolean(example.value))
 const english = computed(() => lang.value.startsWith('en'))
@@ -15,13 +15,13 @@ const english = computed(() => lang.value.startsWith('en'))
     <div class="open-source-bridge__copy">
       <strong>{{ english ? 'Runnable code: Fundlix (MIT)' : '可运行源码：Fundlix（MIT）' }}</strong>
       <p>{{ english
-        ? 'A separate staged teaching implementation with offline demos and verifiable receipts—not the complete internal ETF Agent product or a live investing system.'
-        : '独立的分阶段教学实现，包含离线 Demo、测试与可回读交付；不是内部完整 ETF Agent 产品源码，也不代表实时投研或生产就绪。' }}</p>
+        ? 'Explore the current public Fundlix source, including offline exercises and scoped readback. A current source link is not historical test evidence, nor proof of production readiness or investment quality.'
+        : '查看当前 Fundlix 公开源码、离线练习与有边界的结果回读。当前源码链接不等于旧版实测证据，也不代表生产就绪或投资判断正确。' }}</p>
     </div>
     <div class="open-source-bridge__links">
       <a :href="repo" target="_blank" rel="noopener noreferrer">{{ english ? 'Source and quickstart ↗' : '查看源码与运行说明 ↗' }}</a>
-      <a v-if="example" :href="repo + '/blob/main/' + example" target="_blank" rel="noopener noreferrer">
-        {{ english ? 'Related teaching example:' : '相关教学示例：' }} <code>{{ example }}</code> ↗
+      <a v-if="example" :href="repo + '/blob/' + openSourceSnapshot + '/' + example" target="_blank" rel="noopener noreferrer">
+        {{ english ? 'Related source (fixed reviewed snapshot):' : '相关源码（固定审阅截面）：' }} <code>{{ example }}</code> ↗
       </a>
     </div>
   </aside>

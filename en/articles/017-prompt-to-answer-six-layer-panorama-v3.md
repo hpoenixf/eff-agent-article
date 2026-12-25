@@ -1,5 +1,5 @@
 ---
-title: "ETF Agent Six-Layer Request Lifecycle · From Prompt to Visible Answer"
+title: "From a Question to a Visible Answer: The Six-Layer Agent Request Lifecycle"
 description: "Follow one user request through Main/subagents, model and tools, Direct/Research/Coord, asynchronous delivery and cross-layer capability owners."
 readingBrief:
   takeaways:
@@ -14,7 +14,11 @@ readingBrief:
     - "An exact call trace or deployment diagram; the overview cannot replace module acceptance or financial-analysis evaluation."
 ---
 
-# From a Question to a Visible Answer: ETF Agent's Six-Layer Request Lifecycle
+<span id="from-a-question-to-a-visible-answer-etf-agent-s-six-layer-request-lifecycle"></span>
+
+# From a Question to a Visible Answer: The Six-Layer Agent Request Lifecycle
+
+> **Reading scope:** This essay retains earlier architecture design and historical examples. Verify the current public Fundlix modules, source and review limits in the [six-layer module map](/en/open-etf-agent#module-map). Do not promote responsibilities in the earlier diagram or framework experiments into current implemented modules. See the [fixed earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/en/articles/017-prompt-to-answer-six-layer-panorama-v3.md).
 
 <LearningPathNav />
 

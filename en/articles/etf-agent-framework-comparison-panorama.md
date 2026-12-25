@@ -1,5 +1,5 @@
 ---
-title: "From a General Harness to Financial Research: A Four-Way Architecture Comparison of ETF Agent"
+title: "From a General Harness to Financial Research: Four Historical Architecture Comparisons"
 description: "One portfolio-research task compares Pi, Claude Agent SDK, LangGraph and ETF Agent: what to reuse, what to preserve, and why engineering progress is not financial validation."
 date: 2026-11-02
 tags:
@@ -18,7 +18,11 @@ readingBrief:
     - "A four-way performance, accuracy, or cost ranking: no paired benchmark was run, and the public edition is not the private system."
 ---
 
-# From a General Harness to Financial Research: A Four-Way Architecture Comparison of ETF Agent
+<span id="from-a-general-harness-to-financial-research-a-four-way-architecture-comparison-of-etf-agent"></span>
+
+# From a General Harness to Financial Research: Four Historical Architecture Comparisons
+
+> **Reading scope:** This essay retains earlier architecture design and historical examples. Verify the current public Fundlix modules, source and review limits in the [six-layer module map](/en/open-etf-agent#module-map). Do not promote responsibilities in the earlier diagram or framework experiments into current implemented modules. See the [fixed earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/en/articles/etf-agent-framework-comparison-panorama.md).
 
 > Engineering · Follow one fund-research task to examine what a custom system adds and what it must maintain.
 
