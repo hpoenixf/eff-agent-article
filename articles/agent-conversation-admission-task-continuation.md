@@ -169,7 +169,7 @@ Host 首先在真实会话范围里读取父 Run：`run-102` 必须是可接续�
 
 在 Agent 工程里，“恢复”至少有两种完全不同的动作：
 
-**同 Run 恢复与结算（Recover / Resume）**：依据原 Run 的持久身份、租约、已派发请求与已提交回执，按原恢复合同处理**同一个 Run**；这个名称本身不承诺重新启动旧模型循环。已发表的[中断处理边界](./agent-disconnect-is-not-crash-recovery-contract.md)区分两种情况：普通 Root 冷重入没有获准控制唤醒时，只做有限结算、保留已提交成果；原 Human/Child 控制负责人已经接受的合法唤醒，才可在受限检查点和原资源余量内继续。两者都不能把结果未知的外部副作用当作未发生而盲目重做。
+**同 Run 恢复与结算（Recover / Resume）**：依据原 Run 的持久身份、租约、已派发请求与已提交回执，按原恢复合同处理**同一个 Run**；这个名称本身不承诺重新启动旧模型循环。已发表的[中断处理边界](./agent-checkpoint-ownership-and-recovery.md#断线不是崩溃-为什么-agent-不必恢复原来的执行图)区分两种情况：普通 Root 冷重入没有获准控制唤醒时，只做有限结算、保留已提交成果；原 Human/Child 控制负责人已经接受的合法唤醒，才可在受限检查点和原资源余量内继续。两者都不能把结果未知的外部副作用当作未发生而盲目重做。
 
 **跨 Run 接续（Continue）**：用户明确要求沿旧研究继续，系统核实父 Run 身份与资格，然后创建**一个新的关联 Run**。它可以获准读取旧任务的材料，但不会重启父 Run 的执行器，也不会重放父 Run 已经完成的工具动作。
 
@@ -192,7 +192,7 @@ Host 首先在真实会话范围里读取父 Run：`run-102` 必须是可接续�
 
 ### 历史 Session 示例
 
-[Fundlix 的公开代码](https://github.com/hpoenixf/open-etf-agent)可以复现 Session、原 Run 与持久恢复的基础区别。以公开提交 [`34124cef`](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451) 的 [Session 实现](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/session.mjs) 为依据，使用 Node.js 26.8.1–26.x，安装并构建后运行：
+[Fundlix 的公开代码](https://github.com/hpoenixf/fundlix)可以复现 Session、原 Run 与持久恢复的基础区别。以公开提交 [`34124cef`](https://github.com/hpoenixf/open-etf-agent/tree/34124cefc6df289e08518173789210b45a716451) 的 [Session 实现](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/session.mjs) 为依据，使用 Node.js 26.8.1–26.x，安装并构建后运行：
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git
@@ -210,7 +210,7 @@ npm run session -- inspect --session runs/a02-boundary-demo --run RUN_ID
 npm run session -- resume --session runs/a02-boundary-demo --run RUN_ID
 ```
 
-`start` 正常完成后，这组 `resume` 命令验证的是**终态重复调用与原结果回读**：固定版本的 [Runtime 终态分支](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/runtime.mjs#L145-L160)读取原结果，不重新执行。它不演示进程中断后的检查点恢复，也不是完整的 HTTP 多轮对话接纳与任务接续（Conversation/Continue）体验。本次仅核对固定源码与命令说明，没有重新运行示例或注入故障。公开仓库使用本地 SQLite 和离线脚本 Gateway，适合观察身份、终态与重复调用的基础合同；这个旧快照不包含后来 v0.29 引入的 Conversation 路径。公开可变入口及最新说明见 [main](https://github.com/hpoenixf/open-etf-agent/tree/main) 和 [模块运行指南](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/module-guide.zh-CN.md)。
+`start` 正常完成后，这组 `resume` 命令验证的是**终态重复调用与原结果回读**：固定版本的 [Runtime 终态分支](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/runtime.mjs#L145-L160)读取原结果，不重新执行。它不演示进程中断后的检查点恢复，也不是完整的 HTTP 多轮对话接纳与任务接续（Conversation/Continue）体验。本次仅核对固定源码与命令说明，没有重新运行示例或注入故障。公开仓库使用本地 SQLite 和离线脚本 Gateway，适合观察身份、终态与重复调用的基础合同；这个旧快照不包含后来 v0.29 引入的 Conversation 路径。公开可变入口及最新说明见 [main](https://github.com/hpoenixf/fundlix/tree/main) 和 [模块运行指南](https://github.com/hpoenixf/fundlix/blob/main/docs/module-guide.zh-CN.md)。
 
 <div><a id="八、a02-的价值-不在于替模型决定下一步"></a><a id="八a02-的价值不在于替模型决定下一步"></a></div>
 

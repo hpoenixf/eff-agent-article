@@ -216,6 +216,28 @@ git diff --stat v2.1.1 "$candidate"
 <span id="一起切换-web-和-worker"></span>
 <span id="二、旧版本正在工作时-如何确定交接点"></span>
 
+
+
+<span id="把-agent-拆成三个进程-究竟换来了什么-从单体-runtime-到独立宿主"></span>
+<span id="一、先算清收益-不是更快-而是可以分别停、分别继续"></span>
+<span id="产品服务维护时-已确认的后台研究仍能完成"></span>
+<span id="product-出现故障时-普通研究和已保存成果可以保持独立"></span>
+<span id="交互优先级变得可定义-也可验证"></span>
+<span id="二、为什么恰好三个-而不是把每个模块都做成服务"></span>
+<span id="三、沿一次定时研究-看它怎样完整跨过三个宿主"></span>
+<span id="四、第一道架构关-前台排队-为什么后台-run-仍然能先创建"></span>
+<span id="五、第二道架构关-旧-worker-掉线后-新-worker-凭什么接管"></span>
+<span id="六、第三道架构关-product-端口还在-为什么请求可能发错进程"></span>
+<span id="七、成本、边界和采用条件-什么情况下不该拆"></span>
+<span id="结语-真正拆开的-是运行生命周期"></span>
+<span id="延伸阅读"></span>
+
+## 旧三宿主演练：按生命期拆部署，不按目录拆服务
+
+2026 年 11 月 11 日较早私有 Core/Product/Worker 架构曾以合成数据、脚本化模型做过三类局部本地演练。产品 API 独立停止时，已确认后台任务沿原身份完成，一次模型尝试、原 Root 不变；同组尚未开始的后台任务在前台排队时让出准入，而已持有准入的执行并非可随意抢占；失去 Worker 需分清仅预留、已绑定、外部派发未知，不能统一回队。另有监听端口被替代进程占据的定向测试：错误宿主收到了合成 Cookie，只是受控测试发现，不能称为真实线上泄露。故启动、公共监听路由和受控本地运输身份需要独立验证。
+
+这些演练证明的是有限隔离路径，不是三个宿主天然更快、更廉价，不是 p95 或生产可用性测量。拆分只应匹配不同升级/停启生命期：共享原持久事实与合同，不拆成每模块一个微服务，也不能从历史三宿主结构推导正式 v2.2.2 或未来部署图。当前部署边界优先以公开版本的应用、稳定部署接口及可核验回执为准；保留历史[固定全文及六幅原图](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/agent-three-host-lifecycle-architecture.md)，不拿旧部署设计做现行承诺。
+
 ## 首页正常，后台是谁在生成晨报
 
 Web 接待浏览器里的人，Worker 在人离开后继续执行任务。两者都用得上同一份报告。可以做一个小实验。把 Web 换成新包，Worker 留在旧包上，访问首页。页面可能完全正常。接着用新页面登记一个旧 Worker 读不懂的任务，再看计划时间到来时会发生什么。反过来，如果只升级 Worker，旧 Web 可能还在写上一版的数据结构。单看页面，两次实验都很容易被判成成功。
@@ -631,7 +653,7 @@ v2.1.2 没有数据库迁移。换一个能说明取舍的例子。假设晨报�
 ## 需要动手时，再按问题查专题
 
 - **第一次自托管**　[最小部署](/articles/agent-app-compose-first-deployment#一个人如何低成本部署自己的-ai-agent) · [Compose 与 HTTPS](/articles/agent-app-compose-first-deployment) · [数据库就绪](/articles/agent-app-database-readiness) · [固定预发](/articles/agent-app-fixed-preview-release)
-- **发行与评测**　[原答与评分](/articles/fundlix-eval-release-evidence-panorama) · [同版换包](/articles/release-eval-second-candidate) · [异步收取](/articles/github-actions-release-costs#真测还在跑-github-actions-可以先退出吗) · [流水线费用](/articles/github-actions-release-costs)
+- **发行与评测**　[原答与评分](/articles/fundlix-eval-release-evidence-panorama) · [同版换包](/articles/fundlix-eval-release-evidence-panorama#从-8-10-到-10-10-同一个版本为什么保留两份成绩) · [异步收取](/articles/github-actions-release-costs#真测还在跑-github-actions-可以先退出吗) · [流水线费用](/articles/github-actions-release-costs)
 - **主机交接**　[历史交接组件演练](#部署程序也要升级-谁来更新它) · [启动回执](/articles/github-issue-start-service-receipt) · [进程恢复](/articles/agent-app-durable-job-queue#web-挂了-为什么要让-worker-继续跑) · [连接排障](/articles/agent-app-connection-diagnostics)
 - **任务与数据**　[持久队列](/articles/agent-app-durable-job-queue) · [数据库锁](/articles/agent-postgres-locks-and-async-boundaries) · [版本化写回](/articles/agent-app-versioned-ai-writeback) · [冷恢复](/articles/agent-app-postgres-cold-restore)
 - **身份与权限**　[服务凭证](/articles/fundlix-credential-lifecycle-panorama) · [登录迁移](/articles/agent-app-identity-provider-migration) · [账号找回](/articles/agent-app-identity-provider-migration#个人-agent-的账户恢复-忘记密码不只是发一封邮件)

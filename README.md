@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2026-12-25 · 更新 · [从一次提问到答案可见：六层 Agent 调用全景](articles/017-prompt-to-answer-six-layer-panorama-v3.md)
-- 2026-12-25 · 更新 · [异步研究：离开页面后怎样按时交付](articles/agent-asynchronous-research-time-bound-delivery.md)
-- 2026-12-25 · 更新 · [客户端：从进度到可信研究交互](articles/agent-client-interaction-and-reading.md)
+- 2026-12-25 · 更新 · [从 Bug 循环到完整任务收敛](articles/032-ai-development-from-bug-loop-to-task-convergence.md)
+- 2026-12-25 · 更新 · [Checkpoint 系统设计：Agent 保存什么，又凭什么继续？](articles/agent-checkpoint-ownership-and-recovery.md)
+- 2026-12-25 · 更新 · [对话接纳：接着聊不等于接着执行](articles/agent-conversation-admission-task-continuation.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 

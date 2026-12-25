@@ -32,7 +32,7 @@ readingBrief:
 
 这不是给模型加一段更长的 Memory，也不是把每期报告都塞进新对话。我们需要保存不同层次的历史：组合事实、研究方法产生的原始判断、后来发生的用户修正，以及它们分别具有的来源与访问资格。
 
-> **实现与公开范围（2026 年 10 月）**：本文记述的是 ETF Agent 内部周报工程在指定授权、数据库与固定模型网关条件下的阶段性实现和受控验证；并不表示 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 公开版已经提供可直接运行的完整周报、Investment Thesis 与用户更正流程。真实跨期投研质量和用户决策效果仍需独立验证。
+> **实现与公开范围（2026 年 10 月）**：本文记述的是 ETF Agent 内部周报工程在指定授权、数据库与固定模型网关条件下的阶段性实现和受控验证；并不表示 [Fundlix](https://github.com/hpoenixf/fundlix) 公开版已经提供可直接运行的完整周报、Investment Thesis 与用户更正流程。真实跨期投研质量和用户决策效果仍需独立验证。
 
 ## 一、第一份报告交付以后，真正的问题才出现
 
@@ -216,6 +216,6 @@ NewAssessment --> RetainSuccessor["保留后继"]
 
 ---
 
-相关阅读：[周报项目为什么拆成三期？](https://hpoenixf.com/fundlix-article/articles/agent-weekly-review-staged-delivery)聚焦研发交付顺序；[金融 Agent 的可信证据链](https://hpoenixf.com/fundlix-article/articles/financial-agent-trustworthy-evidence-chain)聚焦来源身份与消费资格。本文只讨论跨期投资观察、原始论点及后续修正，不构成任何具体投资建议。
+相关阅读：[周报项目为什么拆成三期？](https://hpoenixf.com/fundlix-article/articles/032-ai-development-from-bug-loop-to-task-convergence#做了一整晚-周报还停在外围-我们为什么把一个大-spec-拆成三期)聚焦研发交付顺序；[金融 Agent 的可信证据链](https://hpoenixf.com/fundlix-article/articles/financial-agent-trustworthy-evidence-chain)聚焦来源身份与消费资格。本文只讨论跨期投资观察、原始论点及后续修正，不构成任何具体投资建议。
 
 更多工程文章见 [Fundlix 工程文集](https://github.com/hpoenixf/fundlix-article)。如果这些实践对你有帮助，欢迎在 GitHub 点个 **Star**。

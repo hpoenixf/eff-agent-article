@@ -134,7 +134,6 @@ export const collections = [
           ["deepseek-superagent-continuous-research", "从投研聊天到持续研究：DeepSeek Super-agent 给我们的启示"],
           ["agent-weekly-thesis-history-continuous-research", "一份周报过去后，Agent 还记得为什么这样判断吗？"],
           ["agent-html-evolution-challenges", "HTML 保存了，为什么还是交付失败"],
-          ["agent-disconnect-is-not-crash-recovery-contract", "断线不是崩溃：为什么 Agent 不必恢复原来的执行图？"],
           ["agent-veto-authority-and-run-termination", "Run 终结权、阶段预算与安全恢复"],
           ["etf-agent-model-harness-research-loop", "投研 Agent 的关键不是多调用工具：Model、Harness 与 Loop"],
           ["agent-deep-research-resource-and-delivery", "Deep Research：从资源升级到研究交付，我们怎么实现，又测出了什么？"],
@@ -155,7 +154,7 @@ export const collections = [
         "related": [
           ["agent-subagent-contribution-evidence", "多专家 Agent：怎么证明专家的结论真的被主 Agent 用到了？"],
           ["agent-custom-expert-from-prompt-to-recovery", "自定义专家，不应该只是一个 Prompt 输入框"],
-          ["agent-runtime-refactor-one-day-blocked", "一个 Subagent 改动，为什么拖住了我们整整一天？"]
+          ["agent-refactor-with-stable-contracts", "不改外部契约，怎么给一个在线 Agent 拆层？"]
         ]
       },
       {
@@ -214,7 +213,6 @@ export const collections = [
           ["development-harness-vs-agent-harness", "两种 Harness：开发软件的工程环境，运行 Agent 的任务底座"],
           ["etf-agent-vs-langgraph", "自有研究 Harness 与 LangGraph：概念、状态恢复和交付的历史对照"],
           ["chat-copilot-agent-runtime-evolution", "从 Chat 到 Copilot，再到 Agent：AI 系统的底层架构究竟发生了什么变化？"],
-          ["agent-three-host-lifecycle-architecture", "把 Agent 拆成三个进程，究竟换来了什么？从单体 Runtime 到独立宿主"],
           ["agent-vs-backend-development-panorama", "Agent 开发与后台开发有什么不同：从一次请求到长期个人助手"],
           ["one-report-nine-architecture-judgments", "一份报告背后的九个架构判断"],
           ["agent-trust-from-claims-to-commitments", "Agent 的可信与不可信：从局部事实到系统承诺"],
@@ -258,7 +256,6 @@ export const collections = [
           ["agent-spec-driven-development-panorama", "Spec 驱动的 Agent 研发全景：从需求澄清到可信交付"],
           ["agent-refactor-with-stable-contracts", "不改外部契约，怎么给一个在线 Agent 拆层？"],
           ["026-agent-spec-evidence-workflow", "Agent 研发中的证据链与可信验收"],
-          ["agent-weekly-review-staged-delivery", "周报做了整晚，为何首份交付还没完成？"],
           ["027-agent-context-document-history", "工程知识：按需加载、长期记忆与退役"]
         ]
       },
@@ -283,7 +280,6 @@ export const collections = [
           ["agent-subagent-contribution-evidence", "多专家 Agent：怎么证明专家的结论真的被主 Agent 用到了？"],
           ["agent-stream-tool-call-null-continuation", "一个 null 如何让 Agent 工具调用失败：流式协议兼容性实战"],
           ["rag-retrieval-evaluation-evidence", "RAG 召回率很好看，为什么仍不能证明 Agent 找对了金融证据？"],
-          ["agent-runtime-refactor-one-day-blocked", "一个 Subagent 改动，为什么拖住了我们整整一天？"],
           ["032-ai-development-from-bug-loop-to-task-convergence", "从 Bug 循环到完整任务收敛"],
           ["ai-coding-judgment-and-verification", "AI Coding 最贵的不是写代码，而是决定什么值得验证"],
           ["027-rag-revocation-publish-replay", "RAG：文档撤权与历史回放"],
@@ -325,7 +321,6 @@ export const collections = [
           ],
           ["fundlix-operations-panorama", "从合并 PR 到生产上线：Fundlix 的 AI 自动化部署与运维全景"],
           ["github-actions-release-costs", "GitHub Actions 额度用完后，我重新设计了整条发布流水线"],
-          ["release-eval-second-candidate", "从 8/10 到 10/10，同一个版本为什么保留两份成绩？"],
           ["github-issue-start-service-receipt", "用 GitHub Issue 启动服务，怎么知道服务器真的执行了？"],
           ["agent-postgres-locks-and-async-boundaries", "一个数据库锁，为什么能卡住整个 Agent？"],
           [
@@ -437,6 +432,12 @@ export const introWorkshopSlugs = [
 
 // Previously published URLs remain readable, without duplicating essays in search/navigation.
 export const mergedArticles = {
+  "release-eval-second-candidate": "fundlix-eval-release-evidence-panorama",
+  "agent-runtime-refactor-one-day-blocked": "agent-refactor-with-stable-contracts",
+  "agent-weekly-review-staged-delivery": "032-ai-development-from-bug-loop-to-task-convergence",
+  "agent-disconnect-is-not-crash-recovery-contract": "agent-checkpoint-ownership-and-recovery",
+  "agent-three-host-lifecycle-architecture": "fundlix-operations-panorama",
+
   "open-etf-agent-material-version-workshop": "agent-research-assets-identity-version-lifecycle",
   "open-etf-agent-evidence-and-history-workshop": "open-etf-agent-report-review-workshop",
   "agent-provider-failover-without-resetting-the-run": "agent-provider-architecture-and-admission",

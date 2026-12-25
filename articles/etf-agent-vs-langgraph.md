@@ -1,14 +1,14 @@
 ---
 title: "自有研究 Harness 与 LangGraph：概念、状态恢复和交付的历史对照"
-description: "从 ETF Agent 曾经采用、后来退役 LangGraph 的真实经历出发，把图、状态、检查点、人机交互和子图对应到当前模块，解释两种设计的联系、差异与组合边界。"
+description: "从早期自有研究系统曾经采用、后来退役 LangGraph 的真实经历出发，把图、状态、检查点、人机交互和子图对应到当时的研究运行职责，解释两种设计的联系、差异与组合边界。"
 readingBrief:
   takeaways:
     - "LangGraph 的图也能让模型动态选路；选型要看谁负责状态、恢复和外部操作。"
-    - "ETF Agent 移除图层，是因为小循环已有恢复机制、两层职责重复，不代表图不适合 Agent。"
+    - "早期研究系统移除图层，是因为小循环已有恢复机制、两层职责重复，不代表图不适合 Agent。"
     - "多阶段、并行和人工等待可优先评估 LangGraph；保留自有循环，就要继续承担恢复与维护成本。"
     - "两层运行时组合时，先约定任务身份、重试、取消、预算和报告提交，避免重复执行同一操作。"
   appliesTo:
-    - "希望读懂 ETF Agent 架构，或判断 LangGraph 应承担多少运行职责的工程师。"
+    - "希望理解历史研究 Harness 架构，或判断 LangGraph 应承担多少运行职责的工程师。"
   notFor:
     - "寻找两者的性能排名，或把私有主工程的全部能力当作开源版现成功能。"
 ---
@@ -235,7 +235,7 @@ ETF Agent 主工程后来进一步区分了三条路径：
 
 旧交互模式下，未获准后台或定时执行的前台 Run 在断线时仍取消；新的并发会话模式默认关闭，需按其合同接纳。交付与并发模式
 
-用户显式继续中断研究时，会开启重新准入的新 Run，复用仍然合法的旧材料。我们接受部分未提交进度丢失，以减少重建全部历史执行关系的承诺。[当前恢复合同](https://hpoenixf.com/fundlix-article/articles/agent-disconnect-is-not-crash-recovery-contract)
+用户显式继续中断研究时，会开启重新准入的新 Run，复用仍然合法的旧材料。我们接受部分未提交进度丢失，以减少重建全部历史执行关系的承诺。[当前恢复合同](https://hpoenixf.com/fundlix-article/articles/agent-checkpoint-ownership-and-recovery#断线不是崩溃-为什么-agent-不必恢复原来的执行图)
 
 因此，不能把我们的 Recovery 直接标成 LangGraph Checkpointer 的等价替代。两者都保存执行事实，但当前提供的产品承诺不同。需要跨重启持续推进复杂流程的系统，应认真评估 LangGraph 一类持久运行机制；允许研究中断后显式继续的产品，可以选择较窄的恢复范围。
 
@@ -368,7 +368,7 @@ LangGraph 值得认真复用的场景，是流程有多个明确阶段、并行�
 
 ## 公开代码阅读入口
 
-如果想把文中的概念落到可读取的代码，可从 [Fundlix v0.25.0 固定实现](https://github.com/hpoenixf/open-etf-agent/tree/99485ed3e7d45d462f9908e53ff5653a8c0791c1) 的运行时、会话、交互和发布代码入手，再通过[当前 main](https://github.com/hpoenixf/open-etf-agent)查看后续变化。它是独立的教学实现，文中的主工程模块表不能直接套用到它的目录。
+如果想把文中的概念落到可读取的代码，可从 [Fundlix v0.25.0 固定实现](https://github.com/hpoenixf/open-etf-agent/tree/99485ed3e7d45d462f9908e53ff5653a8c0791c1) 的运行时、会话、交互和发布代码入手，再通过[当前 main](https://github.com/hpoenixf/fundlix)查看后续变化。它是独立的教学实现，文中的主工程模块表不能直接套用到它的目录。
 
 固定版本 README 提供的最小文档比较示例如下，要求 Node `>=26.8.1 <27`：
 
@@ -393,4 +393,4 @@ LangGraph 和 ETF Agent 的联系，就在这些职责可以由不同组合实�
 
 ---
 
-[English edition](/en/articles/etf-agent-vs-langgraph) · [工程文集](https://github.com/hpoenixf/fundlix-article) · [Fundlix](https://github.com/hpoenixf/open-etf-agent) · 如果本文帮助你理解 Agent 的架构取舍，欢迎 Star 并交流真实案例。
+[English edition](/en/articles/etf-agent-vs-langgraph) · [工程文集](https://github.com/hpoenixf/fundlix-article) · [Fundlix](https://github.com/hpoenixf/fundlix) · 如果本文帮助你理解 Agent 的架构取舍，欢迎 Star 并交流真实案例。

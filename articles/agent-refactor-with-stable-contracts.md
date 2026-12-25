@@ -63,6 +63,25 @@ readingBrief:
 
 不补发避免了重复，并不能证明已送达。如果业务要求自动确认送达，还要有可查询的渠道回执或幂等协议。[四层全景](./agent-independent-evolution-panorama.md)记录了完整实验与证据边界。
 
+
+
+<span id="一个-subagent-改动-为什么拖住了我们整整一天"></span>
+<span id="一条规则-为什么会散落在多个模块"></span>
+<span id="共享状态让文件边界失效"></span>
+<span id="旧兼容承诺会悄悄变成永久负担"></span>
+<span id="测试也会继承已经过期的契约"></span>
+<span id="并行能力取决于边界-而不只是人数"></span>
+<span id="把问题留在该由谁解决的地方"></span>
+<span id="延伸阅读"></span>
+
+## 实际复盘：改一个 Child，为什么触及两套存储与恢复
+
+2026 年 10 月 25 日较早私有研究 Agent 的子任务主线卡住：同一交接条件反复出现在五千余行恢复编解码、内存存储和 PostgreSQL 存储，两个提交都被牵动。问题不是仓库目录不够多，而是同一决定有多个解释者；甚至已封装的发布候选对象还被共享可变引用绕开。调整时将 Human 接纳事实、Child 业务判断、存储原事务/并发保护、Run 终态分别交还原责任，按共享不变量而非文件安排并行写入。
+
+当时旧 pending Main @39/@44 无当前消费者而退役，仍需读取的 HIO @41、组合 Child @43 封存请求保留原身份、参数与工具描述；这是历史协议取舍，不是当前公开架构的永久兼容承诺。测试红灯也要看实际阶段：一个 PostgreSQL 场景在 1.5 秒辅助等待先失败，调整等待仍保留业务断言；另一组旧测试以 `type:"web"` 创建而现行入口当时已换成 `agentId`，应该更新真实测试输入，不复活过期产品接口。10 月 27 日原离线/PG/模拟范围工程验收完成；未独立证明生产、真实模型质量、维护效率或全部数据范围。
+
+[原固定历史全文与当时具体防复发规则](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/agent-runtime-refactor-one-day-blocked.md)。这组例子提醒我们：迁移允许删无消费者旧协议，不能删仍有价值的历史事实和负向断言。
+
 ## 四、用一张 Spec 小表约束每次迁移
 
 只有在更换执行者、写入路径、证据来源语义或客户端状态协议时才加这张表。小功能和不改变语义的目录整理不用填。
@@ -78,4 +97,4 @@ readingBrief:
 
 回退不是把数据库拨回昨天，更不能把一次已经发生的外部调用变成「没发生」。把新任务路由切回去，和处理已接纳、已提交、结果未知的旧任务，要写成不同动作。这样每一批都能单独解释、验收和停止，不需要等整套架构搬完才知道成败。
 
-如果你正在划分长期职责，可以先读[四层如何独立演进](/articles/agent-independent-evolution-panorama)；如果已经在设计交付流程，把这张表放进[现有 Spec 与验收流程](/articles/agent-spec-driven-development-panorama)。原则负责指出边界，Spec 把某一次交接变成可检查的承诺。想看公开的 Agent 工程示例，也可以关注 [Fundlix](https://github.com/hpoenixf/open-etf-agent)。
+如果你正在划分长期职责，可以先读[四层如何独立演进](/articles/agent-independent-evolution-panorama)；如果已经在设计交付流程，把这张表放进[现有 Spec 与验收流程](/articles/agent-spec-driven-development-panorama)。原则负责指出边界，Spec 把某一次交接变成可检查的承诺。想看公开的 Agent 工程示例，也可以关注 [Fundlix](https://github.com/hpoenixf/fundlix)。

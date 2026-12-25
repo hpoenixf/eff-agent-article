@@ -214,6 +214,28 @@ On Tencent Cloud staging the host acquires the deployment lock, checks maintenan
 <span id="hand-over-the-web-app-and-worker-together"></span>
 <span id="find-a-safe-handoff-point"></span>
 
+
+
+<span id="why-split-an-agent-into-three-processes-independent-lifecycles-without-splitting-business-truth"></span>
+<span id="_1-what-actually-improved-independence-not-a-benchmark-speedup"></span>
+<span id="maintenance-of-product-services-no-longer-inherently-interrupts-accepted-research"></span>
+<span id="a-product-failure-need-not-make-ordinary-research-unavailable"></span>
+<span id="foreground-work-obtains-an-enforceable-narrow-priority-rule"></span>
+<span id="_2-why-three-hosts-rather-than-a-microservice-per-module"></span>
+<span id="_3-follow-one-confirmed-research-schedule-end-to-end"></span>
+<span id="_4-challenge-one-why-did-a-queued-foreground-request-lose-to-a-new-background-run"></span>
+<span id="_5-challenge-two-when-a-worker-disappears-what-allows-takeover"></span>
+<span id="_6-challenge-three-a-product-port-can-listen-after-the-original-product-is-gone"></span>
+<span id="_7-costs-and-decision-criteria-when-should-an-agent-stay-in-one-process"></span>
+<span id="conclusion-separate-lifetimes-not-sources-of-truth"></span>
+<span id="further-reading"></span>
+
+## An earlier three-host exercise: separate lifetimes, not directories into services
+
+On November 11, 2026 an earlier private Core/Product/Worker design ran scoped local exercises with synthetic data and a scripted model. Stopping the product API independently allowed a confirmed background task to finish under its original identity, with one model attempt and original Root unchanged. Unstarted background work yielded admissions to a queued foreground request in the same group; work that already held admission was not arbitrarily preempted. Worker loss required distinguishing an unbound reservation, a bound attempt and an unknown external dispatch rather than universally requeueing. A targeted impostor-listener case also showed a substituted process receiving a synthetic Cookie: this was a controlled test, not an actual production leak. Startup, public listener routing and trusted local transport identity need separate checks.
+
+These cases establish limited isolation paths, not improved latency, cost, p95 or production availability. Split hosts only when upgrade/stop/start lifetimes differ; retain shared durable facts and contracts rather than one microservice per module. The historic three-host layout does not determine formal v2.2.2 or future deployment. Follow the current public application artifacts, stable deployment interface and verifiable receipts. The [fixed historical edition and six original diagrams](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-three-host-lifecycle-architecture.md) retain the previous design without making it a current commitment.
+
 ## The website works. Who owns the report?
 
 Web serves requests from a browser. Worker carries on after the user has left. Consider upgrading Web alone. The home page can look perfect. Now let the new page register a task that the old Worker cannot decode and wait for its due time. In the opposite experiment the old Web might keep writing the previous data format to a new Worker. Both experiments can pass a page check.
@@ -621,7 +643,7 @@ See the public [application integration roadmap](https://github.com/hpoenixf/fun
 ## Further reading by task
 
 - **First installation**　[Minimal deployment](/en/articles/agent-app-compose-first-deployment#deploying-a-personal-ai-agent-without-building-a-platform) · [Compose and HTTPS](/en/articles/agent-app-compose-first-deployment) · [Database readiness](/en/articles/agent-app-database-readiness) · [Stable staging](/en/articles/agent-app-fixed-preview-release)
-- **Release and evaluation**　[Original answers](/en/articles/fundlix-eval-release-evidence-panorama) · [Replacement candidates](/en/articles/release-eval-second-candidate) · [Async collection](/en/articles/github-actions-release-costs#can-github-actions-exit-while-a-live-evaluation-is-running) · [Workflow costs](/en/articles/github-actions-release-costs)
+- **Release and evaluation**　[Original answers](/en/articles/fundlix-eval-release-evidence-panorama) · [Replacement candidates](/en/articles/fundlix-eval-release-evidence-panorama#from-8-10-to-10-10-why-one-release-keeps-both-scores) · [Async collection](/en/articles/github-actions-release-costs#can-github-actions-exit-while-a-live-evaluation-is-running) · [Workflow costs](/en/articles/github-actions-release-costs)
 - **Host operations**　[Receiver upgrades](#who-updates-the-software-that-deploys-your-software) · [Startup receipts](/en/articles/github-issue-start-service-receipt) · [Process recovery](/en/articles/agent-app-durable-job-queue#when-the-web-app-fails-why-keep-the-worker-running) · [Connection failures](/en/articles/agent-app-connection-diagnostics)
 - **Jobs and data**　[Durable jobs](/en/articles/agent-app-durable-job-queue) · [Database locks](/en/articles/agent-postgres-locks-and-async-boundaries) · [Revision checks](/en/articles/agent-app-versioned-ai-writeback) · [Cold restore](/en/articles/agent-app-postgres-cold-restore)
 - **Identity and access**　[Service credentials](/en/articles/fundlix-credential-lifecycle-panorama) · [Login migration](/en/articles/agent-app-identity-provider-migration) · [Account recovery](/en/articles/agent-app-identity-provider-migration#account-recovery-for-a-personal-agent-more-than-sending-a-reset-email)

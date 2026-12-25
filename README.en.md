@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-25 · Updated · [Six-Layer Request Lifecycle: From Prompt to Visible Answer](en/articles/017-prompt-to-answer-six-layer-panorama-v3.md)
-- 2026-12-25 · Updated · [Async Research: Delivering on Time After Users Leave](en/articles/agent-asynchronous-research-time-bound-delivery.md)
-- 2026-12-25 · Updated · [An Agent Client Is More Than an SSE Renderer: Presenting Research Progress Truthfully](en/articles/agent-client-interaction-and-reading.md)
+- 2026-12-25 · Updated · [From Bug-Fix Loops to Task Convergence](en/articles/032-ai-development-from-bug-loop-to-task-convergence.md)
+- 2026-12-25 · Updated · [Checkpoint System Design: What Does an Agent Save, and What Lets It Continue?](en/articles/agent-checkpoint-ownership-and-recovery.md)
+- 2026-12-25 · Updated · [Keep Chatting Is Not Keep Executing: Agent Conversation Admission and Task Continuation](en/articles/agent-conversation-admission-task-continuation.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

@@ -58,7 +58,7 @@ If each prompt adjustment requires changes in memory storage, database storage, 
 
 This does not promise that every change touches one file. A new persistent “awaiting human confirmation” state would affect real consumers and require coordinated design. Establish whether data or behavioral agreements change before choosing the scope.
 
-ETF Agent's subtask refactoring arose from similar friction. Handoff rules were interpreted repeatedly by the runtime, recovery codecs, and two stores. Returning domain judgments to the module responsible for them, while retaining storage transactions, addressed ownership. Separately distinguishing changeable methods from stable handoff facts addressed evolution. The [runtime refactoring retrospective](agent-runtime-refactor-one-day-blocked.md) covers the concrete work. Its engineering checks do not substitute for research-quality or maintenance-cost comparisons.
+ETF Agent's subtask refactoring arose from similar friction. Handoff rules were interpreted repeatedly by the runtime, recovery codecs, and two stores. Returning domain judgments to the module responsible for them, while retaining storage transactions, addressed ownership. Separately distinguishing changeable methods from stable handoff facts addressed evolution. The [runtime refactoring retrospective](agent-refactor-with-stable-contracts.md#why-did-one-subagent-change-hold-up-our-work-for-an-entire-day) covers the concrete work. Its engineering checks do not substitute for research-quality or maintenance-cost comparisons.
 
 ## 4. What Should an Old Result Show After an Upgrade?
 
@@ -161,7 +161,7 @@ A small personal Agent does not need an abstraction platform for every supplier 
 
 ## Further Reading and Discussion
 
-- [Runtime refactoring retrospective](agent-runtime-refactor-one-day-blocked.md): the ownership problems behind this reasoning.
+- [Runtime refactoring retrospective](agent-refactor-with-stable-contracts.md#why-did-one-subagent-change-hold-up-our-work-for-an-entire-day): the ownership problems behind this reasoning.
 - [Code and system evolution](code-cheaper-systems-harder-to-evolve.md): reduce dependencies and exit costs.
 - [Memory: Saving, Recall, and Forgetting](026-agent-memory-forget-durable-effects.md): a concrete treatment of method changes and data-use protection.
 - [Stability and evolution by interface](/en/principles#method-7): the principle index.
