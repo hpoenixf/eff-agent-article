@@ -278,6 +278,27 @@ Main 从命中里选择已准入的 `documentId`，连同局部问题交给 Chil
 
 不要为展示完整而强行打开全部能力。Response 与 Child、Schedule 与 Child、实际 PDF 与 Child，以及可信插件与 Child 不支持组合。本文的主线不加入人工回复或定时调度；以后单独练习它们时，也应保留原任务身份与授权边界。
 
+<span id="为什么-agent-需要-workspace-从一次性对话到长期研究"></span>
+<span id="一、为什么对话历史和-memory-还不够"></span>
+<span id="二、workspace-应该成为独立-module-而不是第二个-agent"></span>
+<span id="三、跨-run-研究的关键-不能把-找到-当成-用过"></span>
+<span id="一个具体例子"></span>
+<span id="四、为什么-workspace-还要保存研究进展"></span>
+<span id="五、长期存在的东西-更需要清楚的生命周期"></span>
+<span id="目标修改不能改写正在执行的研究"></span>
+<span id="归档不等于停止原有-run"></span>
+<span id="删除-workspace-不等于删除研究成果"></span>
+<span id="文件留存也遵守同样原则"></span>
+<span id="六、这套设计实际上验证到了哪里"></span>
+<span id="七、什么时候值得引入-workspace"></span>
+<span id="结语"></span>
+
+## 长期目标、项目资料与一次 Run 是三件事
+
+一个合成研究情境：第一周关于某基金流动性得到报告 A@v1，第二周报告 B@v1，第四周新公告改变了判断。下一次研究应选择确切的原材料与仍获准版本；保存 A 并不证明新 Run 实际读到它，读到也不等于正确采用。长期用户目标不应该被模型的阶段摘要代替。当前公开 Project 负责固定材料、原任务身份与配置，不能推断自己已经提供了跨 Run 的长期目标、进展更新或自动历史版本消费。
+
+旧私有 Workspace P0 在 2026 年 11 月 3 日有范围限定、零真实模型的工程验收记录，功能当时仍默认关闭。其思路是保存用户目标、精确历史报告关系、模型可选的进展建议而不复制原报告；CAS 更新不能使未提问题消失，归档/删除组织空间不应该自动取消原 Run、删除原 Publication 或扩大以后原件读取资格。这是历史设计，不意味着正式 v2.2.2 有 `goalVersion` 或独立 Research Workspace Checkpoint。今日应先用本篇固定项目练习掌握实际身份；需要独立长期目标组织时，再根据有真实需求的业务增量实现。原图、跨周完整例和昔日验收范围见[固定历史版本](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/agent-research-workspace-goal-continuity.md)。
+
 ## 结语：真正带走的是一套检查方式
 
 练习收束为一条路径：明确导入 → Main 找到原文 → Child 在自己的窄范围核对 → Main 消费并保存 → 独立回读。你应能分清新问题、新证据与原任务，也能辨认检索和协作究竟发生了，还是只是自己希望发生。

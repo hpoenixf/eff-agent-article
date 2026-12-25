@@ -161,4 +161,4 @@ In the manual exercise, the first check prints `started` and returns 0. Keep the
 
 The state I most want next to the button is “still waiting for confirmation.” The host may have started the worker while the response is still in transit. Keep the original request number visible and let the operator check again. Automatically escalating to a restart could interrupt the very job that just recovered.
 
-Even after the host confirms that it started the worker, [how do we know it produced today's brief only once](/en/articles/recover-web-worker-without-duplicate-jobs)?
+Even after the host confirms that it started the worker, [how do we know it produced today's brief only once](/en/articles/agent-app-durable-job-queue#when-the-web-app-fails-why-keep-the-worker-running)?

@@ -44,6 +44,19 @@ With rotating refresh tokens, two requests entering a renewal window may attempt
 
 Multiple instances require shared coordination. If continuous sessions are unnecessary, reauthentication when a short session expires may be simpler; do not build a new identity center just for a demo.
 
+<span id="account-recovery-for-a-personal-agent-more-than-sending-a-reset-email"></span>
+<span id="separate-recovery-entry-from-sending"></span>
+<span id="reuse-mature-token-and-password-handling"></span>
+<span id="acceptance-paths"></span>
+
+## The same identity needs a recoverable login
+
+Recovery is the other side of identity migration. A password reset should not create a new business ID or let an administrator rewrite ownership. Give registered and unregistered addresses the same visible response and suitably bounded timing. Rate-limit both recovery requests and password submissions, with shared limits across instances. Send only to the verified address from the account store, and build reset links from a trusted server origin and fixed path, never an arbitrary Host or user URL.
+
+Use a mature authentication library for expiring, single-use reset tokens and protect full links in logs and queues. [Better Auth's password-reset interface](https://better-auth.com/docs/authentication/email-password) is a design reference; test token consumption, password update and session revocation using the actual adapter rather than equating a `revokeSessionsOnPasswordReset` flag with universal safety. Delivery, recipient access, token consumption, old-password rejection and revocation of two existing sessions are different checks. Expired/reused tokens, account enumeration and staging links mistakenly aimed at production are useful negative cases.
+
+Revoking a session is not automatically canceling already-authorized background jobs: new access and external actions still check their actual grants. This is a general design, not a claim that the public Account Site ships an external identity provider or full email-password recovery. The [fixed historical article](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-app-password-recovery.md) preserves earlier tests and configuration illustrations.
+
 ## Test more than the login screen
 
 Choose two synthetic accounts and distinct reports. Verify that the old account can open its original report through the new entry and the other account cannot. Then exercise concurrent renewal, removal of the old entry, identity-provider failure and membership revocation, including download authorization. Preserve reviewed migration mappings and rollback conditions; never publish real mappings.

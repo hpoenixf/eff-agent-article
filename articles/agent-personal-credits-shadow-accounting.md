@@ -16,7 +16,7 @@ readingBrief:
 
 在实际系统里，至少存在三本容易被误认为同一本的账：**Run 预算**约束还能做多少工作，**模型物理尝试**记录真实发起的请求及可观察 Token，**个人 Credits**按约定规则分配与展示已知用量。这三者有关联，却不能拿其中一项填补另一项的缺口。
 
-我们最近在 ETF Agent 中加入了一个 P0 **Shadow（影子）Credits** 用量视图。它观察而不拦截现有研究，目标先是把身份、未知和可复核口径做对，而不是推出支付、计费或新额度门。
+旧私有研究 Agent 在 2026 年 10 月曾加入 P0 **Shadow（影子）Credits** 用量视图，用于理解非干扰记账；这不是当前公开 Fundlix 的账户收费功能。它观察而不拦截现有研究，目标先是把身份、未知和可复核口径做对，而不是推出支付、计费或新额度门。
 
 ## 一、三种数字回答不同的问题
 
@@ -87,13 +87,35 @@ Shadow 账本采用有版本的内部 tariff：收到 SDK 正式报告的输入�
 
 用户真正可能想知道“这一份周报花了多少”，而不只是“这个月账户用了多少”。截至 2026 年 10 月 31 日，交付成本读取已能在原发布模块确认当前已结算版本后，关联其原 Main 请求及已观察物理尝试；文件则沿原产物身份和导出回执读取。它不依赖页面临时名称，也不按时间相近猜测归属。
 
-这推进了请求与交付物之间的关联，却没有完成独占成本分摊。同一请求可能服务多个输出，视图明确不可相加，共享费用仍未分配；完整报告成本与供应商发票继续未知。它也不证明 Child 的发现被最终报告实际采用。
+这推进了请求与交付物之间的关联，却没有完成独占成本分摊。同一请求可能服务多个输出，视图明确不可相加，共享费用仍未分配；完整报告成本与供应商发票继续未知。它也不证明 Child 的发现被最终报告实际采用。这段为 2026 年 10 月旧私有系统观察，不是当前公开接口。
 
-已有受控读取还验证了成本观察失败时，已保存交付仍可独立读取。此处进展属于交付成本模块，不扩大个人 Shadow Credits 的验证范围，也不产生支付或硬额度能力。关联、分摊和对账的区别，见[Agent 生成一份报告，到底应该怎么算成本](agent-report-cost-attribution.md)。
+已有受控读取还验证了成本观察失败时，已保存交付仍可独立读取。此处进展属于交付成本模块，不扩大个人 Shadow Credits 的验证范围，也不产生支付或硬额度能力。关联、分摊和对账的区别，见[Agent 生成一份报告，到底应该怎么算成本](#agent-生成一份报告-到底应该怎么算成本)。
 
-## 当前实现与验证限制
+<span id="agent-生成一份报告-到底应该怎么算成本"></span>
+<span id="一、先分清我们在算哪本账"></span>
+<span id="二、一次研究-两份产物-为什么不能各收一遍钱"></span>
+<span id="三、我们先实现的是关联-不是替用户决定分摊"></span>
+<span id="四、未知不是零-供应商报告零也不是总成本为零"></span>
+<span id="五、成本系统坏了-不应把已经交付的报告一起弄坏"></span>
+<span id="六、什么时候才能真正比较-这份报告更便宜"></span>
+<span id="七、留下了调用证据-为什么还是不能直接算出报告总成本"></span>
+<span id="结语-先把身份和口径做对-再争取一个总数"></span>
+<span id="七、e04-留下了调用证据-为什么还是不能直接算出报告总成本"></span>
+<span id="七e04-留下了调用证据为什么还是不能直接算出报告总成本"></span>
 
-截至 **2026 年 10 月 24 日**，个人月份 allowance、Shadow 物理尝试观察、自用 API 和原设置页已经进入主干。两用户的认证浏览器路径已有独立验收记录；选定的请求/网关及账号接缝也有针对性工程验证。原 Task/Scheduler 的实际 PostgreSQL 非干扰性和整项 formal close 仍未完成，不把前述通过升级为完整计费资格。
+## 报告与图表共用一次请求，不会各自产生一笔新费用
+
+用合成例子看清四本账：Run 预算决定还可做多少，物理尝试说明实际发了什么，账户内部 Credits 是管理口径，报告归因回答哪些成本属于该交付。设尝试 A 的已知估算为 0.01 美元、B 为 0.04，另一次 C 费用未知。A/B 同时服务一份报告和一张图；两个关联视图各显示 0.05 并不产生 0.10 美元实际支出。无事先分摊规则时应显示共享部分未分配，完整报告独占费用未知。历史私有 `viewsAreAdditive=false` 与 `sharedCostAllocation=unallocated` 是解释这个原则的设计，不能声称是现行公开接口。
+
+正式 v2.2.2 的公开 [task-cost](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/evaluation/task-cost.mts) 是离线核对一条 Run 物理尝试的模块：相同 ordinal 同内容只计一次，冲突拒绝；供应商实付回执优先于价目估算；没有足够用量、缓存数据或未知/超时结算，费用保持 unknown。已知币种分别汇总 `billedMicros` 和 `estimatedMicros`，缓存命中仅是输入的子集。价目计算每次请求只在末尾精确取整；不同币种不能直接加。固定[测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/task-cost.test.mjs)区分真实账单与估算，成对比较要求同候选、同题目/规则摘要、同分母，不能只用较便宜的成功样本证明降本。
+
+过去受控的报告观察失败仍可独立读原交付，是可取设计；但不能使用成本辅助视图泄露无权访问的报告。最终发票、内部积分与完整报告因果归因，仍是彼此独立的能力。[固定历史原文](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/agent-report-cost-attribution.md)保留共享归因图、旧字段与限界。
+
+<span id="当前实现与验证限制"></span>
+
+## 历史 Shadow 实现与验证限制
+
+在当时的私有系统中，截至 **2026 年 10 月 24 日**，个人月份 allowance、Shadow 物理尝试观察、自用 API 和原设置页已经进入主干。两用户的认证浏览器路径已有独立验收记录；选定的请求/网关及账号接缝也有针对性工程验证。原 Task/Scheduler 的实际 PostgreSQL 非干扰性和整项 formal close 仍未完成，不把前述通过升级为完整计费资格。
 
 这个阶段没有付款、自动扣款、真实供应商发票，也没有完整覆盖所有模型及嵌入/语义 Memory 等路线。本文不宣称节省 Token、降低成本或提供可对账的生产账单。
 
@@ -101,6 +123,6 @@ Shadow 账本采用有版本的内部 tariff：收到 SDK 正式报告的输入�
 
 ## 延伸阅读
 
-[Run 预算与约束治理](https://hpoenixf.com/fundlix-article/articles/agent-runtime-constraint-governance-v2)解释研究额度与收尾保护；[Langfuse 观测](https://hpoenixf.com/fundlix-article/articles/025-agent-langfuse-from-trace-to-trustworthy-observability)说明物理尝试与真实追踪的区别。本文聚焦个人 Shadow 账本，不与这两篇重复解释运行阶段。
+[Run 预算与约束治理](https://hpoenixf.com/fundlix-article/articles/agent-runtime-constraint-governance-v2)解释研究额度与收尾保护；[Langfuse 观测](https://hpoenixf.com/fundlix-article/articles/025-agent-langfuse-from-trace-to-trustworthy-observability)说明物理尝试与真实追踪的区别。本文借历史 Shadow 账本和现行公开 task-cost 区分记账层次，不与这两篇重复解释运行阶段。
 
-更多案例见 [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article)。欢迎为技术文集点一个 Star。
+更多案例见 [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article)。欢迎为技术文集点一个 Star。

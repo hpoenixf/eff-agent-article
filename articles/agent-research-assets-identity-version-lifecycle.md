@@ -191,4 +191,4 @@ ResearchAsset 管文件身份，PDF Reader 管真实阅读范围，RAG 管候选
 
 ---
 
-延伸阅读：[PDF 从文本到证据](/articles/024-agent-pdf-from-text-to-evidence) · [为什么 Agent 需要 Workspace](/articles/agent-research-workspace-goal-continuity) · [研究结果如何按需进入模型上下文](/articles/tool-results-outside-model-context)。欢迎关注独立教学实现 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 并为它点个 Star。
+延伸阅读：[PDF 从文本到证据](/articles/024-agent-pdf-from-text-to-evidence) · [为什么 Agent 需要 Workspace](/articles/open-etf-agent-research-project-workshop#为什么-agent-需要-workspace-从一次性对话到长期研究) · [研究结果如何按需进入模型上下文](/articles/tool-results-outside-model-context)。欢迎关注独立教学实现 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 并为它点个 Star。

@@ -16,7 +16,7 @@ The user sees a completed research report. Behind it, the agent may have made se
 
 A real system has at least three ledgers that are often mistaken for one: **Run budget** constrains how much work remains, **physical model attempts** record actual dispatches and observable tokens, and **personal Credits** represent known usage under an internal allocation rule. They are related, but one cannot fill the missing facts in another.
 
-We recently added a P0 **Shadow Credits** usage view to ETF Agent. Shadow means observing without denying existing research. The immediate objective is correct identity, honest unknowns, and reproducible accounting—not payments, customer billing, or a new quota gate.
+The earlier private research Agent introduced a P0 **Shadow Credits** usage view in October 2026 to explore noninterfering accounting; it is not a current public Fundlix account-billing feature. Shadow means observing without denying existing research. The immediate objective is correct identity, honest unknowns, and reproducible accounting—not payments, customer billing, or a new quota gate.
 
 ## 1. Three Numbers Answer Three Questions
 
@@ -89,11 +89,33 @@ Users may ask what one weekly report cost, not merely how much their account use
 
 This advances association, not exclusive allocation. A request may serve multiple outputs, views remain non-additive, and shared costs remain unallocated. Complete report cost and the provider invoice remain unknown. Nor does this establish actual adoption of Child findings in the final report.
 
-A controlled readback also confirmed that saved delivery remained independently readable when cost observation failed. These are delivery-cost changes, not an expansion of personal Shadow Credits qualification, payment, or hard quotas. [What Does an Agent-Generated Report Actually Cost?](agent-report-cost-attribution.md) separates association, allocation, and reconciliation.
+A controlled readback also confirmed that saved delivery remained independently readable when cost observation failed. These are delivery-cost changes, not an expansion of personal Shadow Credits qualification, payment, or hard quotas. [What Does an Agent-Generated Report Actually Cost?](#what-does-an-agent-generated-report-actually-cost) separates association, allocation, and reconciliation.
 
-## Implementation and Verification Limits
+<span id="what-does-an-agent-generated-report-actually-cost"></span>
+<span id="_1-which-ledger-are-we-discussing"></span>
+<span id="_2-one-investigation-two-artifacts-and-double-counting"></span>
+<span id="_3-we-implemented-association-before-allocation"></span>
+<span id="_4-unknown-is-not-zero-and-reported-zero-is-not-zero-total-cost"></span>
+<span id="_5-a-broken-cost-observer-must-not-break-an-already-saved-report"></span>
+<span id="_6-when-can-we-claim-that-a-report-became-cheaper"></span>
+<span id="_7-why-a-research-evidence-copy-still-cannot-establish-a-report-s-total-cost"></span>
+<span id="conclusion-establish-identity-and-basis-before-insisting-on-a-total"></span>
+<span id="_7-why-an-e04-evidence-copy-still-cannot-establish-a-report-s-total-cost"></span>
+<span id="7-why-an-e04-evidence-copy-still-cannot-establish-a-reports-total-cost"></span>
 
-As of **October 24, 2026**, monthly allowance revisions, Shadow physical-attempt observations, a self-scoped API, and the original account settings view have been integrated into main. The two-user authenticated browser path has independent evidence; selected gateway, account, and request seams have targeted engineering verification. Real Scheduler/Task PostgreSQL noninterference and whole-change formal close remain open. Scoped passes are not complete billing qualification.
+## A report and chart sharing one request do not each incur a second charge
+
+A synthetic example separates four ledgers. A Run budget controls remaining work; physical attempts record what was actually sent; personal Credits are an internal convention; deliverable attribution asks what belongs to a product. Suppose attempt A has a $0.01 known estimate, B $0.04, and C unknown. A/B serve both a report and a chart. Each associated view may show $0.05, but adding them as $0.10 is false. Without a predetermined allocation rule the shared amount is unallocated and exclusive report cost stays unknown. Historical private `viewsAreAdditive=false` and `sharedCostAllocation=unallocated` illustrate this principle; they are not current public wire fields.
+
+Formal v2.2.2 public [task-cost](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/evaluation/task-cost.mts) is an offline check of physical attempts in one Run: identical ordinals count once, conflicting records reject; actual billed receipts override rate estimates; missing usage/cache evidence or unknown/timeout settlement stays unknown. Known currencies separately total `billedMicros` and `estimatedMicros`; cached inputs are a subset of input. Estimate rounding occurs once per attempt, and currencies are not added. The fixed [tests](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/task-cost.test.mjs) separate bills from estimates, and a paired comparison needs the same candidate, question/rubric digests and denominator, not merely cheaper successful cases.
+
+The earlier controlled noninterference example—cost observation failure leaving original delivery readable—is a useful design; it must never leak unauthorized report existence. Final invoices, internal Credits and complete causal report attribution remain different capabilities. The [fixed historical article](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-report-cost-attribution.md) preserves the sharing diagram, earlier fields and verification limits.
+
+<span id="implementation-and-verification-limits"></span>
+
+## Historical Shadow Implementation and Verification Limits
+
+In the then-private system, as of **October 24, 2026**, monthly allowance revisions, Shadow physical-attempt observations, a self-scoped API, and the original account settings view have been integrated into its main branch. The two-user authenticated browser path has independent evidence; selected gateway, account, and request seams have targeted engineering verification. Real Scheduler/Task PostgreSQL noninterference and whole-change formal close remain open. Scoped passes are not complete billing qualification.
 
 This phase has no payments, automatic charging, authentic provider invoices, or comprehensive coverage of every model, embedding route, and semantic Memory call. We do not claim token savings, lower costs, or a reconciled production bill.
 
@@ -101,6 +123,6 @@ We chose to preserve unknown because **an honest, recoverable partial usage reco
 
 ## Further Reading
 
-[Run budget and constraint governance](https://hpoenixf.com/fundlix-article/en/articles/agent-runtime-constraint-governance-v2) explains research admissions and finalization protection. [Langfuse and trustworthy observability](https://hpoenixf.com/fundlix-article/en/articles/025-agent-langfuse-from-trace-to-trustworthy-observability) distinguishes physical attempts from visible traces. This essay focuses on the personal Shadow ledger rather than repeating those subjects.
+[Run budget and constraint governance](https://hpoenixf.com/fundlix-article/en/articles/agent-runtime-constraint-governance-v2) explains research admissions and finalization protection. [Langfuse and trustworthy observability](https://hpoenixf.com/fundlix-article/en/articles/025-agent-langfuse-from-trace-to-trustworthy-observability) distinguishes physical attempts from visible traces. This essay uses the historical Shadow ledger and current public task-cost to distinguish accounting scopes rather than repeating those subjects.
 
-More engineering notes are collected at [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). Star the public collection if it helps.
+More engineering notes are collected at [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article). Star the public collection if it helps.

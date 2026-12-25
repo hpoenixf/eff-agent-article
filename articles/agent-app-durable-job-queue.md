@@ -60,6 +60,23 @@ RETURNING j.*;
 
 考虑两个 worker：A 领到任务后卡在模型返回，B 在租约过期后接手；A 又先于 B 返回。若完成时只检查任务 ID，就会把半小时前的旧结果写进现在的报告。条件更新必须核对当前执行标记和仍有效的租约，并与报告发布记录放在同一事务里；更新不到一行，A 就没有发布资格。对于供应商请求或邮件，这只能约束本地写入，撤不回已经发出的网络请求。需要投递时再用[事务 Outbox](/articles/agent-app-transactional-notification-outbox)解开报告提交和外部发送，不要求生成任务假装掌握收件箱结果。
 
+<span id="web-挂了-为什么要让-worker-继续跑"></span>
+<span id="先把「没在运行」分成三种"></span>
+<span id="web-恢复了-先看谁没动"></span>
+<span id="一个进程、一把锁、一条记录"></span>
+<span id="两个地方都写着-已领取"></span>
+<span id="最容易误读的那一秒"></span>
+<span id="换版时断线-先找哪条记录"></span>
+<span id="我会怎样演练"></span>
+
+## 只恢复 Web，怎样确认后台原任务还在做
+
+单机运维先区分开机未启、异常退出和操作者明确停机。`systemctl enable` 不证明当前进程健康，`start` 不证明下次开机会启动；由管理员停止也不是崩溃演练。隔离测试里记录两个角色的 `InvocationID`（比可能复用的 PID 更接近启动身份），只修复 Web，Worker 的启动身份应保持不变。已批准的包、维护意图不清或交接未完成时，暂停自动写入，不把 `inactive` 一律当故障。
+
+在 **v2.0.3 固定历史**里，[systemd 读回](https://github.com/hpoenixf/fundlix/blob/v2.0.3/scripts/deploy/read-hosted-systemd.py)校验角色路径和启动时间，但即使 Web、Worker 都活着，`schedulerLease` 仍可能是 `unknown`；[调度锁](https://github.com/hpoenixf/fundlix/blob/v2.0.3/src/postgres/scheduled-worker.mts)只约束哪个 Worker 可消费，不证明当天的任务尚未被领取。[当时的任务状态投影](https://github.com/hpoenixf/fundlix/blob/v2.0.3/src/gui-host/daily-watch.mts#L132-L143)把 `claimed` 对外显示为 `unknown`。先读三个独立事实：同一时间槽只有一条 occurrence、原 Run 的状态和原交付回执。领取窗口中的三次合成读数（unknown→同一 Run→已完成）见[固定旧文](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/articles/recover-web-worker-without-duplicate-jobs.md)；它不是远端执行已停止的证明，也不代表当前表结构。
+
+复测应选择隔离环境：仅让 Web 异常退出，检查原 Worker 未换；在相同计划/时间槽上只读原 Run 与结果，再提交同一合法启动请求，确认不会另造任务。真正存在邮件发送时仍须核对对应投递事实，不要为了检查进程重复发送。Pod/container/systemd 等宿主可以更换，任务与外部效果身份仍需复用原合同。
+
 ## 升级之后，昨天排队的邮件按哪条规则发？
 
 假设报告生成后还要发邮件。我们用这一步做一次版本切换演练。v1 的任务只保存收件人和摘要，约定用固定语言立即发送。v2 允许选择语言和时区，在收件人当地早上九点发送。新版 Worker 能读出旧消息，却给缺失字段填了当前个人偏好。一封原本该立即发出的邮件，就这样被推迟到了明天。

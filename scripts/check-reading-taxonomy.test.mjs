@@ -433,7 +433,7 @@ test('execution identity panorama keeps its learning route, localized figures an
 
 test('application engineering has one canonical identity and complete bilingual essays', () => {
   const app = collection('application')
-  const expected = ["agent-app-compose-first-deployment","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-connection-diagnostics","agent-app-fixed-preview-release","fundlix-operations-panorama","github-actions-release-costs","release-eval-second-candidate","who-upgrades-the-deployment-receiver","github-issue-start-service-receipt","recover-web-worker-without-duplicate-jobs","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-transactional-notification-outbox","agent-app-identity-provider-migration","fundlix-credential-lifecycle-panorama","agent-app-password-recovery","agent-app-versioned-ai-writeback"]
+  const expected = ["agent-app-compose-first-deployment","agent-app-durable-job-queue","agent-app-database-readiness","agent-app-connection-diagnostics","agent-app-fixed-preview-release","fundlix-operations-panorama","github-actions-release-costs","release-eval-second-candidate","github-issue-start-service-receipt","agent-postgres-locks-and-async-boundaries","agent-app-postgres-cold-restore","agent-app-lark-notifications","agent-app-image-generation","agent-app-email-delivery","agent-app-transactional-notification-outbox","agent-app-identity-provider-migration","fundlix-credential-lifecycle-panorama","agent-app-versioned-ai-writeback"]
   assert.deepEqual(slugs(app), expected)
   for (const slug of expected) {
     assert.ok(englishArticleSlugs.includes(slug))
@@ -461,3 +461,139 @@ test('the operations panorama owns both editions and preserves the previous PR g
     assert.ok(anchors.includes(prefix ? '_06-promote-the-same-archive-to-production' : '_06-把同一份正式包推广到生产'))
   }
 })
+
+
+test('consolidated account, operations and cost readings retain legacy fragments', async () => {
+ const {mergedArticles}=await import('../book.mjs');
+ const rows={
+  "agent-app-password-recovery": {
+    "target": "agent-app-identity-provider-migration",
+    "zh": [
+      "个人-agent-的账户恢复-忘记密码不只是发一封邮件",
+      "将恢复入口与发送动作分开",
+      "复用成熟的令牌与密码实现",
+      "验收应覆盖哪些路径"
+    ],
+    "en": [
+      "account-recovery-for-a-personal-agent-more-than-sending-a-reset-email",
+      "separate-recovery-entry-from-sending",
+      "reuse-mature-token-and-password-handling",
+      "acceptance-paths"
+    ]
+  },
+  "recover-web-worker-without-duplicate-jobs": {
+    "target": "agent-app-durable-job-queue",
+    "zh": [
+      "web-挂了-为什么要让-worker-继续跑",
+      "先把「没在运行」分成三种",
+      "web-恢复了-先看谁没动",
+      "一个进程、一把锁、一条记录",
+      "两个地方都写着-已领取",
+      "最容易误读的那一秒",
+      "换版时断线-先找哪条记录",
+      "我会怎样演练"
+    ],
+    "en": [
+      "when-the-web-app-fails-why-keep-the-worker-running",
+      "three-reasons-a-service-may-be-down",
+      "after-recovery-check-what-stayed-put",
+      "one-process-one-lock-one-record",
+      "two-different-claims",
+      "the-easiest-second-to-misread",
+      "a-lost-response-during-an-upgrade",
+      "the-drill-i-would-run"
+    ]
+  },
+  "who-upgrades-the-deployment-receiver": {
+    "target": "fundlix-operations-panorama",
+    "zh": [
+      "部署程序也要升级-谁来更新它",
+      "把服务器上的两个版本号写在纸上",
+      "给维护入口一道足够小的题",
+      "怎样证明它真的换过",
+      "ops-值得再建一个仓库吗"
+    ],
+    "en": [
+      "who-updates-the-software-that-deploys-your-software",
+      "write-down-both-versions",
+      "give-the-maintenance-channel-a-small-job",
+      "how-to-prove-a-switch",
+      "does-ops-deserve-another-repository"
+    ]
+  },
+  "agent-report-cost-attribution": {
+    "target": "agent-personal-credits-shadow-accounting",
+    "zh": [
+      "agent-生成一份报告-到底应该怎么算成本",
+      "一、先分清我们在算哪本账",
+      "二、一次研究-两份产物-为什么不能各收一遍钱",
+      "三、我们先实现的是关联-不是替用户决定分摊",
+      "四、未知不是零-供应商报告零也不是总成本为零",
+      "五、成本系统坏了-不应把已经交付的报告一起弄坏",
+      "六、什么时候才能真正比较-这份报告更便宜",
+      "七、留下了调用证据-为什么还是不能直接算出报告总成本",
+      "结语-先把身份和口径做对-再争取一个总数",
+      "七、e04-留下了调用证据-为什么还是不能直接算出报告总成本",
+      "七e04-留下了调用证据为什么还是不能直接算出报告总成本"
+    ],
+    "en": [
+      "what-does-an-agent-generated-report-actually-cost",
+      "_1-which-ledger-are-we-discussing",
+      "_2-one-investigation-two-artifacts-and-double-counting",
+      "_3-we-implemented-association-before-allocation",
+      "_4-unknown-is-not-zero-and-reported-zero-is-not-zero-total-cost",
+      "_5-a-broken-cost-observer-must-not-break-an-already-saved-report",
+      "_6-when-can-we-claim-that-a-report-became-cheaper",
+      "_7-why-a-research-evidence-copy-still-cannot-establish-a-report-s-total-cost",
+      "conclusion-establish-identity-and-basis-before-insisting-on-a-total",
+      "_7-why-an-e04-evidence-copy-still-cannot-establish-a-report-s-total-cost",
+      "7-why-an-e04-evidence-copy-still-cannot-establish-a-reports-total-cost"
+    ]
+  },
+  "agent-research-workspace-goal-continuity": {
+    "target": "open-etf-agent-research-project-workshop",
+    "zh": [
+      "为什么-agent-需要-workspace-从一次性对话到长期研究",
+      "一、为什么对话历史和-memory-还不够",
+      "二、workspace-应该成为独立-module-而不是第二个-agent",
+      "三、跨-run-研究的关键-不能把-找到-当成-用过",
+      "一个具体例子",
+      "四、为什么-workspace-还要保存研究进展",
+      "五、长期存在的东西-更需要清楚的生命周期",
+      "目标修改不能改写正在执行的研究",
+      "归档不等于停止原有-run",
+      "删除-workspace-不等于删除研究成果",
+      "文件留存也遵守同样原则",
+      "六、这套设计实际上验证到了哪里",
+      "七、什么时候值得引入-workspace",
+      "结语"
+    ],
+    "en": [
+      "why-agents-need-a-workspace-from-one-off-conversations-to-long-term-research",
+      "_1-why-aren-t-conversation-history-and-memory-enough",
+      "_2-an-independent-module-not-a-second-agent",
+      "_3-finding-an-earlier-report-is-not-the-same-as-using-it",
+      "a-concrete-example",
+      "_4-why-persist-research-progress",
+      "_5-long-lived-state-requires-a-clear-lifecycle",
+      "changing-a-goal-must-not-rewrite-an-in-flight-run",
+      "archiving-is-not-stopping-the-original-run",
+      "removing-a-workspace-is-not-deleting-research-results",
+      "artifact-retention-follows-the-same-rule",
+      "_6-what-has-actually-been-verified",
+      "_7-when-is-a-workspace-worth-adding",
+      "conclusion"
+    ]
+  }
+};
+ for(const [old,row] of Object.entries(rows)){
+  assert.equal(mergedArticles[old],row.target);
+  for(const [prefix,ids] of [['',row.zh],['en/',row.en]]){
+   const page=text(prefix+'articles/'+old+'.md'), receiving=text(prefix+'articles/'+row.target+'.md');
+   assert.ok(page.includes('search: false'));
+   assert.ok(page.includes(']('+row.target+'.md)'));
+   for(const id of ids){assert.ok(page.includes('id="'+id+'"'));assert.ok(receiving.includes('id="'+id+'"'));}
+   assert.ok(receiving.includes('https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/'+prefix+'articles/'+old+'.md'));
+  }
+ }
+});

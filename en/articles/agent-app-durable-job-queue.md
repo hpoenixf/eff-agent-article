@@ -60,6 +60,23 @@ A real implementation must decide which jobs can be claimed again. The sample SQ
 
 Suppose A is stuck on a model call, B takes over after expiry, and then A returns before B. A write keyed only by job ID could install the stale result as today's report. Check the current execution token and unexpired lease in the conditional update and commit publication in the same transaction. If A updates no row, it cannot publish. This fences local writes, not network requests that have already left the host. For delivery, a [transactional outbox](/en/articles/agent-app-transactional-notification-outbox) separates report commit from the external send so the research job does not have to pretend it knows what is in the inbox.
 
+<span id="when-the-web-app-fails-why-keep-the-worker-running"></span>
+<span id="three-reasons-a-service-may-be-down"></span>
+<span id="after-recovery-check-what-stayed-put"></span>
+<span id="one-process-one-lock-one-record"></span>
+<span id="two-different-claims"></span>
+<span id="the-easiest-second-to-misread"></span>
+<span id="a-lost-response-during-an-upgrade"></span>
+<span id="the-drill-i-would-run"></span>
+
+## Recover only Web and verify the original background work
+
+For single-host recovery, distinguish not started at boot, unexpected termination and an operator's deliberate stop. `systemctl enable` does not demonstrate present health; `start` does not prove automatic startup on reboot. Deliberate stop is not a crash drill. In isolation, record the two roles' `InvocationID` (a better invocation identity than a reusable PID), repair Web only, and expect the Worker invocation to remain unchanged. Uncertain maintenance intent or incomplete handoff calls for stopping new writes, not treating every `inactive` as a crash.
+
+In the **fixed v2.0.3 history**, [systemd readback](https://github.com/hpoenixf/fundlix/blob/v2.0.3/scripts/deploy/read-hosted-systemd.py) checks role and start time, yet live processes can still have `schedulerLease: unknown`. The [scheduler lock](https://github.com/hpoenixf/fundlix/blob/v2.0.3/src/postgres/scheduled-worker.mts) controls who consumes, not whether that day's occurrence already exists. Its [then-current projection](https://github.com/hpoenixf/fundlix/blob/v2.0.3/src/gui-host/daily-watch.mts#L132-L143) exposed `claimed` as `unknown`. Check three facts independently: the unique occurrence for the time slot, original Run state and original delivery receipt. The [fixed historical article](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/recover-web-worker-without-duplicate-jobs.md) preserves the three synthetic readbacks (unknown → same Run → complete); these are neither proof of remote termination nor the current schema.
+
+In a recovery drill, fail Web in isolation, check that the Worker invocation was preserved, read the original Run and result of that schedule slot, then repeat one legitimate start request without creating another task. Actual mail delivery needs a separate receipt; do not send again to check processes. A pod, container or systemd host may change while task and external-effect identities keep their original contract.
+
 ## Which rules apply to yesterday’s queued email after an upgrade?
 
 Suppose the job emails a summary once the report is ready. Try a hypothetical upgrade of that step. A v1 job stores only the recipient and summary. Its contract promises immediate delivery in a fixed language. In v2, users can choose a language and time zone for delivery at 9 a.m. local time. A new worker decodes an old message and fills missing fields from the current profile. An email due immediately now waits until tomorrow.
