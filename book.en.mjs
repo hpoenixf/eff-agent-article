@@ -38,7 +38,7 @@ export const englishTitles = {
   "open-etf-agent-verify-and-reopen-research": "From First Question to Readback: Research You Can Reopen in Fundlix",
   "open-etf-agent-prove-delivery": "The Agent Answered. How Do You Know It Delivered?",
   "open-etf-agent-daily-report-missing-source": "One Source Won’t Open. Can the Agent Still Write the Brief?",
-  "editing-recurring-task-identity": "After a Watch Changes, What Happens to Yesterday’s Report and the Queued Alert?",
+  "editing-recurring-task-identity": "BABA and 09988 Are Both Alibaba. Why Recreate the Task?",
   "open-etf-agent-recompute-financial-chart-workshop": "From two financial filings to a chart someone can recompute",
   "open-etf-agent-four-offline-cli-workshops": "Four Exercises to Get Started with Fundlix Without a Model Key",
   "open-etf-agent-staged-deployment": "Deploy Fundlix from Scratch: Run the Research Workspace on Your Own Server",

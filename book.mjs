@@ -197,7 +197,7 @@ export const collections = [
           ["017-prompt-to-answer-six-layer-panorama-v3", "从一次提问到答案可见：六层 Agent 调用全景"],
           ["open-etf-agent-four-offline-cli-workshops", "不用模型密钥，先跑通 Fundlix 的四个练习"],
           ["open-etf-agent-daily-report-missing-source", "网页打不开，Agent 的日报还怎么写？"],
-          ["editing-recurring-task-identity", "改了盯盘任务，昨天的报告和待发提醒归谁？"],
+          ["editing-recurring-task-identity", "BABA 和 09988 都是阿里，为什么要重建任务？"],
           ["open-etf-agent-recompute-financial-chart-workshop", "从两份财报到一张能复算的图"],
           ["open-etf-agent-wind-fund-workshop", "让 Agent 查基金：为什么不能只接一个行情接口？"],
           ["agent-context-governance-principles", "Agent 上下文治理全景·原则篇：让每一步判断围绕目标展开"],
