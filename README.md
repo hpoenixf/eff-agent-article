@@ -52,7 +52,7 @@
 
 ## 最近更新
 
-- 2026-12-25 · 新增 · [昨天测了 75 分，今天测了 90 分，Agent 真的变强了吗？](articles/agent-evaluation-environment-design.md)
+- 2026-12-25 · 更新 · [昨天测了 75 分，今天测了 90 分，Agent 真的变强了吗？](articles/agent-evaluation-environment-design.md)
 - 2026-12-25 · 更新 · [这道题拿了满分，为什么还没通过？](articles/fundlix-eval-score-is-not-verdict.md)
 - 2026-12-24 · 更新 · [4.31% 的来路：Fundlix Data 从数据源到研究报告](articles/fundlix-data-source-to-report-panorama.md)
 
