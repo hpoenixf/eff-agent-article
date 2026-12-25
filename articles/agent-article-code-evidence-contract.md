@@ -23,7 +23,7 @@ readingBrief:
 
 这未必意味着文章写错了。更常见的问题是：**技术主张、实际代码、运行版本和验证结果之间，缺少一条可以核对的关系。**
 
-最近整理 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 的公开工程时，我尝试把这条关系明确下来。目标不是为每篇文章附上长长的测试报告，而是让读者能回答三个实际问题：**它在哪里实现？我怎样运行？运行结果究竟证明了什么？**
+最近整理 [Fundlix](https://github.com/hpoenixf/fundlix) 的公开工程时，我尝试把这条关系明确下来。目标不是为每篇文章附上长长的测试报告，而是让读者能回答三个实际问题：**它在哪里实现？我怎样运行？运行结果究竟证明了什么？**
 
 ## 一、为什么只贴 GitHub 地址还不够？
 
@@ -80,7 +80,7 @@ npm run demo -- --case explicit-memory --memory-library runs/selected-synthetic-
 
 两个时间身份都值得保留，但它们回答的问题不同。
 
-在 Fundlix 的[文章与代码映射](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/articles-and-code.zh-CN.md)中，使用了这组字段：
+在 Fundlix 的[文章与代码映射](https://github.com/hpoenixf/fundlix/blob/main/docs/articles-and-code.zh-CN.md)中，使用了这组字段：
 
 | 字段 | 回答的问题 | Memory 示例 |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ npm run demo -- --case explicit-memory --memory-library runs/selected-synthetic-
 
 确定最小能力后，下一步才是建立对应关系。
 
-Fundlix 维护了结构化的[覆盖清单](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/verification/article-coverage.json)：文章用稳定的 slug 定位，关联已有 CLI 场景或测试目标，并保留适用范围和验证身份。
+Fundlix 维护了结构化的[覆盖清单](https://github.com/hpoenixf/fundlix/blob/main/docs/verification/article-coverage.json)：文章用稳定的 slug 定位，关联已有 CLI 场景或测试目标，并保留适用范围和验证身份。
 
 这份清单并不负责重新实现研究功能。**它登记哪些已存在的真实入口，能够支持哪些有限的公开声明。**
 
@@ -146,7 +146,7 @@ EvidenceCheck --> ScopedClaim["限定范围的表述"]
 
 结构化映射让程序可以承担一些重复、确定性的工作。
 
-[`check-article-coverage.mjs`](https://github.com/hpoenixf/open-etf-agent/blob/main/scripts/check-article-coverage.mjs)会核对条目、运行目标、历史版本血缘和原始验证回执，也能生成中英文的映射表。它区分两种操作：
+[`check-article-coverage.mjs`](https://github.com/hpoenixf/fundlix/blob/main/scripts/check-article-coverage.mjs)会核对条目、运行目标、历史版本血缘和原始验证回执，也能生成中英文的映射表。它区分两种操作：
 
 ```bash
 # 核对现有登记和固定证据，不重新执行所有示例

@@ -20,7 +20,7 @@ This is the reliability problem ETF Agent has had to make explicit: **reliably d
 
 The durable-control component owns a narrow channel: command identity, ordering, claims, eligibility and delivery settlement. It does not acquire authority to terminate a Run, admit a correction, create a scheduled Task or resume a Child. Those effects remain with their original Owners.
 
-This article first explains the original system's durable-control handoff design, then uses the [public Fundlix implementation](https://github.com/hpoenixf/open-etf-agent) to inspect a narrower path: SQLite-backed claims, cancellation and restart recovery for the same Run. That slice runs independently; it is not a port of the original multi-Owner control-event bus. The distinction matters throughout the comparison.
+This article first explains the original system's durable-control handoff design, then uses the [public Fundlix implementation](https://github.com/hpoenixf/fundlix) to inspect a narrower path: SQLite-backed claims, cancellation and restart recovery for the same Run. That slice runs independently; it is not a port of the original multi-Owner control-event bus. The distinction matters throughout the comparison.
 
 ## 1. Why an ordinary event bus is not durable control
 
@@ -119,7 +119,7 @@ That does not prove every target, deployment or cross-process failure has passed
 
 ## 8. Observe Cancellation and Recovery Without Creating a New Task
 
-The [current main README](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md) is the ongoing project entry point. The commands below pin the public v0.7 commit so that the implementation matches this explanation. Qualification used Node.js 26.11.1. Package metadata supports 26.8.1–26.x, but not every patch version has been tested. Initial installation may access npm. The examples use synthetic material and a scripted model fixture, with no remote model calls; SQLite persistence, separate processes and report files are real.
+The [current main README](https://github.com/hpoenixf/fundlix/blob/main/README.md) is the ongoing project entry point. The commands below pin the public v0.7 commit so that the implementation matches this explanation. Qualification used Node.js 26.11.1. Package metadata supports 26.8.1–26.x, but not every patch version has been tested. Initial installation may access npm. The examples use synthetic material and a scripted model fixture, with no remote model calls; SQLite persistence, separate processes and report files are real.
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git open-etf-agent-control-demo

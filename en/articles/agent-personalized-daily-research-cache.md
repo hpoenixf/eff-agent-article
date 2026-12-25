@@ -176,7 +176,7 @@ Public [Fundlix v0.15.2](https://github.com/hpoenixf/open-etf-agent/tree/34124ce
 
 A useful foundation to compare is generating a synthetic report through the [fixed-version demo entry](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.md), then reopening it through the [read-only reader](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs). The latter invokes no model and makes the distinction between generation and later consumption observable.
 
-That comparison covers the read boundary only. It does not establish personalized topic quality or multi-user access qualification. Later public scope is defined by [current main's actual documentation](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md).
+That comparison covers the read boundary only. It does not establish personalized topic quality or multi-user access qualification. Later public scope is defined by [current main's actual documentation](https://github.com/hpoenixf/fundlix/blob/main/README.md).
 
 ## Conclusion: a dependable daily service starts by not repeating work
 

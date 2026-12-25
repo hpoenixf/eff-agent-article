@@ -71,4 +71,4 @@ vercel inspect <deployment-url>
 
 新增可空列，旧代码忽略它，新代码能兼容旧数据，通常可以先做扩展、部署新制品，保留一次应用回退机会。但删除旧列、改写不可逆的数据、或把新任务交给旧 worker，可能让旧制品启动并通过健康检查，却在业务路径出错。先确认兼容性，再决定回退二进制、前滚修复，还是只在隔离环境做[数据恢复](/articles/agent-app-postgres-cold-restore)。切回入口不会收回已发送的通知。
 
-本文是发布流程设计，未更改真实 Vercel 项目或云主机。相关实践见[低成本部署与恢复](/articles/agent-app-compose-first-deployment#一个人如何低成本部署自己的-ai-agent)、[数据库就绪](/articles/agent-app-database-readiness)和 [Fundlix 应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。
+本文是发布流程设计，未更改真实 Vercel 项目或云主机。相关实践见[低成本部署与恢复](/articles/agent-app-compose-first-deployment#一个人如何低成本部署自己的-ai-agent)、[数据库就绪](/articles/agent-app-database-readiness)和 [Fundlix 应用路线图](https://github.com/hpoenixf/fundlix/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。

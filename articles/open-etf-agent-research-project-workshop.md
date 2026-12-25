@@ -307,7 +307,7 @@ v0.24 还让新格式项目在同一规范化 HTTPS endpoint 的配置修订间�
 
 [固定版本研究项目指南](https://github.com/hpoenixf/open-etf-agent/blob/88afb84958ed8de9108d756cdc0d63e6d2fbee24/docs/research-project.zh-CN.md) · [分层执行证据](https://github.com/hpoenixf/open-etf-agent/blob/a5cef6d5cf1a4597f0f1271025cd6cc16be151e5/docs/verification/v020-release.zh-CN.md) · [深入篇：交接契约](open-etf-agent-v010-system-design.md)
 
-[v0.24 项目指南](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/research-project.zh-CN.md) · [Child 方法与检查](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/child-execution.zh-CN.md) · [项目容量与旧格式边界](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/provider-capacity.zh-CN.md)。[当前项目指南](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/research-project.zh-CN.md)会继续演进；本练习固定 v0.24.0，上面的旧版指南和分层执行证据仅作历史入口。
+[v0.24 项目指南](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/research-project.zh-CN.md) · [Child 方法与检查](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/child-execution.zh-CN.md) · [项目容量与旧格式边界](https://github.com/hpoenixf/open-etf-agent/blob/afbfb9865539c18c9358ac65c822f929aaa6e872/docs/provider-capacity.zh-CN.md)。[当前项目指南](https://github.com/hpoenixf/fundlix/blob/main/docs/research-project.zh-CN.md)会继续演进；本练习固定 v0.24.0，上面的旧版指南和分层执行证据仅作历史入口。
 
 
 这是[深入篇](open-etf-agent-v010-system-design.md)之后的动手一站，不替代机制讲解。能够检查自己资料上的任务后，再读[六层全景](017-prompt-to-answer-six-layer-panorama-v3.md)，把这些边界放回完整系统。

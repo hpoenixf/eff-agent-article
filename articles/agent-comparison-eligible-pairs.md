@@ -109,4 +109,4 @@ readingBrief:
 
 延伸阅读：[诚实的 Agent 评测](/articles/honest-agent-evaluation)，从模型回答和真实交付的区别开始设计验收。
 
-如果这些验证方法对你有用，欢迎在 GitHub 为 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 点个 Star。
+如果这些验证方法对你有用，欢迎在 GitHub 为 [Fundlix](https://github.com/hpoenixf/fundlix) 点个 Star。

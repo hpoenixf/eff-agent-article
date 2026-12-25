@@ -163,7 +163,7 @@ Later versions do not each need another equivalent architecture overview. Method
 
 Those articles will retain their own questions and history, then add the relevant version's minimal runnable implementation. When an advanced mechanism is absent from the public code, its boundary remains explicit. A similarly named function cannot count as full coverage.
 
-The aim is to leave readers with a concrete path: run an example, understand the important branch, then change it and observe the result. The [public engineering repository](https://github.com/hpoenixf/open-etf-agent) preserves these fixed stages. If this progression from small, concrete problems is useful, a Star or a reproducible issue is welcome.
+The aim is to leave readers with a concrete path: run an example, understand the important branch, then change it and observe the result. The [public engineering repository](https://github.com/hpoenixf/fundlix) preserves these fixed stages. If this progression from small, concrete problems is useful, a Star or a reproducible issue is welcome.
 
 ## How did later versions test the same idea?
 

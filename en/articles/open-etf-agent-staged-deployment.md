@@ -241,4 +241,4 @@ If you need to type a domain directly into a phone browser or share access with 
 
 For a first deployment, three results matter: **the application port is not public, the report still opens after a restart, and the model key never appears in the browser, source code, or logs.** The browser is only the entrance. Knowing who can run a task, where results go, and what an upgrade can change is what lets you keep the workbench on the server.
 
-Continue with [From a Question to a Visible Answer: the Six-Layer Agent Lifecycle](017-prompt-to-answer-six-layer-panorama-v3.md). · [Star the project on GitHub if it is useful](https://github.com/hpoenixf/open-etf-agent)
+Continue with [From a Question to a Visible Answer: the Six-Layer Agent Lifecycle](017-prompt-to-answer-six-layer-panorama-v3.md). · [Star the project on GitHub if it is useful](https://github.com/hpoenixf/fundlix)

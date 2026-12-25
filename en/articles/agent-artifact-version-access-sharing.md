@@ -171,7 +171,7 @@ npm run demo -- --case document-compare
 npm run serve -- --run runs/run-YOUR_ID
 ```
 
-The example uses synthetic materials and scripted model responses. The output directory contains `report.md`, `manifest.json`, and run records. The reader is local-only; exposing it to the Internet does not provide the multi-account sharing described here. For later versions, consult [current main](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md) rather than mixing commands from different snapshots.
+The example uses synthetic materials and scripted model responses. The output directory contains `report.md`, `manifest.json`, and run records. The reader is local-only; exposing it to the Internet does not provide the multi-account sharing described here. For later versions, consult [current main](https://github.com/hpoenixf/fundlix/blob/main/README.md) rather than mixing commands from different snapshots.
 
 ## Conclusion: define “which version, for whom” before designing the share button
 

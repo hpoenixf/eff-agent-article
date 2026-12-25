@@ -165,7 +165,7 @@ The private implementation therefore provides `describeTool(name)`. A program lo
 
 The code has been merged into the private main branch, but `run_tool_program` requires explicit, reviewed enablement. A broader scope that includes market-data reads also needs a separate review. The material checked here provides no evidence that production accounts have enabled it, so merging the code does not mean it is live by default.
 
-The public edition needs a separate check. In the Fundlix v1.0.6 revision examined for this article, we found no equivalent Code Mode entry point. The practice above comes from the private implementation; the earlier pseudocode explains the mechanism. [Public revision checked](https://github.com/hpoenixf/open-etf-agent/tree/89205ac08ddfa53cefefcce5b6d0bfd78e5eb219) · [Current main](https://github.com/hpoenixf/open-etf-agent/tree/main)
+The public edition needs a separate check. In the Fundlix v1.0.6 revision examined for this article, we found no equivalent Code Mode entry point. The practice above comes from the private implementation; the earlier pseudocode explains the mechanism. [Public revision checked](https://github.com/hpoenixf/open-etf-agent/tree/89205ac08ddfa53cefefcce5b6d0bfd78e5eb219) · [Current main](https://github.com/hpoenixf/fundlix/tree/main)
 
 Once the engineering path is connected, the next question is whether the model uses it well when choosing tools for itself.
 

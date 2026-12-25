@@ -471,4 +471,4 @@ LangGraph 的中断文档明确提醒，恢复时中断之前的节点代码可�
 
 本系列的工程篇：[从通用 Harness 到金融研究系统：ETF Agent 的四方架构对照](./etf-agent-framework-comparison-panorama)。更广泛的业务地图见[金融 Agent 全景](./financial-agent-system-panorama)。
 
-欢迎在 [Agent 工程文集](https://github.com/hpoenixf/fundlix-article) 提交讨论，也可以 Star 留存；公开教学实现见 [Fundlix](https://github.com/hpoenixf/open-etf-agent)，其演示范围不等于私有研究系统的全部能力。
+欢迎在 [Agent 工程文集](https://github.com/hpoenixf/fundlix-article) 提交讨论，也可以 Star 留存；公开教学实现见 [Fundlix](https://github.com/hpoenixf/fundlix)，其演示范围不等于私有研究系统的全部能力。

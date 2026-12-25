@@ -265,7 +265,7 @@ node src/specialist-cli.mjs run --session runs/learning-specialist
 
 The first two commands print their own run directories and reports. Use a new dedicated session directory for the third; the next article explains its report and handoff. Default commands simulate model actions with a script while executing actual document reads, tool operations, and file writes, so no model API key is required.
 
-These are **independent examples**, each demonstrating a group of capabilities. Additional entry points are in the [current project guide](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/module-guide.md).
+These are **independent examples**, each demonstrating a group of capabilities. Additional entry points are in the [current project guide](https://github.com/hpoenixf/fundlix/blob/main/docs/module-guide.md).
 
 ## Next: where do ten capabilities sit in six layers?
 
@@ -295,7 +295,7 @@ Next, read [Tools, Function Calling, MCP and Skills](./tools-function-calling-mc
 
 Continue to [Deep Dive](./open-etf-agent-v010-system-design.md) for source tracing, cross-process continuation and specialist handoffs. Follow it with the [Workshop](./open-etf-agent-research-project-workshop.md) and the [Six-Layer Request Lifecycle](./017-prompt-to-answer-six-layer-panorama-v3.md).
 
-[Back to Introduction](./agent-in-15-minutes.md) · [中文](../../articles/agent-ten-modules.md) · [Fundlix (stars welcome)](https://github.com/hpoenixf/open-etf-agent)
+[Back to Introduction](./agent-in-15-minutes.md) · [中文](../../articles/agent-ten-modules.md) · [Fundlix (stars welcome)](https://github.com/hpoenixf/fundlix)
 
 
 <!-- introductory-series-links:start -->

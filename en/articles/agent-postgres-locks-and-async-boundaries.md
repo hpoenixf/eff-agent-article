@@ -86,6 +86,6 @@ First create a **delay you can control**, such as a held lock on a write in an i
 
 The first two checks ask **whether unrelated requests are getting held up**. The last asks **whether one task lost its write ordering**. The migration works only when the waiting stays where it belongs.
 
-Further reading: [Why Is the Agent Still Waiting? Working Backward from Delivery](./agent-delivery-critical-path.md). If this case study helped, consider starring [Fundlix](https://github.com/hpoenixf/open-etf-agent).
+Further reading: [Why Is the Agent Still Waiting? Working Backward from Delivery](./agent-delivery-critical-path.md). If this case study helped, consider starring [Fundlix](https://github.com/hpoenixf/fundlix).
 
 See the [public integration roadmap](https://github.com/hpoenixf/open-etf-agent/blob/v1.1.5/docs/plan/application-integration-roadmap.md) for planned application integrations, not as evidence of what this migration shipped.

@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-25 · Updated · [Agent Engineering Suite: Connecting Requirements to Release](en/articles/agent-engineering-suite.md)
-- 2026-12-25 · Updated · [From Pull Request to Production: AI-Assisted Deployment and Operations at Fundlix](en/articles/fundlix-operations-panorama.md)
-- 2026-12-25 · Updated · [From Bug-Fix Loops to Task Convergence](en/articles/032-ai-development-from-bug-loop-to-task-convergence.md)
+- 2026-12-25 · Updated · [Publication: Why Answers Need Their Own Delivery System](en/articles/019-agent-answer-publication.md)
+- 2026-12-25 · Updated · [Extension Host: From Feature Phone to Smartphone](en/articles/020-agent-extension-host-smartphone.md)
+- 2026-12-25 · Updated · [Memory: From Saving and Recall to Safe Forgetting](en/articles/026-agent-memory-forget-durable-effects.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

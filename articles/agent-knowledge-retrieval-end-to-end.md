@@ -363,7 +363,7 @@ ETF Agent 的知识生命周期区分只读变化检查与需要审查的同步�
 
 可选组件的价值由同题对照决定。精排收益不稳定，可以回到 RRF；向量通道没有补足实际缺口，可以保留词法路径；用户已指定两页公告时，直接读原文就能完成任务。来源许可、账户隔离、版本和实际阅读范围则应始终保留。
 
-公开教学仓库 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 提供了一个容易看懂的小切面。在[固定 v0.15.0 的词法检索代码](https://github.com/hpoenixf/open-etf-agent/blob/v0.15.0/src/retrieval.mjs)里，`searchPages` 接收查询、文档和获准文档列表，对获准页面统计查询词命中，返回文档 ID、页码和分数。候选驱动后续原页读取，再进入来源关联报告。
+公开教学仓库 [Fundlix](https://github.com/hpoenixf/fundlix) 提供了一个容易看懂的小切面。在[固定 v0.15.0 的词法检索代码](https://github.com/hpoenixf/open-etf-agent/blob/v0.15.0/src/retrieval.mjs)里，`searchPages` 接收查询、文档和获准文档列表，对获准页面统计查询词命中，返回文档 ID、页码和分数。候选驱动后续原页读取，再进入来源关联报告。
 
 按该版本的安装与构建说明准备好环境后，可以用[运行说明](https://github.com/hpoenixf/open-etf-agent/blob/v0.15.0/docs/module-guide.md)中的示例观察这一段：
 

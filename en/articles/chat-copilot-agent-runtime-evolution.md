@@ -342,4 +342,4 @@ Stronger models can make more open-ended tasks feasible. Whether the surrounding
 - [GitHub Copilot: Agent mode](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode)
 - [LangGraph: Persistence](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
-If this work helps you, consider starring [Fundlix](https://github.com/hpoenixf/open-etf-agent) or the [Agent engineering article collection](https://github.com/hpoenixf/fundlix-article). Concrete engineering tradeoffs and counterexamples are welcome.
+If this work helps you, consider starring [Fundlix](https://github.com/hpoenixf/fundlix) or the [Agent engineering article collection](https://github.com/hpoenixf/fundlix-article). Concrete engineering tradeoffs and counterexamples are welcome.

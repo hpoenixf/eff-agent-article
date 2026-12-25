@@ -152,4 +152,4 @@ Do not rename every contributor “agent engineer.” In a small team one person
 
 Frontend may notice that “Complete” misleads the user; backend may notice that reconnect creates duplicate work; domain may notice that the comparison is invalid from the outset. **Do not abandon those strengths. Extend them from noticing a failure to fixing it with the neighboring layer and producing a result another person can verify.**
 
-Related: [Six Layers Behind One Daily Brief](/en/articles/agent-from-four-to-six-layers). For the public engineering examples, see [Fundlix](https://github.com/hpoenixf/open-etf-agent).
+Related: [Six Layers Behind One Daily Brief](/en/articles/agent-from-four-to-six-layers). For the public engineering examples, see [Fundlix](https://github.com/hpoenixf/fundlix).

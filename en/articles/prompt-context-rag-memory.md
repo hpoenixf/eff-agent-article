@@ -173,7 +173,7 @@ The four concepts now connect through one actual request. Instructions state the
 
 ## Observe the relationship in Fundlix
 
-This article uses published **v0.26.0**. Prepare Node.js 26.8.1–26.x and install the pinned dependencies before running the offline example. [Fixed source](https://github.com/hpoenixf/open-etf-agent/tree/bcc12995c83abfbd5b37b9792f5a86ab74aa788e) · [Current entry point](https://github.com/hpoenixf/open-etf-agent)
+This article uses published **v0.26.0**. Prepare Node.js 26.8.1–26.x and install the pinned dependencies before running the offline example. [Fixed source](https://github.com/hpoenixf/open-etf-agent/tree/bcc12995c83abfbd5b37b9792f5a86ab74aa788e) · [Current entry point](https://github.com/hpoenixf/fundlix)
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git

@@ -125,7 +125,7 @@ ModelInterpretation --> Publication["发布"]
 node src/cli.mjs --case result-consumption --output runs/result-consumption
 ```
 
-CLI 会给出本次运行目录，其中报告、CSV 附件与 manifest 可以相互核对。[来源与消费反例](https://github.com/hpoenixf/open-etf-agent/blob/ff5b9273ef0d239e804f61792702cd2e94174be7/test/result-consumption-delivery.test.mjs)进一步检查：所需尾行不在选区、币种或日期不一致、分母未知时，只让对应数值或附件不可用，不吞掉独立合法正文。示例动作是合成脚本；下一请求的检查使用生产 Gateway 编码和离线注入的传输，不是自然模型投研。它提炼的是结果交接合同，既不公开 Python 工作台或精确数值核，也不把这组数解释为投资收益。日常入口仍见[当前 main](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)；这个已完成的模块现编号为 v0.10，承载原计划 1.1 的最小结果消费增量，不再重复安排；升级恢复协议的限制见[兼容说明](https://github.com/hpoenixf/open-etf-agent/blob/ff5b9273ef0d239e804f61792702cd2e94174be7/openspec/changes/result-reference-consumption/design.md)。
+CLI 会给出本次运行目录，其中报告、CSV 附件与 manifest 可以相互核对。[来源与消费反例](https://github.com/hpoenixf/open-etf-agent/blob/ff5b9273ef0d239e804f61792702cd2e94174be7/test/result-consumption-delivery.test.mjs)进一步检查：所需尾行不在选区、币种或日期不一致、分母未知时，只让对应数值或附件不可用，不吞掉独立合法正文。示例动作是合成脚本；下一请求的检查使用生产 Gateway 编码和离线注入的传输，不是自然模型投研。它提炼的是结果交接合同，既不公开 Python 工作台或精确数值核，也不把这组数解释为投资收益。日常入口仍见[当前 main](https://github.com/hpoenixf/fundlix/blob/main/README.md)；这个已完成的模块现编号为 v0.10，承载原计划 1.1 的最小结果消费增量，不再重复安排；升级恢复协议的限制见[兼容说明](https://github.com/hpoenixf/open-etf-agent/blob/ff5b9273ef0d239e804f61792702cd2e94174be7/openspec/changes/result-reference-consumption/design.md)。
 
 <div><a id="六、a33-精确数值运算在这里处于什么位置"></a><a id="六a33-精确数值运算在这里处于什么位置"></a></div>
 

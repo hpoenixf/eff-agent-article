@@ -67,4 +67,4 @@ SELECT version FROM schema_migrations;
 
 准备两个隔离的测试库：同一 schema，但环境标记不同。先让应用连对库，记录报告 ID；换成另一库后应拒绝就绪，即使 SELECT 1 通过。再移除一个必要迁移标记、撤销读取权限、重启 worker，分别检查错误是否可定位。所有测试不需要真实持仓。
 
-Fundlix 已有[托管 PostgreSQL 文档](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/hosted-project-postgres.md)；上述表和接口是独立设计，不声称当前实现采用这些名字。自托管和观测增强列在[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)，与[可靠后台队列](/articles/agent-app-durable-job-queue)的任务身份保持一致。
+Fundlix 已有[托管 PostgreSQL 文档](https://github.com/hpoenixf/fundlix/blob/main/docs/hosted-project-postgres.md)；上述表和接口是独立设计，不声称当前实现采用这些名字。自托管和观测增强列在[应用路线图](https://github.com/hpoenixf/fundlix/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)，与[可靠后台队列](/articles/agent-app-durable-job-queue)的任务身份保持一致。

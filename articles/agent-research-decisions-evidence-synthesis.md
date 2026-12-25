@@ -173,7 +173,7 @@ Reviewer 可以指出遗漏和矛盾，但其评价仍是一项供主研究者�
 
 其中，[工作便笺实现](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/working-note.mjs)明确保留它是派生摘要、语义尚未复核的身份，并绑定对应来源或记忆引用。它不能被重新包装成原始文档。这与本文的判断一致：模型对材料的整理有助于继续工作，但不能借整理动作提高证据等级。
 
-读者可按[固定版本 README](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.zh-CN.md)运行 `document-compare`，对照 `report.md`、来源和运行记录。默认传输是脚本化响应；示例能解释事实与派生表示的分工，不能据此声称真实模型已经学会本文的停止判断，更不是上述基金费用任务的实盘实现。后续使用入口是[当前 main](https://github.com/hpoenixf/open-etf-agent/blob/main/README.zh-CN.md)。
+读者可按[固定版本 README](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.zh-CN.md)运行 `document-compare`，对照 `report.md`、来源和运行记录。默认传输是脚本化响应；示例能解释事实与派生表示的分工，不能据此声称真实模型已经学会本文的停止判断，更不是上述基金费用任务的实盘实现。后续使用入口是[当前 main](https://github.com/hpoenixf/fundlix/blob/main/README.zh-CN.md)。
 
 ## 结语：让下一次动作对结论负责
 

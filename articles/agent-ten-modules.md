@@ -265,7 +265,7 @@ node src/specialist-cli.mjs run --session runs/learning-specialist
 
 前两次会输出各自的运行目录，可以查看报告。第三次使用一个新的专属 session 目录；它的报告与交接结果，我们在下一篇一起看。默认命令用脚本模拟模型动作，读资料、调用工具、保存文件等程序操作实际执行，无需模型密钥。
 
-这三条是**独立示例**，各自展示一组能力。更多入口见[当前项目指南](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/module-guide.zh-CN.md)。
+这三条是**独立示例**，各自展示一组能力。更多入口见[当前项目指南](https://github.com/hpoenixf/fundlix/blob/main/docs/module-guide.zh-CN.md)。
 
 ## 下一站：十个模块，在六层地图里放在哪里？
 
@@ -295,7 +295,7 @@ node src/specialist-cli.mjs run --session runs/learning-specialist
 
 再进入[深入篇](./open-etf-agent-v010-system-design.md)，检查数字来源、跨进程接续与专家交接。读完后到[练手篇](./open-etf-agent-research-project-workshop.md)使用自己的资料，再展开[六层全景](./017-prompt-to-answer-six-layer-panorama-v3.md)。
 
-[返回入门](./agent-in-15-minutes.md) · [English](../en/articles/agent-ten-modules.md) · [Fundlix（欢迎 Star）](https://github.com/hpoenixf/open-etf-agent)
+[返回入门](./agent-in-15-minutes.md) · [English](../en/articles/agent-ten-modules.md) · [Fundlix（欢迎 Star）](https://github.com/hpoenixf/fundlix)
 
 
 <!-- introductory-series-links:start -->

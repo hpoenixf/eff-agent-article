@@ -172,7 +172,7 @@ npm run demo -- --case document-compare
 npm run serve -- --run runs/run-YOUR_ID
 ```
 
-示例使用合成资料和脚本化模型响应，报告目录包含 `report.md`、`manifest.json` 与运行记录。阅读服务仅供本机使用，不能把它直接暴露到公网后宣称具备本文的多账户分享能力。后续使用以 [当前 main 的说明](https://github.com/hpoenixf/open-etf-agent/blob/main/README.zh-CN.md)为准，固定版本与新版本命令不要混用。
+示例使用合成资料和脚本化模型响应，报告目录包含 `report.md`、`manifest.json` 与运行记录。阅读服务仅供本机使用，不能把它直接暴露到公网后宣称具备本文的多账户分享能力。后续使用以 [当前 main 的说明](https://github.com/hpoenixf/fundlix/blob/main/README.zh-CN.md)为准，固定版本与新版本命令不要混用。
 
 ## 结语：先定义“交给谁的哪一份”，再设计分享按钮
 

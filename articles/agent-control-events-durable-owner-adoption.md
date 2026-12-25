@@ -20,7 +20,7 @@ readingBrief:
 
 持久控制通道的工作不是管理整个 Agent，而是把持久控制事件作为一条有身份、顺序、领取资格和交付回执的窄通道。实际终止 Run、接纳 Correction、建立 Task 或恢复 Child 的权力，仍由它们各自的原 Owner 持有。
 
-本文先解释原系统持久控制通道的完整交接设计，再用 [Fundlix 的公开实现](https://github.com/hpoenixf/open-etf-agent)对照其中一条更窄的路径：同一个 Run 的 SQLite 领取、取消和重启恢复。公开切片已经能独立运行，但没有搬出原系统的多 Owner 控制事件总线；两者的能力范围会分别说明。
+本文先解释原系统持久控制通道的完整交接设计，再用 [Fundlix 的公开实现](https://github.com/hpoenixf/fundlix)对照其中一条更窄的路径：同一个 Run 的 SQLite 领取、取消和重启恢复。公开切片已经能独立运行，但没有搬出原系统的多 Owner 控制事件总线；两者的能力范围会分别说明。
 
 ## 一、为什么普通事件总线不等于持久控制事件
 
@@ -119,7 +119,7 @@ flowchart TD
 
 ## 八、在公开代码中观察取消与恢复，而不是再造一条任务
 
-可以从[当前 main 的运行说明](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)进入项目；为了让本文命令与机制对应，下面固定到公开 v0.7 提交。本次资格验证使用 Node.js 26.11.1；包声明支持 26.8.1–26.x，但并非每个补丁版本都已经实测。首次安装可能访问 npm，案例使用合成材料和脚本式模型替身，不调用远程模型；SQLite 持久化、独立进程与报告文件是真实的。
+可以从[当前 main 的运行说明](https://github.com/hpoenixf/fundlix/blob/main/README.md)进入项目；为了让本文命令与机制对应，下面固定到公开 v0.7 提交。本次资格验证使用 Node.js 26.11.1；包声明支持 26.8.1–26.x，但并非每个补丁版本都已经实测。首次安装可能访问 npm，案例使用合成材料和脚本式模型替身，不调用远程模型；SQLite 持久化、独立进程与报告文件是真实的。
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git open-etf-agent-control-demo

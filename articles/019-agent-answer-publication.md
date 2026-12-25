@@ -191,7 +191,7 @@ Publication 使用统一的 `AnswerBlock` 结构契约，供运行时、发布�
 
 不必先搭完整聊天界面，才能观察这些约束。公开版的 [Session 实现](https://github.com/hpoenixf/open-etf-agent/blob/2c096ce47be2161f97531170af07ef255872f8b1/src/session.mjs)把正文修订和当前交付位置放在同一个 SQLite 事务里：单个 Host 答案块的身份和位置保持不变，显式替换只推进修订号；正文完全相同，也要核对原运行与 Host 绑定后才能复用回执。文字没变、绑定变了，仍须明确替换。
 
-下面在 Node 26.11.1 上运行过的本地示例使用合成回复和真实 SQLite，不需要模型账户。后续开发进度见 [main 入口](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)；复现这段机制时使用下面的固定提交：
+下面在 Node 26.11.1 上运行过的本地示例使用合成回复和真实 SQLite，不需要模型账户。后续开发进度见 [main 入口](https://github.com/hpoenixf/fundlix/blob/main/README.md)；复现这段机制时使用下面的固定提交：
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git

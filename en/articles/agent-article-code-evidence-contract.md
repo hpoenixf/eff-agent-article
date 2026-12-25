@@ -23,7 +23,7 @@ Imagine reading an article about an AI agent's long-term memory. It explains how
 
 That does not necessarily mean the article is wrong. More often, **the claims in the article, the actual code, the version being run, and the test evidence are not linked in a way readers can check.**
 
-While organizing the public [Fundlix](https://github.com/hpoenixf/open-etf-agent) project, I tried to make those links explicit. The goal was not to attach a huge testing ledger to every article. It was to let a reader answer three practical questions: **Where is this implemented? How can I run it? What does the result actually establish?**
+While organizing the public [Fundlix](https://github.com/hpoenixf/fundlix) project, I tried to make those links explicit. The goal was not to attach a huge testing ledger to every article. It was to let a reader answer three practical questions: **Where is this implemented? How can I run it? What does the result actually establish?**
 
 ## 1. Why a GitHub link is not enough
 
@@ -80,7 +80,7 @@ Suppose explicit Memory existed in v0.5. Its tests were subsequently repaired, a
 
 Both points in time matter, but they answer different questions.
 
-In the [Fundlix article-to-code mapping](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/articles-and-code.md), we use these fields:
+In the [Fundlix article-to-code mapping](https://github.com/hpoenixf/fundlix/blob/main/docs/articles-and-code.md), we use these fields:
 
 | Field | Question answered | Memory example |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ If these identities are mixed together, an article can unintentionally use today
 
 Once the smallest meaningful capability is identified, the next step is to connect it to the writing.
 
-Fundlix maintains a structured [coverage manifest](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/verification/article-coverage.json). Each article has a stable slug, a corresponding existing CLI scenario or test target when one exists, and a stated scope and verification identity.
+Fundlix maintains a structured [coverage manifest](https://github.com/hpoenixf/fundlix/blob/main/docs/verification/article-coverage.json). Each article has a stable slug, a corresponding existing CLI scenario or test target when one exists, and a stated scope and verification identity.
 
 The manifest does not implement research functionality. **It records which existing execution paths can support which limited public claims.**
 
@@ -146,7 +146,7 @@ The project therefore links pinned commits, executable targets, content fingerpr
 
 A structured mapping lets code handle repetitive, deterministic checks.
 
-[`check-article-coverage.mjs`](https://github.com/hpoenixf/open-etf-agent/blob/main/scripts/check-article-coverage.mjs) checks the article entries, executable targets, historical version lineage, and recorded receipts. It also renders the Chinese and English mapping tables. Importantly, it distinguishes two operations:
+[`check-article-coverage.mjs`](https://github.com/hpoenixf/fundlix/blob/main/scripts/check-article-coverage.mjs) checks the article entries, executable targets, historical version lineage, and recorded receipts. It also renders the Chinese and English mapping tables. Importantly, it distinguishes two operations:
 
 ```bash
 # Check existing mappings and pinned evidence; do not rerun every example

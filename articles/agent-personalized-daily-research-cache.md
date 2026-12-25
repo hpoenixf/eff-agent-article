@@ -177,7 +177,7 @@ Window --> Links["返回对应核查入口"]
 
 可以对照的基础是：先通过[固定版本的演示入口](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/README.zh-CN.md)生成一份合成报告，再通过[只读阅读入口](https://github.com/hpoenixf/open-etf-agent/blob/34124cefc6df289e08518173789210b45a716451/src/reader-cli.mjs)重开原结果。后者不调用模型，适合观察“生成”和“再次消费”为什么需要分离。
 
-这个对照只覆盖阅读边界，不证明个性化选题质量，也没有多用户访问资格。公开实现的后续范围，以[当前 main 的实际说明](https://github.com/hpoenixf/open-etf-agent/blob/main/README.zh-CN.md)为准。
+这个对照只覆盖阅读边界，不证明个性化选题质量，也没有多用户访问资格。公开实现的后续范围，以[当前 main 的实际说明](https://github.com/hpoenixf/fundlix/blob/main/README.zh-CN.md)为准。
 
 ## 结语：稳定的每日服务，先从不重复做事开始
 

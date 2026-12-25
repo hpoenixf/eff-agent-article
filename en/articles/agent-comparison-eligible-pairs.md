@@ -103,4 +103,4 @@ One check for the denominator: [this paired 30-task experiment](https://github.c
 
 Further reading: [Honest Agent Evaluation](/en/articles/honest-agent-evaluation), on designing acceptance criteria around delivered work rather than model responses alone.
 
-If these verification methods are useful to you, consider starring [Fundlix](https://github.com/hpoenixf/open-etf-agent) on GitHub.
+If these verification methods are useful to you, consider starring [Fundlix](https://github.com/hpoenixf/fundlix) on GitHub.

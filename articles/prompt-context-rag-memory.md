@@ -173,7 +173,7 @@ Memory（记忆）关注跨任务保存和再使用。Context 关注本轮输入
 
 ## 在 Fundlix 中观察一次
 
-本文采用已发布的 **v0.26.0**。先按固定版本 README 准备 Node.js 26.8.1–26.x 并安装依赖，然后执行下面的离线例子。[固定版本](https://github.com/hpoenixf/open-etf-agent/tree/bcc12995c83abfbd5b37b9792f5a86ab74aa788e) · [当前使用入口](https://github.com/hpoenixf/open-etf-agent)
+本文采用已发布的 **v0.26.0**。先按固定版本 README 准备 Node.js 26.8.1–26.x 并安装依赖，然后执行下面的离线例子。[固定版本](https://github.com/hpoenixf/open-etf-agent/tree/bcc12995c83abfbd5b37b9792f5a86ab74aa788e) · [当前使用入口](https://github.com/hpoenixf/fundlix)
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git

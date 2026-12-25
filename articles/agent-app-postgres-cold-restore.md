@@ -66,4 +66,4 @@ RPO 是可容忍的恢复点损失，RTO 是可容忍的服务恢复时间。按
 
 计算服务恢复时间时，从故障被发现开始，计入找备份、准备环境、恢复、重启和第一条授权业务读回；单独记录各阶段，才知道该加快哪一步。如果只有 `pg_restore` 的计时，结论只能是数据库导入用了多久。
 
-上述演练为独立方案，未访问或恢复真实数据库。Fundlix 已有[部署恢复](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/deployment-recovery.md)文档，继续增强的范围见[应用路线图](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。与[版本发布](/articles/agent-app-fixed-preview-release)一起使用，可区分制品回退和业务数据恢复。
+上述演练为独立方案，未访问或恢复真实数据库。Fundlix 已有[部署恢复](https://github.com/hpoenixf/fundlix/blob/main/docs/deployment-recovery.md)文档，继续增强的范围见[应用路线图](https://github.com/hpoenixf/fundlix/blob/main/docs/plan/application-integration-roadmap.zh-CN.md)。与[版本发布](/articles/agent-app-fixed-preview-release)一起使用，可区分制品回退和业务数据恢复。

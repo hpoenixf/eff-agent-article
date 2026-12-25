@@ -191,7 +191,7 @@ The current default revision allowance is 2 modifications per block and 8 per Re
 
 You do not need a full chat UI to observe these constraints. The public [Session implementation](https://github.com/hpoenixf/open-etf-agent/blob/2c096ce47be2161f97531170af07ef255872f8b1/src/session.mjs) puts body revision and current delivery position in the same SQLite transaction: a single Host answer block retains its identity and position, while explicit replacement advances only its revision. Even an identical body can reuse a receipt only after the original Run and Host bindings are checked. If the text is unchanged but the binding changes, explicit replacement is still required.
 
-The following local example, run on Node 26.11.1, uses synthetic replies and real SQLite and needs no model account. See the [main entry point](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md) for subsequent development; reproduce this mechanism using the fixed commit below:
+The following local example, run on Node 26.11.1, uses synthetic replies and real SQLite and needs no model account. See the [main entry point](https://github.com/hpoenixf/fundlix/blob/main/README.md) for subsequent development; reproduce this mechanism using the fixed commit below:
 
 ```bash
 git clone https://github.com/hpoenixf/open-etf-agent.git

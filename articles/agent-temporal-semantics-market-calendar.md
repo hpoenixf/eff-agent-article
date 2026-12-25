@@ -113,7 +113,7 @@ npm run temporal -- read --session runs/article-time --run fixed
 “前一日”在这里指相邻自然日，不是减去 24 小时，也不是上一个交易日。日期换算使用运行环境的 IANA 时区规则；未给出合法时区、或者把夏令时回拨时可能有歧义的本地时间当作 UTC 锚点，输入会被拒绝。
 
 示例用脚本 Gateway 检查实际请求里的冻结时间，并通过既有工具保存报告；SQLite 持久化与跨进程读取真实发生，模型如何理解用户的“今天”仍是另一项验证。公开提炼的作用，是让已经选定的任务时间不因换进程、换机器时区或恢复而被静默改写，而不是证明取得了最新行情。
-日期构造见 [`temporal.mjs`](https://github.com/hpoenixf/open-etf-agent/blob/46c2822be9865b99696bb70fb9e0ff1b5257ff35/src/temporal.mjs)，分进程回读见[对应示例测试](https://github.com/hpoenixf/open-etf-agent/blob/46c2822be9865b99696bb70fb9e0ff1b5257ff35/test/temporal-cli.test.mjs)。日常使用入口仍是[当前 main README](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)；上面的命令与行为固定在本文所引版本。
+日期构造见 [`temporal.mjs`](https://github.com/hpoenixf/open-etf-agent/blob/46c2822be9865b99696bb70fb9e0ff1b5257ff35/src/temporal.mjs)，分进程回读见[对应示例测试](https://github.com/hpoenixf/open-etf-agent/blob/46c2822be9865b99696bb70fb9e0ff1b5257ff35/test/temporal-cli.test.mjs)。日常使用入口仍是[当前 main README](https://github.com/hpoenixf/fundlix/blob/main/README.md)；上面的命令与行为固定在本文所引版本。
 
 ## 五、市场日历不能靠周一到周五硬算
 

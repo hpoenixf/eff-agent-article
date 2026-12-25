@@ -172,4 +172,4 @@ The [fixed CLI guide](https://github.com/hpoenixf/open-etf-agent/blob/988c23edf3
 
 Try the same distinction with [a local release-receipt example](https://hpoenixf.com/fundlix/suite/#suite-commands). Which artifact does it identify, and does it show a production cutover? A successful rehearsal is not a release.
 
-Next: [Deploy Fundlix from Scratch](./open-etf-agent-staged-deployment.md). · [Star the project on GitHub if it is useful](https://github.com/hpoenixf/open-etf-agent).
+Next: [Deploy Fundlix from Scratch](./open-etf-agent-staged-deployment.md). · [Star the project on GitHub if it is useful](https://github.com/hpoenixf/fundlix).

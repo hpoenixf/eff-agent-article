@@ -24,7 +24,7 @@ readingBrief:
 
 我们最终将 Memory 分为三条相互协作的路径：**写入、召回和治理**。写入解决“该留下什么”，召回解决“下一次真正用到什么”，治理解决“过期、冲突和遗忘时谁说了算”。它们最终汇入同一次研究，却不共享一个含糊的“记忆成功”状态。
 
-下文解释原系统的完整生命周期；召回章节先运行一次已有库的只读消费，末节再用 [Fundlix](https://github.com/hpoenixf/open-etf-agent) 中已经能运行的公开切片，具体观察显式保存、更正、遗忘和未来输入资格。这个单写者文件库实验不等同于前文的 PostgreSQL、自动学习或完整召回服务。
+下文解释原系统的完整生命周期；召回章节先运行一次已有库的只读消费，末节再用 [Fundlix](https://github.com/hpoenixf/fundlix) 中已经能运行的公开切片，具体观察显式保存、更正、遗忘和未来输入资格。这个单写者文件库实验不等同于前文的 PostgreSQL、自动学习或完整召回服务。
 
 ## 一、先看全貌：三条路径，两种权威
 
@@ -160,7 +160,7 @@ node dist/src/cli.mjs --case memory-recall --memory-library missing-library --qu
 
 这时 `memory.mode` 是 `temporary`，消费列表为空，独立的合成文档任务仍可完成。临时模式在打开、扫描或读取选中库之前生效，不先碰库再清空结果。反过来，启用记忆时，缺失、损坏或符号链接库会直接失败，不自动创建或修复。只读入口仅提供搜索、读取和列表工具，不取得写锁，也不授予保存权限。
 
-可对照[只读模式选择](https://github.com/hpoenixf/open-etf-agent/blob/a3e1059a78cf8a4f70fe89d61563980f3d24bc15/src/memory-consumer.mjs)与[实际请求消费入口](https://github.com/hpoenixf/open-etf-agent/blob/a3e1059a78cf8a4f70fe89d61563980f3d24bc15/src/memory-recall-demo.mjs)。原投影检查仍负责剔除后续请求中的失效修订，但文件库修改与请求发送之间没有原子事务，已经发送的字节也不能撤回。报告只展示身份是这个合成例子的选择，不是禁止其他合法消费者使用记忆正文。日常入口见[当前项目 README](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)，本段命令则固定在上述版本。
+可对照[只读模式选择](https://github.com/hpoenixf/open-etf-agent/blob/a3e1059a78cf8a4f70fe89d61563980f3d24bc15/src/memory-consumer.mjs)与[实际请求消费入口](https://github.com/hpoenixf/open-etf-agent/blob/a3e1059a78cf8a4f70fe89d61563980f3d24bc15/src/memory-recall-demo.mjs)。原投影检查仍负责剔除后续请求中的失效修订，但文件库修改与请求发送之间没有原子事务，已经发送的字节也不能撤回。报告只展示身份是这个合成例子的选择，不是禁止其他合法消费者使用记忆正文。日常入口见[当前项目 README](https://github.com/hpoenixf/fundlix/blob/main/README.md)，本段命令则固定在上述版本。
 
 ## 四、治理路径：纠正、遗忘和过期为什么不是一种删除
 
@@ -242,7 +242,7 @@ ETF Agent 的选择相对克制：
 <!-- open-etf-agent:minimal-experiment:start -->
 ## 九、在公开代码里运行一次“保存—更正—遗忘”
 
-现在，[Fundlix](https://github.com/hpoenixf/open-etf-agent) 已经把这条责任边界做成可独立运行的本地实验。它不是把前文的 PostgreSQL 系统整套搬出来，而是用一个**显式选择、单写者的文件库**，展示保存、更正、遗忘和下一轮输入之间的关系。示例使用合成偏好，工具选择由固定脚本驱动；落盘、修订和读取则走真实实现。
+现在，[Fundlix](https://github.com/hpoenixf/fundlix) 已经把这条责任边界做成可独立运行的本地实验。它不是把前文的 PostgreSQL 系统整套搬出来，而是用一个**显式选择、单写者的文件库**，展示保存、更正、遗忘和下一轮输入之间的关系。示例使用合成偏好，工具选择由固定脚本驱动；落盘、修订和读取则走真实实现。
 
 从 [memory-tools.mjs](https://github.com/hpoenixf/open-etf-agent/blob/05c0dd2dc550f4f7e5da034340ff5c3159768fcf/src/memory-tools.mjs) 可以看到，模型参数里没有“我已获准”的开关。写入意图由宿主在模型参数之外绑定到具体库、操作、正文哈希或旧修订。[memory.mjs](https://github.com/hpoenixf/open-etf-agent/blob/05c0dd2dc550f4f7e5da034340ff5c3159768fcf/src/memory.mjs) 先持久化占用一次性意图，再发布新修订并更新当前索引。中途失败可能留下“意图已用、修订尚未完成”的部分效果；失败回执不能被解释为可以无条件重放。
 

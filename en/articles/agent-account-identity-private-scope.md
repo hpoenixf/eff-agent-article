@@ -160,7 +160,7 @@ The [fixed Fundlix v0.15.2 README](https://github.com/hpoenixf/open-etf-agent/bl
 
 It demonstrates why rereading should not execute research. A local Session, directory, or random identifier must not be mistaken for the account authentication and private scopes described here. Changing the listening address to a public interface does not add those capabilities.
 
-Accordingly, this article does not provide a public command claiming to install the complete multi-user system. The public implementation has the narrower single-user boundary. Account mode, private resources, and named-recipient sharing belong to the full system's engineering design. Later public capabilities must be checked against [current main](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md) and its actual wiring.
+Accordingly, this article does not provide a public command claiming to install the complete multi-user system. The public implementation has the narrower single-user boundary. Account mode, private resources, and named-recipient sharing belong to the full system's engineering design. Later public capabilities must be checked against [current main](https://github.com/hpoenixf/fundlix/blob/main/README.md) and its actual wiring.
 
 ## Conclusion: identity is a relationship, not just a field
 

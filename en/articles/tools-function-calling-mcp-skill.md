@@ -175,7 +175,7 @@ npm run demo -- --case skill-mcp
 
 It reads the comparison Skill on demand, obtains synthetic pages through an actual standard-input/output MCP fixture process and saves a report. The CLI prints the run directory. Inspect its `report.md` for the comparison and `run.jsonl` for action events.
 
-Model actions are scripted, and the MCP fixture serves synthetic documents. The example demonstrates real program connections and result handoffs. A real model's ability to select the right method needs separate evaluation. [Pinned MCP implementation](https://github.com/hpoenixf/open-etf-agent/blob/bcc12995c83abfbd5b37b9792f5a86ab74aa788e/src/mcp.mjs) · [Current project](https://github.com/hpoenixf/open-etf-agent)
+Model actions are scripted, and the MCP fixture serves synthetic documents. The example demonstrates real program connections and result handoffs. A real model's ability to select the right method needs separate evaluation. [Pinned MCP implementation](https://github.com/hpoenixf/open-etf-agent/blob/bcc12995c83abfbd5b37b9792f5a86ab74aa788e/src/mcp.mjs) · [Current project](https://github.com/hpoenixf/fundlix)
 
 Watch when the method is loaded, which tool acquires the actual pages and whether report saving produces a receipt. These observations attach the four names to concrete behavior.
 

@@ -99,7 +99,7 @@ Historical releases v0.44–v0.47 gradually separated report rendering, research
 
 The next time you check a piece of research, ask: **Do I need new evidence, or do I need the evidence and answer from last time?** The first calls for new research. For the second, start with History. For implementation details, see the [v0.47.0 verification notes](https://github.com/hpoenixf/open-etf-agent/blob/v0.47.0/docs/verification/v047-retained-web-and-answer-delivery.md).
 
-[Star the project on GitHub if it is useful](https://github.com/hpoenixf/open-etf-agent).
+[Star the project on GitHub if it is useful](https://github.com/hpoenixf/fundlix).
 
 To check another report, [trace two synthetic Revenue rows in their original PDFs](https://github.com/hpoenixf/fundlix/blob/4932ae9c784c259854da16a6ef2c80e3e6114ae5/docs/financial-report.en.md#run-the-offline-example). The units differ; once aligned, growth is 20%. Its offline calculation and manifest belong to that example, not to the historical session described here.
 
