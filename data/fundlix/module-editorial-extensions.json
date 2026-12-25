@@ -1,0 +1,34 @@
+[
+  {
+    "id": "household-ledger",
+    "layer": "L4",
+    "name": {
+      "zh": "家庭账本与现金流",
+      "en": "Household Ledger and Cash Flow"
+    },
+    "slug": "fundlix-household-ledger-cashflow",
+    "sourceCommit": "3db704a74bb53e78c37a81c3f034fb5c7f88b7d4",
+    "source": "src/household/workspace.mts",
+    "test": "test/household.test.mjs",
+    "boundary": {
+      "zh": "正式版已有月收支、账本修订与家庭权限；多月现金流/保单增强属开发增量，未发布。",
+      "en": "Monthly flows, ledger revisions and household authorization are in the formal release; multi-month cash flow and policy enhancements are development work, not released."
+    }
+  },
+  {
+    "id": "life-wealth-planning",
+    "layer": "L4",
+    "name": {
+      "zh": "人生与财富规划",
+      "en": "Life and Wealth Planning"
+    },
+    "slug": "fundlix-life-wealth-planning-constraints",
+    "sourceCommit": "3db704a74bb53e78c37a81c3f034fb5c7f88b7d4",
+    "source": "src/finance/planning/career-break.mts",
+    "test": "test/planning-comparison.test.mjs",
+    "boundary": {
+      "zh": "现金下限、退休/职业间隔与合成方案比较；限定假设，不是现实收益或决策承诺。",
+      "en": "Cash floors, retirement/career-break constraints and synthetic scenario comparisons; bounded assumptions, not a return or decision promise."
+    }
+  }
+]

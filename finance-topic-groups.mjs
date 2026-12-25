@@ -9,6 +9,8 @@ export const financeTopicGroups = {
     "financial-briefing-time-contract",
     "agent-numeric-kernel-exact-units-rounding",
     "portfolio-mcp-readonly-investment-data",
+    "fundlix-household-ledger-cashflow",
+    "fundlix-life-wealth-planning-constraints",
     "agent-deterministic-fund-allocation",
     "agent-atomic-portfolio-report-production"
   ],

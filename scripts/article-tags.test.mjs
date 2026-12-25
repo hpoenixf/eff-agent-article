@@ -45,7 +45,8 @@ test('the topic and badges consume the same tag data, not links parsed from the 
  assert.match(component,/article-tags.data/);assert.match(component,/descriptionForArticle/);
  assert.doesNotMatch(loader,/fintech\.md|financeMarkdown/);
  for(const path of ['fintech.md','en/fintech.md']) assert.match(readFileSync(new URL('../'+path,import.meta.url),'utf8'),/<FinanceTopic summary \/>/);
- assert.equal(existingFinanceArticleSlugs.length,14);
+ assert.equal(new Set(existingFinanceArticleSlugs).size,existingFinanceArticleSlugs.length);
+ for(const slug of ['fundlix-household-ledger-cashflow','fundlix-life-wealth-planning-constraints'])assert.ok(existingFinanceArticleSlugs.includes(slug));
 })
 
 test('current authored finance tags include the case articles and panoramas while preserving existing members', () => {
@@ -130,7 +131,7 @@ test('actual finance component renders every tagged article in both languages an
 test('research groups preserve all finance members once and visibly retain newly tagged articles', () => {
  const members=[...existingFinanceArticleSlugs,'vertical-financial-agent-principles-panorama','etf-agent-framework-comparison-panorama'];
  const grouped=Object.keys(financeTopicGroups).flatMap(key=>financeGroupMembers(members,key));
- assert.equal(grouped.length,16);assert.equal(new Set(grouped).size,16);assert.deepEqual(new Set(grouped),new Set(members));
+ assert.equal(grouped.length,members.length);assert.equal(new Set(grouped).size,members.length);assert.deepEqual(new Set(grouped),new Set(members));
  assert.deepEqual(financeGroupMembers([...members,'newly-tagged-finance'],'pending'),['newly-tagged-finance']);
  for(const prefix of ['', 'en/']) {
   const source=readFileSync(new URL('../'+prefix+'fintech.md',import.meta.url),'utf8');

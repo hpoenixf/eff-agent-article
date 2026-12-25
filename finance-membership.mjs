@@ -5,6 +5,8 @@ export const existingFinanceArticleSlugs = [
   "031-fintech-data-time-and-reproducible-numbers",
   "agent-numeric-kernel-exact-units-rounding",
   "portfolio-mcp-readonly-investment-data",
+  "fundlix-household-ledger-cashflow",
+  "fundlix-life-wealth-planning-constraints",
   "agent-deterministic-fund-allocation",
   "financial-agent-trustworthy-evidence-chain",
   "financial-agent-python-result-consumption",

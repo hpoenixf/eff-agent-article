@@ -121,6 +121,8 @@ export const englishTitles = {
   "adaptive-research-python-workbench": "Adaptive Research and Python",
   "agent-python-compute-workbench-evolution": "Python: From Tool to Computational Workbench",
   "portfolio-mcp-readonly-investment-data": "Bringing Personal Holdings into an Agent: A Verifiable Ledger for Read-Only Research",
+  "fundlix-household-ledger-cashflow": "A Household Ledger Is Not a Sum of Transactions: Reliable Cash-Flow Review for Agents",
+  "fundlix-life-wealth-planning-constraints": "Wealth and Life: A Personal Family Office Calculates Constraints, Not Decisions",
   "unavailable-is-correct": "Controlled Refresh for Stale Data",
   "tool-results-outside-model-context": "Externalized Results and Input Completeness",
   "agent-main-run-context-compaction": "Main Context Compaction Without Rewriting Facts",
@@ -363,7 +365,9 @@ export const englishArticleSlugs = [
   "019-agent-answer-publication",
   "021-agent-web-research-from-search-to-deep-reading",
   "022-agent-entry-from-intent-to-direct-research",
-  "portfolio-mcp-readonly-investment-data"
+  "portfolio-mcp-readonly-investment-data",
+  "fundlix-household-ledger-cashflow",
+  "fundlix-life-wealth-planning-constraints"
 ] // Register only reviewed, full English editions; never summary placeholders.
 // Kept as an independently readable full-text historical edition; not counted as a new essay.
 export const historicalEnglishArticleSlugs = ['017-prompt-to-answer-six-layer-panorama', 'multi-layer-agent-collaboration-outlook']
