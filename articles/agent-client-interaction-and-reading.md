@@ -354,7 +354,7 @@ flowchart LR
 
 ### 公开教学代码能看到哪一段
 
-本文引用的 Fundlix 固定 v0.21 提供本地单用户的普通顺序人机问答：问题和回答沿原任务关联，用户显式继续同一个 Run，并读回持久报告。它不是私有产品的完整 Web 客户端，也没有公开上述 Progress 时间线和 SSE 交付链。读者可以从[公开 README](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)与[v0.21 固定源码](https://github.com/hpoenixf/open-etf-agent/tree/427315b5554b1c9af8fa50b8ab622747045e691a)了解这一公开版本的范围；[普通问答合同](https://github.com/hpoenixf/open-etf-agent/blob/427315b5554b1c9af8fa50b8ab622747045e691a/docs/human-interaction.md)展示了另一项跨模块能力如何复用原任务，而不是创建第二套执行器。
+本文引用的 Fundlix 固定 v0.21 提供本地单用户的普通顺序人机问答：问题和回答沿原任务关联，用户显式继续同一个 Run，并读回持久报告。它不是私有产品的完整 Web 客户端，也没有公开上述 Progress 时间线和 SSE 交付链。读者可以从[公开 README](https://github.com/hpoenixf/fundlix/blob/main/README.md)与[v0.21 固定源码](https://github.com/hpoenixf/open-etf-agent/tree/427315b5554b1c9af8fa50b8ab622747045e691a)了解这一公开版本的范围；[普通问答合同](https://github.com/hpoenixf/open-etf-agent/blob/427315b5554b1c9af8fa50b8ab622747045e691a/docs/human-interaction.md)展示了另一项跨模块能力如何复用原任务，而不是创建第二套执行器。
 
 ## 九、如果从头再做一次，我会先做得更少
 
@@ -375,7 +375,7 @@ flowchart LR
 ## 延伸阅读
 
 - [Agent 客户端交互全景：从提出问题，到读懂结果、继续研究](./agent-client-interaction-panorama.md)：从用户旅程理解提问、等待、干预、阅读与重开。
-- [异步后台研究与前台并发交互](./agent-background-research-collaborative-experience.md)：讨论长研究期间如何继续聊天、补充要求和定向控制。
+- [异步后台研究与前台并发交互](./agent-client-interaction-panorama.md#想聊就聊-没收-ai-对话框的中止按钮-一天让你的-agent-支持异步后台深度研究)：讨论长研究期间如何继续聊天、补充要求和定向控制。
 - [研究还没结束，用户已经离开了：Agent 怎样按时交付真实成果？](./agent-asynchronous-research-time-bound-delivery.md)：区分研究执行、正文发布与通知时间。
 - [Agent 问完用户之后：持久人机交互如何接回原研究](./agent-durable-human-interaction-response-adoption.md)：解释回答接收、采用与原任务恢复。
 - [Agent 引用系统设计：从来源签发、版本绑定到独立复核](./ai-citations-do-not-prove-reliability.md)：解释来源身份与结论支持的区别。

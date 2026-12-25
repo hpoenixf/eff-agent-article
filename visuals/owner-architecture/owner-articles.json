@@ -26,7 +26,6 @@
     "agent-multi-ecosystem-hook-execution": "多生态 Hook：Claude、Pi 与 Codex",
     "agent-progressive-answer-coherence": "渐进式回答如何保持连贯",
     "agent-provider-architecture-and-admission": "Provider：统一接口之后，为什么还需要共享准入",
-    "agent-provider-failover-without-resetting-the-run": "故障切换：换路线，不重置任务",
     "agent-python-compute-workbench-evolution": "Python：从工具到计算工作台",
     "agent-runtime-constraint-governance-v2": "Run 预算与约束治理",
     "agent-subagent-context-specialization": "Subagent 全景：独立上下文、专业协作与真实成果交接",
@@ -44,7 +43,6 @@
     "tool-results-outside-model-context": "结果外置与完整性：模型到底读到了多少",
     "unavailable-is-correct": "数据过期后的受控刷新",
     "agent-content-trust-prompt-injection": "内容信任：Prompt Injection 不只是恶意文本",
-    "agent-background-research-collaborative-experience": "想聊就聊，没收 AI 对话框的中止按钮！一天让你的 Agent 支持异步后台深度研究",
     "agent-durable-human-interaction-response-adoption": "Agent 问完用户之后：持久人机交互",
     "agent-temporal-semantics-market-calendar": "Agent 说“今天”时，到底是哪一天",
     "agent-personal-credits-shadow-accounting": "Agent 的请求数、Token 与 Credits 记账",
@@ -85,7 +83,7 @@
       "related": [
         "agent-veto-authority-and-run-termination",
         "agent-progressive-answer-coherence",
-        "agent-background-research-collaborative-experience",
+        "agent-client-interaction-panorama",
         "agent-durable-human-interaction-response-adoption",
         "agent-long-horizon-research-panorama",
         "open-etf-agent-research-project-workshop"
@@ -113,7 +111,7 @@
     "A06": {
       "related": [
         "agent-veto-authority-and-run-termination",
-        "agent-provider-failover-without-resetting-the-run",
+        "agent-provider-architecture-and-admission",
         "agent-long-horizon-research-panorama",
         "agent-checkpoint-ownership-and-recovery",
         "agent-cleanup-result-ownership"
@@ -122,7 +120,7 @@
     "A07": {
       "related": [
         "agent-subagent-context-specialization",
-        "agent-provider-failover-without-resetting-the-run",
+        "agent-provider-architecture-and-admission",
         "agent-durable-human-interaction-response-adoption",
         "agent-custom-expert-from-prompt-to-recovery",
         "agent-subagent-contribution-evidence"
@@ -135,7 +133,6 @@
       "primary": "agent-provider-architecture-and-admission",
       "related": [
         "agent-tool-lifecycle-and-model-input",
-        "agent-provider-failover-without-resetting-the-run",
         "agent-personal-credits-shadow-accounting",
         "agent-stream-tool-call-null-continuation"
       ]
@@ -231,7 +228,7 @@
       "related": [
         "agent-asynchronous-research-time-bound-delivery",
         "agent-progressive-answer-coherence",
-        "agent-background-research-collaborative-experience",
+        "agent-client-interaction-panorama",
         "agent-durable-human-interaction-response-adoption",
         "agent-long-horizon-research-panorama"
       ]
@@ -242,7 +239,6 @@
         "agent-client-interaction-panorama",
         "agent-progressive-answer-coherence",
         "agent-asynchronous-research-time-bound-delivery",
-        "agent-background-research-collaborative-experience",
         "agent-durable-human-interaction-response-adoption",
         "agent-custom-expert-from-prompt-to-recovery"
       ]
@@ -342,7 +338,7 @@
     "A37": {
       "primary": "agent-durable-human-interaction-response-adoption",
       "related": [
-        "agent-background-research-collaborative-experience",
+        "agent-client-interaction-panorama",
         "agent-asynchronous-research-time-bound-delivery"
       ]
     },

@@ -38,7 +38,7 @@ readingBrief:
   </div>
 </section>
 
-[技术文集目录](/catalog) · [能力架构图册](/gallery) · [前台与后台研究专题](/articles/agent-background-research-collaborative-experience)
+[技术文集目录](/catalog) · [能力架构图册](/gallery) · [前台与后台研究专题](/articles/agent-client-interaction-panorama#想聊就聊-没收-ai-对话框的中止按钮-一天让你的-agent-支持异步后台深度研究)
 
 > **V2 架构截面：2026-10-24。** 本文从一个真实感的合成研究问题讲起，完整讲清六层、26 个关键交接，以及四十余个能力模块如何协作。先读主线即可理解系统；A33/A34/A35/A36、Deep、Tool Surface 与 HIO 的工程增量放在可展开的版本说明中。
 
@@ -366,7 +366,7 @@ Root 与三个工具型 worker 已经过受控执行验证；是否委派仍由�
 
 <span id="layer-2"></span>
 
-**继续深读 · 入口与多执行体：** [Entry 的语义分流](/articles/022-agent-entry-from-intent-to-direct-research) · [Subagent 与 Root 协作](/articles/agent-subagent-context-specialization) · [后台研究为何不阻塞聊天](/articles/agent-background-research-collaborative-experience) · [模型、Runtime 与工具的职责](/articles/agent-model-runtime-mcp-skill-boundaries)
+**继续深读 · 入口与多执行体：** [Entry 的语义分流](/articles/022-agent-entry-from-intent-to-direct-research) · [Subagent 与 Root 协作](/articles/agent-subagent-context-specialization) · [后台研究为何不阻塞聊天](/articles/agent-client-interaction-panorama#想聊就聊-没收-ai-对话框的中止按钮-一天让你的-agent-支持异步后台深度研究) · [模型、Runtime 与工具的职责](/articles/agent-model-runtime-mcp-skill-boundaries)
 
 ## 第二层 · 上下文与方法：模型出发前，手里有什么
 
@@ -979,7 +979,7 @@ Recovery 依靠已经封存的模型回合、工具效果回执和发布状态�
 
 <span id="layer-6"></span>
 
-**继续深读 · 发布、恢复与人机协作：** [Publication 独立发布](/articles/019-agent-answer-publication) · [渐进式回答的修订一致性](/articles/agent-progressive-answer-coherence) · [后台按时交付](/articles/agent-asynchronous-research-time-bound-delivery) · [前后台协同体验](/articles/agent-background-research-collaborative-experience)
+**继续深读 · 发布、恢复与人机协作：** [Publication 独立发布](/articles/019-agent-answer-publication) · [渐进式回答的修订一致性](/articles/agent-progressive-answer-coherence) · [后台按时交付](/articles/agent-asynchronous-research-time-bound-delivery) · [前后台协同体验](/articles/agent-client-interaction-panorama#想聊就聊-没收-ai-对话框的中止按钮-一天让你的-agent-支持异步后台深度研究)
 
 ## 第六层 · 观测与评估：让“发生了什么”和“答得怎样”各有依据
 

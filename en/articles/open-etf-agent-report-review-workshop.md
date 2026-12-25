@@ -261,6 +261,20 @@ node src/etf-compare-cli.mjs \
 
 Use the same distinction on your next report: **source checks establish where a number came from; recalculation shows how it was derived; matching definitions determine whether the numbers belong in the same comparison.** When dates do not match, find same-date snapshots rather than asking a model to explain a number that cannot be calculated on those inputs. See the [offline comparison guide at the pinned commit](https://github.com/hpoenixf/open-etf-agent/blob/cc5342888054fe439984903d98bfa5b45a46d69e/docs/etf-comparison-report.md).
 
+<span id="from-answers-to-trust-preserve-the-conditions-behind-a-research-claim"></span>
+<span id="_1-users-need-bounded-judgments-not-the-appearance-of-completeness"></span>
+<span id="_2-the-question—not-the-tool—decides-whether-evidence-is-optional"></span>
+<span id="_3-graceful-degradation-must-narrow-the-claim"></span>
+<span id="_4-history-must-preserve-what-was-known-then—not-regenerate-it"></span>
+<span id="_5-turn-evidence-and-history-into-one-acceptance-exercise"></span>
+<span id="conclusion-reliable-research-does-not-eliminate-gaps-it-keeps-them-visible"></span>
+
+## Is the missing piece a tool or evidence required for the claim?
+
+Imagine an ETF weekly report requesting prospectus terms, this week's exchange-close change and the fund company's explanation. The original prospectus is read, prices are unavailable and a search found only a snippet elsewhere. A useful result cites the terms, leaves price change unknown, and marks the company's explanation unverified. **An optional tool does not make the evidence needed for its claim optional.** Publish only what the original source supports for that metric, date and scope; neither substitute a snippet for a requested original nor erase independently confirmed facts when another source fails.
+
+The fixed public v0.38 optional Wind path read unadjusted exchange daily closes for exchange-listed ETFs, not NAV or dividend-reinvested total return. [v0.38's release](https://github.com/hpoenixf/fundlix/releases/tag/v0.38.0) and [v0.39's offline local GUI](https://github.com/hpoenixf/fundlix/blob/v0.39.0/docs/local-gui.md) are separate bounded historical observations. The latter uses synthetic materials, reads the original saved question, answer and sources after reopening, and neither retrieves current prices nor validates live model research quality. New evidence requires a new Run; a lost submit acknowledgment must not turn a current draft into the old request. The [fixed historical article](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/open-etf-agent-evidence-and-history-workshop.md) retains the process diagram, offline GUI exercise and five suggested failure checks.
+
 ## What you should take away
 
 Try a small exercise: introduce a billing-period error, a misplaced citation, and a missing condition into a teaching report. Write down your own evidence first, then see whether a reviewing model locates the issues. Do not count only correct detections; also check whether it invents new accusations.
@@ -278,6 +292,6 @@ To distinguish the roles further, read the [Expert, Subagent, Review, and Judge 
 
 Previous: [Expert, Subagent, Review, Judge: If They All Use Another Model, Why Are They Different?](agent-expert-subagent-review-judge.md).
 
-Next: [After the source changes: let the agent use the new version without losing the evidence behind old reports](open-etf-agent-material-version-workshop.md).
+Next: [Why a Research Report Must Become an Asset Before an Agent Can Reuse It](agent-research-assets-identity-version-lifecycle.md).
 
 <!-- introductory-series-links:end -->

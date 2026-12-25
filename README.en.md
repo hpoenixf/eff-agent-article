@@ -53,8 +53,8 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 ## Recent updates
 
 - 2026-12-25 · Updated · [Six-Layer Request Lifecycle: From Prompt to Visible Answer](en/articles/017-prompt-to-answer-six-layer-panorama-v3.md)
-- 2026-12-25 · Updated · [Financial Data: Time, Definitions and Reproducibility](en/articles/031-fintech-data-time-and-reproducible-numbers.md)
-- 2026-12-25 · Updated · [Action Reminders: From Candidate Advice to the Model Request](en/articles/agent-action-reminder-coordination.md)
+- 2026-12-25 · Updated · [Async Research: Delivering on Time After Users Leave](en/articles/agent-asynchronous-research-time-bound-delivery.md)
+- 2026-12-25 · Updated · [An Agent Client Is More Than an SSE Renderer: Presenting Research Progress Truthfully](en/articles/agent-client-interaction-and-reading.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

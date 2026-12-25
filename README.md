@@ -53,8 +53,8 @@
 ## 最近更新
 
 - 2026-12-25 · 更新 · [从一次提问到答案可见：六层 Agent 调用全景](articles/017-prompt-to-answer-six-layer-panorama-v3.md)
-- 2026-12-25 · 更新 · [金融数字的时点、口径与复算](articles/031-fintech-data-time-and-reproducible-numbers.md)
-- 2026-12-25 · 更新 · [行动提醒：从生成建议到真正送达模型](articles/agent-action-reminder-coordination.md)
+- 2026-12-25 · 更新 · [异步研究：离开页面后怎样按时交付](articles/agent-asynchronous-research-time-bound-delivery.md)
+- 2026-12-25 · 更新 · [客户端：从进度到可信研究交互](articles/agent-client-interaction-and-reading.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 

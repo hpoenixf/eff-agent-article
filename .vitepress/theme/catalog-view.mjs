@@ -22,6 +22,13 @@ export function primaryCatalogEntries(collections, { chronology = {}, sourcePath
   })))).map((entry, ordinal) => ({ ...entry, ordinal }))
 }
 
+// A guided reading path can cross canonical categories without changing them.
+export function readingPathCatalogEntries(collections, orderedSlugs, options = {}) {
+  const rank = new Map(orderedSlugs.map((slug, index) => [slug, index]))
+  const position = entry => rank.get(entry.slug) ?? (orderedSlugs.length + entry.ordinal)
+  return primaryCatalogEntries(collections, options).sort((a, b) => position(a) - position(b) || a.ordinal - b.ordinal)
+}
+
 // Sort the complete filtered primary list before pagination. Related links do
 // not enter this list, and neither the book nor category pages are reordered.
 export function chronologicalCatalog(collections, { order, ...options } = {}) {

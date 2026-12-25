@@ -189,7 +189,7 @@ node dist/src/research-cli.mjs run report --project PROJECT --run TASK
 
 `TASK`、`QUESTION` 使用 list/inspect 返回的原标识；`ANSWER_FILE` 是保存回答的文本文件。查询和接纳回答都不调用模型。`respond` 得到 `received-not-adopted` 后，原 Run 的 `work` 才提交工具结果检查点；前一回答已采用、问题配额和原模型/工具预算仍允许时，才可以提出下一问。报告沿原文件交付路径取回。
 
-这一接收、采用、再提问的顺序由[交互合同代码](https://github.com/hpoenixf/open-etf-agent/blob/427315b5554b1c9af8fa50b8ab622747045e691a/src/human-interaction.mjs)核对，等待仍占用原任务期限。恢复时保留完整项目目录，并继续原任务，而不是重新提交一个替代任务。日常使用从[当前 main README](https://github.com/hpoenixf/open-etf-agent/blob/main/README.md)进入，旧任务留在其兼容版本完成。
+这一接收、采用、再提问的顺序由[交互合同代码](https://github.com/hpoenixf/open-etf-agent/blob/427315b5554b1c9af8fa50b8ab622747045e691a/src/human-interaction.mjs)核对，等待仍占用原任务期限。恢复时保留完整项目目录，并继续原任务，而不是重新提交一个替代任务。日常使用从[当前 main README](https://github.com/hpoenixf/fundlix/blob/main/README.md)进入，旧任务留在其兼容版本完成。
 
 这条公开路径已有真实模型配合合成资料的执行记录。固定 v0.21 测评里，十个自然任务留下了十二次问题接收/采用与十份可冷读报告，说明顺序多问不再只有脚本网关演示。但这证明的是当次交接和报告读回，并不证明模型总能正确理解用户偏好：其中一题未能召回既有的英文格式偏好。其中一次模型自行推断了资料版本的适用日期，最后按用户明确选择的版本继续并保留日期不确定性。它说明交接正确和理解正确仍是两件事：Runtime 能保证原答案回到原调用，研究结论仍要核对答案的具体含义。[固定执行证据](https://github.com/hpoenixf/open-etf-agent/blob/427315b5554b1c9af8fa50b8ab622747045e691a/docs/verification/v021-release.zh-CN.md)保留了这项观察。
 
@@ -226,6 +226,6 @@ npm run session -- response-status --session runs/article-reply --run RUN_ID
 
 如果用户的回答到达时，浏览器还在逐字显示旧稿，可以试试[这个打字队列实验](./agent-streaming-answer-correction.md)。
 
-[前台与后台研究的并行体验](https://hpoenixf.com/fundlix-article/articles/agent-background-research-collaborative-experience)讨论用户如何在长研究期间继续聊天；[异步研究按时交付](https://hpoenixf.com/fundlix-article/articles/agent-asynchronous-research-time-bound-delivery)讨论时间承诺与保存的结果。它们与本文的人机交接可以协作，但不替代回答的精确关联和采用。
+[前台与后台研究的并行体验](https://hpoenixf.com/fundlix-article/articles/agent-client-interaction-panorama#想聊就聊-没收-ai-对话框的中止按钮-一天让你的-agent-支持异步后台深度研究)讨论用户如何在长研究期间继续聊天；[异步研究按时交付](https://hpoenixf.com/fundlix-article/articles/agent-asynchronous-research-time-bound-delivery)讨论时间承诺与保存的结果。它们与本文的人机交接可以协作，但不替代回答的精确关联和采用。
 
 更多机制案例收录于 [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article)。欢迎 Star 公开技术文集。

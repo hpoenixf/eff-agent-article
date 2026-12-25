@@ -17,25 +17,29 @@ test('learning path interleaves bilingual concepts, workshops and an evidence ca
     'agent-task-session-run-worker-schedule', 'open-etf-agent-v010-system-design',
     'open-etf-agent-research-project-workshop',
     'agent-expert-subagent-review-judge', 'open-etf-agent-report-review-workshop',
-    'open-etf-agent-material-version-workshop',
-    'open-etf-agent-evidence-and-history-workshop',
+    'agent-research-assets-identity-version-lifecycle',
     'open-etf-agent-verify-and-reopen-research',
     'open-etf-agent-prove-delivery',
     'open-etf-agent-staged-deployment',
     '017-prompt-to-answer-six-layer-panorama-v3'
   ])
-  assert.deepEqual(all.filter(slug => learningPathSlugs.includes(slug)), learningPathSlugs)
+  // A module article can serve as a guided stop without changing its canonical collection.
+  const materials = 'agent-research-assets-identity-version-lifecycle'
+  assert.deepEqual(all.filter(slug => learningPathSlugs.includes(slug) && slug !== materials), learningPathSlugs.filter(slug => slug !== materials))
+  assert.ok(all.includes(materials))
+  assert.equal(mergedArticles['open-etf-agent-material-version-workshop'], materials)
+  assert.equal(mergedArticles['open-etf-agent-evidence-and-history-workshop'], 'open-etf-agent-report-review-workshop')
   const workshop = 'open-etf-agent-research-project-workshop'
   assert.equal(all.filter(slug => slug === workshop).length, 1)
   assert.equal(all.indexOf(workshop), all.indexOf('open-etf-agent-v010-system-design') + 1)
   assert.equal(all.indexOf(workshop) + 1, all.indexOf('agent-expert-subagent-review-judge'))
   assert.equal(all.indexOf(workshop) + 2, all.indexOf('open-etf-agent-report-review-workshop'))
-  assert.equal(all.indexOf(workshop) + 3, all.indexOf('open-etf-agent-material-version-workshop'))
-  assert.equal(all.indexOf(workshop) + 4, all.indexOf('open-etf-agent-evidence-and-history-workshop'))
-  assert.equal(all.indexOf(workshop) + 5, all.indexOf('open-etf-agent-verify-and-reopen-research'))
-  assert.equal(all.indexOf(workshop) + 6, all.indexOf('open-etf-agent-prove-delivery'))
-  assert.equal(all.indexOf(workshop) + 7, all.indexOf('open-etf-agent-staged-deployment'))
-  assert.equal(all.indexOf(workshop) + 8, all.indexOf('017-prompt-to-answer-six-layer-panorama-v3'))
+  assert.equal(all.indexOf(workshop) + 3, all.indexOf('open-etf-agent-verify-and-reopen-research'))
+  assert.equal(learningPathSlugs.indexOf(materials), learningPathSlugs.indexOf('open-etf-agent-report-review-workshop') + 1)
+  assert.equal(learningPathSlugs.indexOf('open-etf-agent-verify-and-reopen-research'), learningPathSlugs.indexOf(materials) + 1)
+  assert.equal(all.indexOf(workshop) + 4, all.indexOf('open-etf-agent-prove-delivery'))
+  assert.equal(all.indexOf(workshop) + 5, all.indexOf('open-etf-agent-staged-deployment'))
+  assert.equal(all.indexOf(workshop) + 6, all.indexOf('017-prompt-to-answer-six-layer-panorama-v3'))
   assert.ok(englishArticleSlugs.includes(workshop))
   for (const prefix of ['', 'en/']) {
     const body = read(prefix + 'articles/' + workshop + '.md')

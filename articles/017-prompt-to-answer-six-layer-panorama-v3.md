@@ -22,7 +22,7 @@ readingBrief:
 
 <LearningPathNav />
 
-**六层的价值，不是把模型套进一条固定流水线，而是分清每次交接：谁提出工作、谁判断下一步、谁真正执行，以及哪份结果已经交到用户手中。** 本文沿一次请求解释当前实现。六层是阅读地图，不是六个进程；跨层参与也不会改变各模块对权限、事实和效果的责任。
+**六层的价值，不是把模型套进一条固定流水线，而是分清每次交接：谁提出工作、谁判断下一步、谁真正执行，以及哪份结果已经交到用户手中。** 本文沿一次请求解释早期设计取舍；当前公开实现由下面固定版本的模块地图单独说明。六层是阅读地图，不是六个进程；跨层参与也不会改变各模块对权限、事实和效果的责任。
 
 ## 一、一次用户提问，为什么需要六个环节
 
@@ -49,21 +49,17 @@ readingBrief:
 
 如果第二份报告没读到，助手可以交代已经确认的部分，但不能把缺失的比较说成已完成。反过来，保存了报告也不意味着页面一定已经展示它。
 
-**下面的大图是技术索引，不是阅读前置考试。** 第一次阅读可以先跳过 47 个模块名，只顺着这六个问题往下看；需要排查某一步时再点开对应模块。六层也不是每次请求都必须走完的固定审批流程。
+**先读当前公开图，不必把它当成入门考试。** 固定 v2.2.2 公开源码的图包含 41 个模块和 8 个调用点；[现行阅读地图](/fundlix#module-map)另以编辑扩展补了两篇业务模块专文，共 43 篇独立模块主读。制图、阅读分配和生产能力验收是不同事实。先顺着六个问题读，需要核对某次交接时再打开对应模块。
 
-<PanoramaViewer src="/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg" :canvas-width="2960" :canvas-height="1824" label="ETF Agent 六层全景：47 个可点击的 Owner 模块">
-<div class="v3-owner-map-scroll">
-  <object class="v3-owner-map" style="height: 924px" type="image/svg+xml" data="/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg" role="img" aria-label="ETF Agent 六层全景：47 个可点击的 Owner 模块">
-    <a href="https://hpoenixf.com/fundlix-article/visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg">打开 SVG 模块导航图</a>
-  </object>
+<PanoramaViewer src="/fundlix-article/visuals/fundlix/module-map.zh-CN.svg" :canvas-width="2240" :canvas-height="2650" label="Fundlix v2.2.2 公开六层地图：41 个模块与 8 个调用点">
+<div style="overflow: auto; max-width: 100%;">
+<object type="image/svg+xml" data="/fundlix-article/visuals/fundlix/module-map.zh-CN.svg" style="display:block;width:1320px;max-width:none;height:1562px;" aria-label="Fundlix v2.2.2 公开六层地图：41 个模块与 8 个调用点">
+<a href="/fundlix-article/visuals/fundlix/module-map.zh-CN.svg">打开当前公开 SVG</a>
+</object>
 </div>
 </PanoramaViewer>
 
-**交互导航：** 点击主图中任意实线 Owner 标签，可直达其专文；尚无独立专文的模块会打开对应 [Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html)。虚线流程说明不是独立模块。点击图上方的“全屏展开”，可适应屏幕、缩放或按原始尺寸滚动查看，按 Esc 或“退出全屏”返回正文；[正文模块索引](#capability-owner-links)也提供相同入口。
-
-[打开可放大的 SVG 全景图](../visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg)：9 个能力分组、47 个独立模块标签；研究工具与金融工具、身份与授权分别合列。
-
-图中六条横带对应六个请求处理环节；每条彩色竖柱是为了阅读而聚合的一组能力。**每个实线标签代表独立 Owner 模块；浅色虚线框代表处理动作或使用说明，并在框内标明“来源：对应 Owner”。顶部的虚线列标题只是阅读分组，并非单一模块。** 纵向分组可以跨层、也可以断开，但不会因此增加授权或控制权。横向分层与纵向能力并不是彼此排斥的分类：一个 Owner 可以参与多层，但其事实归属不会因此复制。
+**历史设计，不是现行模块清单：** 下文沿早期 47 个 Owner 的设计讲解职责和交接。保留[原历史可交互 Owner 图](../visuals/017-prompt-to-answer-six-layer-panorama/diagrams/v3-owner-map-zh.svg)与[历史 Owner 详情](https://hpoenixf.com/fundlix-article/visuals/owner-architecture/index.html)，不能把它们当作当前公开模块地图。[历史正文模块索引](#capability-owner-links)提供同样的阅读入口。历史图以九个能力分组和六条请求处理带组织职责；实线标签表示当时的 Owner，虚线流程说明是派生动作而非新增模块。跨层参与并不会重复产生授权。
 
 | 环节 | 一句话 | 向下一环节交接什么 |
 | --- | --- | --- |

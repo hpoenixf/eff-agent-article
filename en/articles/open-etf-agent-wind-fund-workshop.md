@@ -50,4 +50,4 @@ The research integration and the released manual command are separate paths. In 
 
 For the next financial data source, I would test three things separately: **the tool fetches the intended measurement, the research workflow actually consumes it, and a fresh process reopens the report with attribution intact.** A failure in the first step is not a reason to tweak the prompt. A failure in the last cannot be fixed by generating a report that merely looks complete.
 
-Continue with [MCP integration from discovery to use](./mcp-host-from-discovery-to-consumption), [reading old reports after source files change](./open-etf-agent-material-version-workshop), and the [Fundlix source](https://github.com/hpoenixf/open-etf-agent).
+Continue with [MCP integration from discovery to use](./mcp-host-from-discovery-to-consumption), [reading old reports after source files change](./agent-research-assets-identity-version-lifecycle#after-the-source-changes-let-the-agent-use-the-new-version-without-losing-the-evidence-behind-old-reports), and the [Fundlix source](https://github.com/hpoenixf/fundlix).

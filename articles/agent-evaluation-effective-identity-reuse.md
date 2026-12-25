@@ -106,4 +106,4 @@ readingBrief:
 
 当系统开始支持故障切换、多角色 Agent、冷恢复和长期评测时，问题才升级为：**能否证明今天的结果和昨天在相同、可复核的条件下形成？** 若证明不了，工程系统应该有勇气留下“不知道”，或把获准采用的近似写在结果旁边。低成本复用与精确可比性之间存在取舍，不能通过改一个字段名抹平。
 
-本文讨论的是评测事实如何归属。关于任务为什么允许切换模型，见[模型故障切换](agent-provider-failover-without-resetting-the-run.md)；关于题库、Judge、金融正确性和发布判断的整体分工，见[Agent 测评全景](honest-agent-evaluation.md)。
+本文讨论的是评测事实如何归属。关于任务为什么允许切换模型，见[模型故障切换](agent-provider-architecture-and-admission.md#模型失败之后-agent-怎么继续-一次故障域感知的安全切换设计)；关于题库、Judge、金融正确性和发布判断的整体分工，见[Agent 测评全景](honest-agent-evaluation.md)。

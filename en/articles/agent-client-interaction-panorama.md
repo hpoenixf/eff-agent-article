@@ -30,7 +30,7 @@ A teaching scenario will connect the discussion:
 
 > “Compare the two funds I selected, focusing on holdings overlap and fees. Give me the key differences first. I may leave for a while and come back to read the rest.”
 
-This scenario uses no real fund data and draws no investment conclusions. ETF Agent's existing work on concurrent conversation, progressive answers, source inspection and asynchronous delivery provides the engineering background. The article develops the interaction choices further. Example wording and layouts express design proposals, not a claim that every detail is already implemented.
+This scenario uses no real fund data and draws no investment conclusions. Historical work on concurrent conversation, progressive answers, source inspection and asynchronous delivery in the earlier research system provides the engineering background. The article develops the interaction choices further. Example wording and layouts express design proposals, not a claim that the historical interaction or every design detail is implemented, deployed, or qualified in current public Fundlix. See the formal public module map for those boundaries.
 
 The complete journey is **express a need → confirm the scope → research and read partial results → amend or stop when necessary → inspect and obtain the result → reopen after leaving → ask a follow-up**. These activities can overlap. Users should not have to reach the final step before receiving any value.
 
@@ -125,6 +125,24 @@ The Stop button does not need to disappear. It should belong to its task and exp
 *Interaction sketch: carry an explicit target when it is already known; do not make users repeatedly explain what they are changing.*
 
 [Open the full-size vector figure](../../visuals/en/a25-client/p-intents.svg)
+
+<span id="keep-chatting-taking-the-stop-button-out-of-the-way—adding-async-background-research-to-an-agent-in-a-day"></span>
+<span id="_1-delegated-research-should-not-turn-the-chat-box-into-a-progress-indicator"></span>
+<span id="_2-is-the-next-message-a-new-question-or-a-change-to-existing-research"></span>
+<span id="_3-adjustment-received-is-not-research-adopted-the-adjustment"></span>
+<span id="_4-real-concurrency-is-not-several-spinners-on-the-same-screen"></span>
+<span id="_5-one-cancelled-request-nearly-terminated-the-entire-research"></span>
+<span id="_6-a-better-conversation-experience-is-not-proof-of-better-financial-research"></span>
+<span id="_7-copy-the-task-relationships-not-just-the-background-panel"></span>
+<span id="further-reading-and-discussion"></span>
+
+## A historical case: correcting a request is not stopping the whole research task
+
+An October 2026 historical interaction ran a long Nasdaq research task, answered a separate gold/Treasury question in front, then handed the user's exact A-share comparison requirement to the target research. The handoff occurred while comparative evidence was incomplete, so the report could only give a limited framework. A later completed investigation still inferred “twice as strict a tracking constraint” from wording; independent primary-source review retracted that conclusion while preserving both the original and correction.
+
+Two engineering counterexamples matter for acceptance: a provisional answer row was replaced by durable history but the stream still updated the old message ID; an unsubmitted draft from Conversation A arrived in B through a late acknowledgment. Match the original Run/current message carrier and Conversation/Scope; a late response must not clear later user input. Request-level correction gives way to new requirements, not global Run cancellation. Original budgets, committed effects and unknown spending stay attached to the task. Frontend availability, continued background evidence work and a correct answer are separately observable achievements.
+
+The [fixed historical article](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-background-research-collaborative-experience.md) preserves all four original illustrations or historical screenshots and the exact controlled/live limits. Its “in a day,” concurrent counts and layout are not current product promises. This panorama's own explanatory diagrams are not latest GUI screenshots either.
 
 ## 5. When results appear, prioritize understanding over animation
 
@@ -262,7 +280,7 @@ Return to the original scenario. The user delegates a comparison, asks about a t
 
 [1] ETF Agent, [Keeping Progressive Research Answers Coherent](https://hpoenixf.com/fundlix-article/en/articles/agent-progressive-answer-coherence).
 
-[2] ETF Agent, [Background Research and Concurrent Foreground Interaction](https://hpoenixf.com/fundlix-article/en/articles/agent-background-research-collaborative-experience).
+[2] ETF Agent, [Background Research and Concurrent Foreground Interaction](https://hpoenixf.com/fundlix-article/en/articles/agent-client-interaction-panorama#keep-chatting-taking-the-stop-button-out-of-the-way—adding-async-background-research-to-an-agent-in-a-day).
 
 [3] ETF Agent, [Agent Citation System Design: Source Issuance, Version Binding and Independent Review](https://hpoenixf.com/fundlix-article/en/articles/ai-citations-do-not-prove-reliability).
 

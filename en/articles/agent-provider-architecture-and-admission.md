@@ -24,7 +24,7 @@ Connecting a second model to an agent often takes little more than another endpo
 
 We eventually reframed the provider layer’s purpose: **not merely to unify invocation APIs, but to give every external request a clear identity, a controlled entry point, and a trustworthy way to end.**
 
-Using ETF Agent’s implementation, this article explains the reasons for that separation and which kinds of complexity belong in this layer.
+This article uses the earlier private research agent implementation to explain the separation. The shared capacity groups, cross-process admission, PostgreSQL coordination and cooldown generations below describe the October 23, 2026 historical design and validation—not current Fundlix public release or production qualification. The public Gateway boundaries are pinned above and the formal failover section below.
 
 ## 1. Separate four identities before unifying the API
 
@@ -260,6 +260,33 @@ There is a reason for checking final permissions after acquiring capacity: while
 
 These scenarios concern identity, attribution, and lifecycle respectively. The provider layer’s value is not swallowing every exception. It is translating external uncertainty into facts the application can handle correctly.
 
+<span id="how-does-an-agent-continue-after-a-model-failure-designing-failure-domain-aware-failover"></span>
+<span id="_1-first-decide-which-layer-needs-recovery"></span>
+<span id="_2-why-are-three-routes-not-simply-a-fixed-three-step-retry-chain"></span>
+<span id="why-start-with-a-static-order-rather-than-intelligent-routing"></span>
+<span id="_3-which-failure-facts-justify-changing-routes"></span>
+<span id="group-observations-eliminate-candidates-they-do-not-grant-capacity"></span>
+<span id="_4-why-not-implement-fallback-inside-the-gateway"></span>
+<span id="_5-why-must-the-entire-request-be-checked-before-changing-providers"></span>
+<span id="recipient-consent-does-not-establish-coverage-of-this-payload"></span>
+<span id="a-key-example-earlier-model-output-is-still-data-that-needs-authorization"></span>
+<span id="_6-why-must-request-identity-change-when-task-identity-stays-the-same"></span>
+<span id="why-can-t-recovery-simply-use-the-latest-configuration"></span>
+<span id="_7-how-should-existing-results-and-partial-output-be-preserved"></span>
+<span id="_8-what-may-a-child-inherit-and-which-roles-should-not-inherit-automatically"></span>
+<span id="_9-three-cases-that-actually-determine-whether-a-switch-helps"></span>
+<span id="_10-why-not-add-a-universal-router"></span>
+<span id="conclusion-an-available-backup-is-not-necessarily-an-eligible-recovery-route"></span>
+<span id="current-implementation-and-verification-scope"></span>
+
+## Failover requires a settled failure and original authorization
+
+In the earlier failover design, several model names could share the same endpoint and capacity group; a different provider changes the data recipient. If a group is rate-limited, enumerating additional names within it grants no capacity. Before switching groups, establish candidate protocol and capability, original per-Run cost/data approvals and the complete proposed payload (question, history, tool output, derived text). Model-generated intermediate content can contain private data too. The task and completed effects stay fixed; each legitimate attempt has its actual route, ordinal and new admission receipt.
+
+Use formal v2.2.2's [failover-plan](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/providers/failover-plan.mts), [plan tests](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/provider-failover-plan.test.mjs) and [Runtime tests](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/provider-failover-runtime.test.mjs): only settled, supported, identity-bound provider/model denials can select a candidate. Generic 503, unclassified 429, unknown/canceled effects, network exceptions and forged errors do **not** automatically replay. An independent provider needs explicit consent for the Run; private content cannot be sent to a candidate that trains on request data. Existing valid output or unknown tool effects cannot be erased by a route change. This is not the older candidate order or proof of availability for all inputs or roles.
+
+The [fixed historical article](https://github.com/hpoenixf/fundlix-article/blob/7ac4023bde4d36699fce3e69a56af62f07d8e3d5/en/articles/agent-provider-failover-without-resetting-the-run.md) preserves the October 2026 diagram, scoped observations and then-disabled design. The present tests are stricter: the old generic-503 table must not be interpreted as current retry permission.
+
 ## 10. Why not absorb retries, model selection, and research state as well?
 
 Admission knows group occupancy and local transport outcomes. It does not know whether a research task may continue, what has already been delivered to the user, or which tools have produced effects.
@@ -288,6 +315,6 @@ This article was checked against the main-branch snapshot retrieved on October 2
 
 ---
 
-**Further reading:** [How Does an Agent Continue After a Model Failure?](agent-provider-failover-without-resetting-the-run.md).
+**Further reading:** [How Does an Agent Continue After a Model Failure?](#how-does-an-agent-continue-after-a-model-failure-designing-failure-domain-aware-failover).
 
 Part of [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article). Star the repository to follow future articles on agent architecture and engineering.
