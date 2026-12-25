@@ -97,7 +97,7 @@ flowchart TD
   D --> G["Compute breadth and contribution"]
 ```
 
-Cover the right side of the diagram. Follow the left branch until it stops and you have the old agent’s recording. **A route can exist even if nobody took it last time.** With a hundred thousand recordings, who will answer the next valid query that has never appeared in one?
+Follow “Look up index and news” to “Stop” and you have the old agent’s recording. It never took the route labeled “Fetch weights and closes.” **A route can exist even if nobody took it last time.** With a hundred thousand recordings, who will answer the next valid query that has never appeared in one?
 
 Freezing an explorable world requires specifying the starting contents, permitted actions and how actions produce observations. Think of a read-only tool as a function of source version, caller permissions and request. It returns data or a specific error. A stateful tool also produces the next state. Fix the function and starting point. Force every caller through an identical sequence of returns and you fix the decisions you meant to test.
 
