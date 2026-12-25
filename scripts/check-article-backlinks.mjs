@@ -5,7 +5,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateRealTenEvidence } from './real-ten-evidence.mjs';
 export { validateRealTenEvidence } from './real-ten-evidence.mjs';
-const CODE = 'hpoenixf/open-etf-agent', ARTICLES = 'hpoenixf/fundlix-article';
+import { CODE_REPOSITORY as CODE, ARTICLE_REPOSITORY as ARTICLES, isCodeRepository, exactCodeLink, fixedPublicSourceUrl, readFixedPublicBytes } from './fixed-public-source.mjs';
 const SHA = /^[a-f0-9]{40}$/, SLUG = /^[a-z0-9-]+$/;
 const MANIFEST = 'docs/verification/article-coverage.json';
 const RECEIPT = 'docs/verification/article-coverage-receipts.json';
@@ -65,7 +65,7 @@ export async function verifyRealTenFiles(evidence, scenario, read) {
  return observed;
 }
 export function validateContract(m, receipt, source, scenarioReceipts = {}) {
- ensure(m?.repository === CODE && SHA.test(m.verifiedAt), 'Invalid code contract execution pin');
+ ensure(isCodeRepository(m?.repository) && SHA.test(m.verifiedAt), 'Invalid code contract execution pin');
  ensure(Array.isArray(m.articles) && m.articles.length <= 256 && m.targets && (m.schemaVersion === 3 ? Buffer.byteLength(JSON.stringify(m))<=1048576 : Object.keys(m.targets).length<=16), 'Invalid bounded code contract');
  ensure(receipt?.sourceCommit === m.verifiedAt && source?.commit === m.verifiedAt, 'Receipt/source execution pin mismatch');
  if(m.schemaVersion===3) {
@@ -132,7 +132,6 @@ function validateBlock(text, id, target, pin, path) {
  ensure(end > begin, `Invalid case block order: ${path}`);
  const visible = text.slice(begin, end).replace(/<!--[\s\S]*?-->/g, '');
  const file = target.kind === 'test' ? target.file : 'src/cli.mjs';
- const url = `https://github.com/${CODE}/blob/${pin}/${file}`;
  let fence = null, commands = [], prose = []; 
  for (const line of visible.split('\n')) {
   const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
@@ -143,7 +142,7 @@ function validateBlock(text, id, target, pin, path) {
  const linkProse = prose.join('\n').replace(/(`+)[\s\S]*?\1/g, '');
  ensure(!/<(?:pre|code|script|style|textarea)\b/i.test(linkProse), `Unsupported non-prose case link: ${path}`);
  const links = [...linkProse.matchAll(/(?<![!\\])\[[^\[\]\n]+\]\((https:\/\/github\.com\/[^\s)]+)\)/g)];
- ensure(links.some(match => match[1] === url), `Missing visible exact case link: ${path}`);
+ ensure(links.some(match => exactCodeLink(match[1],pin,file)), `Missing visible exact case link: ${path}`);
  ensure(commands.includes(commandFor(id, target)), `Missing selected runnable command: ${path}`);
 }
 
@@ -156,14 +155,13 @@ function validateScenarioArticle(text,target,pin,path,evidencePin=pin) {
   else commands.push(line.trim());
  }
  const file=target.name==='shared-admission'?'src/admission.mjs':target.name==='schedule-occurrence'?'src/schedule.mjs':target.name==='temporal'?'src/temporal.mjs':target.name==='memory-consumer'?'src/memory-consumer.mjs':'src/session-cli.mjs';
- const url=`https://github.com/${CODE}/blob/${pin}/${file}`;
  const linkProse=prose.join('\n').replace(/\[(`+)([^`\n]+)\1\](?=\()/g,'[$2]').replace(/(`+)[\s\S]*?\1/g,'');
  ensure(!/<(?:pre|code|script|style|textarea)\b/i.test(linkProse),`Unsupported non-prose scenario link: ${path}`);
  const links=[...linkProse.matchAll(/(?<![!\\])\[[^\[\]\n]+\]\((https:\/\/github\.com\/[^\s)]+)\)/g)];
- ensure(links.some(m=>m[1]===url),`Missing visible fixed scenario source: ${path}`);
+ ensure(links.some(m=>exactCodeLink(m[1],pin,file)),`Missing visible fixed scenario source: ${path}`);
  if(['shared-admission','schedule-occurrence'].includes(target.name)) {
   const receiptPaths=target.name==='shared-admission'?['v017-real-ten.safe.json','v017-admission-offline.safe.json']:['v018-real-ten.safe.json','v018-schedule.safe.json'];
-  for(const receipt of receiptPaths) ensure(links.some(m=>m[1]===`https://github.com/${CODE}/blob/${evidencePin}/docs/verification/${receipt}`),`Missing visible fixed real-ten/separate safety receipt: ${path}`);
+  for(const receipt of receiptPaths) ensure(links.some(m=>exactCodeLink(m[1],evidencePin,'docs/verification/'+receipt)),`Missing visible fixed real-ten/separate safety receipt: ${path}`);
  }
  const required=target.name==='schedule-occurrence' ? [
   `INSTANT="$(node -e 'console.log(new Date(Date.now()+60000).toISOString())')"`,
@@ -236,11 +234,9 @@ async function localArticles(root, dir) {
 function publicReader() {
  const cache = new Map(); let bytes = 0;
  return async (repository, commit, path) => {
-  ensure([CODE, ARTICLES].includes(repository) && SHA.test(commit) && /^[a-zA-Z0-9_.\/-]+$/.test(path) && !path.split('/').some(v => !v || v === '.' || v === '..'), 'Unsafe fixed public read');
-  const url = `https://raw.githubusercontent.com/${repository}/${commit}/${path}`;
+  const url = fixedPublicSourceUrl(repository,commit,path);
   if (!cache.has(url)) cache.set(url, (async () => {
-   const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(15000) }); ensure(response.ok, `Fixed public read failed: HTTP ${response.status} ${path}`);
-   const text = await response.text(); bytes += Buffer.byteLength(text); ensure(Buffer.byteLength(text) <= 1048576 && bytes <= 16777216, 'Public data size limit'); return text;
+   const text = new TextDecoder().decode(await readFixedPublicBytes(repository,commit,path)); bytes += Buffer.byteLength(text); ensure(Buffer.byteLength(text) <= 1048576 && bytes <= 16777216, 'Public data size limit'); return text;
   })());
   return cache.get(url);
  };
@@ -258,7 +254,7 @@ export function verifyScenarioSnapshot(text,q) {
  const body=Buffer.from(text,'utf8'), blob=createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${body.length}\0`),body])).digest('hex');
  ensure(blob===q.receipt.gitBlob,'Immutable scenario snapshot differs');return JSON.parse(text);
 }
-function codePin(value) { ensure(value?.schemaVersion === 1 && value.repository === CODE && SHA.test(value.commit) && Object.keys(value).sort().join(',') === 'commit,repository,schemaVersion', 'Invalid fixed code-claim pin'); return value.commit; }
+function codePin(value) { ensure(value?.schemaVersion === 1 && isCodeRepository(value.repository) && SHA.test(value.commit) && Object.keys(value).sort().join(',') === 'commit,repository,schemaVersion', 'Invalid fixed code-claim pin'); return value.commit; }
 export async function checkArticles(root, remote = publicReader()) {
  const local = path => localReader(root, path), pin = codePin(JSON.parse(await local(PIN)));
  const contract = await readContract(path => remote(CODE, pin, path));
