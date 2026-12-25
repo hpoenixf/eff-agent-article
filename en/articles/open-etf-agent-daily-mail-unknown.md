@@ -58,3 +58,5 @@ No real recipient, SMTP password or paid model is needed. Follow just three obse
 This does not promise that every real email arrives. It proves something smaller and more useful: **when delivery is uncertain, the reader still has the original and the system does not send a duplicate just to make the uncertainty go away.**
 
 Further reading: [How to prove the report itself was delivered](./open-etf-agent-prove-delivery.md) and [what belongs in the report when a source won’t open](./open-etf-agent-daily-report-missing-source.md).
+
+What if the user changes the watch before the email leaves the queue? [Follow a pending alert through two target changes](./editing-recurring-task-identity.md).
