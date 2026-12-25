@@ -52,7 +52,7 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-25 · Updated · [75 Yesterday, 90 Today. Did the Agent Really Improve?](en/articles/agent-evaluation-environment-design.md)
+- 2026-12-25 · New · [75 Yesterday, 90 Today. Did the Agent Really Improve?](en/articles/agent-evaluation-environment-design.md)
 - 2026-12-25 · Updated · [Full Marks. Still Blocked.](en/articles/fundlix-eval-score-is-not-verdict.md)
 - 2026-12-24 · Updated · [Where Did 4.31% Come From? Fundlix Data, from Source to Report](en/articles/fundlix-data-source-to-report-panorama.md)
 
