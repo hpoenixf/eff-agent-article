@@ -2,12 +2,13 @@
 import { useData } from 'vitepress'
 import { computed } from 'vue'
 import StarLink from './StarLink.vue'
+import { ARTICLE_SITE_URL } from '../../publication-profile.mjs'
 
 const { page, lang } = useData()
 const isArticle = computed(() => /^(?:en\/)?articles\//.test(page.value.relativePath))
 const feedbackUrl = computed(() => 'https://github.com/hpoenixf/fundlix-article/issues/new?title=' +
   encodeURIComponent('Reader feedback: ' + page.value.relativePath) + '&body=' +
-  encodeURIComponent('Page: https://hpoenixf.com/fundlix-article/' + page.value.relativePath.replace(/\.md$/, '') + '\n\nWhat was unclear or needs correction?\n'))
+  encodeURIComponent('Page: ' + ARTICLE_SITE_URL + page.value.relativePath.replace(/\.md$/, '') + '\n\nWhat was unclear or needs correction?\n'))
 </script>
 
 <template>
