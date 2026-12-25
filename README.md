@@ -44,7 +44,7 @@
 - [部署运维](https://hpoenixf.com/fundlix-article/catalog?tags=application) · [专题导读](https://hpoenixf.com/fundlix-article/application)
 - [金融](https://hpoenixf.com/fundlix-article/catalog?tags=finance) · [专题导读](https://hpoenixf.com/fundlix-article/fintech)
 - [全景](https://hpoenixf.com/fundlix-article/catalog?tags=panorama) · [专题导读](https://hpoenixf.com/fundlix-article/panorama)
-- [开源](https://hpoenixf.com/fundlix-article/catalog?tags=open-source) · [专题导读](https://hpoenixf.com/fundlix-article/open-etf-agent)
+- [开源](https://hpoenixf.com/fundlix-article/catalog?tags=open-source) · [专题导读](https://hpoenixf.com/fundlix-article/fundlix)
 
 专题与标签是同一批文章的不同入口，不是额外分类或重复正文。[目录筛选](https://hpoenixf.com/fundlix-article/catalog)支持组合标签、日期排序和完整索引。
 
@@ -52,9 +52,9 @@
 
 ## 最近更新
 
-- 2026-12-25 · 更新 · [定时任务不是队列：让 Agent 后台任务及时执行并可恢复](articles/agent-app-durable-job-queue.md)
-- 2026-12-25 · 更新 · [从独立登录到统一身份：怎样保住 Agent 的历史研究与权限？](articles/agent-app-identity-provider-migration.md)
-- 2026-12-25 · 更新 · [多 Agent 值不值得开？我们测了启动、送达和最终收益](articles/agent-multi-agent-value-evaluation.md)
+- 2026-12-25 · 更新 · [从一次提问到答案可见：六层 Agent 调用全景](articles/017-prompt-to-answer-six-layer-panorama-v3.md)
+- 2026-12-25 · 更新 · [金融数字的时点、口径与复算](articles/031-fintech-data-time-and-reproducible-numbers.md)
+- 2026-12-25 · 更新 · [行动提醒：从生成建议到真正送达模型](articles/agent-action-reminder-coordination.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
@@ -69,7 +69,7 @@
 - [v2.2.1 · 自然使用研究工具、同一 Owner 记忆、授权链接原文及更清晰的定时意图](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.1)
 - [v2.2.0 · 家庭现金流规划、研究恢复与原始证据](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.0)
 
-这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/fundlix-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
+这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/fundlix-article/fundlix) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
 ### 最近三个模块阅读
 
@@ -79,7 +79,7 @@
 - [Memory：从保存、召回到安全遗忘](articles/026-agent-memory-forget-durable-effects.md) · [Memory: From Saving and Recall to Safe Forgetting](en/articles/026-agent-memory-forget-durable-effects.md)
 <!-- open-etf-recent-modules:end -->
 
-以上按公开模块演进与既有覆盖证据选取，不按文章日期排序。机制文章、有限实现、离线验证、真实模型验收和站点发布是不同事实；完整边界见[文章与代码对应说明](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/articles-and-code.zh-CN.md)。
+以上按公开模块演进与既有覆盖证据选取，不按文章日期排序。机制文章、有限实现、离线验证、真实模型验收和站点发布是不同事实；完整边界见[文章与代码对应说明](https://github.com/hpoenixf/fundlix/blob/main/docs/articles-and-code.zh-CN.md)。
 
 ## 本地开发与贡献
 

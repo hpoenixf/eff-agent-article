@@ -145,4 +145,4 @@ The lasting engineering distinction is: **the model can interpret the user's tem
 
 [Scheduled research after a conversation](https://hpoenixf.com/fundlix-article/en/articles/agent-autonomous-scheduled-research) explains when the next task begins. [Financial data: time, definitions, and reproducibility](https://hpoenixf.com/fundlix-article/en/articles/031-fintech-data-time-and-reproducible-numbers) explains source dates and computation. This article addresses the temporal meaning of ordinary research requests.
 
-This is part of [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). A Star on the public collection is welcome.
+This is part of [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article). A Star on the public collection is welcome.

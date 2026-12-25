@@ -11,6 +11,22 @@ import { articleStructuredData, breadcrumbStructuredData, landingStructuredData,
 const output = resolve('.vitepress/dist')
 const sitemap = readFileSync(resolve(output, 'sitemap.xml'), 'utf8')
 const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]))
+
+// Backlink tests intentionally leave controlled markdown fixtures in test-output.
+// They must be excluded from published HTML, discovery metadata, and page/search assets.
+const fixtureRoute = /\/fundlix-article\/(?:en\/|public\/)?test-output(?:\/|#|$)/
+assert.ok([...listed].every(url=>!fixtureRoute.test(url)), 'Local test fixture entered the public sitemap')
+for (const pre of ['', 'en/', 'public/']) {
+  assert.ok(!existsSync(resolve(output,pre+'test-output')), 'No built fixture HTML: '+pre+'test-output')
+}
+assert.ok(readdirSync(resolve(output,'assets')).every(name=>! /^(?:(?:en|public)_)?test-output_/.test(name)), 'No generated fixture page assets')
+const searchChunks = readdirSync(resolve(output,'assets/chunks')).filter(name=>name.startsWith('@localSearchIndex'))
+assert.equal(searchChunks.length,2,'Expected both language-specific local search indexes')
+for (const name of searchChunks) {
+  const text=readFileSync(resolve(output,'assets/chunks',name),'utf8').replace(/\\\//g,'/')
+  assert.ok(!fixtureRoute.test(text),'Local test fixture entered the search index: '+name)
+}
+console.log('Local test fixture exclusion verified across sitemap, HTML/page assets and both search indexes')
 const legacy = [...Object.keys(mergedArticles), ...Object.keys(historicalEditions)]
 let preserved = 0
 const structuredNodes = html => {
@@ -25,7 +41,7 @@ const pageSchemas = html => structuredNodes(html).filter(data =>
 
 // A cached landing page must not present its editorial snapshot as today's release.
 const [snapshot] = recentPublishedReleases
-for (const route of ['open-etf-agent', 'en/open-etf-agent']) {
+for (const route of ['fundlix', 'en/fundlix']) {
   const html = readFileSync(resolve(output, route + '.html'), 'utf8')
   const section = html.match(/<aside\b[^>]*\bid="latest-release"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? ''
   assert.match(section, /<a\b[^>]*href="https:\/\/github\.com\/hpoenixf\/fundlix\/releases\/latest"/,
@@ -201,7 +217,7 @@ let authoredSchemas = 0
 let illustratedSchemas = 0
 // Reuse VitePress's content loader and YAML parser, without rendering body code.
 globalThis.VITEPRESS_CONFIG = await resolveConfig(process.cwd())
-const landingPaths = ['index', 'catalog', 'recommended', 'principles', 'open-etf-agent', 'panorama']
+const landingPaths = ['index', 'catalog', 'recommended', 'principles', 'fundlix', 'panorama']
   .flatMap(page => [page + '.md', 'en/' + page + '.md'])
 const landingPages = await createContentLoader(landingPaths).load()
 assert.equal(landingPages.length, landingPaths.length)
@@ -361,4 +377,20 @@ for (const prefix of ['', 'en/']) {
   assert.ok(html.includes('hreflang="zh-CN"') && html.includes('hreflang="en"'), route);
   const links = [...html.matchAll(/<a\b[^>]*class="recommended-card"[^>]*href="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(links, recommendedReading(prefix ? 'en' : 'zh').flatMap(g => g.articles).map(a => '/fundlix-article' + a.href));
+}
+
+for (const pre of ['', 'en/']) {
+ const old=pre+'open-etf-agent', current=pre+'fundlix'
+ const before=readFileSync(resolve(output,old+'.html'),'utf8'), after=readFileSync(resolve(output,current+'.html'),'utf8')
+ assert.ok(!listed.has(SITE_URL+old) && listed.has(SITE_URL+current))
+ assert.match(before,/<meta\b[^>]*name="robots"[^>]*content="noindex,\s*follow"/)
+ assert.ok(before.includes('rel="canonical" href="'+SITE_URL+current+'"'))
+ assert.ok(!/<link\b[^>]*hreflang=/.test(before))
+ assert.equal(structuredNodes(before).length,0)
+ assert.ok(after.includes('rel="canonical" href="'+SITE_URL+current+'"'))
+ assert.ok(after.includes('hreflang="en"')&&after.includes('hreflang="zh-CN"'))
+ for(const id of ['module-map','reading','versions','quickstart','coverage-reading','latest-release']){
+  assert.equal(before.split('id="'+id+'"').length-1,1)
+  assert.ok(after.includes('id="'+id+'"'))
+ }
 }

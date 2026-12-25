@@ -238,6 +238,6 @@ That relationship helps the team distinguish an implementation repair, missing s
 
 - For the execution, observation, and scoring chain, see [Agent Evaluation Panorama](./honest-agent-evaluation).
 
-[Read the complete Chinese edition](../../articles/agent-evaluation-set-for-iteration) · [ETF Agent engineering articles](https://github.com/hpoenixf/fundlix-article)
+[Read the complete Chinese edition](../../articles/agent-evaluation-set-for-iteration) · [Fundlix engineering articles](https://github.com/hpoenixf/fundlix-article)
 
 Star the repository on GitHub to follow and discuss further work on Agent evaluation and product iteration.

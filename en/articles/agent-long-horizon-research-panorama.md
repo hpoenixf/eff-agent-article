@@ -252,4 +252,4 @@ Long research is not meant to run forever. Every continuation should have a reas
 
 Further reading: [Background research and foreground interaction](agent-background-research-collaborative-experience.md) gives actual interaction cases; [Same-Run context compaction](agent-main-run-context-compaction.md) develops working-set reduction; [Disconnection and recovery](agent-disconnect-is-not-crash-recovery-contract.md) examines execution lifecycles; [Time-bounded asynchronous research](agent-asynchronous-research-time-bound-delivery.md) explains deadlines and staged delivery.
 
-More engineering practice is available in [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). Star the repository to keep it handy.
+More engineering practice is available in [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article). Star the repository to keep it handy.

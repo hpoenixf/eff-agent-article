@@ -24,20 +24,23 @@ function routePath(value) {
 }
 
 export function isLegacyArticleRoute(value) {
-  if (['roadmap', 'en/roadmap', 'architecture', 'en/architecture'].includes(routePath(value))) return true
+  if (['roadmap', 'en/roadmap', 'architecture', 'en/architecture', 'open-etf-agent', 'en/open-etf-agent'].includes(routePath(value))) return true
   const article = /^(?:en\/)?articles\/([a-z0-9-]+)$/.exec(routePath(value))
   return Boolean(article && legacySlugs.has(article[1]))
 }
 
 // Public contributor documentation remains accessible, but is not reader content.
 export function isNonReaderRoute(value) {
-  return /^(?:en\/)?(?:README|MAINTENANCE|HOME-READING-ROUTES|OPEN-MODULE-MAP-MAINTENANCE)$/.test(routePath(value))
+  const route = routePath(value)
+  return /^(?:(?:en|public)\/)?test-output(?:\/|$)/.test(route) || /^(?:en\/)?(?:README|MAINTENANCE|HOME-READING-ROUTES|OPEN-MODULE-MAP-MAINTENANCE)$/.test(route)
 }
 
 export function canonicalUrl(relativePath) {
   let path = relativePath.replace(/\.md$/, '')
   if (path === 'index') path = ''
   if (path === 'en/index') path = 'en/'
+  if (path === 'open-etf-agent') path = 'fundlix'
+  if (path === 'en/open-etf-agent') path = 'en/fundlix'
   if (path === 'roadmap') path = 'catalog'
   if (path === 'en/roadmap') path = 'en/catalog'
   if (path === 'architecture') path = 'articles/017-prompt-to-answer-six-layer-panorama-v3'

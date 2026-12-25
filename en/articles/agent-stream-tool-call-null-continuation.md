@@ -137,4 +137,4 @@ The public repository includes the [stream assembler](https://github.com/hpoenix
 
 Further reading: [From Tool Execution to Model Input](agent-tool-lifecycle-and-model-input.md) · [trace-completeness case in the observability panorama](025-agent-langfuse-from-trace-to-trustworthy-observability.md#complete-query-results-do-not-prove-complete-capture)
 
-Star [open-etf-agent](https://github.com/hpoenixf/open-etf-agent) to follow these boundaries in the implementation.
+Star [Fundlix](https://github.com/hpoenixf/fundlix) to follow these boundaries in the implementation.

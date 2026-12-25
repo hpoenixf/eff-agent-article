@@ -346,13 +346,18 @@ test('mounted catalogue restores URL, history and language routes without writes
   } finally { app.unmount(); assert.equal(browser.counts().listeners, 0); if (originalWindow === undefined) delete globalThis.window; else globalThis.window = originalWindow }
 })
 
-test('actual language switch and preference redirect preserve catalogue query/hash without a lang redirect loop', async () => {
+test('actual language switch and preference redirect preserve catalogue and Fundlix guide query/hash without a lang redirect loop', async () => {
   const originalWindow = globalThis.window
   const cases = [
     { url: '/fundlix-article/catalog?sort=updated-asc&page=2&tags=finance&campaign=x#catalog-results', saved: 'en', expected: '/fundlix-article/en/catalog?sort=updated-asc&page=2&tags=finance&campaign=x#catalog-results', operation: 'replace' },
     { url: '/fundlix-article/catalog?lang=zh&sort=category&page=2&tags=panorama#keep', saved: 'en', expected: '/fundlix-article/catalog?sort=category&page=2&tags=panorama#keep', operation: 'history' },
     { url: '/fundlix-article/en/catalog?lang=zh&sort=category&page=2&tags=panorama#keep', saved: 'en', expected: '/fundlix-article/catalog?sort=category&page=2&tags=panorama#keep', operation: 'replace' },
-    { url: '/fundlix-article/catalog?sort=category&page=2&tags=finance#keep', saved: 'zh', choose: 'EN', expected: '/fundlix-article/en/catalog?sort=category&page=2&tags=finance#keep', operation: 'assign' }
+    { url: '/fundlix-article/catalog?sort=category&page=2&tags=finance#keep', saved: 'zh', choose: 'EN', expected: '/fundlix-article/en/catalog?sort=category&page=2&tags=finance#keep', operation: 'assign' },
+    { url: '/fundlix-article/open-etf-agent?lang=en&from=legacy&next=source#module-map', saved: 'zh', expected: '/fundlix-article/en/fundlix?from=legacy&next=source#module-map', operation: 'replace' },
+    { url: '/fundlix-article/en/open-etf-agent?lang=zh&from=legacy&next=source#module-map', saved: 'en', expected: '/fundlix-article/fundlix?from=legacy&next=source#module-map', operation: 'replace' },
+    { url: '/fundlix-article/fundlix?lang=zh&from=legacy#module-map', saved: 'en', expected: '/fundlix-article/fundlix?from=legacy#module-map', operation: 'history' },
+    { url: '/fundlix-article/fundlix?from=reading&next=source#module-map', saved: 'zh', choose: 'EN', expected: '/fundlix-article/en/fundlix?from=reading&next=source#module-map', operation: 'assign' },
+    { url: '/fundlix-article/articles/017-prompt-to-answer-six-layer-panorama-v3?from=old#keep', saved: 'zh', choose: 'EN', expected: '/fundlix-article/en/articles/017-prompt-to-answer-six-layer-panorama-v3#keep', operation: 'assign' }
   ]
   try {
     for (const item of cases) {
@@ -393,8 +398,8 @@ test('homepage tabs retain existing category and bilingual topic destinations wi
     assert.equal(env.frontmatter.features, undefined)
     assert.ok(source.includes('<HomeReaderTabs />'))
     assert.deepEqual(categoryLinks(locale).map(item => item.href), ['modules', 'thinking', 'engineering', 'application'].map(route => '/' + prefix + route))
-    for (const route of ['panorama', 'fintech', 'open-etf-agent']) assert.ok(topicLinks(locale).some(item => item.href === '/' + prefix + route))
-    assert.match(readFileSync(prefix + 'open-etf-agent.md', 'utf8'), /<OpenEtfTopic language=/)
+    for (const route of ['panorama', 'fintech', 'fundlix']) assert.ok(topicLinks(locale).some(item => item.href === '/' + prefix + route))
+    assert.match(readFileSync(prefix + 'fundlix.md', 'utf8'), /<OpenEtfTopic language=/)
   }
 })
 

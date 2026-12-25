@@ -140,4 +140,4 @@ ReviewAnswerClaims --> RecordDisagreement["记录不一致"]
 
 延伸阅读：[Subagent 的上下文隔离与专业化](agent-subagent-context-specialization.md) · [可观测全景中的 Trace 完整性](025-agent-langfuse-from-trace-to-trustworthy-observability.md#查询-complete-不代表采集-complete) · [一份报告的成本归属](agent-personal-credits-shadow-accounting.md#agent-生成一份报告-到底应该怎么算成本)
 
-更多案例见 [ETF Agent 技术文集](https://github.com/hpoenixf/fundlix-article)。欢迎为文集点一个 Star。
+更多案例见 [Fundlix 技术文集](https://github.com/hpoenixf/fundlix-article)。欢迎为文集点一个 Star。

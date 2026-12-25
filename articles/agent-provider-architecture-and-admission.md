@@ -290,4 +290,4 @@ flowchart TD
 
 **延伸阅读：** [模型失败之后，Agent 怎么继续？](agent-provider-failover-without-resetting-the-run.md)。
 
-本文收录于 [ETF Agent 工程手记](https://github.com/hpoenixf/fundlix-article)。欢迎 Star，持续阅读 Agent 架构与工程实践。
+本文收录于 [Fundlix 工程手记](https://github.com/hpoenixf/fundlix-article)。欢迎 Star，持续阅读 Agent 架构与工程实践。

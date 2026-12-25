@@ -11,7 +11,7 @@ import { articleEvidence, articleTopicTags, openSourceExample, openSourceSnapsho
 
 const theme = resolve('.vitepress/theme')
 const data = { page: ref({ relativePath: 'articles/019-agent-answer-publication.md' }), lang: ref('zh-CN'), frontmatter: ref({ evidence: { implementation: 'Implementation qualification.', scoped: 'Scoped qualification.', live: 'Live qualification.' } }) }
-const tags = { definitions: [{ id: 'open-source', zh: '开源', en: 'Open source', path: 'open-etf-agent' }], articles: { '019-agent-answer-publication': [{ id: 'open-source', verification: 'scoped' }] } }
+const tags = { definitions: [{ id: 'open-source', zh: '开源', en: 'Open source', path: 'fundlix' }], articles: { '019-agent-answer-publication': [{ id: 'open-source', verification: 'scoped' }] } }
 globalThis.__articleDisclosures = { data, tags }
 async function component(name) {
   const result = await build({ entryPoints: [resolve(theme, name + '.vue')], bundle: true, write: false, platform: 'node', format: 'esm', external: ['vue'], plugins: [{ name: 'actual-disclosure-components', setup(builder) {
@@ -68,7 +68,7 @@ test('one default-closed native disclosure retains all three actual bilingual mo
     assert.doesNotMatch(html, /<details[^>]*\sopen(?:=|\s|>)/)
     for (const qualification of Object.values(data.frontmatter.value.evidence)) assert.ok(html.includes(qualification))
     for (const css of ['article-evidence', 'article-topic-tags', 'open-source-bridge']) assert.ok(html.includes('class="' + css + '"'))
-    assert.ok(html.includes('href="/reader/' + prefix + 'open-etf-agent"'))
+    assert.ok(html.includes('href="/reader/' + prefix + 'fundlix"'))
     assert.ok(html.includes('https://github.com/hpoenixf/fundlix/blob/' + openSourceSnapshot + '/src/artifacts/publication.mts'))
     assert.ok(html.includes(prefix ? 'Scoped verification' : '有限范围已验证'))
     assert.ok(html.includes(prefix ? 'A current source link is not historical test evidence, nor proof of production readiness or investment quality.' : '当前源码链接不等于旧版实测证据，也不代表生产就绪或投资判断正确。'))

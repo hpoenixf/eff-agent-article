@@ -128,4 +128,4 @@ ETF Agent 的 Publication、Artifact、History 与渐进式回答已经把这些
 
 [六层调用全景 V3](/articles/017-prompt-to-answer-six-layer-panorama-v3) · [金融证据链](/articles/financial-agent-trustworthy-evidence-chain) · [研究结果与引用](/articles/tool-results-outside-model-context) · [异步研究与交付](/articles/agent-asynchronous-research-time-bound-delivery)
 
-[ETF Agent 技术文章集 · GitHub](https://github.com/hpoenixf/fundlix-article) · 如果这些工程选择对你有启发，欢迎 Star。
+[Fundlix 技术文章集 · GitHub](https://github.com/hpoenixf/fundlix-article) · 如果这些工程选择对你有启发，欢迎 Star。

@@ -2,10 +2,11 @@ import { mergedArticles } from './book.mjs'
 
 // Pure path routing: VitePress site base is applied separately via withBase().
 // The translatedArticles argument includes full historical English editions, not only active catalogue entries.
-export const availableEnglishPages = ['','index','getting-started','open-etf-agent','catalog','recommended','modules','thinking','engineering','application','fintech','panorama','financial-research-backlog','gallery','architecture','principles','roadmap']
+export const availableEnglishPages = ['','index','getting-started','fundlix','catalog','recommended','modules','thinking','engineering','application','fintech','panorama','financial-research-backlog','gallery','architecture','principles','roadmap']
 export function localizedSitePath(rawPath, language, translatedArticles) {
   const cleaned = rawPath.replace(/^\//, '').replace(/\/$/, '').replace(/\.html$/, '')
   let path = cleaned === 'en' ? '' : cleaned.startsWith('en/') ? cleaned.slice(3) : cleaned
+  if (path === "open-etf-agent") path = "fundlix"
   const mergedArticle = /^articles\/([a-z0-9-]+)$/.exec(path)
   if (mergedArticle && mergedArticles[mergedArticle[1]]) {
     path = 'articles/' + mergedArticles[mergedArticle[1]]

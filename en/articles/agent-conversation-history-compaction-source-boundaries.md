@@ -156,4 +156,4 @@ When designing your own conversation compaction, first test whether an invalid s
 
 [Main context compaction within a Run](../../en/articles/agent-main-run-context-compaction.md) covers checkpoints in one research execution; [externalized tool results](../../en/articles/tool-results-outside-model-context.md) explains on-demand rereading and context fitting. This article addresses the distinct identity and durability requirements of conversation history **across** Runs.
 
-The [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article) repository collects more independently readable engineering case studies. If these mechanisms are useful, consider starring the repository.
+The [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article) repository collects more independently readable engineering case studies. If these mechanisms are useful, consider starring the repository.

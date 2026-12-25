@@ -235,4 +235,4 @@ Anthropic 在 [Demystifying evals for AI agents](https://www.anthropic.com/resea
 - [AI Coding 最贵的不是写代码，而是决定什么值得验证](/articles/ai-coding-judgment-and-verification)：理解关键假设与验证投入。
 - [Agent 测评全景](/articles/honest-agent-evaluation)：分别检查执行、质量与真实交付。
 
-如果这些工程判断对你有帮助，欢迎在 [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article) 点一个 Star，继续交流可复核的 Agent 实践。
+如果这些工程判断对你有帮助，欢迎在 [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article) 点一个 Star，继续交流可复核的 Agent 实践。

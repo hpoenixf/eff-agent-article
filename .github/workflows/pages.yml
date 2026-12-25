@@ -65,7 +65,7 @@ jobs:
           import { readFileSync } from 'node:fs'
           import { createHash } from 'node:crypto'
           import assert from 'node:assert/strict'
-          for (const route of ['open-etf-agent', 'en/open-etf-agent']) {
+          for (const route of ['fundlix', 'en/fundlix']) {
             const bytes = readFileSync(`.vitepress/dist/${route}.html`)
             const html = bytes.toString('utf8')
             assert.equal((html.match(/<h1[ >]/g) || []).length, 1)
@@ -79,7 +79,7 @@ jobs:
             const html = readFileSync(`.vitepress/dist/${route}.html`, 'utf8')
             assert.ok(!html.includes('class="oet-entry"'))
             const prefix = route.startsWith('en/') ? '/en' : ''
-            assert.ok(html.includes('href="/fundlix-article' + prefix + '/open-etf-agent"'))
+            assert.ok(html.includes('href="/fundlix-article' + prefix + '/fundlix"'))
             assert.ok(html.includes('href="/fundlix-article/about"'))
           }
           const about = readFileSync('.vitepress/dist/about.html', 'utf8')

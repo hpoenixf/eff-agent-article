@@ -150,8 +150,8 @@ test('one bilingual directory shares canonical order, collapsed groups and retir
     const selectedDirectory = runInNewContext(selection, { configured: theme.sidebar, en: Boolean(locale) })
     assert.equal(selectedDirectory, sidebar, 'Full directory retains locale fallback despite topic sidebar override')
     assert.equal(runInNewContext(selection, { configured: sidebar, en: Boolean(locale) }), sidebar, 'Legacy arrays still work')
-    assert.deepEqual(theme.sidebar['/' + locale + 'open-etf-agent'], openEtfSidebar(locale ? 'en' : 'zh'))
-    assert.deepEqual(Object.keys(theme.sidebar), ['/' + locale + 'open-etf-agent', '/' + locale])
+    assert.deepEqual(theme.sidebar['/' + locale + 'fundlix'], openEtfSidebar(locale ? 'en' : 'zh'))
+    assert.deepEqual(Object.keys(theme.sidebar), ['/' + locale + 'fundlix', '/' + locale])
     assert.equal(theme.nav.length, 3, 'Top navigation retains catalogue and About before the localized product link')
     assert.equal(theme.nav[0].text, locale ? 'All articles' : '全部文章')
     assert.equal(theme.nav[0].link, '/' + locale + 'catalog')
@@ -187,7 +187,7 @@ test('one bilingual directory shares canonical order, collapsed groups and retir
         assert.equal(new Set(links).size, links.length, 'No duplicate within a chapter')
       }
     }
-    for (const path of ['fintech', 'panorama', 'open-etf-agent', 'gallery']) assert.ok(flatten(sidebar).includes('/' + locale + path))
+    for (const path of ['fintech', 'panorama', 'fundlix', 'gallery']) assert.ok(flatten(sidebar).includes('/' + locale + path))
     assert.ok(!flatten(sidebar).some(path => /\/(roadmap|principles|architecture)$/.test(path)))
     const retired = text(locale + 'roadmap.md')
     assert.ok(retired.includes('0;url=https://hpoenixf.com/fundlix-article/' + locale + 'catalog'))

@@ -238,6 +238,6 @@ Sierra 的 τ-bench 把模拟用户、工具、业务规则与初始环境放进
 
 - 完整的执行、观测与评分链路见[《Agent 测评全景》](./honest-agent-evaluation)。
 
-[阅读完整英文版](../en/articles/agent-evaluation-set-for-iteration) · [ETF Agent 工程文章集](https://github.com/hpoenixf/fundlix-article)
+[阅读完整英文版](../en/articles/agent-evaluation-set-for-iteration) · [Fundlix 工程文章集](https://github.com/hpoenixf/fundlix-article)
 
 欢迎在 GitHub Star，持续交流 Agent 评测与产品迭代的实践。

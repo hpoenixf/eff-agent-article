@@ -19,11 +19,11 @@ function relativePath() {
 function urlFor(lang: Language): string | null {
   const path = localizedSitePath(relativePath(), lang, [...englishArticleSlugs, ...historicalEnglishArticleSlugs])
   if (!path) return null
-  // The independent catalogue's shareable state must survive a language choice
-  // or an existing saved-language redirect. Other route behaviour is unchanged.
+  // Shareable catalogue state and Fundlix guide bookmarks retain the non-language
+  // query during a language choice or a legacy/saved-language redirect.
   const params = new URLSearchParams(window.location.search)
   params.delete('lang')
-  const search = /\/catalog$/.test(path) && params.size ? '?' + params.toString() : ''
+  const search = /\/(?:catalog|fundlix)$/.test(path) && params.size ? '?' + params.toString() : ''
   return withBase(path) + search + window.location.hash
 }
 function save(value: Language) {

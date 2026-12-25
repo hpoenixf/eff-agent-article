@@ -11,7 +11,7 @@ description: From a minimal loop to a complete system, explore architecture alon
 
 From a minimal loop to a complete system, explore architecture along the reading path.
 
-**Current public modules:** [Fundlix six-layer module map](/en/open-etf-agent#module-map), based on the fixed public release source, module inventory and verification limits. The 47 owners below describe an earlier architecture design, not the current public module count or a production qualification. They remain available for historical reading.
+**Current public modules:** [Fundlix six-layer module map](/en/fundlix#module-map), based on the fixed public release source, module inventory and verification limits. The 47 owners below describe an earlier architecture design, not the current public module count or a production qualification. They remain available for historical reading.
 
 <ArchitectureGallery>
 

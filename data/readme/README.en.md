@@ -55,7 +55,7 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 
 {{VERSIONS}}
 
-These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/fundlix/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/fundlix-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
+These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/fundlix/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/fundlix-article/en/fundlix) · [Project Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
 ### Three recent module readings
 
@@ -63,7 +63,7 @@ These links point to formal GitHub releases, not production deployments or quali
 {{MODULES}}
 <!-- open-etf-recent-modules:end -->
 
-This selection follows public module progression and existing coverage evidence, not article dates. A mechanism essay, limited implementation, offline checks, real-model acceptance, and site deployment are separate facts. See the [article-to-code boundaries](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/articles-and-code.md).
+This selection follows public module progression and existing coverage evidence, not article dates. A mechanism essay, limited implementation, offline checks, real-model acceptance, and site deployment are separate facts. See the [article-to-code boundaries](https://github.com/hpoenixf/fundlix/blob/main/docs/articles-and-code.md).
 
 ## Local development and contributions
 

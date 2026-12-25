@@ -22,7 +22,7 @@ readingBrief:
 
 # 从通用 Harness 到金融研究系统：四类架构的历史对照
 
-> **阅读边界：** 本文保留早期架构设计与对应的历史案例。现行公开 Fundlix 的模块、源码和验证范围请从[六层模块图](/open-etf-agent#module-map)核对，不能把旧图中的责任或旧框架实验直接当作今天的已实现模块。需要原截面时，参见[固定历史原文](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/articles/etf-agent-framework-comparison-panorama.md)。
+> **阅读边界：** 本文保留早期架构设计与对应的历史案例。现行公开 Fundlix 的模块、源码和验证范围请从[六层模块图](/fundlix#module-map)核对，不能把旧图中的责任或旧框架实验直接当作今天的已实现模块。需要原截面时，参见[固定历史原文](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/articles/etf-agent-framework-comparison-panorama.md)。
 
 > 工程篇｜沿一条基金研究任务，检验自研系统到底增加了什么，又承担了什么。
 

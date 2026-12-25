@@ -156,4 +156,4 @@ flowchart TD
 
 [Main 同 Run 上下文压缩](agent-main-run-context-compaction.md)回答单次研究内部的 Checkpoint， [工具结果外置](tool-results-outside-model-context.md)解释按需读取与上下文拟合。本文讨论的是另一份能力：跨 Run 的会话历史身份和不可变助手摘要。
 
-[ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article) 收录更多可独立阅读的 Agent 工程案例；如果这类工程机制对你有帮助，欢迎 Star 支持。
+[Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article) 收录更多可独立阅读的 Agent 工程案例；如果这类工程机制对你有帮助，欢迎 Star 支持。

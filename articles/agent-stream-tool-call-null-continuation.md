@@ -137,4 +137,4 @@ ValidateCompleteProposal --> OriginalHostAuthorization["进入原主机授权"]
 
 延伸阅读：[从工具调用到模型输入](agent-tool-lifecycle-and-model-input.md) · [可观测全景中的 Trace 完整性](025-agent-langfuse-from-trace-to-trustworthy-observability.md#查询-complete-不代表采集-complete)
 
-欢迎为 [open-etf-agent](https://github.com/hpoenixf/open-etf-agent) 点一个 Star，结合源码阅读这些边界。
+欢迎为 [Fundlix](https://github.com/hpoenixf/fundlix) 点一个 Star，结合源码阅读这些边界。

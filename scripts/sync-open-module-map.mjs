@@ -66,7 +66,7 @@ if(new Set(extensions.map(c=>c.id)).size!==extensions.length||extensions.some(c=
 if(new Set([...modules.map(c=>readingSlug(c)),...editorialSlugs]).size!==moduleCount+extensions.length)throw Error('Editorial extensions require their own distinct canonical primary articles');
 
 for(const lang of ['zh','en']){
- const zh=lang==='zh',file=zh?'open-etf-agent.md':'en/open-etf-agent.md',original=sourceDir+'/module-map-source'+(zh?'.zh-CN':'')+'.svg';
+ const zh=lang==='zh',file=zh?'fundlix.md':'en/fundlix.md',original=sourceDir+'/module-map-source'+(zh?'.zh-CN':'')+'.svg';
  const asset=displayDir+'/module-map'+(zh?'.zh-CN':'')+'.svg';
  // Match each card by its invariant title/name, not its previously shared slug or drawing order.
  // Source bytes stay immutable; distinct links are an editorial display mapping.

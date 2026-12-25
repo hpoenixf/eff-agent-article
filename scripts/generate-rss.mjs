@@ -41,7 +41,7 @@ function build(language) {
     .sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0))
     .slice(0, 40)
 
-  const title = english ? 'ETF Agent Engineering Notes' : 'ETF Agent 工程手记'
+  const title = english ? 'Fundlix Engineering Notes' : 'Fundlix 工程手记'
   const homepage = SITE_URL + (english ? 'en/' : '')
   const items = entries.map(entry => [
     '<item>',
