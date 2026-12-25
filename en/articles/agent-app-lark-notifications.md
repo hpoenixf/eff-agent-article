@@ -1,54 +1,48 @@
 ---
-title: "Connecting a Personal Agent to Lark Research Notifications"
-description: "Compare group webhooks and application bots, produce authorized notices from committed reports and distinguish acceptance from visibility."
+title: "Lark Research Alerts: When Should a Group Webhook Become an App Bot?"
+description: "Follow one saved briefing from a fixed group webhook to personal subscriptions, including binding recipients, canceling queued alerts and checking what the recipient sees."
 readingBrief:
   takeaways:
-    - "Start fixed one-way group reminders with a custom bot."
-    - "Recipients come from authorized subscriptions, not model output."
-    - "Check platform acceptance, group visibility and link authorization separately."
+    - "A webhook is enough for one fixed group. Add an app bot and identity binding when people need to subscribe or disconnect a direct message."
+    - "Address messages from authorized subscriptions, not names in the report. A new subscription must not deliver a previous one’s queue."
+    - "Check platform acceptance, visibility to the intended recipient and access to the report as three separate outcomes."
   appliesTo:
-    - "Developers adding Lark research notifications."
+    - "Developers adding group alerts to a personal agent or moving to individual subscriptions."
   notFor:
-    - "A released bidirectional integration or delivery SLA."
+    - "Evidence of a deployed integration, a delivery SLA or organization-wide access."
 ---
 
-# Connecting a Personal Agent to Lark Research Notifications
+<span id="connecting-a-personal-agent-to-lark-research-notifications"></span>
 
-When my personal Agent produces a briefing, I want a short message rather than another website to check. Start with a synthetic summary sent only to an explicitly bound test group.
+# Lark Research Alerts: When Should a Group Webhook Become an App Bot?
+
+Sending a morning briefing to one test group is different from sending it to everyone who subscribed. In the first case the address is fixed at setup. In the second, you must answer: **Who is this recipient, and do they still want this message?** The example below uses a synthetic briefing. No live application was created and no message was sent.
 
 ## Choose the integration
 
-The [official Lark bot overview](https://open.larksuite.com/document/client-docs/bot-v3/bot-overview) distinguishes custom group bots and application bots. Start with the former for fixed one-way push. Direct messages, interaction and identity require separately authorized application bots and callbacks.
-
-Create a controlled test-group bot following the [custom bot guide](https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/bot-v3/use-custom-bots-in-a-group). Keep the webhook secret and server-side, respecting configured keyword, IP or signature checks. The following unexecuted example assumes a test group without signature enforcement:
-
-```js
-const response = await fetch(process.env.LARK_TEST_WEBHOOK, {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    msg_type: 'text',
-    content: { text: 'Synthetic research briefing ready: sample-001' }
-  }),
-  signal: AbortSignal.timeout(10000)
-})
-const result = await response.json()
-if (!response.ok || result.code !== 0) {
-  throw new Error('Lark did not confirm acceptance')
-}
-```
-
-Verify the current response contract during integration, including non-JSON responses, throttling and business errors. A timed-out message may already have been sent; do not automatically rerun research.
+| Requirement | Starting point | What you own |
+| --- | --- | --- |
+| One-way updates to one fixed group | [Custom group bot](https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/bot-v3/use-custom-bots-in-a-group) | Keep the webhook server-side; honor the group’s keyword, IP or signature settings |
+| Direct messages, individual subscriptions or membership-driven delivery | [Application bot](https://open.larksuite.com/document/client-docs/bot-v3/bot-overview) | Application, tenant, recipient type, binding, callbacks and revocation |
 
 ## Notifications come from immutable reports
 
-Construct messages from committed titles, summaries and protected links. Recipients are approved server-side subscriptions. Associate delivery records with report_revision, channel and target; deduplicate local triggers without claiming remote exactly-once execution.
+Save the report first. Build a short notice from its fixed revision: title, summary and a protected link. A test group might need no more than “Example briefing ready.” Private holdings and full reports do not belong in a shared group by default. Associate the report revision, channel and target with a delivery record. When the report exists but a send times out, reconcile that attempt; do not rerun the research.
 
-| State | Check |
-| --- | --- |
-| Platform acceptance | Preserve the business receipt |
-| Group visibility | Confirm in an authorized client |
-| Link access | Verify application authorization with the recipient account |
-| Revocation | Cancel undispatched records |
+<span id="lark-bots-beyond-webhooks-identity-binding-and-group-subscription-lifecycles"></span>
 
-Do not send private holdings or full reports to shared groups by default. Test synthetic text first, then synthetic report links and failure recovery. The Fundlix Lark adapter is [Planned](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md), not an existing feature to enable.
+## From application identity to the intended recipient
+
+Suppose a reader asks for a direct message instead. Let them bind from an authenticated application account. Keep the app, tenant, recipient type, platform identifier and binding revision together. An email address or display name is not a binding. The [official tutorial](https://open.larksuite.com/document/home/develop-a-bot-in-5-minutes/configuration) illustrates application credentials and `open_id`; the [messaging example](https://open.larksuite.com/document/ukTMukTMukTM/uYzM3QjL2MzN04iNzcDN/send-message-card/send-messages-using-card-json-data) also shows `chat_id` for a group. The server resolves recipients; the model does not pick names out of a briefing.
+
+## Group membership is not permanent send permission
+
+On Monday an alert is queued during a group's third subscription. The group disconnects on Tuesday and joins again on Wednesday. A check that says only “the group is a member now” will send Monday’s stale alert. Bind pending delivery to **that subscription revision**. Cancel undispatched records on removal, and create a fresh revision on rejoining. An already dispatched message is a separate outcome: revocation is not a recall.
+
+Use the [event subscription guide](https://open.larksuite.com/document/home/develop-a-bot-in-5-minutes/step-5-configure-event-subscription) to verify callbacks, including the app, tenant and authorized group. Deduplicate events by identity. If their order is uncertain, reconcile current membership or pause instead of guessing. If joining also sends the latest briefing, have catch-up and live delivery share one identity for the target, report revision and subscription round. Provider deduplication parameters do not replace that durable record.
+
+## Qualify the real client
+
+Use authorized test accounts and a synthetic report. Check a successful platform business response, visible delivery in the intended group or direct message, and access to the link **as the recipient**, not as the developer. Then remove and re-add the group and replay an old pending notice. It must not appear under the new subscription. This counterexample tests something repeated successful sends cannot.
+
+The [Fundlix application integration roadmap](https://github.com/hpoenixf/fundlix/blob/d8d4b5d83cad6183878da3ccf01ea866fe8cf101/docs/plan/application-integration-roadmap.md) describes the planned scope, not the result of a live deployment.

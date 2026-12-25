@@ -355,7 +355,7 @@ export const collections = [
         "items": [
           [
             "agent-app-lark-notifications",
-            "为个人 Agent 接入 Lark：从研究报告到群消息"
+            "研究提醒发到 Lark：什么时候该从群 Webhook 换成应用机器人？"
           ],
           [
             "agent-app-wecom-notifications",
@@ -363,23 +363,15 @@ export const collections = [
           ],
           [
             "agent-app-image-generation",
-            "如何给 Agent 接入图片生成，又不让模型决定金融事实"
+            "研究报告要配三张图，为什么不该让模型画三次？"
           ],
           [
             "agent-app-email-delivery",
             "Agent 发出邮件之后：怎样证明研究提醒真的送到了？"
           ],
           [
-            "agent-app-lark-identity-subscriptions",
-            "Lark 机器人进阶：个人身份绑定与群订阅怎样可靠生效"
-          ],
-          [
             "agent-app-transactional-notification-outbox",
             "Agent 报告保存后，如何立即通知又不丢消息：事务 Outbox"
-          ],
-          [
-            "agent-app-image-partial-recovery",
-            "AI 图片任务失败后，如何只补缺失的图：从视觉简报到多画幅交付"
           ]
         ]
       },
@@ -471,6 +463,8 @@ export const introWorkshopSlugs = [
 
 // Previously published URLs remain readable, without duplicating essays in search/navigation.
 export const mergedArticles = {
+  "agent-app-image-partial-recovery": "agent-app-image-generation",
+  "agent-app-lark-identity-subscriptions": "agent-app-lark-notifications",
   "fundlix-pr-to-production": "fundlix-operations-panorama",
   "rag-end-to-end-system-panorama": "agent-knowledge-retrieval-end-to-end",
   "agent-loop-to-application": "open-etf-agent-v010-system-design",

@@ -1,51 +1,58 @@
 ---
-title: "Adding Image Generation to an Agent Without Inventing Financial Facts"
-description: "Separate creative backgrounds from deterministic rendering, with immutable inputs, budget control and stage-aware recovery."
+title: "Three Research Cards Don’t Have to Mean Three Image Generations"
+description: "Follow two landscape cards and a square card from shared background to publication. Decide when to generate, retrieve or render again."
 readingBrief:
   takeaways:
-    - "Use image models for creative content; trusted inputs and code own financial facts."
-    - "Generation, retrieval, validation, composition and publication are separate stages."
-    - "A failed download should not automatically trigger another paid generation."
+    - "Use the image model for backgrounds. Render fund names, figures, dates and charts from a fixed report revision in code."
+    - "Freeze the visual, locale and dimensions for each card; recover one failed stage of one variant instead of rerunning the batch."
+    - "A failed download does not prove generation failed. Reconcile a dispatched request with an unknown outcome before assuming it was free."
   appliesTo:
-    - "Developers building research covers, educational illustrations and shareable cards."
+    - "Developers creating covers, multilingual cards or multiple aspect ratios from one report."
   notFor:
-    - "Model rankings or verified image-generation success rates."
+    - "Inferring live image quality, provider billing or released product capabilities from a synthetic example."
 ---
 
-# Adding Image Generation to an Agent Without Inventing Financial Facts
+<span id="adding-image-generation-to-an-agent-without-inventing-financial-facts"></span>
 
-Imagine a personal ETF Agent with a completed report and a desire for covers and shareable cards. If the whole report is sent to an image model, titles, returns and decimal points can be reinterpreted. A pleasing picture is not proof of correct data.
+# Three Research Cards Don’t Have to Mean Three Image Generations
+
+A briefing needs Chinese and English landscape cards and one English square card. Both landscape cards are ready when the square card’s background download drops. “Regenerate all” might replace two good files and pay for another image. Before retrying anything, separate the parts of the card **allowed to vary** from those that **must stay exact**. This is a synthetic design, not a live provider call.
 
 ## Two delivery paths
 
-| Element | Owner |
+| Content | Who owns it |
 | --- | --- |
-| Creative background, metaphor, composition | Image model |
-| Exact text, fund name, figures and as-of date | Immutable report and deterministic renderer |
-| Trustworthy charts | Deterministic calculation and chart code |
-| Publication and sharing | Artifact storage and access checks |
+| Background, metaphor and composition | The image model can explore alternatives |
+| Title, fund name, figures and as-of date | Read from the fixed report revision and typeset in code |
+| Charts | Drawn with explicit data and calculation rules |
+| Recipients and download access | Publication and authorization, not the image model |
 
-The [OpenAI image generation guide](https://developers.openai.com/api/docs/guides/image-generation) discusses limitations in text rendering, composition and consistency. Inspect text-free outputs; send only visual semantics rather than private holdings or full reports.
+<span id="recovering-only-missing-ai-images-visual-briefs-and-multi-variant-delivery"></span>
 
-A synthetic production snapshot:
+## Freeze the visual brief and delivery inputs
 
-```json
-{
-  "reportRevision": "demo-v1",
-  "visualBrief": "abstract layered paper landscape, no text",
-  "locale": "zh-CN",
-  "width": 1200,
-  "height": 630,
-  "imageBudget": 1
-}
-```
+Describe “layered paper, muted colors, open space on the right” rather than sending actual holdings or the full report. Explicit user composition takes priority over default style. “No lettering” is a request, not a guarantee: inspect the output. See the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation).
 
-Internal dimensions are not provider parameters. The adapter selects supported sizes and enforces budgets. Titles and figures come from the report; multiple aspect ratios can reuse a background. Authorize extra cost for genuinely new compositions.
+Record the report and visual revisions, locale, final dimensions, mandatory variants, budget and authorization at task creation. A 1200×630 output need not be a generation size the provider supports. The adapter chooses an available size; the renderer owns the final dimensions. If the crop leaves enough room, both landscape cards and even the square card can reuse one background. A genuinely different composition calls for a separate, budgeted generation request.
 
-## Recover only the failed stage
+## One batch, independently recoverable variants
 
-Record generation request, upstream result, retrieval, decoding, composition and publication separately. If the provider has returned a retrievable result, retry failed retrieval before generating again. Reconcile a dispatched request with an uncertain outcome rather than assuming no charge. Restrict download hosts, size and time; check MIME, decoding and dimensions, and keep signed URLs out of public logs.
+| Card | State | Next action |
+| --- | --- | --- |
+| Chinese landscape | Ready | Keep the existing file and revision |
+| English landscape | Ready | Keep the existing file and revision |
+| English square | Background download interrupted | Retrieve the known result and compose this card |
 
-Use a synthetic provider returning a fixed background to verify that text and charts in different locales and sizes agree with the same report revision. Simulate download failure, late jobs and missing candidates. Qualify actual image quality, unintended text and billing separately. This is a design, not a live image-generation test.
+A worker claims only the missing variant. Before committing it, check that the worker still owns this attempt and the input revision is unchanged. If the reader changes the chosen visual, create another revision; a late job must not overwrite it.
 
-Image generation and deterministic report cards are both Planned in the Fundlix [application roadmap](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/plan/application-integration-roadmap.md). Research, calculation and evidence retain responsibility for financial facts.
+<span id="recover-only-the-failed-stage"></span>
+
+## Which stage consumed the time?
+
+If nothing claimed the work, inspect the queue and lease. If **generation was submitted but the outcome is unknown**, reconcile the original provider request. If **a result already exists but retrieval stopped**, retrieve that image again. If fonts or charts failed to render, recompose from the saved background. Track time and attempts by stage, with a separate overall budget. Limit retrieval sources, redirects, size and duration; decode the bytes and check dimensions, keeping signed URLs out of public logs. These failures should not all be labeled “image generation failed.”
+
+## Decide when delivery is complete
+
+If all three variants were promised, keep the previous batch available until the three new files and their download permissions have been checked. If partial display is a supported outcome, name the missing card. A fixed synthetic background is enough to test recovery: interrupt the square download, restart, repair just that card, and verify the landscape files are unchanged and the square figures match the original report. No paid generation is needed for that test. Visual quality and the actual provider bill are separate checks.
+
+The [Fundlix application integration roadmap](https://github.com/hpoenixf/fundlix/blob/d8d4b5d83cad6183878da3ccf01ea866fe8cf101/docs/plan/application-integration-roadmap.md) describes the planned scope, not the result of a live deployment.
