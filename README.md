@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2026-12-25 · 更新 · [从一次提问到答案可见：六层 Agent 调用全景](articles/017-prompt-to-answer-six-layer-panorama-v3.md)
 - 2026-12-25 · 更新 · [Checkpoint 系统设计：Agent 保存什么，又凭什么继续？](articles/agent-checkpoint-ownership-and-recovery.md)
 - 2026-12-25 · 更新 · [Skill 与普通 Prompt 有什么不同？从按需加载到脚本执行](articles/agent-skill-from-markdown-to-callable-research.md)
-- 2026-12-25 · 更新 · [从一次提问到答案可见：六层 Agent 调用全景](articles/017-prompt-to-answer-six-layer-panorama-v3.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
