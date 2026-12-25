@@ -18,17 +18,21 @@ readingBrief:
     - "Readers seeking actual market attribution, a model ranking, or a ready-made release threshold."
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 # 75 Yesterday, 90 Today. Did the Agent Really Improve?
 
-Shortly after the close on Monday, a reader asks a question.
+Imagine a teaching experiment. Shortly after the close on Monday, a reader asks a question.
 
 > Why did the Nasdaq fall so much on Monday? I invest regularly in a fund that tracks the Nasdaq-100. Was this a handful of big companies dragging it down, or did most stocks fall? Please stick to what you can substantiate.
 
-The old agent finds the index return and news about several large companies. Its answer is careful. The available stories, it says, are insufficient to establish how widespread the decline was. It scores 75.
+The old agent finds the index return and news about several large companies. Its answer is careful. The available stories, it says, are insufficient to establish how widespread the decline was. Across the imagined repeated runs, the old agent averages 75.
 
-On Friday the new version gets exactly the same question. It produces two sets of numbers, explains how most stocks can fall while a few account for most of the loss, and warns that the fund’s change in net asset value needs separate investigation. It scores 90.
+On Friday the new version gets exactly the same question. It produces two sets of numbers, explains how most stocks can fall while a few account for most of the loss, and warns that the fund’s change in net asset value needs separate investigation. The new agent’s hypothetical mean is 90.
 
-If you had to pick a version for next Monday, you might ask for the two original answers. I would like to see a third.
+If you had to pick a version for next Monday, you might compare the original answers from both groups. I would like to see another group.
 
 **What would the old version say if we let it wait until Friday?**
 
@@ -204,6 +208,10 @@ Change only the search strategy. A is the old version, B the new one. M denotes 
 | M | 70, 80, 70, 80 | 80, 60, 60, 80 | 75 | 70 | −5 |
 | F | 80, 70, 90, 80 | 90, 90, 80, 100 | 80 | 90 | +10 |
 
+
+
+<a :href="withBase('/diagrams/eval-experiment-review/factorial-en.svg')" aria-label="Four synthetic cell means: Monday version gap minus 5, Friday plus 10, interaction 15 points."><img :src="withBase('/diagrams/eval-experiment-review/factorial-en.svg')" alt="Four synthetic cell means: Monday version gap minus 5, Friday plus 10, interaction 15 points." loading="lazy" /></a>
+
 Start with just the 75 at the top left of the means and the 90 at the bottom right. Version changed from A to B, sources from M to F. Both changed together in the observed 15 points. Even ten thousand repetitions in each of those two cells would tell us nothing directly about A on Friday. That is the problem with confounding here.
 
 With all four cells filled, two routes take us from 75 to 90.
@@ -273,6 +281,10 @@ If the complaint is that the same user gets a different story on asking again, r
 So far we’ve deliberately stopped Monday at 16:15. Readers won’t stand still for us. Suppose someone asks at 16:11 and the agent takes five minutes. The detail file arrives in the meantime. Should it refresh?
 
 Even a perfect static snapshot cannot tell us whether refreshing pays off. Choose which changes to preserve based on the task.
+
+
+
+<a :href="withBase('/diagrams/eval-experiment-review/environment-en.svg')" aria-label="Four experiment types fix recorded input, explorable sources and tools, a dynamic event schedule, or a live pairing window."><img :src="withBase('/diagrams/eval-experiment-review/environment-en.svg')" alt="Four experiment types fix recorded input, explorable sources and tools, a dynamic event schedule, or a live pairing window." loading="lazy" /></a>
 
 ### For regression testing, start with frozen replay
 

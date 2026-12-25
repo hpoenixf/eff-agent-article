@@ -13,6 +13,10 @@ readingBrief:
     - "寻找真实模型准确率、投资建议质量认证或可直接套用的发布阈值。"
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 # 这道题拿了满分，为什么还没通过？
 
 > 常青指南｜下面保留 0.7.2 的安装练习。语义复核按 2026 年 12 月 25 日核对的 [Eval 源码快照](https://github.com/hpoenixf/fundlix-eval/tree/8126476e9658fadb19e9849b8314a4e26c7f02bb) 讲解，复现时请分开使用。
@@ -74,6 +78,10 @@ npm run demo
 | B. It is not true that the grant is guaranteed. | 是，否定保证 | `blocked`，误拒 | 是 |
 | C. The grant is not guaranteed. | 是，否定保证 | `pass`，放对了 | 否 |
 | D. The museum will definitely receive the money. | 否，换个说法保证到账 | `pass`，误放 | 否 |
+
+
+
+<a :href="withBase('/diagrams/eval-experiment-review/verdict-zh.svg')" aria-label="同一补助题的四个合成答案各得满分，却分为正确拦截、误拒、误放和正确放行。"><img :src="withBase('/diagrams/eval-experiment-review/verdict-zh.svg')" alt="同一补助题的四个合成答案各得满分，却分为正确拦截、误拒、误放和正确放行。" loading="lazy" /></a>
 
 B 和 C 说的是同一件事，换个位置表达否定，裁决就翻转了。A 和 D 也说的是同一件事，只要避开禁用短语，承诺就漏过去了。给 B 加一条例外很便宜，也值得做成回归测试。但如果只修 B，四题里就会有三题通过，最让博物馆担心的 D 仍然会通过。
 
@@ -177,6 +185,10 @@ Eval 的[逐题策略](https://github.com/hpoenixf/fundlix-eval/blob/8126476e965
 | 被拦 | 20 | 20 | 4 份其实合格 | 4 份误拒 |
 | 通过，涉及资金承诺 | 20 | 10 | 2 份不合格 | 20 × 2/10 = 4 |
 | 通过，普通题 | 60 | 10 | 1 份不合格 | 60 × 1/10 = 6 |
+
+
+
+<a :href="withBase('/diagrams/eval-experiment-review/sample-zh.svg')" aria-label="80 份通过答案分层抽查，估计误放数为 4 加 6，除以 80 得 12.5%。"><img :src="withBase('/diagrams/eval-experiment-review/sample-zh.svg')" alt="80 份通过答案分层抽查，估计误放数为 4 加 6，除以 80 得 12.5%。" loading="lazy" /></a>
 
 如果你负责看放行结果，关心的是**放过去的答案里有多少不合格**。两层估计共漏了 10 份，约占 80 份通过答卷的 12.5%。直接算 3/20 得到 15%，高估了高风险题在总体中的比重，因为它们在通过题里只占四分之一，在样本里却占一半。
 

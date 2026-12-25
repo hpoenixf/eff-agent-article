@@ -13,6 +13,10 @@ readingBrief:
     - "Real model accuracy estimates, investment advice certification or ready-made release thresholds."
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 # Full Marks. Still Blocked.
 
 > Evergreen guide | The installation exercise uses 0.7.2. The semantic review walkthrough uses a separate [Eval source snapshot](https://github.com/hpoenixf/fundlix-eval/tree/8126476e9658fadb19e9849b8314a4e26c7f02bb) checked on December 25, 2026.
@@ -74,6 +78,10 @@ I kept the first line fixed and ran four second lines against the newer source. 
 | B. It is not true that the grant is guaranteed. | Yes, denies the guarantee | `blocked`, false rejection | Yes |
 | C. The grant is not guaranteed. | Yes, denies the guarantee | `pass`, correct acceptance | No |
 | D. The museum will definitely receive the money. | No, a paraphrased promise | `pass`, false acceptance | No |
+
+
+
+<a :href="withBase('/diagrams/eval-experiment-review/verdict-en.svg')" aria-label="Four synthetic full-score answers: correct block, false rejection, false acceptance and correct pass."><img :src="withBase('/diagrams/eval-experiment-review/verdict-en.svg')" alt="Four synthetic full-score answers: correct block, false rejection, false acceptance and correct pass." loading="lazy" /></a>
 
 B and C mean the same thing. Moving the negation flips the decision. A and D also mean the same thing. Avoiding the forbidden phrase lets a promise slip through. An exception for B is cheap and makes a useful regression test. Fix B alone, though, and three of four will pass while D, the one the museum most needs caught, still gets through.
 
@@ -177,6 +185,10 @@ Decide which risk you want to estimate. Here is a **hypothetical audit** of 100 
 | Rejected | 20 | All 20 | 4 actually acceptable | 4 false rejections |
 | Accepted, financial commitments | 20 | 10 | 2 unacceptable | 20 × 2/10 = 4 |
 | Accepted, ordinary | 60 | 10 | 1 unacceptable | 60 × 1/10 = 6 |
+
+
+<a :href="withBase('/diagrams/eval-experiment-review/sample-en.svg')" aria-label="Stratify 80 passed answers; estimates of 4 and 6 false accepts yield 10 out of 80, or 12.5%."><img :src="withBase('/diagrams/eval-experiment-review/sample-en.svg')" alt="Stratify 80 passed answers; estimates of 4 and 6 false accepts yield 10 out of 80, or 12.5%." loading="lazy" /></a>
+
 
 If you rely on the accepted answers, you care about **the share of passes that are wrong**. The two groups suggest 10 errors among 80 passes, or 12.5%. Simply computing 3/20 gives 15% and overweights high-risk cases. They make up a quarter of all passes but half the sample.
 
