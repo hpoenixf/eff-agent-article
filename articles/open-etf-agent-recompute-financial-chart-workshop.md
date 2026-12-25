@@ -14,6 +14,9 @@ readingBrief:
 
 # 从两份财报到一张能复算的图
 
+> **Fundlix v2.2.2 公开模块 · Financial Report：** 公开 Financial Report 沿本地资料原页读取、锁定、生成、追踪并离线回读；相同数据供数值和图表，扫描缺值或会计口径不符不能补造数字。此路径不调用模型或 OCR。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/finance/report/financial-report-report.mjs) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/financial-report-cli.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 同事让你对比两年的利润，下午汇报用。Agent 找到两份 PDF，很快画出上涨曲线。你点开原文，两个数字确实都对，但左边是 GAAP 净利润，右边是调整后净利润。图没画错，**错的是把不该连的两个点连在了一起**。
 
 这一课做一张经得起追问的图。任务不是「让模型把财报读完」，而是让拿到图的人能自己回答三个问题：数字从哪一页来、这两期为什么能比较、把原件交给别人还能不能算出同一个结果。

@@ -213,7 +213,7 @@ NativeEvidence --> ResearchModel
 ## 继续阅读
 
 - [从接上 MCP 到真正用上工具：Agent 的接入链路怎样构建](https://hpoenixf.com/fundlix-article/articles/mcp-host-from-discovery-to-consumption)
-- [把个人持仓接入 Agent：我们怎样设计一个只读金融 MCP](https://hpoenixf.com/fundlix-article/articles/portfolio-mcp-readonly-investment-data)
+- [把个人持仓接入 Agent：从可核对的组合账本到只读研究](https://hpoenixf.com/fundlix-article/articles/portfolio-mcp-readonly-investment-data)
 - [金融 AI 最危险的“专业感”：数据是真的，数字却算错了](https://hpoenixf.com/fundlix-article/articles/031-fintech-data-time-and-reproducible-numbers)：对象、日期、运算和方法口径怎样共同影响金融数字。
 - [Agent 明明调用了 Python，为什么投研报告还是会算错？](https://hpoenixf.com/fundlix-article/articles/financial-agent-python-result-consumption)：计算已经发生之后，结果怎样被模型正确消费。
 - [金融 Agent 的可信证据链](https://hpoenixf.com/fundlix-article/articles/financial-agent-trustworthy-evidence-chain)：来源、计算与发布之间的事实如何保持可追索。

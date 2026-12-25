@@ -15,6 +15,9 @@ readingBrief:
 
 # 每天一份个性化研究，为什么不是重复执行一个 Prompt？
 
+> **Fundlix v2.2.2 公开模块 · Daily Research Watch：** Daily Watch 对排好序的任务 ID、问题、时间、启用和修订号计算快照身份，发送/发生状态不参与当前定义哈希。按需给研究来源提示，不等于真实早报已经发送。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/schedule/daily-watch.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/local-gui-daily-watch.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 用户早上打开首页，看到几条与自己关注方向有关的研究。午饭后再次打开，内容还在；晚上点进其中一条，准备继续追问。
 
 从界面看，这似乎只是几张卡片。最直接的实现也很诱人：读取用户偏好，拼接“请生成今天值得关注的内容”，把结果放进页面。

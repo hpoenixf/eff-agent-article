@@ -14,6 +14,9 @@ readingBrief:
 ---
 # 从“搜得到”到“读得下去”：我们怎样让 Agent 学会浏览网页
 
+> **Fundlix v2.2.2 公开模块 · Web Acquisition：** 网页取得和引用准确性分开；原文不可用应留下对应读取缺口，只有链接或搜索结果不能冒充已读全文。需要独立获准的访问路径。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/web/acquisition.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/original-read-outcome.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 最初给 ETF Agent 接入联网能力时，我们首先解决的是搜索：根据用户的问题找到相关资料，再让模型整理结果。后来，我们陆续补上页面访问、页内查找、链接跳转和动态渲染，也开始处理一个同样重要的问题：怎样把查到的资料正确引用给用户。
 
 最近，这些能力又逐步接入子 Agent，让复杂研究可以按需分工。但贯穿整个过程的目标没有变：不是建设一个“大而全浏览器”，而是让 Agent 能沿着线索读下去，最后交付有依据的回答。

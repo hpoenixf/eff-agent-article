@@ -13,6 +13,9 @@ readingBrief:
 ---
 # Agent 供应商模块精讲：为什么统一接口之后，还需要共享准入
 
+> **Fundlix v2.2.2 公开模块 · Gateway：** Gateway 负责精确协议请求、独立凭据引用和工具结果配对；未完成、取消或混合不可核实输出不能成为合法工具提议。备用路线必须由原任务授权，并产生新 Attempt，不把普通503当自动重放许可。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/providers/openai-responses.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/openai-responses-gateway.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 > 2026-10-23
 >
 > 本文讨论大模型供应商，不讨论行情、搜索或基金数据供应商。

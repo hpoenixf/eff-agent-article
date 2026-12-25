@@ -15,6 +15,9 @@ readingBrief:
 
 # 同一个 Agent，怎样确保每个人只看到自己的研究？
 
+> **Fundlix v2.2.2 公开模块 · Guest Session：** Guest Session 是独立短期访客入口，不能访问 Owner Workspace 或借用其提供方路线，不同访客知道实际 ID 也不能互读。下文通用身份设计与当前公开范围分别看。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/guest/site.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/guest-site.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 一位用户上传了基金资料，让 Agent 在后台分析。另一位用户也登录了同一个应用，并拿到前者报告的链接。服务端应该返回什么？
 
 “已经登录，所以可以访问”显然不够。但把链接藏起来、在页面上过滤列表，也没有解决问题：请求仍然可能直接抵达服务端，旧页面里也可能还留着上一位用户已经加载的内容。

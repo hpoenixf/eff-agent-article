@@ -15,6 +15,9 @@ readingBrief:
 
 # The Full Lifecycle of Agent Memory: From Remembering Preferences to Safe Forgetting
 
+> **Fundlix v2.2.2 public module · Memory:** Public Memory gives saving, revision, disabling and forgetting distinct identities. Owner import is a separately scoped action: preview, confirmation, concurrent deduplication, undo and recall are not replaced by a model statement. Earlier implementation records do not establish current deployment. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/memory/library.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/owner-memory-import.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 > **Module Deep Dive · Systems Architecture.** This article concerns application-level cross-session memory, not knowledge encoded in model weights or conversation-context compaction. It draws on ETF Agent's design, code, and bounded verification available through October 2026. Synthetic examples are labeled.
 
 Yesterday, an investment research assistant learned that a user prefers low portfolio turnover. Today, it still gives a high-frequency-trading-oriented answer. The user corrects it, but an old preference reappears in a later conversation. There is a harder failure too: the user asks the assistant to “forget it”; the database commits the forget operation, and the model's next answer fails. Should the system trust the chat window, an embedding search result, or the durable operation record?

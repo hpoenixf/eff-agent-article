@@ -13,6 +13,9 @@ readingBrief:
 ---
 # 从工具调用到模型输入：把 Agent 的观测链路接起来
 
+> **Fundlix v2.2.2 公开模块 · Tool Host：** Tool Host 对实际工具提议进行派发与授权，原操作模块签发可验证结果引用；计算必须基于原操作数，完成一个局部读取窗口不等于已取得尾部缺失记录。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/tools/host.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/result-consumption.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 工具返回成功，后台也有结果，模型为什么还是没有用上？
 
 要查清这个问题，需要接通两段链路：一段记录工具怎样执行，另一段记录结果怎样进入后续模型请求。只有调用日志，排查会停在“工具没问题”；只有输入快照，又很难找到内容在哪一步发生了变化。

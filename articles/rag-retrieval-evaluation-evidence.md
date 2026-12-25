@@ -13,6 +13,9 @@ readingBrief:
 ---
 # RAG 召回率很好看，为什么仍不能证明 Agent 找对了金融证据？
 
+> **Fundlix v2.2.2 公开模块 · Retrieval：** Retrieval 查询变化实际改变本地词法候选与页定位，只能在获准材料子集查找；零命中不授予隐藏材料，命中也不代表原文已进入模型。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/memory/retrieval.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/retrieval.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 给金融 Agent 评测检索，我原本想回答一个很直接的问题：换成 BM25，能不能比现有的 PostgreSQL 全文检索加向量融合找到更多有用资料？
 
 离线实验很快出现了漂亮结果。但真正拿一份 ETF 公告去核对时，我发现更重要的问题不是谁排第一，而是：**排在前面的内容，究竟能支持用户问的哪一句话？它有没有真正进入模型的研究过程？**

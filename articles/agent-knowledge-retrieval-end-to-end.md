@@ -24,6 +24,9 @@ import { withBase } from 'vitepress'
 
 # RAG 全链路：从文档入库到可引用回答
 
+> **Fundlix v2.2.2 公开模块 · Knowledge：** Knowledge 管当前登记的资料版本、增量重建及原文回读，内容相同的不同逻辑条目仍有独立移除权；原件损坏不能用新索引冒充有效。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/knowledge/current.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/current-knowledge-cli.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 用户问：“510500 在 2023 年的公告里改了什么？后来的说明书能补充哪些信息？”资料库里有三份材料：2021 年招募说明书、2023 年公告、2025 年招募说明书。
 
 一套 RAG（Retrieval-Augmented Generation，检索增强生成）系统要完成的工作很具体：**把三份文件变成可定位的资料，找到回答问题所需的段落，把段落连同来源交给模型，再生成可以回查的答案。**

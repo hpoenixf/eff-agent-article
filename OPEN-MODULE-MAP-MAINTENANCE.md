@@ -1,27 +1,28 @@
-# Open module map maintenance
+# Fundlix module map maintenance
 
-The English and Chinese introduction pages embed an interactive SVG immediately after the existing hero. Each card opens its reviewed article; the text index has the same destinations. GitHub README embeds remain previews, not interactive SVG documents.
+The English and Chinese introduction pages embed a clickable SVG. Each module opens one distinct primary article; call-sites point to related reading without becoming additional modules. The text index has the same destinations. GitHub README embeds remain previews.
 
-## Source and review boundary
+## Source and editorial boundaries
 
-`data/open-etf-agent/module-map.json` pins the reviewed Open commit, its complete module-status manifest and both SVG byte hashes. It is navigation evidence, not a qualification receipt. Preserve existing article-coverage snapshots, historical evidence and article identities. Article scope can be wider than public Open implementation. Do not infer completion from a source path or promote old evidence to a new release.
+`data/fundlix/module-map.json` pins the exact formal Fundlix release commit, its complete module-status manifest and both raw SVG hashes. The manifest separately names its reviewed implementation commit. Neither is a production deployment or qualification receipt. The previous `data/open-etf-agent/module-map.json` and historical SVG paths remain untouched.
+
+`data/fundlix/module-primary-reading.json` is the article library's editorial reading assignment, keyed by real module ID. Each module has one distinct live bilingual primary article with fixed source and test references. The generator matches cards by their invariant names when deriving the branded display SVG; it never modifies the byte-pinned release artwork. Call-site cards are not a separate denominator. Article navigation does not change earlier evidence records, and a source or test link does not claim that a new test ran.
 
 ## Existing release-maintainer handoff
 
-1. Coordinate the Open writer and the sole article/blog publisher. Review the new fixed Open commit, module/call-site semantics, exact bilingual article identities and current verification limits. Do not select moving `main` as evidence.
-2. Update the existing topic's `versions.json` and qualification snapshots through the existing approved `sync-open-etf-topic.mjs` process when needed. Do not manufacture qualification just to match a version.
-3. Import that reviewed, remotely read-back Open commit:
+1. Review the new fixed public release map, implementation pin, module/call-site inventory, current article identities and verification limits. Do not treat moving `main` as release evidence.
+2. Update the independent release ledger and qualification snapshots through existing approved processes. A newer release need not create a freshly reviewed module map immediately, and an old map does not block that release. When the inventory actually changes, review primary assignments as part of the new map import.
+3. Import the exact recorded release commit and run existing checks:
 
    ```sh
-   node scripts/sync-open-module-map.mjs --import <40-character-Open-commit>
+   node scripts/sync-open-module-map.mjs --import <40-character-formal-release-commit>
    node scripts/sync-open-module-map.mjs --check
    npm run check:catalog
    npm run docs:build
    ```
 
-   `--import` reads three immutable public files, copies exact SVG bytes and regenerates the two marked topic blocks. `--check` runs under `check:topic`/`check:catalog`: it checks the fixed SHA, asset hashes, topic/latest-map version agreement, actual bilingual article source presence, SVG/index URL agreement and deterministic page bytes. A new topic version with an old map fails the gate. It does not automatically infer module maturity or run paid tests.
-4. Review and sensitive-scan the diff; preserve remote concurrent changes. Publish non-forcibly through the authorized sole publisher, then read back remote ref/tree/blobs and exact changed bytes. Retain the existing CI gates.
-5. Only after original article CI passes, update the existing `hpoenixf/myblog-v2/reader-source.json` immutable article commit. Preserve its full edition list. Run `node scripts/reader-release.mjs source <article-checkout>`, publish through the existing authorized workflow and wait for deployment.
-6. Run the blog's `node scripts/reader-release.mjs verify`, check actual bilingual topic bodies and the two SVG bytes. Check all 37 links in each SVG and sample real card clicks in both languages, including final URL and heading. State the exact sampled scope; href checks are not 74 real clicks.
+   The import preserves three fixed public files, regenerates two display SVGs and two marked topic blocks. Checks confirm exact article destinations and primary uniqueness. They do not infer module maturity or send model requests.
+4. Review and sensitive-scan the diff, preserve concurrent changes and use the authorized sole publisher. Read back the actual remote ref/tree and retain native CI. Publish the site after all applicable checks pass.
+5. If the personal blog also embeds a fixed article-source release, update its own approved source pin and verify both language pages and artwork using its existing `reader-release.mjs` workflow. Keep old URLs and frozen editions intact. State exact sampled browser coverage; a static href check is not a real click.
 
-This is a reviewed cross-repository import and build gate, not a new unattended publishing service. Future changes still follow the current authorization and STOP boundaries. Do not retry or route around an explicitly rejected publication.
+This is a reviewed cross-repository import and editorial boundary, not a new unattended publishing service. Future changes still follow the current authorization and STOP boundaries.

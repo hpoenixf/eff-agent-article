@@ -13,6 +13,9 @@ readingBrief:
 ---
 # Agent 扩展如何接入 Host：插件生命周期与运行时边界
 
+> **Fundlix v2.2.2 公开模块 · Trusted Plugin：** 受信任本地插件按已审核包预检、名称/技能冲突拒绝、失败释放原资源；使用原 Host 和来源 Owner，不是让模型执行任意 JavaScript 的沙箱。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/tools/plugins.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/plugins.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 最开始，我们的 ETF Agent 已经能调用 MCP 查询数据、通过 Skill 执行研究方法，还有自己的工具循环、生命周期钩子、执行回执和恢复机制。做一个特定的投资研究任务，这些能力已经不少。
 
 但随着功能增加，我们发现另一件事：每增加一种能力，都要自己想怎么接入、注册、授权、运行、维护和升级。想要一个新的研究方法，得决定它怎样被模型发现、使用哪些工具、怎样保存成果；想在工具执行前增加检查，又要重新考虑生命周期、参数变换和失败恢复。

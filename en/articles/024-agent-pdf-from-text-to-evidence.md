@@ -15,6 +15,9 @@ readingBrief:
 
 # From Being Able to Read to Being Able to Research: Evolving PDF into Traceable Multimodal Evidence
 
+> **Fundlix v2.2.2 public module · PDF:** Public PDF reading fixes original bytes, physical pages and parser identity; replacement or parser changes alter the binding. Text-layer evidence is not whole-document OCR; visual reading requires its explicitly supported entry. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/gui-host/live-config.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/pdf-snapshot.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 Our initial PDF requirement for a financial-research agent was modest: fund prospectuses, index methodologies and financial statements are often published as PDFs. The agent should not claim to have analyzed an original source after seeing only a few search-result snippets.
 
 The first design followed naturally: fetch the PDF, extract its text, and send relevant paragraphs to the model.

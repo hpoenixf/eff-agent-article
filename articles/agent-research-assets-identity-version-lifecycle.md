@@ -14,6 +14,9 @@ readingBrief:
 
 # 一份研究报告，为什么需要先变成「资产」？
 
+> **Fundlix v2.2.2 公开模块 · Research Materials：** 资料登记按逻辑 ID、版本、内容及 manifest 约束；替换与停用不改写旧任务绑定，同一旧修订的竞争只能有一个胜者。公开材料路径与下文历史研究资产设计不能混称。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/research-project/materials.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-materials.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 基金研究 Agent 收到一份招募说明书 PDF，提取文字、找到费用条款，然后生成摘要。第一轮看似顺利；几周后，文件更新了，另一轮研究又想引用旧报告。
 
 这时候，“能读 PDF”已经不够。我们还需要知道：**读到的是哪个来源的哪个版本，哪些内容真的提取和读取过，今天还能否继续用它。**

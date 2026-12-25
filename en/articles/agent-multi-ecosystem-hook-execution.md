@@ -12,6 +12,9 @@ readingBrief:
 ---
 # From Claude and Pi to Codex: Running Multi-Ecosystem Hooks Inside Our Agent Runtime
 
+> **Fundlix v2.2.2 public module · Hooks:** Before-hooks patch only declared fields while keeping the frozen input; an after-observer error cannot replace an immutable receipt. Extension points do not bypass tool authorization, deadlines or Run control. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/tools/hooks.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/hooks.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 The companion [Extension Host article](020-agent-extension-host-smartphone.md) explains how ETF Agent discovers, reviews, and loads external plugins so selected Claude, Pi, and Codex extensions can run inside our own Agent.
 
 It leaves a harder question: **once a plugin loads, how does its Hook actually execute?**

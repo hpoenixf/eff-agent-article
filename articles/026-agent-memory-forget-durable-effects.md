@@ -13,6 +13,9 @@ readingBrief:
 ---
 # Agent Memory 的完整生命周期：从记住偏好到安全遗忘
 
+> **Fundlix v2.2.2 公开模块 · Memory：** 公开 Memory 保存、修订、停用和遗忘各有身份；Owner 导入是独立受信操作，预览、确认、并发去重、撤销与召回不能靠模型一句话替代。下文旧实现记录不自动代表当前部署。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/memory/library.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/owner-memory-import.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 > **模块精讲 · 架构设计。** 讨论的是应用层跨会话记忆，不是模型参数中的知识，也不是对话上下文压缩。本文基于 ETF Agent 现有设计、代码与截至 2026 年 10 月的限定验证；合成示例会单独标明。
 
 一个投研助手昨天记住了用户偏好低换手，今天却仍按高频交易的思路回答；用户让它改正后，它又在下一次会话中恢复了旧偏好。更棘手的是：用户说“忘掉它”，数据库已经完成遗忘，模型随后却回答失败。系统究竟应该相信聊天窗口、向量检索，还是持久记录？

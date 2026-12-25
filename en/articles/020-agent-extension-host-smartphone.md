@@ -13,6 +13,9 @@ readingBrief:
 ---
 # How Agent Extensions Enter the Host: Plugin Lifecycle and Runtime Boundaries
 
+> **Fundlix v2.2.2 public module · Trusted Plugin:** Trusted local plugins are prevalidated, reject naming/skill collisions and release staged resources on activation failure. They use the original Host and source owners, not a sandbox for arbitrary model-generated JavaScript. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/tools/plugins.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/plugins.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 ETF Agent already had MCP for data access, Skills for research methods, a native tool loop, lifecycle Hooks, execution receipts, and Recovery. We could perform substantial investment research without a plugin system.
 
 But each new capability still required bespoke decisions about discovery, registration, permissions, execution, maintenance, and upgrades. A new research method raised questions about model visibility, allowed tools, and result persistence. A pre-tool check required yet another round of lifecycle, argument, and failure-recovery decisions.

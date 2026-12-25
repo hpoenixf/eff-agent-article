@@ -19,6 +19,9 @@ readingBrief:
 
 <LearningPathNav />
 
+> **Fundlix v2.2.2 公开模块 · Report Review：** Review 用精确报告版本准备独立请求、保存一次建议和原出处，失败结果不升级为 findings，不改写已保存原稿。下文旧版练习保留固定版本及验证边界。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/review.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/report-review.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 你已经让 Agent 写出第一份报告，关掉程序后还能重新打开。接下来最自然的问题是：**这份报告里，哪些话值得再检查一次？**
 
 继续在聊天框里说“再仔细检查一下”当然有用。但当报告变长，资料更新，或者另一个人来接手，我们需要知道：它检查的是哪一稿？看到的是哪些原文？指出一个问题以后，原报告有没有被悄悄改掉？

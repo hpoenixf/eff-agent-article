@@ -16,6 +16,9 @@ readingBrief:
 
 # 投研 Agent 的关键不是多调用工具：从 Model、Harness 到会修正判断的 Loop
 
+> **Fundlix v2.2.2 公开模块 · Runtime：** Runtime 的原 Run 回放由持久检查点和工具回执决定；在提议封存、结果提交、报告保存后故障，都先读原事实。派发无结果仍为未知，不能借恢复重跑。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/runtime/recovered-history.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/durable-runtime.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 > **一个好的研究助手，不是搜索得越多越好，而是发现证据不对时敢于改变原结论。** 本文用一个教学示例讲清原因：我们要比较两只基金，发现一份报告是最近发布的，里面引用的持仓却是半年前的数据。助手该继续查、调整结论，还是直接告诉用户证据不足？下文以 ETF Agent 的设计实践为依据；这不是一次真实运行的逐字记录。
 
 ## 一、用户想要的是判断，不是十次搜索

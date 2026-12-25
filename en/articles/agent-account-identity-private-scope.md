@@ -15,6 +15,9 @@ readingBrief:
 
 # How Does an Agent Keep Each User’s Research Private?
 
+> **Fundlix v2.2.2 public module · Guest Session:** Guest Session is a distinct bounded guest entry: it cannot read Owner workspaces or borrow Owner provider routes; knowing another guest's real ID grants no access. Treat the general identity design below separately from this public boundary. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/guest/site.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/guest-site.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 One user uploads fund materials and asks the Agent to analyze them in the background. Another user logs into the same application and obtains a link to the first user's report. What should the server return?
 
 “They are logged in, so allow access” is clearly insufficient. Hiding the link or filtering a list in the interface does not solve the problem either. A request can reach the server directly, and an old page may still contain private content loaded by the previous user.

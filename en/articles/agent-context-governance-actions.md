@@ -19,6 +19,9 @@ readingBrief:
 
 # Agent Context Governance Panorama · Practice: From the First Request to Long-Term Memory
 
+> **Fundlix v2.2.2 public module · Context:** Eligible ordinary Owner research may attach recent conversation references at dispatch with bounded failures. Original words, references and actual effects remain separate; this path does not inject them into PDF or scheduled tasks. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/recent-context/dispatch.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/owner-recent-context-http.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 [Panorama series](/en/panorama) · [Principles](/en/articles/agent-context-governance-principles) · [Practice](/en/articles/agent-context-governance-actions)
 
 An agent needs to understand the goal, current evidence, action boundaries, routes to past work and unknown information, and the gap between its current position and completion. Those requirements do not assemble themselves into a useful model request.

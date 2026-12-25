@@ -13,6 +13,9 @@ readingBrief:
 ---
 # When an Agent Says “Today,” Which Day Does It Mean? Task Time, User Time, and Market Sessions
 
+> **Fundlix v2.2.2 public module · Temporal:** Task dates are anchored to the admitted time and zone; DST follows calendar days rather than fixed 24-hour arithmetic. An explicit venue projection is not blanket live exchange-calendar coverage. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/runtime/temporal.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/temporal.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 On Saturday morning, an investor in Guangzhou opens a research agent and asks, “How did U.S. technology stocks do today?” The question appears to need only one date. But Guangzhou has entered Saturday while the U.S. Eastern time zone may still be on Friday. A finished Friday market session and newly retrieved quote data are two more distinct facts.
 
 If Web search defaults to Beijing time, the model prompt uses a UTC date, and the market adapter treats “recently retrieved” as “latest trading session,” every module can be internally consistent while the final answer is wrong. **Time is not a string to format casually. It is a set of facts with different sources and purposes.**

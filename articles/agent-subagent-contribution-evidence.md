@@ -18,6 +18,9 @@ readingBrief:
 
 # 多专家 Agent：怎么证明专家的结论真的被主 Agent 用到了？
 
+> **Fundlix v2.2.2 公开模块 · Child Results：** Child Results 交回原文定位、实际工具结果和派生意见供 Main 采用，数字推导与原始来源各自保留。保存建议不代表它已被消费或证明结论正确。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/child-results.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-integration.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 启动了三个专家，收到了三份报告，最后的答案却仍然像主 Agent 自己写的。此时说“多 Agent 协作成功”，到底成功在哪里？
 
 困难不只是专家有没有运行。我们还需要知道：交回的是什么，主 Agent 实际拿到了什么，答案中的哪些判断与这些发现对应，以及多出来的工作是否值得。

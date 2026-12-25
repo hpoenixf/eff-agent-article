@@ -15,6 +15,9 @@ readingBrief:
 
 # 精确数字并不等于正确投资：单位、舍入与残差的数值核设计
 
+> **Fundlix v2.2.2 公开模块 · Calculation：** Calculation 的类型化合同保留原算法和输出字节，数值输入、单位、精度、比较 payload 的真实绑定可单独检查；孤立数字不能自动取得来源依据。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/core/calculation.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/calculation-contract.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 一个基金研究 Agent 算出 **2.06 元**，可能完全符合算术规则，却不适合当作投资建议：份额来自昨天，净值来自今天；不同币种被相加；费用已经体现在净值里，却又扣了一次。
 
 因此，金融 Agent 不需要一位“万能数学裁判”，而需要严格区分两类责任：**精确数值运算（Numeric）** 保证给定十进制数值、单位和舍入政策下的确定性结果；**确定性投资计算等领域模块** 选择公式、判断输入和分母是否适用，并决定业务结果的资格。本文围绕一条金额计算讲解 Numeric 的接口和实现边界。所有例子为合成输入；局部数值测试不代表金融研究质量已经获得认证。

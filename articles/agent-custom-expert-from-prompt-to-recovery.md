@@ -14,6 +14,9 @@ readingBrief:
 ---
 # 自定义专家，不应该只是一个 Prompt 输入框
 
+> **Fundlix v2.2.2 公开模块 · Specialist Profile：** 专家 Profile 冻结明确版本与方法，过期或停用选择拒绝；专家方法说明不会继承原任务之外的资料或工具权限。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/child/specialist-profiles.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/specialist-profiles.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 *ETF Agent 工程实践：从个人研究方法到可恢复的 Subagent*
 
 如果希望用户创建自己的 AI 专家，最简单的实现方式是什么？

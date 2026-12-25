@@ -14,6 +14,9 @@ readingBrief:
 
 # A Report Is Generated: Why Can’t It Be Shared Yet?
 
+> **Fundlix v2.2.2 public module · Artifact / Revision:** Artifact reads immutable files and original citations by identity. Cold recovery verifies original bytes and attachments; writing a file is not publication and restricted local evidence is not automatically exported. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/store.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/report-recovery-bundle.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 Imagine an Agent generates a fund-comparison report and you share it with a colleague. Ten minutes later, you add a condition. The Agent produces another report, still named `comparison.html`.
 
 Which one should your colleague receive when reopening the original link? Can they still download it after you revoke the share? When the generation screen times out, was the file never saved—or was it saved, with only the receipt failing to return?

@@ -14,6 +14,9 @@ readingBrief:
 ---
 # A Custom Expert Should Be More Than a Prompt Field
 
+> **Fundlix v2.2.2 public module · Specialist Profile:** Specialist profiles fix exact method revisions; stale or disabled selection is rejected. A method description grants no source or tool authority beyond the admitted task. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/child/specialist-profiles.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/specialist-profiles.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 *An ETF Agent engineering case study: from reusable personal research methods to recoverable Subagents*
 
 What is the easiest way to let users create their own AI experts?

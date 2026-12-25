@@ -15,6 +15,9 @@ readingBrief:
 
 # Why Tool Results Should Not All Enter Model Context
 
+> **Fundlix v2.2.2 public module · Result / ResultRef:** ResultRef preserves original identity, version and coverage; a readable part is not a complete input. Bound calculations consume actual operands rather than invented values from a reference or paraphrase. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/result-store.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/result-consumption.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A natural starting point for an agent is to send whatever a tool retrieves straight to the model. Fetch holdings, return the holdings; fetch market data, return the market data. The model reads the response and decides what to do next.
 
 Longer research exposes two problems with that pattern. Repeated full results consume space needed for later work. Meanwhile, an intermediate layer may quietly remove records to satisfy a capacity limit, leaving the model to treat a subset as the complete dataset.

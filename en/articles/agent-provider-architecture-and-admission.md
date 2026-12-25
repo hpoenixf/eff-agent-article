@@ -13,6 +13,9 @@ readingBrief:
 ---
 # Inside an Agent’s Provider Layer: Why a Unified API Still Needs Shared Admission
 
+> **Fundlix v2.2.2 public module · Gateway:** Gateway owns exact protocol requests, separate credential references and matched tool outputs. Incomplete, canceled or unverifiable output cannot mint a tool proposal. A fallback needs original authorization and a new attempt; a generic 503 is not replay permission. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/providers/openai-responses.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/openai-responses-gateway.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 > October 23, 2026
 >
 > This article concerns language-model providers, not market-data, search, or fund-data providers.

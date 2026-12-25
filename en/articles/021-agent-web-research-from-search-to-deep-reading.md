@@ -14,6 +14,9 @@ readingBrief:
 ---
 # From Finding Pages to Reading Further: How We Taught an Agent to Browse the Web
 
+> **Fundlix v2.2.2 public module · Web Acquisition:** Web acquisition and citation accuracy are separate. An unavailable original leaves a read gap; a link or search snippet never proves full-text reading. Access remains separately authorized. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/web/acquisition.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/original-read-outcome.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 When we first connected ETF Agent to the web, the first problem we solved was search: find materials relevant to the user's question, then let the model organize the results. Later, we added page access, in-page search, link following, and dynamic rendering. We also began addressing an equally important question: how to cite the material we found correctly for the user.
 
 More recently, these capabilities have gradually been connected to subagents so that complex research can be divided up when useful. But the goal throughout has remained the same: not to build an all-encompassing browser, but to let the agent keep reading along a trail of clues and ultimately deliver a supported answer.

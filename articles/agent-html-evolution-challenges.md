@@ -14,6 +14,9 @@ readingBrief:
 ---
 # HTML 都保存了，为什么还是交付失败？一次 Agent 报告系统的架构反转
 
+> **Fundlix v2.2.2 公开模块 · Report：** Report 负责不可变报告原件与原回执；文件写成后登记失败仍要保留两种事实，报告登记也不是最终 Publication，权限仍须现时核验。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/report.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/protected-output.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 > 从隔离 Python、专用周报生成器，到模型直写 HTML 与统一 Artifact：真正难的不是排版，而是让一次跨越模型、执行器、来源、存储和权限的操作，最终变成用户手里**确实存在、确实能打开的文件**。
 
 我们一度以为 HTML 报告只差最后一步。

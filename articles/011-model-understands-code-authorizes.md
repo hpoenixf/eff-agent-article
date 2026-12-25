@@ -15,6 +15,9 @@ readingBrief:
 ---
 # 011 模型会理解，代码才授权
 
+> **Fundlix v2.2.2 公开模块 · Action Confirmation：** Action Confirmation 独立固定预览、范围和截止时间，再由原业务执行者确认实际回执；并发确认只产生一个原生效果，丢回执先只读恢复。普通澄清回复不是该业务执行权。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/actions/confirmation.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/action-confirmation.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 用户说：“这只基金好像不错，可以买一点。”模型可能理解了他的兴趣，甚至能够提出一个研究方向。但这句话没有证明账户里有多少钱，也没有说明一笔交易已经发生。
 
 投资研究助手需要同时处理三种不同的事情：理解用户、形成分析，以及产生受控效果。模型可以解释问题、选择研究方法和提出动作；系统必须依据真实身份、已授予的范围和执行记录，决定具体动作是否允许、是否实际发生。

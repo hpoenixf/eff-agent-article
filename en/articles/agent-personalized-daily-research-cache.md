@@ -15,6 +15,9 @@ readingBrief:
 
 # Daily Personalized Research Is Not Just Repeating a Prompt
 
+> **Fundlix v2.2.2 public module · Daily Research Watch:** Daily Watch hashes sorted task IDs, questions, times, enabled states and revisions; delivery/occurrence state does not define the watch set. On-demand research source hints do not prove that a morning brief was delivered. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/schedule/daily-watch.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/local-gui-daily-watch.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A user opens the homepage in the morning and sees research related to their interests. After lunch, the same content is still there. In the evening, they open an item to ask a follow-up question.
 
 From the interface, this looks like a few cards. The obvious implementation is tempting: read preferences, append “generate something worth following today,” and put the output on the page.

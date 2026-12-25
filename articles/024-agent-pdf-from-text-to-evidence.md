@@ -13,6 +13,9 @@ readingBrief:
 ---
 # 从能读取到能研究：我们如何把 PDF 阅读升级为可追溯的多模态能力
 
+> **Fundlix v2.2.2 公开模块 · PDF：** 公开 PDF 主路径固定原始字节、物理页与解析身份；替换或解析变化改变绑定。支持文字层定位而不是宣称整份扫描件已 OCR；视觉读取需另核对显式入口。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/gui-host/live-config.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/pdf-snapshot.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 最初给投研 Agent 接入 PDF 时，我们要解决的问题很朴素：基金招募说明书、指数编制文件和财务报告经常以 PDF 发布，Agent 不能只看搜索结果里的几句摘要，就声称分析过原始资料。
 
 所以第一版思路也很自然：取得文件，提取文字，把相关段落交给模型。

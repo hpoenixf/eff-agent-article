@@ -16,6 +16,9 @@ readingBrief:
 
 # The HTML Was Saved. Why Did Delivery Still Fail?
 
+> **Fundlix v2.2.2 public module · Report:** Report owns immutable originals and receipts. A file written before registration denial records both facts; registering a report is distinct from final Publication, with current permissions still checked. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/report.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/protected-output.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 > We went from isolated Python and a dedicated weekly-report generator to model-authored HTML and shared Artifact delivery. The hardest part was never the layout. It was ensuring that work spanning model, executor, provenance, storage and permission ultimately became a file the user **actually possessed and could open**.
 
 For a while we believed HTML report generation was almost finished.

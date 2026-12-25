@@ -21,6 +21,9 @@ import { withBase } from 'vitepress'
 
 <LearningPathNav />
 
+> **Fundlix v2.2.2 public module · Research Project:** Project fixes the material manifest, policy, approval and Run identity. An original answer can be handed off by identity without invoking a review model. The v0.24 workshop below is a fixed exercise, not a current account installation guide. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/research-project/eval-handoff.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/research-project.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 You give an Agent a short trial note: 64 units went in, 48 were usable, and the causes of the loss are not established. A useful outcome is not merely “75%.” You want a saved report that distinguishes the original facts from the calculation, refuses to invent a cause, and still opens after the process that produced it has exited. When the source changes tomorrow, you also want to know which report belongs to which version.
 
 **That is the project we build here: your own material in, a checkable report and a durable task out.** You will create a project, bind a question to a source snapshot, let a real model choose its steps, then combine retrieval and a bounded specialist check in a new task before inspecting continuation of unfinished work. The model is not following a prewritten tool transcript.

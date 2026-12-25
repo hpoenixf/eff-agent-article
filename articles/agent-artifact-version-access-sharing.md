@@ -14,6 +14,9 @@ readingBrief:
 
 # 报告已经生成，为什么还不能直接分享？
 
+> **Fundlix v2.2.2 公开模块 · Artifact / Revision：** Artifact 按原身份读取不可变文件及源引用；冷恢复验证原字节和附件，不把写出文件当正式发布，也不自动导出受限本地证据。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/store.mts) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/report-recovery-bundle.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 设想这样一个场景：Agent 为你生成了一份基金比较报告，你把它分享给同事。十分钟后，你补充了一个条件，Agent 又生成了一份报告，文件名仍然叫 `comparison.html`。
 
 同事第二次打开原链接，应该看到哪一份？如果你撤销分享，他还能不能继续下载？假如生成时界面报了超时，文件究竟没有保存，还是已经保存、只是回执没有回来？

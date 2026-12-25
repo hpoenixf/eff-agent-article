@@ -15,6 +15,9 @@ readingBrief:
 
 # CLI 返回了 JSON，为什么自动化还是读不懂？
 
+> **Fundlix v2.2.2 公开模块 · CLI：** 现行 CLI 保留历史示例入口，并把普通 Agent 入口与真实研究提交区分开。JSON 输出是调用者协议，不应通过 stderr 的最后一行猜测任务状态；检索实作可在进程退出后按原来源回读。 [固定源码](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/cli.mjs) · [对应测试](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/v04-cli.test.mjs)。此处为源码与测试定位，不是新一轮实测或生产验收。
+
+
 一个脚本请求读取不存在的报告，拿到非零退出码，便去解析命令的错误输出。它原本想告诉用户「这份报告不存在或无法读取」，最后却抛出自己的 JSON 语法错误。第一处失败是业务结果。第二处失败把第一处盖住了。
 
 在终端里，人会自然地跳过一行 Node.js 告警，去看下一行的业务错误。脚本没有这个常识。Fundlix 在 1.8.0 把结构化错误带进独立 CLI，到了 [1.9.0 的包说明](https://github.com/hpoenixf/fundlix/blob/v1.9.0/packages/cli/README.md)，有一句值得单独拿出来：Node 自己也可能向标准错误流写字。**应用恰好写出一条 JSON，不表示整条流恰好是一份 JSON。**

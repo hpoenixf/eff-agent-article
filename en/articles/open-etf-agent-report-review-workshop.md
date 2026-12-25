@@ -19,6 +19,9 @@ readingBrief:
 
 <LearningPathNav />
 
+> **Fundlix v2.2.2 public module · Report Review:** Review prepares a request against an exact report revision and saves independent advisory findings and references. Invalid output is not accepted as a finding; the saved original is not republished. The fixed workshop below retains its version limits. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/artifacts/review.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/report-review.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 Your agent has written its first report, and you can reopen it after closing the program. The natural next question is: **which statements in this report deserve another look?**
 
 Typing “check it more carefully” can help. But as reports grow, sources change, or someone else takes over, we need more precise answers. Which draft was checked? Which original passages were available? After a problem was identified, was the original report silently changed?

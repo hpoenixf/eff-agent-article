@@ -14,6 +14,9 @@ readingBrief:
 
 # Migrating Agent Sign-In Without Losing Research Identity or Permissions
 
+> **Fundlix v2.2.2 public module · Account Site:** Account Site is the authentication and workspace composition boundary: do not listen without prepared workspaces, and old sessions cannot replay after logout. Separate account projects and the PostgreSQL component do not imply automatic migration or Worker startup. Identity-provider migration below is a design discussion. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/account/postgres-workspace.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/account-site.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 Suppose I maintain a personal research site and a separate report reader. They originally had independent sign-in systems, but I now want a common identity provider. Changing the login page to OIDC is easy to demonstrate. If old reports already belong to a business ID, however, successful login does not prove the user can still open them.
 
 This is a synthetic migration scenario. Existing Fundlix account isolation is not the same as the proposed third-party sign-in.

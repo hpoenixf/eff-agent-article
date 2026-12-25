@@ -16,6 +16,9 @@ readingBrief:
 
 # A Research Agent Needs More Than Tools: How Model, Harness, and Loop Work Together
 
+> **Fundlix v2.2.2 public module · Runtime:** Runtime recovery follows the original checkpoint and tool receipts: after a sealed proposal, committed result or saved artifact, inspect the original fact first. Dispatch without an outcome remains unknown rather than replayable. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/runtime/recovered-history.mts) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/durable-runtime.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 > **A good research assistant does not merely search more. It changes its conclusion when the evidence demands it.** Consider a teaching example: we want to compare two funds, but a newly published report quotes holdings from six months ago. Should the assistant search again, revise the claim, or say the evidence is insufficient? This article draws on ETF Agent design experience. The scenario is illustrative, not a verbatim production trace.
 
 ## 1. The investor wants a judgment, not ten searches

@@ -15,6 +15,9 @@ readingBrief:
 
 # The CLI wrote JSON. Why can't my automation read it?
 
+> **Fundlix v2.2.2 public module · CLI:** The historical example CLI delegates to the ordinary Agent entry, separate from actual research submission. JSON is a caller contract, not a status guessed from the last stderr line; the retrieval exercise rereads original sources after exit. [Fixed source](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/src/cli.mjs) · [Related test](https://github.com/hpoenixf/fundlix/blob/3db704a74bb53e78c37a81c3f034fb5c7f88b7d4/test/v04-cli.test.mjs). These are source and test references, not a new run or production acceptance claim.
+
+
 A script asks for a report that does not exist. The process exits nonzero. The wrapper tries to decode the error and throws a JSON syntax exception of its own. Instead of “the report could not be read,” all the user sees is a parser error. A second failure has hidden the one they needed to know about.
 
 In an interactive terminal, a reader can skip a Node.js warning and look at the line below it. A parser cannot do that unless its author defines what to look for. Fundlix introduced structured errors in 1.8.0; a small detail in its [1.9.0 package README](https://github.com/hpoenixf/fundlix/blob/v1.9.0/packages/cli/README.md) explains the distinction. Node can write warnings to standard error too. **A program emitting one JSON record is not the same as its entire stderr stream being one JSON document.**
