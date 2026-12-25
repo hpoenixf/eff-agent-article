@@ -1,141 +1,132 @@
 ---
-title: "After a Watch Changes, What Happens to Yesterday’s Report and the Queued Alert?"
-description: "A website monitor and two Fundlix queries show how to preserve the reason for an alert, reject stale edits, replay a lost save receipt and decide which queued messages may still go out."
+title: "BABA and 09988 Are Both Alibaba. Why Recreate the Task?"
+description: "A watch switched from Hong Kong to US-listed Alibaba illustrates entity identity, mutable configuration and derived fields—and why replacing a task can be simpler than changing its identity."
 readingBrief:
   takeaways:
-    - "The subscription can survive a threshold change while each report retains the threshold that triggered it."
-    - "An edit revision detects a stale form, an identity epoch separates comparable observations, and an operation key recognizes a retry after a lost response."
-    - "Switching from A to B and back to A can leave an obsolete alert that matches the current target."
-    - "A final eligibility check protects messages not yet handed off; an unknown delivery outcome is not permission to resend."
+    - "One company can have different traded instruments; a securities watch cannot identify its target by company name alone."
+    - "Define the entity first, then distinguish immutable identity, mutable configuration and derived fields."
+    - "The domain defines shared identity constraints; a subsystem can add its own constraints, not weaken the shared ones."
+    - "Update settings when identity is unchanged; replace the task with a new ID when identity changes, keeping old history under the original task."
   appliesTo:
-    - "Developers building recurring research, monitoring and subscription management."
+    - "Developers designing watches, recurring research, or other editable business entities."
   notFor:
-    - "Readers looking for a market feed tutorial or measured email delivery rates."
+    - "Readers seeking investment advice or a complete implementation of asynchronous message delivery."
 ---
 
 <script setup>
 import { withBase } from 'vitepress'
 </script>
 
-# After a Watch Changes, What Happens to Yesterday’s Report and the Queued Alert?
+<span id="after-a-watch-changes-what-happens-to-yesterday-s-report-and-the-queued-alert"></span>
 
-Start with a teaching example. Yesterday stock A rose 4% and my watch sent an alert. Today I raised the threshold from 3% to 5%. Imagine opening yesterday’s record and reading this.
+# BABA and 09988 Are Both Alibaba. Why Recreate the Task?
 
-> Stock A reached the 5% threshold. Actual gain 4%.
+**BABA and 09988 are both tickers for Alibaba. Are they the same thing?**
 
-The stock never changed. A perfectly valid alert now looks like an arithmetic error. All the history page had to do was look up today’s settings while rendering yesterday’s event.
+If we are studying Alibaba as a company, they point to the same issuer. For a market watch, however, they are different instruments.
 
-Now suppose I switch the watch from A to B. Which stock gained 4% yesterday? An email about A is still in the queue. Should it go out?
+09988 is the HKD counter for ordinary shares traded in Hong Kong. BABA is an American depositary share (ADS) traded on the New York Stock Exchange; each ADS represents eight ordinary shares. Their quote currencies, price units and market sessions differ. Alibaba distinguishes the two in its [fiscal 2026 Form 20-F](https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm) and [investor information](https://www.alibabagroup.com/en-US/faqs-investor-information).
 
-## What can change within one subscription?
+Once I wanted to switch a watch for Hong Kong-listed Alibaba to US-listed Alibaba.
 
-Consider a fictional website monitor. Yesterday I asked for a notification after three consecutive failures. Site A failed exactly three times in a row. Today I raise the threshold to five to cut down on mail. When a colleague asks how many incidents A had this month, I still want a single timeline. When I open yesterday’s incident, I need to see that three failures were enough at the time.
+Initially it seemed like an ordinary edit. Both are Alibaba, so surely changing the ticker and time zone would do. But after editing, some text referred to US-listed Alibaba and other text still referred to the Hong Kong instrument. A field had been missed.
 
-If I switch the monitor to B, counting every incident under that subscription will no longer answer my colleague’s question.
+We could keep fixing the edit: update the missing copy, add another synchronization rule, and inspect other related fields, such as trading hours, currency and data sources. Each new field would create another opportunity to forget a dependency in that edit path.
 
-**Put the edited title next to yesterday’s event. Can a reader still tell what happened?** Then ask which events can still be counted together.
+Eventually I asked: **If the security being watched has changed, why insist on retaining the old watch task?**
 
-| Edit | Reading the past | Running the next check |
+<span id="what-can-change-within-one-subscription"></span>
+
+## First ask what the entity actually is
+
+What is a watch task, really?
+
+It is not a database row. It is an ongoing agreement to observe a particular security in a particular market, for a chosen metric, and notify the user when a condition is met.
+
+If I raise an alert threshold from 3% to 5%, the security and purpose remain the same. The agreement still holds; I just want fewer notifications. That is the same task.
+
+If I switch from Hong Kong-listed Alibaba to US-listed Alibaba, the observed instrument changes. The database ID could remain untouched, yet it would no longer represent the original agreement.
+
+<figure class="recurring-task-figure">
+<picture><source media="(max-width: 700px)" :srcset="withBase('/diagrams/recurring-task-identity/identity-en-mobile.svg')" /><img :src="withBase('/diagrams/recurring-task-identity/identity-en.svg')" alt="Alibaba has two distinct traded instruments: Hong Kong ordinary shares 09988 and US ADSs BABA. Changing a threshold from 3% to 5% keeps watch A; replacing the security stops A, retains its history and creates B." loading="lazy" /></picture>
+<figcaption><strong>Figure 1 · Changing a setting and changing the subject are different operations.</strong> <a class="diagram-original" :href="withBase('/diagrams/recurring-task-identity/identity-en.svg')">Open full diagram</a></figcaption>
+</figure>
+
+An ID is a reference, not the definition of what the entity is. The more important question is which conditions make us regard it as the same business object.
+
+One useful test is: **If a field changes, can yesterday's record still correctly belong to today's entity?**
+
+Yesterday's move in Hong Kong-listed Alibaba and today's move in US-listed Alibaba do not become a continuous watch history just because the task ID stayed the same. On the other hand, after a threshold change, yesterday's alert still belongs to the original security; it just needs to retain the threshold that applied at the time.
+
+This is also why we should not make every field immutable. Recreating the task for every threshold adjustment would needlessly split a valid history.
+
+## Separate identity from configuration
+
+Start with three categories of task fields:
+
+| Category | Watch-task examples | What happens on change |
 | --- | --- | --- |
-| Three consecutive failures become five | Keep yesterday’s threshold of three | Keep A’s subscription and apply five to new checks |
-| Replace an alias with the official name of the same endpoint | Keep the incident under A | Resolve the stable identifier before creating another monitor |
-| Switch from A to B | Count yesterday’s failure only against A | Start B with its own observations |
-| Switch from uptime to certificate expiry | Keep incident counts separate from days to expiry | Reconsider the baseline even if the domain is unchanged |
+| Identity | Market, canonical security identifier; the metric that defines a particular task | Replace the task when its identity changes |
+| Mutable configuration | Alert threshold, check frequency, display name | Update the existing task |
+| Derived information | Trading time zone, quote currency, security-specific text | Derive again from the new task's identity |
 
-Start with the target, purpose and data scope. Then identify any domain fields that change how a reader interprets old records. A ticker may need a market to identify a security. When a recurring research task changes sources, check whether coverage is comparable before reusing yesterday’s baseline.
+Completed execution records are a separate category. Yesterday's observation, triggering conditions, report and statistics are facts about past work, not fields to update with today's settings.
 
-An agent adds another wrinkle. Rephrasing “watch A” as “keep an eye on A” changes the prompt while the target may stay the same. “Switch to the other one” can change the target in a few words. Resolve stable identifiers where possible. When the reference is ambiguous, show the proposed target and ask the user to confirm.
+The classification is domain-dependent. Replacing an alias with the canonical code for the same traded instrument does not change its identity. Switching between providers that produce genuinely comparable observations need not require a new task either. Conversely, changing the metric to a non-comparable kind of observation may change the purpose even if the security stays the same.
 
-## Two questions to answer on save
+<span id="two-questions-to-answer-on-save"></span>
 
-A single management page can keep subscription S and retain each effective configuration as an immutable revision. Another design retires the old task and creates a linked successor when the target changes. The latter makes the boundary more obvious, but readers must locate history across two tasks, and scheduling, links and analytics must handle their relationship. For a continuous management entry point, the former fits better. Neither design can omit historical attribution.
+## Define immutability at two levels
 
-Use the first design below. Separate three identifiers instead of making one version counter answer every question:
+Leaving each form to decide which fields can change invites inconsistent rules. A watch implementation and a recurring research implementation might reach different conclusions about the same security.
 
-- **Subscription ID (S):** the management entry point for viewing, pausing and editing a recurring subscription, not the identity of each execution.
-- **Edit revision:** advances with every effective configuration save, including schedule, threshold and delivery settings. It protects concurrent edits and binds executions to configuration snapshots.
-- **Identity epoch:** advances when a change in target, purpose or data scope breaks comparability. Re-admitting the same named target produces a new epoch. This isolates comparison baselines and lets product policy revoke outstanding alerts from the previous epoch.
+I prefer two levels of invariants.
 
-For example, revisions 7 and 8 both monitor A and belong to epoch 1. Revision 9 switches to B and epoch 2; revision 10 switches back to A and epoch 3. The new A session cannot automatically inherit the old A session’s execution state. A user may explicitly aggregate several epochs by stable target to examine A’s long-term trend, but each historical detail retains its original revision and epoch. There is no need to invent an identifier for every field: record a separate boundary only where comparison or revocation really needs one.
+**The first level is the shared system or domain constraint.** For securities tasks, the market and canonical security identification together determine the traded instrument. The rightful domain owner should define this consistently across watches and research. A non-securities task has its own domain identity; do not invent irrelevant market fields for it.
 
-<figure class="recurring-task-figure">
-<picture><source media="(max-width: 700px)" :srcset="withBase('/diagrams/recurring-task-identity/identity-en-mobile.svg')" /><img :src="withBase('/diagrams/recurring-task-identity/identity-en.svg')" alt="Revisions 7 and 8 of subscription S monitor A in epoch 1. Revision 9 switches to B, epoch 2. Revision 10 switches back to A, epoch 3. Message M remains attributed to revision 8, epoch 1." loading="lazy" /></picture>
-<figcaption><strong>Figure 1 · Edit revisions and identity epochs advance separately</strong><br />Teaching model: sharing a management entry does not mean sharing an observation baseline. <a class="diagram-original" :href="withBase('/diagrams/recurring-task-identity/identity-en.svg')">Open full-size diagram</a></figcaption>
-</figure>
-
-An execution record should be able to resolve its subscription, revision, epoch and safe configuration summary, keeping the observation, trigger reason, original report reference and a separate delivery state. History reads the snapshot rather than interpreting today’s prompt. If a legacy row has no reliable snapshot, display an explicit “Earlier task; target unconfirmed” label and preserve its report link rather than filling the gap with the current title.
-
-These are proposed design semantics, not a claim that every field already exists in Fundlix.
-
-Two people open revision 7 of S, which monitors A. Lin changes the check time to nine and saves revision 8. Chen still has revision 7 open and wants to switch to B.
-
-**Which revision did Chen edit?** A target check alone would pass because A is still A. Submitting the entire old form would undo Lin’s change. Check authorization and the expected revision, write the configuration and switch the current revision in one transaction. On a stale write, show Chen the latest settings for review. [HTTP If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) can carry the precondition. A [database transaction](https://www.postgresql.org/docs/current/tutorial-transactions.html) can preserve the previous configuration if the switch fails.
-
-**Has the service already applied this save?** Chen refreshes the form, keeps the nine o’clock slot and submits operation K to move from revision 8 to 9. The database commits just as the connection drops. The retry still expects revision 8. Checking the current revision first would report a conflict for an operation that succeeded.
-
-After checking authorization, look up K within the user and workspace. For the same payload, return the original receipt “S, 8 → 9, A → B.” Reject a different payload under K. Only a new operation needs the expected-revision check. Enforce key uniqueness and commit the change and receipt together so concurrent retries apply the change once. [AWS on idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) explains why identical parameters alone cannot establish intent.
-
-## By the time the worker picks up the email, A is back
-
-Pause the sender and try the following sequence. Assume switching targets revokes alerts for the previous target that have yet to reach the delivery channel.
-
-| Time | Event |
-| --- | --- |
-| 08:58 | Revision 8 watches A and queues email M |
-| 09:00 | Revision 9 switches to B |
-| 09:02 | Revision 10 switches back to A |
-| 09:03 | Resume the sender and pick up M |
-
-The recipient matches. The subscription is still S. The target is A again. All three comparisons pass, yet M lost permission to go out at nine.
-
-This is a classic A→B→A problem: the current value happens to equal the earlier one, but the intervening transition still matters. Comparing only the site name admits M incorrectly. Requiring every notification’s edit revision to equal the current revision instead rejects legitimate messages queued before a rename or schedule change.
-
-The identity epoch distinguishes those cases. M belongs to epoch 1 while the current epoch is 3; it is no longer eligible even though both targets are A. A cosmetic rename advances the revision without changing the epoch, so pending alerts can still qualify. An equivalent implementation can record the earliest eligible revision since a transition, but an explicit epoch is easier to read when later grouping observations.
-
-Threshold changes need a product decision. Two choices make sense: apply the new threshold only to future observations while delivering old events under their original rules; or, when the user expects fewer messages immediately, requalify unsent events under the new threshold. In the latter case, keep the original 4% observation and trigger reason, and add a delivery outcome such as “withheld after threshold increase.” Neither policy rewrites the original report or transfers a baseline across epochs.
-
-Unsubscribing, revoking recipient authorization and replacing a target are not merely parameter changes: new notifications cannot borrow expired permissions. If the user explicitly requests one final summary before retiring an old watch, record that scoped exception and its expiry rather than letting the model infer it from an ambiguous edit.
-
-## Enforce cancellation where the side effect happens
-
-A check can take minutes from trigger to email delivery, perhaps across a process restart. Cancelling alerts only when the task is saved misses emails that an old execution queues later. Checking identity only when research begins also fails because the user can edit during research.
+**The second level is additional subsystem constraints.** A watch can also identify its observation metric. Recurring research can identify its topic, purpose or measurement basis. A subsystem can add invariants, but it must not weaken the shared domain constraints.
 
 <figure class="recurring-task-figure">
-<picture><source media="(max-width: 700px)" :srcset="withBase('/diagrams/recurring-task-identity/delivery-en-mobile.svg')" /><img :src="withBase('/diagrams/recurring-task-identity/delivery-en.svg')" alt="Bind the version and epoch at trigger. At pickup, skip obsolete work that has not started. Running work keeps its original report, but delivery checks eligibility again before handoff. If a handoff outcome is unknown, keep the original delivery identifier rather than resend." loading="lazy" /></picture>
-<figcaption><strong>Figure 2 · Cancellation checks and channel handoff are different boundaries</strong><br />Teaching path: report attribution remains unchanged while delivery eligibility may change. <a class="diagram-original" :href="withBase('/diagrams/recurring-task-identity/delivery-en.svg')">Open full-size diagram</a></figcaption>
+<picture><source media="(max-width: 700px)" :srcset="withBase('/diagrams/recurring-task-identity/delivery-en-mobile.svg')" /><img :src="withBase('/diagrams/recurring-task-identity/delivery-en.svg')" alt="Shared securities identity plus subsystem-specific identity fields determines if the task remains the same entity. Mutable settings include threshold, time and display name. Same identity updates in place; changed identity stops the old task and creates a new one." loading="lazy" /></picture>
+<figcaption><strong>Figure 2 · Domain and subsystem define identity; the editor follows one rule.</strong> <a class="diagram-original" :href="withBase('/diagrams/recurring-task-identity/delivery-en.svg')">Open full diagram</a></figcaption>
 </figure>
 
-Use three different decisions, not three new scheduling systems:
+When the system receives an edit request, it can apply a common decision: update permitted configuration if identity is unchanged; enter the replacement flow if it changes. A model should not guess that two similar strings refer to the same instrument, and every form should not need its own synchronization logic. Clarify ambiguous targets with the user first.
 
-1. **Trigger and pickup:** bind the effective revision and epoch when enqueueing work. On pickup, skip cancelled or obsolete work that has not started, avoiding unnecessary research.
-2. **Report persistence:** if an old check was already running and finishes after the switch, the result still belongs to its original revision. Write the historical observation of A under its original conditions, without mixing it into B’s baseline or deleting its report to cancel mail.
-3. **Before handoff:** claim a pending message under the same delivery identifier. In a transaction, check that the delivery state, identity epoch, recipient authorization and applicable policy still permit sending, and record the handoff attempt. Recovery and retry must recheck eligibility rather than treat a previous claim as permanent permission.
+<span id="by-the-time-the-worker-picks-up-the-email-a-is-back"></span>
 
-There is still a gap between the final check and external acceptance. If the user switches during that gap, a database transaction cannot recall a request already handed to the mail provider. Holding an edit lock across a network request is unwise, too: a timeout or process exit still cannot prove the provider never received it. For a stricter business guarantee, acknowledgement can wait until every in-flight handoff from the old epoch has settled, ensuring no further old notification is handed to the channel after the edit is acknowledged. A message already accepted by the mail provider may still arrive later. To promise that a user will never receive an old notification after acknowledgement, wait for verifiable final delivery or successful cancellation, not merely the end of a send request. If the channel cannot establish that outcome, do not make the promise; be explicit about the handoff boundary and the cost of waiting or reduced availability.
+## Why replacing the task is simpler
 
-Ordinary asynchronous notifications should therefore distinguish “withheld,” “handed off” and “handoff outcome unknown.” If the receipt is lost, retain the delivery identifier and unknown state rather than blindly resending. Verify separately whether the provider can accept that identifier idempotently. See [The Daily Brief Is Ready. Why Not Just Send the Email Again?](./agent-app-email-delivery.md#the-daily-brief-is-ready-why-not-just-send-the-email-again)
+Back to Alibaba. Once the user confirms the replacement, stop task A, which watches Hong Kong-listed Alibaba, and create task B for US-listed Alibaba.
 
-## Following one record through Fundlix
+B receives a new ID. The new identity determines derived information, data scope and applicable permissions; it begins with its own baseline. If previously chosen settings such as threshold and frequency still apply, explicitly use them as configuration for the new task, rather than blindly carrying over A's history, baseline, authority and execution state.
 
-The stock, sites and timeline above are teaching examples. Two places in the Fundlix recurring research code make the design questions concrete.
+The user does not need to delete a task on one page and create it on another. The interface can offer one “change security” action, with the service stopping and creating in one transaction. If creation fails, the original task remains active; retrying the same request should not create two tasks.
 
-Start with history. At [revision d8d4b5d, the occurrence writer](https://github.com/hpoenixf/fundlix/blob/d8d4b5d83cad6183878da3ccf01ea866fe8cf101/src/gui-host/daily-postgres.mts#L418-L441) saves the question and its revision. The [management view](https://github.com/hpoenixf/fundlix/blob/d8d4b5d83cad6183878da3ccf01ea866fe8cf101/src/gui-host/daily-watch.mts#L154-L196) exposes the current question on the watch. Its history entries include run identifiers but omit the question revision at execution. [Issue #996](https://github.com/hpoenixf/fundlix/issues/996) tracks that gap alongside stale edits and retries. A reader should be able to identify the old target in the list and open the original report without exposing the full internal prompt.
+Historical attribution becomes straightforward. A's reports remain under A. If the user later changes back to Hong Kong-listed Alibaba, create task C rather than reviving A. History can still be queried by security, but the execution state of A, B and C remains separate.
 
-Then look at [the eligibility queries for ordinary mail and a brief copy](https://github.com/hpoenixf/fundlix/blob/d8d4b5d83cad6183878da3ccf01ea866fe8cf101/src/gui-host/daily-postgres.mts#L509-L541). Just a few lines apart, the latter compares question revisions while the former checks recipient versions and other conditions but omits that comparison. Knowing I am still the recipient tells you little about whether I still want alerts about A. [Issue #995](https://github.com/hpoenixf/fundlix/issues/995) describes the risk to reproduce. The code alone cannot establish that an obsolete email reached anyone in production.
+<span id="enforce-cancellation-where-the-side-effect-happens"></span>
 
-For regression tests, use an independent synthetic watch, replace its delivery channel with a per-message invocation counter, and pause the process at several points. One timeline covers only one ordering, so check these scenarios separately:
+A completed report belongs to the old task. Recheck eligibility before handing an obsolete pending alert to an email provider. A request already handed off or whose outcome is unknown cannot be guaranteed recalled or blindly resent simply because the task was replaced. We do not need a task-generation scheme just to retain one ID across three naturally distinct lifetimes.
 
-| When the edit occurs | Expected observation |
-| --- | --- |
-| Another edit succeeds before a stale form is saved | Reject the stale write; a retry of an already committed save returns its original receipt |
-| The old check has not started | Skip unnecessary work; the current epoch still runs normally |
-| Old research is claimed but unfinished | Preserve the old report’s attribution; no channel call for the old epoch’s pending email |
-| Old mail is claimed but not handed off | Recheck fails and records “withheld”; the new epoch still sends once |
-| Channel accepts the request but the receipt is lost | Preserve the original identifier and unknown outcome; do not redeliver on the assumption it failed |
+<span id="following-one-record-through-fundlix"></span>
 
-For the A→B→A example, expect zero channel calls for M. Then trigger a fresh alert under revision 10 and expect exactly one call. **A completely disabled sender would pass the first assertion.** History must also locate the original report from an old event. Hiding old records is not a valid fix for misattribution. These are proposed regression scenarios, not completed test results.
+## Turn the idea into a design habit
 
-The goal is neither to make every edit succeed nor to erase the old task everywhere at once. Editing, execution, history and delivery must each respect the correct identity boundary. Only then can a small settings change leave yesterday’s facts intact.
+The next time you design an editable business entity, ask four questions before defining its interface:
+
+1. What is this entity? Which object, purpose or measurement basis does it represent?
+2. Which fields define identity, and which only describe how it works?
+3. Which constraints belong to the shared domain, and which should the subsystem add?
+4. If identity changes, would stopping the old entity and creating a new one be simpler than maintaining more interdependent state under the original ID?
+
+This applies beyond securities watches, including website monitoring and scheduled research. It does not require every business object to be immutable; it protects the meaning of the entity and facts that have already occurred.
+
+Fundlix tracks this design principle in its public issues: [entity identity and configuration boundaries #1005](https://github.com/hpoenixf/fundlix/issues/1005), [editing watches #996](https://github.com/hpoenixf/fundlix/issues/996) and [pending alerts for old tasks #995](https://github.com/hpoenixf/fundlix/issues/995). These are open design and verification tasks, not evidence that this replacement design is already deployed.
+
+This is a concrete application of the [smallest sufficient mechanism](/en/principles#principle-6) and of [differentiated interface stability](/en/principles#method-7).
+
+**Define what an entity is before deciding which fields can be changed.** Sometimes creating a new entity is not a blunt workaround; it is the most faithful and simplest design.
 
 <style scoped>
 .recurring-task-figure { margin: 26px 0; }
