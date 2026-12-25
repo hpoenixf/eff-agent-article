@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
+- 2026-12-25 · Updated · [Full Marks. Still Blocked.](en/articles/fundlix-eval-score-is-not-verdict.md)
 - 2026-12-24 · Updated · [Where Did 4.31% Come From? Fundlix Data, from Source to Report](en/articles/fundlix-data-source-to-report-panorama.md)
 - 2026-12-23 · Updated · [Agent Engineering Suite: Connecting Requirements to Release](en/articles/agent-engineering-suite.md)
-- 2026-12-23 · Updated · [From Ten Live Questions to a Release: The Fundlix Eval Evidence Trail](en/articles/fundlix-eval-release-evidence-panorama.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 

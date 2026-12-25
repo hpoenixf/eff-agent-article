@@ -52,9 +52,9 @@
 
 ## 最近更新
 
+- 2026-12-25 · 更新 · [这道题拿了满分，为什么还没通过？](articles/fundlix-eval-score-is-not-verdict.md)
 - 2026-12-24 · 更新 · [4.31% 的来路：Fundlix Data 从数据源到研究报告](articles/fundlix-data-source-to-report-panorama.md)
 - 2026-12-23 · 更新 · [验收记录全部通过，为什么交付的仍可能不是正确的软件？](articles/agent-engineering-suite.md)
-- 2026-12-23 · 更新 · [从十道真题到一次发版：Fundlix Eval 的证据链](articles/fundlix-eval-release-evidence-panorama.md)
 
 仅预览最近三篇，按中文正文在 main 的可见内容变更排序，同一文章不因双语重复计入。日期是仓库内容更新日期，不代表首次创作或线上部署时间。**[完整文章与历史排序 →](https://hpoenixf.com/fundlix-article/catalog)**
 
