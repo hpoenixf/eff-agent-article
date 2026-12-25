@@ -8,7 +8,7 @@ export const tagDefinitions = [
   { id: 'application', zh: '部署运维', en: 'Deployment & Operations', path: 'application' },
   { id: 'finance', zh: '金融', en: 'Finance', path: 'fintech' },
   { id: 'panorama', zh: '全景', en: 'Panorama', path: 'panorama' },
-  { id: 'open-source', zh: '开源', en: 'Open source', path: 'open-etf-agent' }
+  { id: 'open-source', zh: '开源', en: 'Open source', path: 'fundlix' }
 ]
 
 export function canonicalArticleLinks(markdown, canonical) {

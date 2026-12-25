@@ -54,4 +54,4 @@ readingBrief:
 
 延伸阅读：[RAG 全链路：从文档入库到可引用回答](agent-knowledge-retrieval-end-to-end.md) · [工具查到的数据，为什么不一定要给大模型看？](tool-results-outside-model-context.md)
 
-如果这篇文章帮你找到了排查方向，欢迎给技术文集点个 Star。[ETF Agent 技术文集](https://github.com/hpoenixf/fundlix-article)
+如果这篇文章帮你找到了排查方向，欢迎给技术文集点个 Star。[Fundlix 技术文集](https://github.com/hpoenixf/fundlix-article)

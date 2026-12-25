@@ -304,4 +304,4 @@ Embedding that judgment in our development workflow means the next coding agent 
 
 This experience complements [Moving Beyond the Bug-Fixing Loop](https://hpoenixf.com/fundlix-article/en/articles/032-ai-development-from-bug-loop-to-task-convergence), [Why Saved HTML Can Still Fail Delivery](https://hpoenixf.com/fundlix-article/en/articles/agent-html-evolution-challenges), and [Specs and Evidence in Agent Engineering](https://hpoenixf.com/fundlix-article/en/articles/026-agent-spec-evidence-workflow). A companion essay, [Why Retired Engineering Knowledge Still Directs Coding Agents](https://hpoenixf.com/fundlix-article/en/articles/027-agent-context-document-history), addresses the other half of long-term engineering evolution.
 
-Explore the [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). If these case studies are useful, consider giving the project a **Star**.
+Explore the [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article). If these case studies are useful, consider giving the project a **Star**.

@@ -10,7 +10,7 @@ const history = new Map(ids.slice(0,4).map((id,i)=>['articles/'+id+'.md',{timest
 const zh=renderReadme('zh',history),en=renderReadme('en',history)
 test('bilingual entrypoints and generator blocks',()=>{
  assert.match(zh,/\(https:\/\/github.com\/hpoenixf\/fundlix-article\/blob\/main\/README.en.md\)/);assert.match(en,/\(README.md\)/)
- for(const text of [zh,en]) { assert.doesNotMatch(text,/\{\{[A-Z]+\}\}/); assert.match(text,/catalog/); assert.match(text,/open-etf-agent/);assert.match(text,/production|生产/) }
+ for(const text of [zh,en]) { assert.doesNotMatch(text,/\{\{[A-Z]+\}\}/); assert.match(text,/catalog/); assert.match(text,/hpoenixf\.com\/fundlix-article\/(?:en\/)?fundlix[)#]/); assert.doesNotMatch(text,/hpoenixf\.com\/fundlix-article\/(?:en\/)?open-etf-agent[)#]/);assert.match(text,/production|生产/) }
  assert.equal(updateRecentModules(zh),zh)
 })
 test('three recent source identities with honest empty and shorter histories',()=>{

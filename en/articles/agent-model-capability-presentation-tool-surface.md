@@ -194,4 +194,4 @@ Tool Surface applies [principle 2, “Complexity belongs with its rightful owner
 
 Further reading: [MCP Host: From Connecting a Service to Using Its Tools](https://hpoenixf.com/fundlix-article/articles/mcp-host-from-discovery-to-consumption) · [Model, Runtime, MCP and Skill Responsibilities](https://hpoenixf.com/fundlix-article/articles/agent-model-runtime-mcp-skill-boundaries) · [Code Is Cheaper; Why Are Systems Harder to Evolve?](https://hpoenixf.com/fundlix-article/articles/code-cheaper-systems-harder-to-evolve)
 
-More independent engineering cases: [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). If these evolution problems look familiar, feel free to read, discuss, or Star the repository.
+More independent engineering cases: [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article). If these evolution problems look familiar, feel free to read, discuss, or Star the repository.

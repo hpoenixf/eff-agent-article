@@ -172,4 +172,4 @@ The model behavior is synthetic. This checks durable Run cancellation and reject
 
 [Durable human response adoption](https://hpoenixf.com/fundlix-article/en/articles/agent-durable-human-interaction-response-adoption) explains the human-interaction admission boundary; [scheduled research](https://hpoenixf.com/fundlix-article/en/articles/agent-autonomous-scheduled-research) describes long-lived scheduled-Task obligations; and [asynchronous delivery](https://hpoenixf.com/fundlix-article/en/articles/agent-asynchronous-research-time-bound-delivery) explains conversation-event notifications and History.
 
-Read more in [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article), and Star the repository to follow the series.
+Read more in [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article), and Star the repository to follow the series.

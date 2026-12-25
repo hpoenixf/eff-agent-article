@@ -166,4 +166,4 @@ A small personal Agent does not need an abstraction platform for every supplier 
 - [Memory: Saving, Recall, and Forgetting](026-agent-memory-forget-durable-effects.md): a concrete treatment of method changes and data-use protection.
 - [Stability and evolution by interface](/en/principles#method-7): the principle index.
 
-This article is part of [ETF Agent Engineering Notes](/en/catalog). Share examples in the [public GitHub collection](https://github.com/hpoenixf/fundlix-article), or consider a Star if it helps your work.
+This article is part of [Fundlix Engineering Notes](/en/catalog). Share examples in the [public GitHub collection](https://github.com/hpoenixf/fundlix-article), or consider a Star if it helps your work.

@@ -17,7 +17,7 @@ readingBrief:
 
 # An Agent-Owned Research Harness and LangGraph: A Historical Comparison
 
-> **Reading scope:** This essay retains earlier architecture design and historical examples. Verify the current public Fundlix modules, source and review limits in the [six-layer module map](/en/open-etf-agent#module-map). Do not promote responsibilities in the earlier diagram or framework experiments into current implemented modules. See the [fixed earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/en/articles/etf-agent-vs-langgraph.md).
+> **Reading scope:** This essay retains earlier architecture design and historical examples. Verify the current public Fundlix modules, source and review limits in the [six-layer module map](/en/fundlix#module-map). Do not promote responsibilities in the earlier diagram or framework experiments into current implemented modules. See the [fixed earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/en/articles/etf-agent-vs-langgraph.md).
 
 ETF Agent has a direct history with LangGraph: we once used LangGraph.js to organize our research loop, then removed that layer.
 

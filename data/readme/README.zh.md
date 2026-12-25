@@ -55,7 +55,7 @@
 
 {{VERSIONS}}
 
-这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/fundlix-article/open-etf-agent) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
+这里链接 GitHub 正式发布，不代表已部署到生产，也不为全系统重新认证。**[全部 GitHub Release](https://github.com/hpoenixf/fundlix/releases) · [历史快照与资格说明](https://hpoenixf.com/fundlix-article/fundlix) · [项目 Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
 ### 最近三个模块阅读
 
@@ -63,7 +63,7 @@
 {{MODULES}}
 <!-- open-etf-recent-modules:end -->
 
-以上按公开模块演进与既有覆盖证据选取，不按文章日期排序。机制文章、有限实现、离线验证、真实模型验收和站点发布是不同事实；完整边界见[文章与代码对应说明](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/articles-and-code.zh-CN.md)。
+以上按公开模块演进与既有覆盖证据选取，不按文章日期排序。机制文章、有限实现、离线验证、真实模型验收和站点发布是不同事实；完整边界见[文章与代码对应说明](https://github.com/hpoenixf/fundlix/blob/main/docs/articles-and-code.zh-CN.md)。
 
 ## 本地开发与贡献
 

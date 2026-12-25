@@ -219,4 +219,4 @@ flowchart TD
 
 [2] PostgreSQL，[JSON Types](https://www.postgresql.org/docs/18/datatype-json.html)。对象键的逻辑同一性与原始字符串同一性不能混淆。
 
-相关基础：[Subagent：从上下文隔离到专业化协作](agent-subagent-context-specialization.md)。下一篇：[AI 投研不能只有支持意见](investment-perspectives-and-thesis-falsification.md)。更多项目文章见 [ETF Agent 文集](https://github.com/hpoenixf/fundlix-article)，欢迎 Star 关注后续架构演进。
+相关基础：[Subagent：从上下文隔离到专业化协作](agent-subagent-context-specialization.md)。下一篇：[AI 投研不能只有支持意见](investment-perspectives-and-thesis-falsification.md)。更多项目文章见 [Fundlix 文集](https://github.com/hpoenixf/fundlix-article)，欢迎 Star 关注后续架构演进。

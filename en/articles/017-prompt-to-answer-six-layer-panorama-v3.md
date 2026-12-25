@@ -18,7 +18,7 @@ readingBrief:
 
 # From a Question to a Visible Answer: The Six-Layer Agent Request Lifecycle
 
-> **Reading scope:** This essay retains earlier architecture design and historical examples. Verify the current public Fundlix modules, source and review limits in the [six-layer module map](/en/open-etf-agent#module-map). Do not promote responsibilities in the earlier diagram or framework experiments into current implemented modules. See the [fixed earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/en/articles/017-prompt-to-answer-six-layer-panorama-v3.md).
+> **Reading scope:** This essay retains earlier architecture design and historical examples. Verify the current public Fundlix modules, source and review limits in the [six-layer module map](/en/fundlix#module-map). Do not promote responsibilities in the earlier diagram or framework experiments into current implemented modules. See the [fixed earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/en/articles/017-prompt-to-answer-six-layer-panorama-v3.md).
 
 <LearningPathNav />
 

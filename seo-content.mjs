@@ -123,7 +123,7 @@ export function landingStructuredData({ relativePath, title, description, canoni
       inLanguage: [READER_LANGUAGES.zh, READER_LANGUAGES.en]
     }
   }
-  if (!['catalog.md', 'recommended.md', 'principles.md', 'open-etf-agent.md', 'panorama.md'].includes(page)) return null
+  if (!['catalog.md', 'recommended.md', 'principles.md', 'fundlix.md', 'panorama.md'].includes(page)) return null
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',

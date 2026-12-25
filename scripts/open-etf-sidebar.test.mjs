@@ -8,7 +8,10 @@ for (const language of ['zh', 'en']) test(`${language} topic sidebar follows the
   const groups = topicGroups(language)
   const links = sidebar.flatMap(item => item.items || [item])
   const articles = links.filter(item => item.link.includes('/articles/'))
-  assert.deepEqual(articles.map(item => item.link), groups.flatMap(group => group.articles.map(article => article.href)))
+  // The guide has one explicit workshop CTA before the canonical map; validate it separately.
+  const expectedWorkshop = (language === 'en' ? '/en' : '') + '/articles/open-etf-agent-research-project-workshop'
+  assert.deepEqual(sidebar[1].items.filter(item => item.link.includes('/articles/')).map(item => item.link), [expectedWorkshop])
+  assert.deepEqual(articles.map(item => item.link), [expectedWorkshop, ...groups.flatMap(group => group.articles.map(article => article.href))])
   assert.equal(new Set(articles.map(item => item.link)).size, articles.length)
   assert.deepEqual(sidebar.slice(2, 2 + groups.length).map(item => item.text), groups.map(group => group.title))
   assert.ok(sidebar.slice(2, 2 + groups.length).every(item => item.collapsed && item.items.every(child => !child.items)))
@@ -21,8 +24,8 @@ for (const language of ['zh', 'en']) test(`${language} topic sidebar follows the
 })
 test('only the two topic routes override existing locale navigation', () => {
   const config = readFileSync(new URL('../.vitepress/config.mts', import.meta.url), 'utf8')
-  assert.match(config, /'\/open-etf-agent': openEtfSidebar\('zh'\)/)
-  assert.match(config, /'\/en\/open-etf-agent': openEtfSidebar\('en'\)/)
+  assert.match(config, /'\/fundlix': openEtfSidebar\('zh'\)/)
+  assert.match(config, /'\/en\/fundlix': openEtfSidebar\('en'\)/)
   assert.match(config, /'\/': \[/)
   assert.match(config, /'\/en\/': \[/)
   assert.match(config, /\.\.\.readingSidebar/)

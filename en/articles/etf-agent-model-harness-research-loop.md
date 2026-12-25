@@ -128,4 +128,4 @@ A good investment-research Agent need not know every answer. It should recognize
 
 [Six-layer panorama V3](/en/articles/017-prompt-to-answer-six-layer-panorama-v3) · [Financial evidence chain (Chinese original)](/articles/financial-agent-trustworthy-evidence-chain) · [Research results and provenance](/en/articles/tool-results-outside-model-context) · [Asynchronous research and delivery](/en/articles/agent-asynchronous-research-time-bound-delivery)
 
-[ETF Agent engineering essays on GitHub](https://github.com/hpoenixf/fundlix-article) · If these design choices are useful, consider giving the repository a Star.
+[Fundlix engineering essays on GitHub](https://github.com/hpoenixf/fundlix-article) · If these design choices are useful, consider giving the repository a Star.

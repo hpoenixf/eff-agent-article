@@ -164,4 +164,4 @@ For the three documents, the judgment is straightforward: compare what was read,
 
 See [principle 4: local failure scope](/en/principles#principle-4) and [method 2: responsibility and rejection review](/en/principles#method-2). For further investigation, read [failure diagnosis](agent-failure-is-a-boundary-problem.md) and [testing and evaluation](honest-agent-evaluation.md).
 
-More essays are available at the [ETF Agent reading site](https://hpoenixf.com/fundlix-article/). Examples and counterarguments are welcome through the [GitHub collection](https://github.com/hpoenixf/fundlix-article); consider a Star if it helps.
+More essays are available at the [Fundlix reading site](https://hpoenixf.com/fundlix-article/). Examples and counterarguments are welcome through the [GitHub collection](https://github.com/hpoenixf/fundlix-article); consider a Star if it helps.

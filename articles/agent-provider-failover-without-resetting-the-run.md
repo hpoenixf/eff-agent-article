@@ -278,4 +278,4 @@ Child 是父研究派生的子执行，不是新开一项没有约束的任务�
 
 **延伸阅读：** [Agent 供应商模块精讲：为什么统一接口之后，还需要共享准入](agent-provider-architecture-and-admission.md)。
 
-本文收录于 [ETF Agent 工程手记](https://github.com/hpoenixf/fundlix-article)。欢迎 Star，持续阅读 Agent 架构与工程实践。
+本文收录于 [Fundlix 工程手记](https://github.com/hpoenixf/fundlix-article)。欢迎 Star，持续阅读 Agent 架构与工程实践。

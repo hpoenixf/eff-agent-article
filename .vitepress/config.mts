@@ -17,8 +17,8 @@ const readingSidebar = buildReadingSidebar(collections)
 const englishSidebar = buildReadingSidebar(englishCollections, { pathFor: englishArticlePath, english: true })
 
 export default defineConfig({
-  // GitHub-only bilingual README and editorial templates are not reading-site routes.
-  srcExclude: ['README.en.md', 'data/readme/**'],
+  // GitHub-only editorial sources and locally generated test fixtures are never reader routes.
+  srcExclude: ['README.en.md', 'data/readme/**', 'test-output/**'],
   locales: {
     root: { label: '简体中文', lang: READER_LANGUAGES.zh },
     en: {
@@ -30,13 +30,13 @@ export default defineConfig({
       themeConfig: {
         nav: [{ text: 'All articles', link: '/en/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: 'https://hpoenixf.com/fundlix/' }],
         sidebar: {
-          '/en/open-etf-agent': openEtfSidebar('en'),
+          '/en/fundlix': openEtfSidebar('en'),
           '/en/': [
           { text: 'All articles', link: '/en/catalog' },
           ...englishSidebar,
           { text: 'Tag topics', collapsed: true, items: [
             { text: 'Finance', link: '/en/fintech' },
-            { text: 'Open source · Fundlix', link: '/en/open-etf-agent' },
+            { text: 'Open source · Fundlix', link: '/en/fundlix' },
             { text: 'Panorama', link: '/en/panorama' }
           ] },
           { text: 'More pages', collapsed: true, items: [
@@ -186,13 +186,13 @@ export default defineConfig({
     siteTitle: 'Fundlix / Notes',
     nav: [{ text: '全部文章', link: '/catalog' }, { text: 'About', link: '/about' }, { text: 'Fundlix', link: 'https://hpoenixf.com/fundlix/zh-CN/' }],
     sidebar: {
-      '/open-etf-agent': openEtfSidebar('zh'),
+      '/fundlix': openEtfSidebar('zh'),
       '/': [
       { text: '全部文章', link: '/catalog' },
       ...readingSidebar,
       { text: '标签专题', collapsed: true, items: [
         { text: '金融', link: '/fintech' },
-        { text: '开源 · Fundlix', link: '/open-etf-agent' },
+        { text: '开源 · Fundlix', link: '/fundlix' },
         { text: '全景', link: '/panorama' }
       ] },
       { text: '独立页面', collapsed: true, items: [

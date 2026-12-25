@@ -265,6 +265,6 @@ Research Needs helps avoid confusing tool activity with progress or a polished f
 
 *Implementation scope: this article draws on October 2026 code, engineering articles, and scoped verification records. Examples and cost figures are illustrative where indicated. The existence of working-note maintenance, a reviewer, or provider-free checks does not certify real investment-research quality or production effectiveness.*
 
-[Read the Chinese edition](https://hpoenixf.com/fundlix-article/articles/agent-thinking-fast-slow-research-needs) · [ETF Agent Engineering Notes on GitHub](https://github.com/hpoenixf/fundlix-article)
+[Read the Chinese edition](https://hpoenixf.com/fundlix-article/articles/agent-thinking-fast-slow-research-needs) · [Fundlix Engineering Notes on GitHub](https://github.com/hpoenixf/fundlix-article)
 
 If this perspective helped you think differently about agent research, a GitHub star is welcome. The collection explores the design and practice of research systems.

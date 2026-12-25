@@ -26,3 +26,5 @@ The English and Chinese introduction pages embed a clickable SVG. Each module op
 5. If the personal blog also embeds a fixed article-source release, update its own approved source pin and verify both language pages and artwork using its existing `reader-release.mjs` workflow. Keep old URLs and frozen editions intact. State exact sampled browser coverage; a static href check is not a real click.
 
 This is a reviewed cross-repository import and editorial boundary, not a new unattended publishing service. Future changes still follow the current authorization and STOP boundaries.
+
+The canonical bilingual diagram surfaces are `fundlix.md` and `en/fundlix.md`; the prior `open-etf-agent.md` routes are compatibility notices preserving the original fragments, not second diagram sources.

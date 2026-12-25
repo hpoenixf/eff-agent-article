@@ -164,5 +164,5 @@ Further reading: [Asynchronous research timing and offline delivery](agent-async
 <!-- agent-article-sync:guidance:start -->
 ## Further reading and discussion
 
-Read the published [English article](https://hpoenixf.com/fundlix-article/en/articles/agent-background-research-collaborative-experience) and [Chinese original](https://hpoenixf.com/fundlix-article/articles/agent-background-research-collaborative-experience). For more engineering examples, see the [ETF Agent article collection](https://github.com/hpoenixf/fundlix-article); GitHub Stars are welcome.
+Read the published [English article](https://hpoenixf.com/fundlix-article/en/articles/agent-background-research-collaborative-experience) and [Chinese original](https://hpoenixf.com/fundlix-article/articles/agent-background-research-collaborative-experience). For more engineering examples, see the [Fundlix article collection](https://github.com/hpoenixf/fundlix-article); GitHub Stars are welcome.
 <!-- agent-article-sync:guidance:end -->

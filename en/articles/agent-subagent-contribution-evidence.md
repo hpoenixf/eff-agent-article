@@ -140,4 +140,4 @@ At the next multi-agent review, choose one important conclusion rather than coun
 
 Further reading: [Subagents: Context Isolation and Specialization](agent-subagent-context-specialization.md) · [trace-completeness case in the observability panorama](025-agent-langfuse-from-trace-to-trustworthy-observability.md#complete-query-results-do-not-prove-complete-capture) · [Attributing Report Costs](agent-personal-credits-shadow-accounting.md#what-does-an-agent-generated-report-actually-cost)
 
-More cases are available in [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). Star the collection to support this work.
+More cases are available in [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article). Star the collection to support this work.

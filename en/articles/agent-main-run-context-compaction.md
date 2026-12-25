@@ -142,4 +142,4 @@ This is the concrete application of [principle 5, “Context is a workbench, not
 
 **Two forms of compaction, two identities:** this essay covers checkpointed work inside one Main Run. [Cross-Run conversation compaction](/en/articles/agent-conversation-history-compaction-source-boundaries) prepares source-bound histories of completed question–answer pairs for later Runs, with immutable summaries and original user text retained separately. Their failure and recovery contracts differ.
 
-[Read the original on the author's blog](https://hpoenixf.com/blog/agent-main-run-context-compaction) · [ETF Agent Engineering Library](https://github.com/hpoenixf/fundlix-article) (stars welcome).
+[Read the original on the author's blog](https://hpoenixf.com/blog/agent-main-run-context-compaction) · [Fundlix Engineering Library](https://github.com/hpoenixf/fundlix-article) (stars welcome).

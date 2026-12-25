@@ -226,5 +226,5 @@ Before adding one more safeguard, follow the actual failure path: which premise 
 
 [Chinese edition](/articles/agent-fragility-and-antifragility) · [Architecture Principles and Engineering Methods](https://hpoenixf.com/fundlix-article/en/principles)
 
-More articles are available at the [ETF Agent reading site](https://hpoenixf.com/fundlix-article/en/). Consider starring the [GitHub collection](https://github.com/hpoenixf/fundlix-article), or contributing engineering counterexamples from a different setting.
+More articles are available at the [Fundlix reading site](https://hpoenixf.com/fundlix-article/en/). Consider starring the [GitHub collection](https://github.com/hpoenixf/fundlix-article), or contributing engineering counterexamples from a different setting.
 <!-- agent-article-sync:guidance:end -->

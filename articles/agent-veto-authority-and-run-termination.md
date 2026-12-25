@@ -164,4 +164,4 @@ Ousterhout 关于[模块化与信息隐藏](https://web.stanford.edu/~ouster/cgi
 
 相关判断见[原则 4：局部失败的影响范围](/principles#principle-4)与[方法 2：职责与拒绝评审](/principles#method-2)。进一步排查可读[失败归因](agent-failure-is-a-boundary-problem.md)和[测试与评测](honest-agent-evaluation.md)。
 
-更多文章见 [ETF Agent 阅读站](https://hpoenixf.com/fundlix-article/)；欢迎在 [GitHub 文集](https://github.com/hpoenixf/fundlix-article) Star 或提供反例。
+更多文章见 [Fundlix 阅读站](https://hpoenixf.com/fundlix-article/)；欢迎在 [GitHub 文集](https://github.com/hpoenixf/fundlix-article) Star 或提供反例。

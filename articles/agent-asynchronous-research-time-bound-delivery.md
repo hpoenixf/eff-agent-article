@@ -155,4 +155,4 @@ HistoryProjection --> BrowserReopen["浏览器重新打开"]
 
 延伸阅读：[定时研究](https://hpoenixf.com/fundlix-article/articles/agent-autonomous-scheduled-research)、[渐进式回答](https://hpoenixf.com/fundlix-article/articles/agent-progressive-answer-coherence)与[独立 Publication](https://hpoenixf.com/fundlix-article/articles/019-agent-answer-publication)分别解释周期任务、正文组织与正式发布；本文聚焦已启动研究的时间约定、离线交付与客户端重读。
 
-更多工程案例见 [ETF Agent 工程文集](https://github.com/hpoenixf/fundlix-article)。如果这些实践对你有帮助，欢迎为文集点一个 Star。
+更多工程案例见 [Fundlix 工程文集](https://github.com/hpoenixf/fundlix-article)。如果这些实践对你有帮助，欢迎为文集点一个 Star。

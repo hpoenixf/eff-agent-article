@@ -65,7 +65,7 @@ test('tabs render six accessible controls, ordered links, locale base paths and 
 test('standalone topic map links keep a single site base in both languages', async () => {
   const { createMarkdownRenderer } = await import('vitepress')
   const md = await createMarkdownRenderer(process.cwd(), { highlight: code => code })
-  for (const [page, asset] of [['open-etf-agent.md','module-map.zh-CN.svg'],['en/open-etf-agent.md','module-map.svg']]) {
+  for (const [page, asset] of [['fundlix.md','module-map.zh-CN.svg'],['en/fundlix.md','module-map.svg']]) {
     const source = readFileSync(page,'utf8')
     const link = source.split('\n').find(line => line.includes('interactive SVG directly') || line.includes('在独立页面打开图'))
     const expected = 'https://hpoenixf.com/fundlix-article/visuals/fundlix/'+asset
@@ -130,7 +130,7 @@ test('reviewed public module snapshot stays separate from frozen historical evid
  const sites=current.manifest.cards.filter(c=>c.kind==='call-site').length;
  assert.equal(modules+sites,current.manifest.cards.length);
  for(const [prefix,suffix] of [['','.zh-CN'],['en/','']]){
-   const source=readFileSync(prefix+'open-etf-agent.md','utf8');
+   const source=readFileSync(prefix+'fundlix.md','utf8');
    assert.ok(source.includes('v'+current.manifest.reviewedVersion));
    assert.match(source,prefix?new RegExp(modules+' modules \\+ '+sites+' call-sites'):new RegExp(modules+' 个模块 \\+ '+sites+' 个调用位置'));
    const display=readFileSync('visuals/fundlix/module-map'+suffix+'.svg','utf8');
@@ -152,7 +152,7 @@ test('every actual released module has one distinct current bilingual primary ar
  for(const [prefix,suffix] of [['','.zh-CN'],['en/','']]) {
   const svg=readFileSync('visuals/fundlix/module-map'+suffix+'.svg','utf8');
   const cards=new Map([...svg.matchAll(/<a href="([^"]+)"[^>]*><title>([^<]+)<\/title>/g)].map(([,href,title])=>[title.split(':')[0],href]));
-  const page=readFileSync(prefix+'open-etf-agent.md','utf8');
+  const page=readFileSync(prefix+'fundlix.md','utf8');
   assert.equal(cards.size,manifest.cards.length);
   for(const module of modules) {
    const slug=reading[module.id],url='https://hpoenixf.com/fundlix-article/'+prefix+'articles/'+slug;
@@ -178,7 +178,7 @@ test('public domain editorial extensions add independent module reading without 
  for(const module of ext){
   assert.ok(!manifest.cards.some(c=>c.id===module.id));assert.equal(module.layer,'L4');assert.equal(module.sourceCommit,sourceCommit);assert.ok(canonical.has(module.slug));
   for(const pre of ['','en/']){
-   const page=readFileSync(pre+'open-etf-agent.md','utf8'),body=readFileSync(pre+'articles/'+module.slug+'.md','utf8');
+   const page=readFileSync(pre+'fundlix.md','utf8'),body=readFileSync(pre+'articles/'+module.slug+'.md','utf8');
    const code='https://github.com/hpoenixf/fundlix/blob/'+module.sourceCommit+'/';
    assert.ok(page.includes('class="editorial-module-card" href="https://hpoenixf.com/fundlix-article/'+pre+'articles/'+module.slug+'"'));
    assert.ok(page.includes(code+module.source)&&page.includes(code+module.test));

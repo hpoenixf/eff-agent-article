@@ -188,4 +188,4 @@ readingBrief:
 
 ## 延伸阅读
 
-[Run 预算与约束治理](./agent-runtime-constraint-governance-v2.md)解释预算与收尾的职责；[Main 上下文压缩](./agent-main-run-context-compaction.md)讨论摘要采纳与原始事实的边界。欢迎到 [ETF Agent 工程文章文集](https://github.com/hpoenixf/fundlix-article)交流并 Star。
+[Run 预算与约束治理](./agent-runtime-constraint-governance-v2.md)解释预算与收尾的职责；[Main 上下文压缩](./agent-main-run-context-compaction.md)讨论摘要采纳与原始事实的边界。欢迎到 [Fundlix 工程文章文集](https://github.com/hpoenixf/fundlix-article)交流并 Star。

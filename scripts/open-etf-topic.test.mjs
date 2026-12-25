@@ -32,6 +32,7 @@ test('both locales route under the actual deployment base without redirect depen
  for(const language of ['en','zh']) {
   const route=topicPath(language)
   assert.ok(existsSync(root+route+'.md'))
+  assert.equal(localizedSitePath('fundlix',language,[]),route)
   assert.equal(localizedSitePath('open-etf-agent',language,[]),route)
   for(const row of topicGroups(language).flatMap(g=>g.articles)) assert.ok(existsSync(root+row.href+'.md'),row.href)
  }
@@ -56,7 +57,7 @@ test('fixed version identity is not promoted into a release registry',()=>{
 })
 test('Open ETF topic stays discoverable in the directory, without homepage promotional blocks',()=>{
  const config=readFileSync(root+'.vitepress/config.mts','utf8')
- for(const route of ['/open-etf-agent','/en/open-etf-agent']) assert.ok(config.includes("link: '"+route+"'"))
+ for(const route of ['/fundlix','/en/fundlix']) assert.ok(config.includes("link: '"+route+"'"))
  for(const file of ['index.md','en/index.md']) {
   const home=readFileSync(root+file,'utf8')
   for(const component of ['OpenEtfTopicEntry','FlagshipEntry','HomeOverview','WeChatFollow','OpenSourceBridge']) assert.ok(!home.includes('<'+component),component)

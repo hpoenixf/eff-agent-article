@@ -239,4 +239,4 @@ That is the direction in which I believe software engineering capability needs t
 - [Why More Citations Do Not Prove Reliability](https://hpoenixf.com/fundlix-article/en/articles/ai-citations-do-not-prove-reliability): the relationship between material, attribution, and conclusions.
 - [Financial Data: Time, Definitions and Reproducibility](https://hpoenixf.com/fundlix-article/en/articles/031-fintech-data-time-and-reproducible-numbers): financial calculation, methodology, and reproducibility.
 
-More engineering case studies are available in [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). Stars and counterexamples that challenge these judgments are welcome.
+More engineering case studies are available in [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article). Stars and counterexamples that challenge these judgments are welcome.

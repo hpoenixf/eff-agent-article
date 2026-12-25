@@ -129,4 +129,4 @@ Before adding the next role, choose a consequential conclusion you want it to im
 
 Further reading: [Independent subagent contexts and handoffs](agent-subagent-context-specialization.md) · [Checking whether specialist findings were used](agent-subagent-contribution-evidence.md) · [Expert, Subagent, Review and Judge](agent-expert-subagent-review-judge.md) · [Attributing the cost of a report](agent-personal-credits-shadow-accounting.md#what-does-an-agent-generated-report-actually-cost)
 
-More engineering notes are available in the [ETF Agent article collection](https://github.com/hpoenixf/fundlix-article). If this article helped, consider giving the collection a Star.
+More engineering notes are available in the [Fundlix article collection](https://github.com/hpoenixf/fundlix-article). If this article helped, consider giving the collection a Star.

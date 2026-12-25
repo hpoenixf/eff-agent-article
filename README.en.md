@@ -44,7 +44,7 @@ The introductory series is a connected path, not a glossary: follow each article
 - [Deployment & Operations](https://hpoenixf.com/fundlix-article/en/catalog?tags=application) · [Reading guide](https://hpoenixf.com/fundlix-article/en/application)
 - [Finance](https://hpoenixf.com/fundlix-article/en/catalog?tags=finance) · [Reading guide](https://hpoenixf.com/fundlix-article/en/fintech)
 - [Panorama](https://hpoenixf.com/fundlix-article/en/catalog?tags=panorama) · [Reading guide](https://hpoenixf.com/fundlix-article/en/panorama)
-- [Open source](https://hpoenixf.com/fundlix-article/en/catalog?tags=open-source) · [Reading guide](https://hpoenixf.com/fundlix-article/en/open-etf-agent)
+- [Open source](https://hpoenixf.com/fundlix-article/en/catalog?tags=open-source) · [Reading guide](https://hpoenixf.com/fundlix-article/en/fundlix)
 
 Topics and tags are different entry points into the same articles, not extra categories or duplicate essays. The [catalogue](https://hpoenixf.com/fundlix-article/en/catalog) supports combined tags, date ordering, and the full index.
 
@@ -52,9 +52,9 @@ The **[architecture atlas](https://hpoenixf.com/fundlix-article/en/gallery)** co
 
 ## Recent updates
 
-- 2026-12-25 · Updated · [A Timer Is Not a Queue: Timely and Recoverable Agent Jobs](en/articles/agent-app-durable-job-queue.md)
-- 2026-12-25 · Updated · [Migrating Agent Sign-In Without Losing Research Identity or Permissions](en/articles/agent-app-identity-provider-migration.md)
-- 2026-12-25 · Updated · [Is Multi-Agent Collaboration Worth Enabling? Measuring Dispatch, Delivery and Outcomes](en/articles/agent-multi-agent-value-evaluation.md)
+- 2026-12-25 · Updated · [Six-Layer Request Lifecycle: From Prompt to Visible Answer](en/articles/017-prompt-to-answer-six-layer-panorama-v3.md)
+- 2026-12-25 · Updated · [Financial Data: Time, Definitions and Reproducibility](en/articles/031-fintech-data-time-and-reproducible-numbers.md)
+- 2026-12-25 · Updated · [Action Reminders: From Candidate Advice to the Model Request](en/articles/agent-action-reminder-coordination.md)
 
 Only the latest three articles are previewed, ordered by visible changes to their Chinese source editions on main. Translations do not count as additional articles. Dates describe repository content updates, not original authorship or live deployment. **[Full catalogue and history ordering →](https://hpoenixf.com/fundlix-article/en/catalog)**
 
@@ -69,7 +69,7 @@ Only the latest three articles are previewed, ordered by visible changes to thei
 - [v2.2.1 · Natural research tools, owner-scoped memory, authorized linked originals and clearer scheduled intent](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.1)
 - [v2.2.0 · Household cash-flow planning, research recovery and source evidence](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.0)
 
-These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/fundlix/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/fundlix-article/en/open-etf-agent) · [Project Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
+These links point to formal GitHub releases, not production deployments or qualification of the full system. **[All GitHub Releases](https://github.com/hpoenixf/fundlix/releases) · [Historical snapshots and qualification boundaries](https://hpoenixf.com/fundlix-article/en/fundlix) · [Project Quickstart](https://github.com/hpoenixf/fundlix#quickstart)**
 
 ### Three recent module readings
 
@@ -79,7 +79,7 @@ These links point to formal GitHub releases, not production deployments or quali
 - [Memory: From Saving and Recall to Safe Forgetting](en/articles/026-agent-memory-forget-durable-effects.md)
 <!-- open-etf-recent-modules:end -->
 
-This selection follows public module progression and existing coverage evidence, not article dates. A mechanism essay, limited implementation, offline checks, real-model acceptance, and site deployment are separate facts. See the [article-to-code boundaries](https://github.com/hpoenixf/open-etf-agent/blob/main/docs/articles-and-code.md).
+This selection follows public module progression and existing coverage evidence, not article dates. A mechanism essay, limited implementation, offline checks, real-model acceptance, and site deployment are separate facts. See the [article-to-code boundaries](https://github.com/hpoenixf/fundlix/blob/main/docs/articles-and-code.md).
 
 ## Local development and contributions
 

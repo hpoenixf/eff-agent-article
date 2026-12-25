@@ -139,7 +139,7 @@ import { existsSync } from 'node:fs'
 const sourceExists = path => existsSync(new URL('../' + path, import.meta.url))
 
 test('accepted bilingual pages have identical reciprocal alternates, including home', () => {
-  for (const path of ['index.md', 'glossary.md', 'principles.md', 'open-etf-agent.md', 'panorama.md', 'recommended.md', ...englishArticleSlugs.map(slug => 'articles/' + slug + '.md')]) {
+  for (const path of ['index.md', 'glossary.md', 'principles.md', 'fundlix.md', 'panorama.md', 'recommended.md', ...englishArticleSlugs.map(slug => 'articles/' + slug + '.md')]) {
     if (isLegacyArticleRoute(path)) continue
     const links = languageAlternates(path, sourceExists)
     assert.equal(links.length, 2, path)
@@ -212,5 +212,32 @@ test('getting-started bilingual topic is accepted consistently by language routi
   assert.equal(localizedSitePath('/getting-started','en',[]),'/en/getting-started')
   for (const path of ['getting-started.md','en/getting-started.md']) {
     assert.equal(languageAlternates(path,existsSync).length,2)
+  }
+})
+
+test('renamed Fundlix topic keeps bilingual route and all published fragments without duplicate indexing', () => {
+  for (const pre of ['', 'en/']) {
+    const old=pre+'open-etf-agent', target=pre+'fundlix'
+    assert.ok(isLegacyArticleRoute(old) && isLegacyArticleRoute(SITE_URL+old+'.html'))
+    assert.equal(isLegacyArticleRoute(target),false)
+    assert.equal(canonicalUrl(old+'.md'),SITE_URL+target)
+    assert.deepEqual(filterSitemapItems([{url:SITE_URL+old},{url:SITE_URL+target}]),[{url:SITE_URL+target}])
+    const stub=readFileSync(new URL('../'+old+'.md',import.meta.url),'utf8')
+    assert.match(stub,/search: false/)
+    assert.ok(stub.includes('window.location.search + window.location.hash'))
+    for(const id of ['module-map','reading','versions','quickstart','coverage-reading','latest-release']) {
+      assert.ok(stub.includes('id="'+id+'"'))
+      assert.ok(stub.includes('(fundlix.md#'+id+')'))
+    }
+  }
+})
+
+
+test('local test fixtures never become public reading routes or sitemap entries', () => {
+  const config=readFileSync(new URL('../.vitepress/config.mts',import.meta.url),'utf8')
+  assert.match(config,/srcExclude:\s*\[[^\]]*'test-output\/\*\*'/)
+  for (const route of ['test-output/backlinks-fixture/articles/worker-example.md','/fundlix-article/test-output/backlinks-fixture/en/articles/worker-example.html', SITE_URL+'test-output/backlinks-fixture/articles/not-public','en/test-output/fake','public/test-output/fake']) {
+    assert.ok(isNonReaderRoute(route),route)
+    assert.deepEqual(filterSitemapItems([{url:route}]),[])
   }
 })

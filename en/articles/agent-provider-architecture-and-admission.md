@@ -290,4 +290,4 @@ This article was checked against the main-branch snapshot retrieved on October 2
 
 **Further reading:** [How Does an Agent Continue After a Model Failure?](agent-provider-failover-without-resetting-the-run.md).
 
-Part of [ETF Agent Engineering Notes](https://github.com/hpoenixf/fundlix-article). Star the repository to follow future articles on agent architecture and engineering.
+Part of [Fundlix Engineering Notes](https://github.com/hpoenixf/fundlix-article). Star the repository to follow future articles on agent architecture and engineering.

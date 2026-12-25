@@ -85,7 +85,7 @@ test('Fundlix is the live GitHub destination without rewriting the fixed evidenc
   assert.equal(projectRepo, 'https://github.com/hpoenixf/fundlix')
   assert.equal(repo, 'https://github.com/hpoenixf/open-etf-agent')
   assert.match(component, /:href="projectRepo"[^>]*>{{ t\('Fundlix on GitHub/)
-  for (const page of ['open-etf-agent.md', 'en/open-etf-agent.md']) {
+  for (const page of ['fundlix.md', 'en/fundlix.md']) {
     const markdown = readFileSync(new URL('../' + page, import.meta.url), 'utf8')
     assert.match(markdown, /^title: "Fundlix[:：]/m)
     assert.match(markdown, /<!-- open-module-map:start -->/)

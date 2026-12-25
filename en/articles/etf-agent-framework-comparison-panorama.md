@@ -22,7 +22,7 @@ readingBrief:
 
 # From a General Harness to Financial Research: Four Historical Architecture Comparisons
 
-> **Reading scope:** This essay retains earlier architecture design and historical examples. Verify the current public Fundlix modules, source and review limits in the [six-layer module map](/en/open-etf-agent#module-map). Do not promote responsibilities in the earlier diagram or framework experiments into current implemented modules. See the [fixed earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/en/articles/etf-agent-framework-comparison-panorama.md).
+> **Reading scope:** This essay retains earlier architecture design and historical examples. Verify the current public Fundlix modules, source and review limits in the [six-layer module map](/en/fundlix#module-map). Do not promote responsibilities in the earlier diagram or framework experiments into current implemented modules. See the [fixed earlier edition](https://github.com/hpoenixf/fundlix-article/blob/c0ff3845b96428f755794a0d81b58262662a9727/en/articles/etf-agent-framework-comparison-panorama.md).
 
 > Engineering · Follow one fund-research task to examine what a custom system adds and what it must maintain.
 
