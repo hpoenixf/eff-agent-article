@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { localizedSitePath } from '../language-routing.mjs'
+import { existsSync } from 'node:fs'
+import { isEnglishSitePath, localizedSitePath, sharedEnglishCatalogPages, sharedEnglishCatalogPath } from '../language-routing.mjs'
 const translations = ['tool-results-outside-model-context', '011-model-understands-code-authorizes', '017-prompt-to-answer-six-layer-panorama']
 const testCases = [
   ['', 'en', '/en/'],
@@ -35,4 +36,33 @@ const testCases = [
 for (const [path, language, expected] of testCases) {
   assert.equal(localizedSitePath(path, language, translations), expected, path + ':' + language)
 }
+assert.equal(sharedEnglishCatalogPages.length, 7)
+assert.ok(existsSync(new URL('../en/catalog.md', import.meta.url)))
+for (const path of sharedEnglishCatalogPages) {
+  assert.ok(existsSync(new URL('../' + path + '.md', import.meta.url)), path)
+  assert.ok(!existsSync(new URL('../en/' + path + '.md', import.meta.url)), path + ' has a real English page')
+  assert.equal(localizedSitePath(path, 'en', translations), null, path)
+  assert.equal(sharedEnglishCatalogPath(path), '/en/catalog', path)
+  assert.equal(sharedEnglishCatalogPath('/' + path + '.html'), '/en/catalog', path)
+}
+for (const path of ['', 'catalog', 'en/catalog', 'fundlix', 'unknown',
+  'articles/tool-results-outside-model-context', 'articles/017-prompt-to-answer-six-layer-panorama-v1',
+  'en/about', 'about/extra', 'https://fundlix.net/article/about', 'glossary', 'en/glossary']) {
+  assert.equal(sharedEnglishCatalogPath(path), null, path)
+}
+// Actual companion editions and glossary are published in both languages.
+const guide = 'public/downloads/ai-coding-quality-panorama/practice-guide'
+for (const [zh, en] of [['glossary', 'en/glossary'], [guide + '.zh', guide + '.en']]) {
+  for (const [path, english] of [[zh, false], [en, true]]) {
+    assert.ok(existsSync(new URL('../' + path + '.md', import.meta.url)), path)
+    assert.equal(localizedSitePath(path, 'zh', translations), '/' + zh, path + ':zh')
+    assert.equal(localizedSitePath('/' + path + '.html', 'en', translations), '/' + en, path + ':en')
+    assert.equal(isEnglishSitePath(path), english, path)
+    assert.equal(isEnglishSitePath('/' + path + '.html'), english, path)
+    assert.equal(sharedEnglishCatalogPath(path), null, path)
+  }
+}
+assert.equal(isEnglishSitePath('en'), true)
+assert.equal(isEnglishSitePath('en/articles/example'), true)
+assert.equal(isEnglishSitePath('public/downloads/other.en'), false)
 console.log('Locale path and untranslated fallback routing validated.')
